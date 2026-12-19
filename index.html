@@ -288,7 +288,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 const CONFIG = {
   sheetId: "1XRGCM8sB30ZctsZafahwkdSLLZqpVc8G9lJltIRr7mo",
   range: "Portfolio!A1:M60",
-  sheetCsvUrl: "",
+  sheetCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRDW7dH_RFH5zPJMjboXrHnV9rhs709ODJLI6CcfkDx-lzIaNqKEBSE3Akzf_h7cRvuFscSexbX85Z6/pub?gid=3001&single=true&output=csv",
   owner: "Nitisu",
   /* ของสะสม: มูลค่าพอร์ต (USD) ที่ปลดล็อก + ชื่อ + รูป (sign, well, greenhouse, pond, windmill, treehouse, goldtree, castle, island) */
   milestones: [
@@ -306,7 +306,8 @@ const CONFIG = {
   career: {
     sheetId: "1Loz92Uno0RJ9g2RfI73TwuwJHYNakMJRqHR7Ai68dAU",
     range: "'แผนการเรียน'!A1:J",
-    sheetCsvUrl: "",
+    /* ลิงก์ CSV ของแท็บ career_feed ในชีต Stock Monitoring (ดึงข้อมูลมาจากชีตอาชีพด้วย IMPORTRANGE) */
+    sheetCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRDW7dH_RFH5zPJMjboXrHnV9rhs709ODJLI6CcfkDx-lzIaNqKEBSE3Akzf_h7cRvuFscSexbX85Z6/pub?gid=3010&single=true&output=csv",
     beds: {
       "Step 0": { name: "ทดลองก่อนตัดสินใจ", color: "#ff8f7a" },
       "Step 1": { name: "สร้างฐานทักษะ + ผลงาน 3 ชิ้น", color: "#ffc23d" },
@@ -373,7 +374,7 @@ const SNAPSHOT = [
 /* สำเนาข้อมูลแท็บ แผนการเรียน (19 ธ.ค. 2026) ใช้เมื่อโหลดสดไม่ได้ */
 const CAREER_SNAPSHOT = [
 ["ID","Step","งานที่ต้องทำ","ชั่วโมงเป้าหมาย","กำหนดเสร็จ","สถานะ","ชั่วโมงจริง"],
-["S0-1","Step 0","Automate รายงานที่ทำซ้ำทุกสัปดาห์ 1 ชิ้น ด้วย Python + AI","8","27 Dec 2026","ยังไม่เริ่ม","1.0"],
+["S0-1","Step 0","Automate รายงานที่ทำซ้ำทุกสัปดาห์ 1 ชิ้น ด้วย Python + AI","8","27 Dec 2026","เสร็จแล้ว","1.0"],
 ["S0-2","Step 0","เรียนพื้นฐาน SAP S/4HANA 3–4 บท","6","27 Dec 2026","ยังไม่เริ่ม","0.0"],
 ["S0-3","Step 0","สรุปผลทดลอง: ชิ้นไหนทำแล้วลืมเวลา แล้วเลือกทิศทาง","1","31 Dec 2026","ยังไม่เริ่ม","0.0"],
 ["S1-1","Step 1","แก้ CV ใส่ตัวเลขผลงาน (ไทย + อังกฤษ)","6","17 Jan 2027","ยังไม่เริ่ม","0.0"],
