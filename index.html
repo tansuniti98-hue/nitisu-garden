@@ -95,7 +95,7 @@ h1{font-size:clamp(30px,3.8vw,46px);color:light-dark(#1d2a1a,#fff)}
     </div>
     <span id="src">กำลังโหลดข้อมูล…</span>
   </div>
-  <div><div class="scene"><svg id="svg" viewBox="0 150 1000 390" role="img" aria-label="สวนความมั่งคั่ง หุ้นแต่ละตัวเป็นต้นไม้"></svg></div><div class="key"><span><i style="background:var(--water)"></i>หยดน้ำ: ควรซื้อเพิ่ม</span><span><i style="background:var(--trim)"></i>กรรไกร: ตัดแต่ง</span><span><i style="background:var(--exit)"></i>ลูกศร: ย้ายออก</span><span>เส้นประ: ขนาดเป้าหมาย · ผลสีแดง: กำไร · ใบเหลือง: ขาดทุน</span></div></div>
+  <div><div class="stage"><div class="scene"><svg id="svg" viewBox="0 150 1000 390" role="img" aria-label="สวนความมั่งคั่ง หุ้นแต่ละตัวเป็นต้นไม้ แตะที่ต้นไม้เพื่อดูรายละเอียด"></svg></div><div class="tip" id="tip" role="dialog" aria-label="รายละเอียด" hidden></div></div><div class="key"><span><b>แตะต้นไม้ ป้าย ตู้จดหมาย หรือ Nitisu เพื่อดูรายละเอียด</b></span><span><i style="background:var(--water)"></i>หยดน้ำ: ควรซื้อเพิ่ม</span><span><i style="background:var(--trim)"></i>กรรไกร: ตัดแต่ง</span><span><i style="background:var(--exit)"></i>ลูกศร: ย้ายออก</span><span>เส้นประ: ขนาดเป้าหมาย · ผลสีแดง: กำไร · ใบเหลือง: ขาดทุน · เมฆฝน: ขาดทุนเกิน 20% · ประกาย: กำไรเกิน 50%</span></div></div>
 </div></section>
 
 <style>
@@ -201,8 +201,8 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
     <div class="ctrl"><button id="cdemo" type="button" aria-pressed="false">ดูตอนบานครบ</button></div>
     <span id="csrc">กำลังโหลดข้อมูล…</span>
   </div>
-  <div><div class="scene"><svg id="csvg" viewBox="0 255 1000 285" role="img" aria-label="สวนอาชีพ แปลงดอกไม้แต่ละ Step"></svg></div>
-  <div class="key"><span>เนินดิน: ยังไม่เริ่ม</span><span>ต้นอ่อน: กำลังทำ</span><span>ดอกบาน: เสร็จแล้ว</span><span>ธงเหลือง: งานถัดไป</span></div></div>
+  <div><div class="stage"><div class="scene"><svg id="csvg" viewBox="0 195 1000 347" role="img" aria-label="สวนอาชีพ แปลงดอกไม้แต่ละ Step แตะดอกไม้เพื่อดูรายละเอียด"></svg></div><div class="tip" id="ctip" role="dialog" aria-label="รายละเอียด" hidden></div></div>
+  <div class="key"><span><b>แตะดอกไม้ ถังน้ำ หรือต้นไม้เป้าหมายเพื่อดูรายละเอียด</b></span><span>เนินดิน: ยังไม่เริ่ม</span><span>ต้นอ่อน: กำลังทำ</span><span>ดอกบาน: เสร็จแล้ว</span><span>ธงเหลือง: งานถัดไป</span><span>ป้ายแดงและเมฆฝน: เลยกำหนด</span><span>ถังน้ำ: ชั่วโมงเรียน</span></div></div>
 </div></section>
 <section id="beds" class="band"><div class="wrap">
   <h2>แปลงดอกไม้แต่ละ Step</h2>
@@ -276,6 +276,42 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 @keyframes pour{from{transform:translate(0,0);opacity:1}to{transform:translate(10px,26px);opacity:0}}
 .grow{transform-box:fill-box;transform-origin:50% 100%;animation:grow .9s cubic-bezier(.3,1.5,.6,1) both}
 @keyframes grow{from{transform:scale(.2);opacity:0}}
+.stage{position:relative}
+.pl{cursor:pointer;outline:none}
+.pl .hit{fill:#fff;fill-opacity:0}
+.pl:hover .hit{fill-opacity:.1}
+.pl:focus-visible .hit{fill-opacity:.12;stroke:var(--gold);stroke-width:3}
+.tip{position:absolute;z-index:4;width:min(290px,calc(100% - 16px));background:var(--card);color:var(--ink);border-radius:18px;padding:14px 16px;box-shadow:0 10px 30px #0003,0 0 0 2px var(--line);font-size:14px}
+.tip h4{margin:0 34px 2px 0;font:600 18px/1.2 Mitr,sans-serif}
+.tip .tz{color:var(--muted);font-size:13px;margin-bottom:8px}
+.tip .tr{display:flex;justify-content:space-between;gap:12px;padding:2px 0}
+.tip .tr span{color:var(--muted)}
+.tip p{margin:8px 0 0;font-size:13.5px;color:var(--muted)}
+.tip p.say,.tip p.task{color:var(--ink);font-size:15px;margin:4px 0 6px}
+.tip .w{height:8px;border-radius:99px;background:var(--line);position:relative;margin:4px 0 6px}
+.tip .w i{position:absolute;inset:0 auto 0 0;border-radius:99px;background:var(--leaf)}
+.tip .w u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+.tip button[data-go]{margin-top:10px;min-height:40px;font-size:14px}
+.tip .x{position:absolute;top:6px;right:6px;min-height:36px;width:36px;padding:0;border:0;background:none;font-size:22px;line-height:1}
+.pc.flash{animation:flash 1.8s}
+@keyframes flash{0%,60%{box-shadow:0 0 0 4px var(--gold)}}
+.cloud.c3{animation-duration:120s;animation-delay:-80s}
+.birds{animation:birds 34s linear infinite}
+@keyframes birds{from{transform:translate(-120px,0)}to{transform:translate(1120px,-30px)}}
+.wing{transform-box:fill-box;transform-origin:center;animation:wing .35s ease-in-out infinite alternate}
+@keyframes wing{to{transform:scaleY(.35)}}
+.shoot{animation:shoot 11s linear infinite}
+@keyframes shoot{0%,88%{transform:translate(0,0);opacity:0}90%{opacity:1}100%{transform:translate(-220px,90px);opacity:0}}
+.rain{animation:rain .9s linear infinite}
+@keyframes rain{to{transform:translateY(20px);opacity:0}}
+.ff{animation:ff 5s ease-in-out infinite}
+@keyframes ff{0%,100%{transform:translate(0,0);opacity:.15}50%{transform:translate(14px,-16px);opacity:1}}
+.drop{animation:drop 7s ease-in infinite}
+@keyframes drop{0%,72%{transform:translateY(0);opacity:1}86%{transform:translateY(var(--d));opacity:1}100%{transform:translateY(var(--d));opacity:0}}
+.wave{animation:wave 2.4s ease-in-out infinite alternate}
+@keyframes wave{to{transform:translateX(-10px)}}
+.smoke{animation:smoke 4s ease-out infinite}
+@keyframes smoke{from{transform:translate(0,0) scale(.6);opacity:.7}to{transform:translate(8px,-26px) scale(1.4);opacity:0}}
 </style>
 
 <script>
@@ -373,27 +409,27 @@ const SNAPSHOT = [
 
 /* สำเนาข้อมูลแท็บ แผนการเรียน (19 ธ.ค. 2026) ใช้เมื่อโหลดสดไม่ได้ */
 const CAREER_SNAPSHOT = [
-["ID","Step","งานที่ต้องทำ","ชั่วโมงเป้าหมาย","กำหนดเสร็จ","สถานะ","ชั่วโมงจริง"],
-["S0-1","Step 0","Automate รายงานที่ทำซ้ำทุกสัปดาห์ 1 ชิ้น ด้วย Python + AI","8","27 Dec 2026","เสร็จแล้ว","1.0"],
-["S0-2","Step 0","เรียนพื้นฐาน SAP S/4HANA 3–4 บท","6","27 Dec 2026","ยังไม่เริ่ม","0.0"],
-["S0-3","Step 0","สรุปผลทดลอง: ชิ้นไหนทำแล้วลืมเวลา แล้วเลือกทิศทาง","1","31 Dec 2026","ยังไม่เริ่ม","0.0"],
-["S1-1","Step 1","แก้ CV ใส่ตัวเลขผลงาน (ไทย + อังกฤษ)","6","17 Jan 2027","ยังไม่เริ่ม","0.0"],
-["S1-2","Step 1","DataCamp: Data Analyst in Power BI (DAX, Data Modeling)","50","31 Mar 2027","ยังไม่เริ่ม","0.0"],
-["S1-3","Step 1","สอบ Microsoft PL-300","15","30 Apr 2027","ยังไม่เริ่ม","0.0"],
-["S1-4","Step 1","Python พื้นฐาน เขียนคู่กับ AI","30","30 Apr 2027","ยังไม่เริ่ม","0.0"],
-["S1-5","Step 1","AI literacy: ใช้ AI เขียนโค้ด วิเคราะห์ข้อมูล และสร้าง workflow","15","30 Jun 2027","ยังไม่เริ่ม","0.0"],
-["S1-6","Step 1","ผลงานชิ้นที่ 1: Inventory Health Dashboard (Power BI)","15","31 Mar 2027","ยังไม่เริ่ม","0.0"],
-["S1-7","Step 1","ผลงานชิ้นที่ 2: Automate รายงานซ้ำ พร้อมตัวเลขเวลาที่ประหยัดได้","15","31 May 2027","ยังไม่เริ่ม","0.0"],
-["S1-8","Step 1","ผลงานชิ้นที่ 3: Forecast อย่างง่ายด้วย Python","20","30 Jun 2027","ยังไม่เริ่ม","0.0"],
-["S1-9","Step 1","ฝึกพูดภาษาอังกฤษ สัปดาห์ละ 2 ครั้ง","50","30 Jun 2027","ยังไม่เริ่ม","0.0"],
-["S2-1","Step 2","ลงทะเบียนกับ recruiter สาย supply chain 3 ราย","3","15 Jul 2027","ยังไม่เริ่ม","0.0"],
-["S2-2","Step 2","คุยกับหัวหน้าเรื่องย้ายไปทำงาน analytics / automation ภายในบริษัท","2","31 Jul 2027","ยังไม่เริ่ม","0.0"],
-["S2-3","Step 2","สมัครงาน Supply Chain Analytics / Automation 50+ ตำแหน่ง","25","31 Dec 2027","ยังไม่เริ่ม","0.0"],
-["S2-4","Step 2","ซ้อมสัมภาษณ์ภาษาอังกฤษ และเล่าผลงาน 3 ชิ้น","10","31 Dec 2027","ยังไม่เริ่ม","0.0"],
-["S2-5","Step 2","ได้ตำแหน่งใหม่ที่มีงาน analytics / automation","0","30 Jun 2028","ยังไม่เริ่ม","0.0"],
-["S3-1","Step 3","เลือกทาง: Analytics / AI Lead หรือ SAP / Solutions Consultant","2","31 Dec 2028","ยังไม่เริ่ม","0.0"],
-["S3-2","Step 3","ใบรับรองระดับสูง (CPIM หรือ SAP) โดยขอให้นายจ้างสนับสนุน","100","31 Dec 2029","ยังไม่เริ่ม","0.0"],
-["S3-3","Step 3","นำโปรเจกต์ AI / automation ระดับทีมให้สำเร็จ 1 โปรเจกต์","60","31 Dec 2030","ยังไม่เริ่ม","0.0"]
+["ID", "Step", "งานที่ต้องทำ", "ชั่วโมงเป้าหมาย", "กำหนดเสร็จ", "สถานะ", "ชั่วโมงจริง"],
+["S0-1", "Step 0", "Automate รายงานที่ทำซ้ำทุกสัปดาห์ 1 ชิ้น ด้วย Python + AI", "8", "27 Dec 2026", "เสร็จแล้ว", "1.0"],
+["S0-2", "Step 0", "จดงานซ้ำและงานด่วนในทีม 2 สัปดาห์ แล้วเลือก 3 งานที่จะทำให้อัตโนมัติ", "3", "27 Dec 2026", "ยังไม่เริ่ม", "0.0"],
+["S0-3", "Step 0", "สรุปผลทดลอง: งานแบบสร้างสนุกกว่างานแบบตั้งรับจริงไหม", "1", "31 Dec 2026", "ยังไม่เริ่ม", "0.0"],
+["S1-1", "Step 1", "แก้ CV: เล่าผลงานเป็นตัวเลข วางตัวเป็นคนสร้างระบบ (ไทย + อังกฤษ)", "6", "17 Jan 2027", "ยังไม่เริ่ม", "0.0"],
+["S1-2", "Step 1", "Power BI ให้แน่น: Power Query, Data Modeling, DAX", "50", "31 Mar 2027", "ยังไม่เริ่ม", "0.0"],
+["S1-3", "Step 1", "สอบ Microsoft PL-300 (Power BI Data Analyst)", "15", "30 Apr 2027", "ยังไม่เริ่ม", "0.0"],
+["S1-4", "Step 1", "Power Automate: cloud flow, การอนุมัติ, แจ้งเตือนอัตโนมัติ", "25", "30 Apr 2027", "ยังไม่เริ่ม", "0.0"],
+["S1-5", "Step 1", "ใช้ AI ในงานทุกสัปดาห์: Copilot / Claude ช่วยเขียนสูตร สคริปต์ และ flow", "15", "30 Jun 2027", "ยังไม่เริ่ม", "0.0"],
+["S1-6", "Step 1", "ผลงานชิ้นที่ 1: แดชบอร์ด Power BI ที่ทีมเปิดดูเอง แทนรายงานทางอีเมล", "15", "31 Mar 2027", "ยังไม่เริ่ม", "0.0"],
+["S1-7", "Step 1", "ผลงานชิ้นที่ 2: Flow แจ้งสถานะส่งของหรือเลื่อนส่งอัตโนมัติ ลดการโทรตาม", "15", "31 May 2027", "ยังไม่เริ่ม", "0.0"],
+["S1-8", "Step 1", "ผลงานชิ้นที่ 3: แอป Power Apps หรือ AI agent ตอบคำถามสต๊อกและคำสั่งซื้อ", "20", "30 Jun 2027", "ยังไม่เริ่ม", "0.0"],
+["S1-9", "Step 1", "ฝึกพูดภาษาอังกฤษ สัปดาห์ละ 2 ครั้ง", "50", "30 Jun 2027", "ยังไม่เริ่ม", "0.0"],
+["S2-1", "Step 2", "เสนอหัวหน้า: ขอเป็นคนดูแลระบบอัตโนมัติและแดชบอร์ดของแผนก", "2", "31 Jul 2027", "ยังไม่เริ่ม", "0.0"],
+["S2-2", "Step 2", "ลงทะเบียนกับ recruiter สาย Data / Digital 3 ราย", "3", "15 Jul 2027", "ยังไม่เริ่ม", "0.0"],
+["S2-3", "Step 2", "สมัครงาน Power Platform / Power BI Developer / Automation CoE 50+ ตำแหน่ง", "25", "31 Dec 2027", "ยังไม่เริ่ม", "0.0"],
+["S2-4", "Step 2", "ซ้อมสัมภาษณ์ เล่าผลงาน 3 ชิ้น และใช้ 3 คำถามคัดงาน", "10", "31 Dec 2027", "ยังไม่เริ่ม", "0.0"],
+["S2-5", "Step 2", "ได้ตำแหน่งใหม่ในทีมสร้างระบบภายในองค์กร", "0", "30 Jun 2028", "ยังไม่เริ่ม", "0.0"],
+["S3-1", "Step 3", "สอบ AB-410 (Intelligent Applications Builder)", "40", "31 Dec 2028", "ยังไม่เริ่ม", "0.0"],
+["S3-2", "Step 3", "นำโปรเจกต์ AI agent / automation ระดับแผนกให้สำเร็จ 1 โปรเจกต์", "60", "31 Dec 2030", "ยังไม่เริ่ม", "0.0"],
+["S3-3", "Step 3", "ขยับสู่ Automation Lead หรือหัวหน้าทีมสร้างระบบภายใน", "20", "31 Dec 2030", "ยังไม่เริ่ม", "0.0"]
 ];
 
 /* ===================== ด้านล่างนี้ไม่ต้องแก้ ===================== */
@@ -469,57 +505,110 @@ function badge(x, y, h) {
   const g = h.action === "BUY" ? `<path d="M0 -6 C3 -2 5 0 5 2.5 A5 5 0 0 1 -5 2.5 C-5 0 -3 -2 0 -6z" fill="#fff"/>`
     : h.action === "TRIM" ? `<circle cx="-3" cy="3" r="2.4" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="3" cy="3" r="2.4" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M-2 1 L4 -6 M2 1 L-4 -6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>`
     : `<path d="M-5 0 H4 M1 -4 L5 0 L1 4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
-  return `<g class="pulse" transform="translate(${x} ${y})"><circle r="10" fill="${a.c}"/>${g}<path d="M-3 9 L0 13 L3 9z" fill="${a.c}"/><title>${a.t}</title></g>`;
+  return `<g class="pulse" transform="translate(${x} ${y})"><circle r="10" fill="${a.c}"/>${g}<path d="M-3 9 L0 13 L3 9z" fill="${a.c}"/></g>`;
 }
 const rnd = (seed) => { let s = seed; return () => (s = (s * 9301 + 49297) % 233280) / 233280; };
 const seedOf = t => [...t].reduce((a, ch) => a + ch.charCodeAt(0), 0);
+const f1 = n => n.toFixed(1);
 
-function tree(x, G, H, HG, h, big) {
-  const R = Math.max(10, H * (big ? .36 : .32)), RG = Math.max(10, HG * (big ? .36 : .32));
-  const trunkH = H - R * 1.4, cy = G - trunkH - R * .5, cyG = G - (HG - RG * 1.4) - RG * .5;
-  const wilt = h.gain !== null && h.gain < 0, col = wilt ? "var(--wilt)" : big ? "#2e8b57" : "var(--leaf)", col2 = wilt ? "#ddd08a" : "var(--leaf2)";
-  let s = `<circle cx="${x}" cy="${cyG}" r="${RG}" fill="none" stroke="var(--ghost)" stroke-width="1.6" stroke-dasharray="5 5" opacity=".55"/>`;
-  if (h.value <= 0) {
-    return s + `<g class="sway"><path d="M${x} ${G} V${G - 18}" stroke="#5b8f3a" stroke-width="3"/><ellipse cx="${x - 7}" cy="${G - 20}" rx="7" ry="4" fill="var(--leaf2)"/><ellipse cx="${x + 7}" cy="${G - 22}" rx="7" ry="4" fill="var(--leaf)"/></g>`;
+/* ---------- เวลาจริง: ท้องฟ้าเปลี่ยนตามช่วงเวลาของวัน ---------- */
+const NOW = new Date(), HR = NOW.getHours() + NOW.getMinutes() / 60;
+const PHASE = HR >= 19 || HR < 5 ? "night" : HR < 7 ? "dawn" : HR >= 17 ? "dusk" : "day";
+const OS_DARK = matchMedia("(prefers-color-scheme: dark)").matches;
+const NIGHT = PHASE === "night" || OS_DARK;
+const PHASE_TH = { night: "กลางคืน", dawn: "รุ่งเช้า", dusk: "ยามเย็น", day: "กลางวัน" };
+["garden", "cgarden"].forEach(id => {
+  const el = $(id); if (!el) return;
+  if (PHASE === "night") el.style.colorScheme = "dark";
+  else if (!OS_DARK && PHASE !== "day") { const c = PHASE === "dusk" ? ["#ffb48a", "#ffe3b8"] : ["#ffd3df", "#fff1d6"]; el.style.setProperty("--sky1", c[0]); el.style.setProperty("--sky2", c[1]); }
+});
+
+const ridge = (fn, W, bottom) => { let d = `M0 ${f1(fn(0))}`; for (let x = 10; x <= W; x += 10) d += ` L${x} ${f1(fn(x))}`; return d + ` V${bottom} H0z`; };
+const line = (fn, W, dy = 0) => { let d = `M0 ${f1(fn(0) + dy)}`; for (let x = 10; x <= W; x += 10) d += ` L${x} ${f1(fn(x) + dy)}`; return d; };
+const cloud = (x, y, k, cls, op) => `<g class="cloud ${cls}"><g transform="translate(${x} ${y}) scale(${k})" fill="#fff" opacity="${op}"><ellipse rx="36" ry="16"/><ellipse cx="-26" cy="6" rx="22" ry="12"/><ellipse cx="28" cy="6" rx="24" ry="13"/><ellipse cx="4" cy="-10" rx="20" ry="14"/></g></g>`;
+const rainCloud = (cx, cy, k = 1) => `<g transform="translate(${f1(cx)} ${f1(cy)}) scale(${k})"><g fill="#9aa7b4"><ellipse rx="22" ry="10"/><ellipse cx="-14" cy="4" rx="13" ry="8"/><ellipse cx="15" cy="4" rx="14" ry="8"/><ellipse cx="3" cy="-7" rx="12" ry="9"/></g>${[-14, -6, 2, 10, 18].map((rx, i) => `<line class="rain" style="animation-delay:-${(i * .23).toFixed(2)}s" x1="${rx}" y1="11" x2="${rx - 3}" y2="19" stroke="#5aa9ff" stroke-width="1.8" stroke-linecap="round"/>`).join("")}</g>`;
+const tuft = (x, y, c) => `<path class="sway" style="animation-delay:-${(x % 4).toFixed(1)}s" d="M${f1(x - 4)} ${f1(y)} q2 -7 3 -10 M${f1(x)} ${f1(y)} q0 -9 1 -12 M${f1(x + 4)} ${f1(y)} q-1 -7 -3 -10" stroke="${c}" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
+const wildflower = (x, y, c) => `<path d="M${f1(x)} ${f1(y)} v-7" stroke="#4f9a3a" stroke-width="1.4"/><g transform="translate(${f1(x)} ${f1(y - 8)})" fill="${c}"><circle cx="-2" r="2"/><circle cx="2" r="2"/><circle cy="-2" r="2"/><circle cy="2" r="2"/><circle r="1.3" fill="#ffd84d"/></g>`;
+const butterfly = (x, y, c, dl) => `<g class="fly" style="animation-delay:-${dl}s"><g transform="translate(${f1(x)} ${f1(y)})"><g class="flap"><path d="M0 0 C-8 -9 -12 -2 -6 3 C-10 7 -4 10 0 4z" fill="${c}"/><path d="M0 0 C8 -9 12 -2 6 3 C10 7 4 10 0 4z" fill="${c}"/></g><rect x="-.8" y="-3" width="1.6" height="8" rx=".8" fill="#4a3f6b"/></g></g>`;
+const beeAt = (x, y, dl) => `<g class="bee" style="animation-delay:-${dl}s"><g transform="translate(${f1(x)} ${f1(y)})"><ellipse rx="4" ry="3" fill="#ffd84d"/><rect x="-1" y="-3" width="2" height="6" fill="#333"/><ellipse cx="0" cy="-4" rx="3" ry="2" fill="#fff" opacity=".8"/></g></g>`;
+const sparkle = (x, y, dl) => `<path class="tw" style="animation-delay:-${dl}s" transform="translate(${f1(x)} ${f1(y)})" d="M0 -5 L1.2 -1.2 L5 0 L1.2 1.2 L0 5 L-1.2 1.2 L-5 0 L-1.2 -1.2z" fill="#fff6a8"/>`;
+const fireflies = (W, y0, y1, n, seed) => { const r = rnd(seed); let s = ""; for (let i = 0; i < n; i++) { const x = 20 + r() * (W - 40), y = y0 + r() * (y1 - y0); s += `<g class="ff" style="animation-delay:-${f1(r() * 5)}s;animation-duration:${f1(4 + r() * 3)}s"><circle cx="${f1(x)}" cy="${f1(y)}" r="6" fill="#fff3a0" opacity=".25"/><circle cx="${f1(x)}" cy="${f1(y)}" r="2" fill="#fff3a0"/></g>`; } return s; };
+const hit = (x, y, w, h) => `<rect class="hit" x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" rx="10"/>`;
+
+/* ท้องฟ้า: ดวงอาทิตย์/ดวงจันทร์เลื่อนตามเวลาจริง ดาว นก เมฆ */
+function skyLayer(W, top, hor) {
+  let s = "";
+  const t = PHASE === "night" ? ((HR - 18 + 24) % 24) / 12 : (HR - 6) / 12, tt = Math.min(1, Math.max(0, t));
+  const cx = 70 + tt * (W - 140), cy = hor - Math.sin(Math.PI * tt) * (hor - top - 46);
+  if (NIGHT) {
+    for (let i = 0; i < 46; i++) s += `<circle class="tw" style="animation-delay:-${(i * .37).toFixed(2)}s" cx="${(i * 131 + 17) % (W - 10) + 5}" cy="${f1(top + 8 + (i * 67) % Math.max(20, hor - top - 10))}" r="${i % 4 ? 1.2 : 2}" fill="#fff6a8"/>`;
+    s += `<g class="shoot"><line x1="${W * .72}" y1="${top + 22}" x2="${W * .72 + 46}" y2="${top + 8}" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>`;
+    s += `<g class="pl" data-k="sun" tabindex="0" role="button" aria-label="ดวงจันทร์"><circle cx="${f1(cx)}" cy="${f1(cy)}" r="42" fill="#f3efd9" opacity=".12"/><circle cx="${f1(cx)}" cy="${f1(cy)}" r="22" fill="#f3efd9"/><circle cx="${f1(cx - 7)}" cy="${f1(cy - 4)}" r="4" fill="#ddd6b8"/><circle cx="${f1(cx + 6)}" cy="${f1(cy + 7)}" r="3" fill="#ddd6b8"/><circle cx="${f1(cx + 8)}" cy="${f1(cy - 8)}" r="2" fill="#ddd6b8"/>${hit(cx - 30, cy - 30, 60, 60)}</g>`;
+  } else {
+    const rays = Array.from({ length: 12 }, (_, i) => { const a = i * Math.PI / 6; return `<line x1="${f1(cx + Math.cos(a) * 38)}" y1="${f1(cy + Math.sin(a) * 38)}" x2="${f1(cx + Math.cos(a) * 50)}" y2="${f1(cy + Math.sin(a) * 50)}" stroke="var(--sun)" stroke-width="3" stroke-linecap="round" opacity=".55"/>`; }).join("");
+    s += `<g class="pl" data-k="sun" tabindex="0" role="button" aria-label="ดวงอาทิตย์"><g class="spin" style="animation-duration:40s">${rays}</g><circle cx="${f1(cx)}" cy="${f1(cy)}" r="30" fill="var(--sun)"/><circle cx="${f1(cx - 9)}" cy="${f1(cy - 9)}" r="9" fill="#fff" opacity=".35"/>${hit(cx - 40, cy - 40, 80, 80)}</g>`;
+    s += `<g class="birds"><g transform="translate(0 ${top + 46})" stroke="#3a4a3a" stroke-width="1.8" fill="none" stroke-linecap="round">${[[0, 0], [18, 9], [34, -3]].map(([bx, by]) => `<path class="wing" d="M${bx} ${by} q5 -6 10 0 q5 -6 10 0"/>`).join("")}</g></g>`;
   }
-  s += `<g class="sway grow"><rect x="${x - Math.max(3, R * .16)}" y="${G - trunkH}" width="${Math.max(6, R * .32)}" height="${trunkH}" rx="3" fill="var(--soil)"/>
-    <circle cx="${x}" cy="${cy}" r="${R}" fill="${col}"/><circle cx="${x - R * .55}" cy="${cy + R * .25}" r="${R * .7}" fill="${col}"/><circle cx="${x + R * .55}" cy="${cy + R * .2}" r="${R * .72}" fill="${col}"/>
-    <circle cx="${x - R * .25}" cy="${cy - R * .35}" r="${R * .45}" fill="${col2}" opacity=".7"/>`;
+  const op = NIGHT ? .3 : .9;
+  s += cloud(0, top + 30, .8, "", op) + cloud(0, top + 70, .6, "c2", op) + cloud(0, top + 50, .5, "c3", op);
+  return s;
+}
+
+/* ---------- ต้นไม้แต่ละแบบ ---------- */
+function tree(x, G, H, HG, h, big, maxR) {
+  let R = Math.min(maxR, Math.max(10, H * (big ? .36 : .32))), RG = Math.min(maxR, Math.max(10, HG * (big ? .36 : .32)));
+  const trunkH = Math.max(10, H - R * 1.4), cy = G - trunkH - R * .5, cyG = G - Math.max(10, HG - RG * 1.4) - RG * .5;
+  const wilt = h.gain !== null && h.gain < 0, col = wilt ? "var(--wilt)" : big ? "#2e8b57" : "var(--leaf)", col2 = wilt ? "#ddd08a" : "var(--leaf2)";
+  let s = `<circle cx="${f1(x)}" cy="${f1(cyG)}" r="${f1(RG)}" fill="none" stroke="var(--ghost)" stroke-width="1.6" stroke-dasharray="5 5" opacity=".55"/>`;
   const r = rnd(seedOf(h.ticker));
-  if (h.gain > 0) { const n = Math.min(7, Math.max(1, Math.ceil(h.gain * 14))); for (let i = 0; i < n; i++) s += `<circle cx="${x + (r() - .5) * R * 1.6}" cy="${cy + (r() - .3) * R * .9}" r="${Math.max(2.6, R * .1)}" fill="${big ? "var(--gold)" : "var(--fruit)"}"/>`; }
+  if (h.value <= 0) {
+    return s + `<path d="M${f1(x - 11)} ${G} q11 -9 22 0z" fill="#7a5233"/><g class="sway"><path d="M${x} ${G} V${G - 18}" stroke="#5b8f3a" stroke-width="3"/><ellipse cx="${x - 7}" cy="${G - 20}" rx="7" ry="4" fill="var(--leaf2)"/><ellipse cx="${x + 7}" cy="${G - 22}" rx="7" ry="4" fill="var(--leaf)"/></g>
+      <g transform="translate(${f1(x + 15)} ${G - 2})"><path d="M-6 0 h12 l-1 -13 h-10z" fill="#e8d2a0"/><path d="M-5 -13 h10 l-1 -3 h-8z" fill="#cbb07a"/><circle cy="-6" r="2.5" fill="#6cc56f"/></g>`;
+  }
+  s += `<ellipse cx="${f1(x)}" cy="${G + 2}" rx="${f1(R * .95)}" ry="4.5" fill="#000" opacity=".12"/>`;
+  s += `<g class="sway grow" style="animation-delay:-${f1(r() * 4)}s"><rect x="${f1(x - Math.max(3, R * .16))}" y="${f1(G - trunkH)}" width="${f1(Math.max(6, R * .32))}" height="${f1(trunkH)}" rx="3" fill="var(--soil)"/>
+    <path d="M${f1(x - 1)} ${f1(G - trunkH * .7)} v${f1(trunkH * .25)} M${f1(x + 2)} ${f1(G - trunkH * .4)} v${f1(trunkH * .2)}" stroke="#0003" stroke-width="1.4" stroke-linecap="round"/>
+    <circle cx="${f1(x)}" cy="${f1(cy)}" r="${f1(R)}" fill="${col}"/><circle cx="${f1(x - R * .55)}" cy="${f1(cy + R * .25)}" r="${f1(R * .7)}" fill="${col}"/><circle cx="${f1(x + R * .55)}" cy="${f1(cy + R * .2)}" r="${f1(R * .72)}" fill="${col}"/>
+    <ellipse cx="${f1(x)}" cy="${f1(cy + R * .62)}" rx="${f1(R * 1.15)}" ry="${f1(R * .3)}" fill="#000" opacity=".08"/>
+    <circle cx="${f1(x - R * .25)}" cy="${f1(cy - R * .35)}" r="${f1(R * .45)}" fill="${col2}" opacity=".7"/>`;
+  if (h.gain > 0) { const n = Math.min(8, Math.max(1, Math.ceil(h.gain * 14))); for (let i = 0; i < n; i++) s += `<circle cx="${f1(x + (r() - .5) * R * 1.6)}" cy="${f1(cy + (r() - .3) * R * .9)}" r="${f1(Math.max(2.6, R * .1))}" fill="${big ? "var(--gold)" : "var(--fruit)"}"/>`; }
   s += `</g>`;
-  if (wilt) s += `<ellipse class="leafFall" style="animation-delay:-${(r() * 5).toFixed(1)}s" cx="${x + R * .6}" cy="${cy + R * .6}" rx="4" ry="2.4" fill="var(--wilt)"/>`;
+  if (h.gain > .2) s += `<circle class="drop" style="--d:${f1(G - cy - 4)}px;animation-delay:-${f1(r() * 7)}s" cx="${f1(x + R * .4)}" cy="${f1(cy)}" r="${f1(Math.max(2.6, R * .1))}" fill="${big ? "var(--gold)" : "var(--fruit)"}"/>`;
+  if (h.gain > .15) s += `<g transform="translate(${f1(x - R * .9 - 4)} ${G})"><circle cx="-3" cy="-9" r="3" fill="var(--fruit)"/><circle cx="3" cy="-9" r="3" fill="var(--fruit)"/><circle cy="-12" r="3" fill="#ff7b6e"/><path d="M-9 -8 h18 l-2 8 h-14z" fill="#c48d55"/><path d="M-8 -5 h16" stroke="#9a6b45" stroke-width="1"/></g>`;
+  if (h.gain > .5) for (let i = 0; i < 3; i++) s += sparkle(x + (r() - .5) * R * 1.8, cy - R * .6 + r() * R, r() * 3);
+  if (wilt) s += `<ellipse class="leafFall" style="animation-delay:-${f1(r() * 5)}s" cx="${f1(x + R * .6)}" cy="${f1(cy + R * .6)}" rx="4" ry="2.4" fill="var(--wilt)"/>`;
+  if (h.gain !== null && h.gain < -.2) s += rainCloud(x, cy - R - 16, .62);
   return s;
 }
 function chest(x, G, H, HG, h) {
-  let s = `<rect x="${x - 26}" y="${G - HG}" width="52" height="${HG}" rx="6" fill="none" stroke="var(--ghost)" stroke-width="1.6" stroke-dasharray="5 5" opacity=".55"/>`;
-  s += `<rect x="${x - 22}" y="${G - 20}" width="44" height="20" rx="4" fill="#9a6b45"/><rect x="${x - 22}" y="${G - 24}" width="44" height="8" rx="4" fill="#b8844f"/><rect x="${x - 4}" y="${G - 18}" width="8" height="8" rx="2" fill="var(--gold)"/>`;
-  if (h.value > 0) { const c = Math.max(1, Math.round((H - 20) / 6)); for (let i = 0; i < c; i++) s += `<ellipse class="grow" cx="${x + ((i % 3) - 1) * 12}" cy="${G - 26 - Math.floor(i / 3) * 6}" rx="7" ry="3" fill="${i % 2 ? "var(--gold)" : "var(--gold2)"}"/>`; }
+  let s = `<rect x="${x - 26}" y="${f1(G - HG)}" width="52" height="${f1(HG)}" rx="6" fill="none" stroke="var(--ghost)" stroke-width="1.6" stroke-dasharray="5 5" opacity=".55"/>`;
+  s += `<ellipse cx="${x}" cy="${G + 2}" rx="26" ry="4" fill="#000" opacity=".12"/><rect x="${x - 22}" y="${G - 20}" width="44" height="20" rx="4" fill="#9a6b45"/><rect x="${x - 22}" y="${G - 24}" width="44" height="8" rx="4" fill="#b8844f"/><path d="M${x - 22} ${G - 10} h44" stroke="#7a5233" stroke-width="1.5"/><rect x="${x - 4}" y="${G - 18}" width="8" height="8" rx="2" fill="var(--gold)"/>`;
+  if (h.value > 0) { const c = Math.max(1, Math.round((H - 20) / 6)); for (let i = 0; i < c; i++) s += `<ellipse class="grow" cx="${x + ((i % 3) - 1) * 12}" cy="${G - 26 - Math.floor(i / 3) * 6}" rx="7" ry="3" fill="${i % 2 ? "var(--gold)" : "var(--gold2)"}"/>`; s += sparkle(x + 10, G - 30 - c * 2, 0) + sparkle(x - 12, G - 26, 1.4); }
   else s += `<text x="${x}" y="${G - 32}" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="Sarabun,sans-serif">ว่าง</text>`;
   return s;
 }
 function hive(x, G, H, HG, h) {
-  let s = `<rect x="${x - 18}" y="${G - HG}" width="36" height="${HG}" rx="10" fill="none" stroke="var(--ghost)" stroke-width="1.6" stroke-dasharray="5 5" opacity=".55"/>`;
-  s += `<rect x="${x - 1.5}" y="${G - 26}" width="3" height="26" fill="#8a5a3c"/>`;
+  let s = `<rect x="${x - 18}" y="${f1(G - HG)}" width="36" height="${f1(HG)}" rx="10" fill="none" stroke="var(--ghost)" stroke-width="1.6" stroke-dasharray="5 5" opacity=".55"/>`;
+  s += `<ellipse cx="${x}" cy="${G + 2}" rx="18" ry="3.5" fill="#000" opacity=".12"/><rect x="${x - 1.5}" y="${G - 26}" width="3" height="26" fill="#8a5a3c"/>${wildflower(x - 14, G, "#ff9ad5")}${wildflower(x + 14, G, "#fff")}`;
   if (h.value > 0) {
     const n = Math.max(1, Math.round((H - 22) / 16));
     for (let i = 0; i < n; i++) s += `<rect class="grow" x="${x - 16 + (i % 2) * 2}" y="${G - 26 - (i + 1) * 15}" width="${32 - (i % 2) * 4}" height="14" rx="6" fill="${i % 2 ? "#f5b84a" : "var(--honey)"}"/>`;
-    const top = G - 26 - n * 15;
-    s += `<circle cx="${x}" cy="${G - 34}" r="3" fill="#5a3d2a"/><path class="drip" d="M${x + 10} ${G - 30} q2 4 0 6 q-2 -2 0 -6z" fill="var(--honey)"/>
-      <g class="bee"><g transform="translate(${x + 18} ${top})"><ellipse rx="4" ry="3" fill="#ffd84d"/><rect x="-1" y="-3" width="2" height="6" fill="#333"/><ellipse cx="0" cy="-4" rx="3" ry="2" fill="#fff" opacity=".8"/></g></g>`;
-    if (h.action === "EXIT") s += `<path d="M${x + 22} ${G - 50} h22 m-7 -6 l7 6 l-7 6" stroke="var(--exit)" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+    const tp = G - 26 - n * 15;
+    s += `<circle cx="${x}" cy="${G - 34}" r="3" fill="#5a3d2a"/><path class="drip" d="M${x + 10} ${G - 30} q2 4 0 6 q-2 -2 0 -6z" fill="var(--honey)"/>` + beeAt(x + 18, tp, 0) + beeAt(x - 16, tp + 20, 1.5);
+    if (h.action === "EXIT") s += `<g transform="translate(${x + 24} ${G})"><path d="M0 -10 h22 l-4 9 h-16z" fill="#8a96a3"/><circle cx="6" cy="0" r="3.5" fill="#444"/><path d="M22 -10 l8 -6" stroke="#8a5a3c" stroke-width="2.5" stroke-linecap="round"/></g>`;
   } else s += `<rect x="${x - 14}" y="${G - 38}" width="28" height="12" rx="5" fill="none" stroke="var(--honey)" stroke-width="2" stroke-dasharray="4 3"/>`;
   return s;
 }
 function pot(x, G, H, HG, h) {
   const wilt = h.gain !== null && h.gain < 0;
-  let s = `<path d="M${x - 14} ${G - 18} h28 l-4 18 h-20z" fill="#d07a4a"/><rect x="${x - 16}" y="${G - 22}" width="32" height="6" rx="3" fill="#e0905e"/>`;
-  s += `<line x1="${x}" y1="${G - 22}" x2="${x}" y2="${G - 22 - HG * .7}" stroke="var(--ghost)" stroke-width="1.6" stroke-dasharray="4 4" opacity=".55"/>`;
+  let s = `<ellipse cx="${x}" cy="${G + 2}" rx="15" ry="3" fill="#000" opacity=".12"/><path d="M${x - 14} ${G - 18} h28 l-4 18 h-20z" fill="#d07a4a"/><rect x="${x - 16}" y="${G - 22}" width="32" height="6" rx="3" fill="#e0905e"/><path d="M${x - 8} ${G - 10} h16" stroke="#b5643a" stroke-width="1.5"/>`;
+  s += `<line x1="${x}" y1="${G - 22}" x2="${x}" y2="${f1(G - 22 - HG * .7)}" stroke="var(--ghost)" stroke-width="1.6" stroke-dasharray="4 4" opacity=".55"/>`;
   if (h.value > 0) {
     const sh = Math.max(10, H * .7);
-    s += `<g class="sway grow"><path d="M${x} ${G - 22} V${G - 22 - sh}" stroke="${wilt ? "#a99a4a" : "#5b8f3a"}" stroke-width="3"/>
-      <ellipse cx="${x - 8}" cy="${G - 22 - sh * .55}" rx="8" ry="4" fill="${wilt ? "var(--wilt)" : "var(--leaf2)"}"/><ellipse cx="${x + 8}" cy="${G - 22 - sh * .8}" rx="8" ry="4" fill="${wilt ? "var(--wilt)" : "var(--leaf)"}"/>
-      <circle cx="${x}" cy="${G - 24 - sh}" r="5" fill="#8b6fd6"/></g>`;
+    s += `<g class="sway grow"><path d="M${x} ${G - 22} V${f1(G - 22 - sh)}" stroke="${wilt ? "#a99a4a" : "#5b8f3a"}" stroke-width="3"/>
+      <ellipse cx="${x - 8}" cy="${f1(G - 22 - sh * .55)}" rx="8" ry="4" fill="${wilt ? "var(--wilt)" : "var(--leaf2)"}"/><ellipse cx="${x + 8}" cy="${f1(G - 22 - sh * .8)}" rx="8" ry="4" fill="${wilt ? "var(--wilt)" : "var(--leaf)"}"/>
+      <circle cx="${x}" cy="${f1(G - 24 - sh)}" r="5" fill="#8b6fd6"/><circle cx="${x - 1.5}" cy="${f1(G - 25.5 - sh)}" r="1.6" fill="#fff" opacity=".6"/></g>`;
+    if (h.gain !== null && h.gain < -.2) s += rainCloud(x, G - 40 - sh, .5);
   }
   return s;
 }
@@ -531,51 +620,106 @@ function nitisu(extra = "") {
     <ellipse cx="0" cy="-25" rx="16" ry="4" fill="#e8c66a"/><path d="M-9 -25 a9 8 0 0 1 18 0z" fill="#e8c66a"/>
     <path d="M12 0 h12 l6 -6 M12 0 v8 h12 v-8" stroke="#2f9bff" stroke-width="3" fill="#6cc0ff"/>
     <rect x="-24" y="-52" width="48" height="17" rx="8.5" fill="var(--card)" stroke="var(--gold)" stroke-width="1.5"/>
-    <text y="-39.5" text-anchor="middle" font-family="Mitr,sans-serif" font-size="11" font-weight="600" fill="var(--ink)">${esc(CONFIG.owner)}</text>${extra}`;
+    <text y="-39.5" text-anchor="middle" font-family="Mitr,sans-serif" font-size="11" font-weight="600" fill="var(--ink)">${esc(CONFIG.owner)}</text>${extra}${hit(-26, -54, 60, 78)}`;
 }
-function gardener() {
-  return `<g class="walk"><g transform="translate(0 506)"><g class="bob">${nitisu()}</g></g></g>`;
-}
+const nitisuBtn = (inner) => `<g class="pl" data-k="n" tabindex="0" role="button" aria-label="${esc(CONFIG.owner)}">${inner}</g>`;
+const terrace = (y, W, bottom) => {
+  let s = `<rect y="${y}" width="${W}" height="${bottom - y}" fill="var(--grass)"/><rect y="${y}" width="${W}" height="13" fill="light-dark(#b9b2a3,#3e4656)"/>`;
+  for (let x = 0, i = 0; x < W; x += 30, i++) s += `<path d="M${x + (i % 2) * 15} ${y} v6 M${x + 15 - (i % 2) * 15} ${y + 6} v7" stroke="#0002" stroke-width="1.2"/>`;
+  return s + `<rect y="${y + 6}" width="${W}" height="1.2" fill="#0002"/><rect y="${y + 13}" width="${W}" height="5" fill="var(--grass2)"/>`;
+};
 
-/* ---------- วาดทั้งหน้า ---------- */
+/* ---------- วาดสวนความมั่งคั่ง ---------- */
+let TIPW = [], WD = null;
 function render(d, from) {
-  const W = 1000, G = 452;
+  WD = d;
+  const W = 1000, L = 20, SPAN = 960;
   const hs = d.holdings.slice().sort((a, b) => a.n - b.n);
+  TIPW = hs;
   const tgtV = h => h.target * d.total;
   const maxV = Math.max(1, ...hs.map(h => Math.max(h.value, tgtV(h))));
-  const H = v => 26 + 210 * Math.sqrt(Math.max(0, v) / maxV);
-  const wt = h => h.n === 2 ? 2.4 : h.n === 1 ? 1.5 : 1;
-  const totalW = hs.reduce((a, h) => a + wt(h), 0), unit = (W - 40) / totalW;
+  const Hf = v => 24 + 190 * Math.sqrt(Math.max(0, v) / maxV);
+  const SW = { 1: 66, 2: 120, 3: 72, 4: 62, 5: 56 }, sw = h => SW[h.n] || 64;
   const ms = CONFIG.milestones.slice().sort((a, b) => a.at - b.at);
   const unlocked = ms.filter(m => d.total >= m.at), next = ms.find(m => d.total < m.at), prev = unlocked.length ? unlocked[unlocked.length - 1].at : 0;
+  const plPct = d.pl / Math.max(1, d.total - d.pl);
 
-  let s = `<circle cx="300" cy="205" r="30" fill="var(--sun)"/><circle cx="300" cy="205" r="44" fill="var(--sun)" opacity=".18"/>`;
-  for (let i = 0; i < 30; i++) s += `<circle class="tw" style="animation-delay:-${(i * .41).toFixed(2)}s" cx="${(i * 131) % 990 + 5}" cy="${(i * 67) % 160 + 155}" r="${i % 3 ? 1.3 : 2}" fill="var(--star)"/>`;
-  [[0, 180, .8, ""], [0, 225, .6, "c2"]].forEach(([x, y, k, c]) => s += `<g class="cloud ${c}"><g transform="translate(${x} ${y}) scale(${k})" fill="#fff" opacity=".9"><ellipse rx="36" ry="16"/><ellipse cx="-26" cy="6" rx="22" ry="12"/><ellipse cx="28" cy="6" rx="24" ry="13"/><ellipse cx="4" cy="-10" rx="20" ry="14"/></g></g>`);
-  s += `<path d="M0 300 C180 250 330 270 480 285 S800 235 1000 280 V540 H0z" fill="var(--hill2)"/>`;
-  /* ของสะสมที่ปลดล็อกแล้ว ตั้งบนเนินด้านหลัง */
-  const spots = { sign: [30, 232], well: [400, 222], greenhouse: [470, 220], pond: [545, 230], windmill: [615, 196], treehouse: [690, 196], goldtree: [770, 192], castle: [860, 190], island: [300, 160] };
-  unlocked.forEach(m => { const p = spots[m.art] || [500, 300]; s += `<g transform="translate(${p[0]} ${p[1]}) scale(.9)"><g class="grow">${ART[m.art] || ""}</g></g>`; });
-  s += `<path d="M0 392 C200 360 380 385 560 388 S860 360 1000 380 V540 H0z" fill="var(--hill)"/>
-        <rect y="${G}" width="${W}" height="${540 - G}" fill="var(--grass)"/><rect y="${G}" width="${W}" height="6" fill="var(--grass2)"/>`;
-  /* ต้นไม้ทุกต้น */
-  let x0 = 20; const zoneSpan = {};
-  hs.forEach(h => {
-    const w = wt(h) * unit, x = x0 + w / 2; x0 += w;
-    (zoneSpan[h.n] = zoneSpan[h.n] || [x - w / 2, 0])[1] = x + w / 2;
-    const v = H(h.value), g = H(tgtV(h));
-    s += h.n === 1 ? chest(x, G, v, g, h) : h.n === 2 ? tree(x, G, v, g, h, true) : h.n === 4 ? hive(x, G, v, g, h) : h.n === 5 ? pot(x, G, v, g, h) : tree(x, G, v, g, h, false);
-    const top = h.n === 4 ? Math.min(G - g, G - v) - 4 : h.n === 1 ? G - Math.max(v, g) - 6 : h.n === 5 ? G - 22 - Math.max(v, g) * .7 - 12 : G - Math.max(v, g) - 6;
-    s += badge(x, Math.max(166, top - 6), h);
-    s += `<text x="${x}" y="${G + 20}" text-anchor="middle" font-family="Mitr,sans-serif" font-size="12.5" font-weight="600" fill="#fff">${esc(h.ticker)}</text>`;
+  /* จัดต้นไม้เป็นขั้นบันได: เพิ่มหุ้นเท่าไรก็เพิ่มแถวเอง */
+  const totW = hs.reduce((a, h) => a + sw(h), 0), nr = Math.max(1, Math.ceil(totW / SPAN)), tgtRow = totW / nr;
+  const rows = []; let cur = [], cw = 0;
+  hs.forEach(h => { const w = sw(h); if (cur.length && rows.length < nr - 1 && cw + w / 2 > tgtRow) { rows.push(cur); cur = []; cw = 0; } cur.push(h); cw += w; });
+  if (cur.length) rows.push(cur);
+  const Gs = [];
+  rows.forEach((r, k) => { const mh = Math.max(...r.map(h => Math.max(Hf(h.value), Hf(tgtV(h))))); Gs.push(k === 0 ? 452 : Gs[k - 1] + 72 + mh + 40); });
+  const lastG = Gs[Gs.length - 1], pathY = lastG + 68, bottom = pathY + 44;
+
+  const h2 = x => 272 + 16 * Math.sin(x / 160 + .8) + 8 * Math.sin(x / 55);
+  const mt = x => 236 + 22 * Math.sin(x / 120 + 2) + 12 * Math.abs(Math.sin(x / 47));
+  const h1 = x => 386 + 9 * Math.sin(x / 130 + 1) + 5 * Math.sin(x / 41);
+
+  let s = skyLayer(W, 150, 300);
+  if (plPct > .03) s += `<g opacity="${NIGHT ? .25 : .5}" fill="none" stroke-width="7">${["#ff5a4e", "#ffa53d", "#ffd84d", "#6cc56f", "#2f9bff", "#8b6fd6"].map((c, i) => `<path d="M140 ${300} A360 150 0 0 1 860 300" transform="translate(0 ${i * 7})" stroke="${c}"/>`).join("")}</g>`;
+  s += `<path d="${ridge(mt, W, bottom)}" fill="light-dark(#cfe3ee,#16213d)"/>`;
+  s += `<path d="${ridge(h2, W, bottom)}" fill="var(--hill2)"/>`;
+  /* ป่าเล็ก ๆ บนเนินหลัง */
+  const spotsX = { sign: 30, well: 400, greenhouse: 470, pond: 545, windmill: 615, treehouse: 690, goldtree: 770, castle: 860, island: 300 };
+  const taken = [...unlocked, ...(next ? [next] : [])].map(m => spotsX[m.art] ?? -99);
+  const fr = rnd(77);
+  for (let i = 0; i < 26; i++) { const x = fr() * W, k = .6 + fr() * .6; if (taken.some(t => Math.abs(t + 27 - x) < 38)) continue; const y = h2(x) + 3; s += `<g transform="translate(${f1(x)} ${f1(y)}) scale(${f1(k)})"><rect x="-1.5" y="-10" width="3" height="10" fill="light-dark(#8a6a4a,#3d3328)"/><circle cy="-16" r="9" fill="light-dark(#8cc477,#24493a)"/><circle cx="-4" cy="-19" r="4" fill="light-dark(#a5d690,#2c5745)"/></g>`; }
+  /* ของสะสมที่ปลดล็อกแล้ว + ชิ้นถัดไปแบบโปร่งใส */
+  const spotY = m => m.art === "island" ? 160 : h2((spotsX[m.art] ?? 500) + 27) - 66;
+  unlocked.forEach(m => { s += `<g transform="translate(${spotsX[m.art] ?? 500} ${f1(spotY(m))}) scale(.9)"><g class="grow">${ART[m.art] || ""}</g></g>`; if (m.art === "treehouse" || m.art === "castle") s += `<circle class="smoke" cx="${(spotsX[m.art] ?? 500) + 40}" cy="${f1(spotY(m) + 10)}" r="5" fill="#fff" opacity=".6"/>`; });
+  if (next) { const px = spotsX[next.art] ?? 500, py = spotY(next), p = Math.round((d.total - prev) / (next.at - prev) * 100);
+    s += `<g class="pl" data-k="ms" tabindex="0" role="button" aria-label="ของสะสมชิ้นถัดไป ${esc(next.name)}"><g transform="translate(${px} ${f1(py)}) scale(.9)" opacity=".3" style="filter:grayscale(1)">${ART[next.art] || ""}</g>
+      <g transform="translate(${px + 27} ${f1(py - 8)})"><rect x="-24" y="-11" width="48" height="18" rx="9" fill="var(--card)" stroke="var(--gold)" stroke-width="1.5"/><text y="2" text-anchor="middle" font-family="Mitr,sans-serif" font-size="11" font-weight="600" fill="var(--ink)">${p}%</text></g>${hit(px - 4, py - 22, 62, 90)}</g>`; }
+  /* เนินกลาง + รั้วไม้ */
+  s += `<path d="${ridge(h1, W, bottom)}" fill="var(--hill)"/>`;
+  for (let x = 6; x < W; x += 42) s += `<rect x="${x}" y="${f1(h1(x) + 2)}" width="5" height="20" rx="2" fill="light-dark(#e9d2a6,#6b5a40)"/>`;
+  s += `<path d="${line(h1, W, 8)}" stroke="light-dark(#e9d2a6,#6b5a40)" stroke-width="3" fill="none"/><path d="${line(h1, W, 15)}" stroke="light-dark(#e9d2a6,#6b5a40)" stroke-width="3" fill="none"/>`;
+  for (let i = 0; i < 9; i++) { const x = 50 + i * 115 + fr() * 40; s += `<g transform="translate(${f1(x)} ${f1(h1(x) + 24)})"><circle r="10" fill="light-dark(#5fae5a,#1f4a35)"/><circle cx="9" cy="2" r="8" fill="light-dark(#6dbb66,#24543c)"/><circle cx="-8" cy="3" r="7" fill="light-dark(#57a352,#1c432f)"/></g>`; }
+  s += `<rect y="452" width="${W}" height="${bottom - 452}" fill="var(--grass)"/><rect y="452" width="${W}" height="6" fill="var(--grass2)"/>`;
+
+  /* ต้นไม้ทีละแถว */
+  const flyCand = [];
+  rows.forEach((row, k) => {
+    const G = Gs[k];
+    if (k > 0) s += terrace(Gs[k - 1] + 64, W, bottom);
+    const rw = row.reduce((a, h) => a + sw(h), 0), fct = Math.min(1.3, SPAN / rw), x0s = L + (SPAN - rw * fct) / 2;
+    const gr = rnd(k * 31 + 5);
+    for (let i = 0; i < 22; i++) { const tx = 10 + gr() * (W - 20); s += i % 4 ? tuft(tx, G + 4 + gr() * 4, "var(--grass2)") : wildflower(tx, G + 6, ["#fff", "#ff9ad5", "#ffd84d", "#9ad0ff"][i % 4]); }
+    let x0 = x0s; const zoneSpan = {};
+    row.forEach(h => {
+      const w = sw(h) * fct, x = x0 + w / 2; x0 += w;
+      (zoneSpan[h.n] = zoneSpan[h.n] || [x - w / 2, 0])[1] = x + w / 2;
+      const v = Hf(h.value), g = Hf(tgtV(h)), mx = Math.max(v, g), idx = TIPW.indexOf(h);
+      const art = h.n === 1 ? chest(x, G, v, g, h) : h.n === 2 ? tree(x, G, v, g, h, true, w * .58) : h.n === 4 ? hive(x, G, v, g, h) : h.n === 5 ? pot(x, G, v, g, h) : tree(x, G, v, g, h, false, w * .6);
+      const top = h.n === 4 ? G - Math.max(v, g) - 4 : h.n === 5 ? G - 22 - mx * .7 - 12 : G - mx - 6;
+      const a = actionInfo(h.action);
+      s += `<g class="pl" data-k="w" data-i="${idx}" tabindex="0" role="button" aria-label="${esc(h.ticker)} มูลค่า ${usd(h.value)}${a ? " ควร" + a.t : ""}">${art}${badge(x, Math.max(k === 0 ? 166 : Gs[k - 1] + 84, top - 6), h)}
+        <text x="${f1(x)}" y="${G + 19}" text-anchor="middle" font-family="Mitr,sans-serif" font-size="12.5" font-weight="600" fill="#fff">${esc(h.ticker)}</text>
+        <text x="${f1(x)}" y="${G + 32}" text-anchor="middle" font-family="Sarabun,sans-serif" font-size="10.5" fill="#fff" opacity=".85">${h.value > 0 ? usd(h.value) : "รอปลูก"}</text>${hit(x - w / 2 + 2, top - 18, w - 4, G - top + 52)}</g>`;
+      if ((h.n === 2 || h.n === 3) && h.gain > 0) flyCand.push([x, G - v * .75]);
+    });
+    Object.entries(zoneSpan).forEach(([n, [a, b]]) => {
+      const z = CONFIG.zones[n] || { name: "โซน " + n, color: "#999" }, pw = Math.min(124, b - a - 6);
+      if (pw > 40) s += `<g transform="translate(${f1((a + b) / 2)} ${G + 50})"><rect x="${f1(-pw / 2)}" y="-11" width="${f1(pw)}" height="20" rx="10" fill="color-mix(in srgb,#000 22%,transparent)"/>
+        <text y="3" text-anchor="middle" font-family="Sarabun,sans-serif" font-size="11.5" font-weight="700" fill="#fff">${esc(z.name)}</text></g>`;
+    });
   });
-  Object.entries(zoneSpan).forEach(([n, [a, b]]) => {
-    const z = CONFIG.zones[n] || { name: "โซน " + n, color: "#999" };
-    s += `<g transform="translate(${(a + b) / 2} ${G + 44})"><rect x="-58" y="-13" width="116" height="22" rx="11" fill="color-mix(in srgb,#000 22%,transparent)"/>
-      <text y="2" text-anchor="middle" font-family="Sarabun,sans-serif" font-size="12" font-weight="700" fill="#fff">${esc(z.name)}</text></g>`;
-  });
-  s += gardener();
-  $("svg").innerHTML = s;
+  flyCand.slice(0, 4).forEach(([x, y], i) => s += butterfly(x + 14, y, ["#ff9ad5", "#ffd84d", "#9ad0ff", "#fff"][i], i * 1.6));
+  if (plPct < -.03) s += rainCloud(500, 190, 1.4);
+  if (NIGHT) s += fireflies(W, 330, lastG + 40, 16, 9);
+
+  /* ทางเดินหน้าสวน ตู้จดหมาย ป้าย และ Nitisu */
+  s += `<rect x="0" y="${pathY}" width="${W}" height="30" rx="14" fill="light-dark(#dcc49a,#5a4a36)"/>`;
+  const pr = rnd(3); for (let i = 0; i < 40; i++) s += `<ellipse cx="${f1(pr() * W)}" cy="${f1(pathY + 5 + pr() * 20)}" rx="${f1(2 + pr() * 3)}" ry="${f1(1.2 + pr() * 1.5)}" fill="light-dark(#c4aa7c,#4a3c2b)"/>`;
+  const dd = parseInt(d.days) || 0, flagUp = dd > 0 && dd <= 30;
+  s += `<g class="pl" data-k="m" tabindex="0" role="button" aria-label="ตู้จดหมาย rebalance"><rect x="38" y="${pathY - 30}" width="4" height="32" fill="#8a5a3c"/><rect x="26" y="${pathY - 44}" width="30" height="18" rx="9" fill="#2f6fd6"/><rect x="26" y="${pathY - 35}" width="30" height="9" fill="#2f6fd6"/>
+    <g class="${flagUp ? "pulse" : ""}"><rect x="54" y="${pathY - (flagUp ? 58 : 40)}" width="3" height="${flagUp ? 20 : 12}" fill="#555"/><rect x="57" y="${pathY - (flagUp ? 58 : 40)}" width="12" height="8" fill="var(--exit)"/></g>${hit(20, pathY - 62, 54, 66)}</g>`;
+  s += `<g class="pl" data-k="s" tabindex="0" role="button" aria-label="ป้ายสวน มูลค่า ${usd(d.total)}"><rect x="938" y="${pathY - 34}" width="4" height="36" fill="#8a5a3c"/><rect x="972" y="${pathY - 34}" width="4" height="36" fill="#8a5a3c"/><rect x="926" y="${pathY - 58}" width="62" height="30" rx="6" fill="#c98b4f"/>
+    <text x="957" y="${pathY - 46}" text-anchor="middle" font-family="Sarabun,sans-serif" font-size="9" font-weight="700" fill="#fff">มูลค่าสวน</text><text x="957" y="${pathY - 34}" text-anchor="middle" font-family="Mitr,sans-serif" font-size="11" font-weight="600" fill="#fff">${usd(d.total)}</text>${hit(922, pathY - 62, 70, 66)}</g>`;
+  s += `<g class="walk"><g transform="translate(0 ${pathY - 8})">${nitisuBtn(`<g class="bob">${nitisu()}</g>`)}</g></g>`;
+  const svg = $("svg"); svg.setAttribute("viewBox", `0 150 ${W} ${bottom - 150}`); svg.innerHTML = s;
 
   /* ตัวเลขด้านซ้าย */
   $("title").textContent = next ? `สวนมีค่า ${usd(d.total)} อีก ${usd(next.at - d.total)} จะได้${next.name}` : `สวนมีค่า ${usd(d.total)} สะสมครบทุกชิ้นแล้ว`;
@@ -590,23 +734,20 @@ function render(d, from) {
   $("src").textContent = from + (d.updated ? ` · ชีตอัปเดต ${d.updated}` : "");
   $("upd").textContent = d.updated ? "ข้อมูล ณ " + d.updated : "";
 
-  /* ชั้นวางของสะสม */
   $("shelf").innerHTML = ms.map(m => `<div class="item ${d.total >= m.at ? "" : m === next ? "next" : "lock"}">${artSvg(m.art, 90)}<b>${esc(m.name)}</b><span>${d.total >= m.at ? "ได้แล้ว" : m === next ? "อีก " + usd(m.at - d.total) : usd(m.at)}</span></div>`).join("");
 
-  /* สมดุลโซน */
-  const mx = Math.max(.5, ...d.layers.map(l => Math.max(l.target, l.actual)));
+  const mxl = Math.max(.5, ...d.layers.map(l => Math.max(l.target, l.actual)));
   $("zl").innerHTML = d.layers.map(l => {
     const z = CONFIG.zones[l.n] || { name: l.name, color: "#999" }, gap = l.actual - l.target;
     return `<div class="z"><div><b>${esc(z.name)}</b><small>${esc(l.name)} · เป้า ${(l.target * 100).toFixed(0)}%</small></div>
-      <div class="track"><i style="width:${l.actual / mx * 100}%;background:${z.color}"></i><u style="left:${l.target / mx * 100}%"></u></div>
+      <div class="track"><i style="width:${l.actual / mxl * 100}%;background:${z.color}"></i><u style="left:${l.target / mxl * 100}%"></u></div>
       <em class="${Math.abs(gap) < .03 ? "up" : "down"}">${(l.actual * 100).toFixed(1)}% (${gap >= 0 ? "+" : "−"}${Math.abs(gap * 100).toFixed(1)})</em></div>`;
   }).join("");
 
-  /* การ์ดต้นไม้ */
   $("cards").innerHTML = hs.map(h => {
     const a = actionInfo(h.action), z = CONFIG.zones[h.n] || { name: h.layer };
     const m = Math.max(h.target, h.weight, .01) * 1.25;
-    return `<div class="pc"><div class="h"><h3>${esc(h.ticker)}</h3>${a ? `<span class="badge" style="background:${a.c}">${a.t} ${h.delta ? (h.delta > 0 ? "+" : "−") + "$" + Math.abs(Math.round(h.delta)).toLocaleString("en-US") : ""}</span>` : `<span class="badge" style="background:#7a8a76">ปล่อยให้โต</span>`}</div>
+    return `<div class="pc" id="card-${esc(h.ticker)}"><div class="h"><h3>${esc(h.ticker)}</h3>${a ? `<span class="badge" style="background:${a.c}">${a.t} ${h.delta ? (h.delta > 0 ? "+" : "−") + "$" + Math.abs(Math.round(h.delta)).toLocaleString("en-US") : ""}</span>` : `<span class="badge" style="background:#7a8a76">ปล่อยให้โต</span>`}</div>
       <div class="n"><span>${esc(z.name)}</span><span>มูลค่า <b>${usd(h.value)}</b></span>${h.gain !== null ? `<span class="${h.gain >= 0 ? "up" : "down"}">${h.gain >= 0 ? "+" : "−"}${Math.abs(h.gain * 100).toFixed(1)}%</span>` : ""}</div>
       <div class="w" title="สัดส่วนจริงเทียบเป้า"><i style="width:${h.weight / m * 100}%"></i><u style="left:${h.target / m * 100}%"></u></div>
       <div class="n"><span>จริง ${(h.weight * 100).toFixed(1)}%</span><span>เป้า ${(h.target * 100).toFixed(1)}%</span></div>
@@ -625,6 +766,7 @@ function parseDate(s) {
   return null;
 }
 const thDate = d => d ? `${d.getDate()} ${TH_MON[d.getMonth()]} ${d.getFullYear()}` : "";
+const TODAY = (() => { const t = new Date(); t.setHours(0, 0, 0, 0); return t; })();
 function parseCareer(rows) {
   rows = rows.map(r => (r || []).map(c => String(c ?? "").trim()));
   const hi = rows.findIndex(r => r.includes("งานที่ต้องทำ")); if (hi < 0) throw new Error("ไม่พบคอลัมน์ งานที่ต้องทำ");
@@ -636,57 +778,119 @@ function parseCareer(rows) {
       due: parseDate(r[c("กำหนดเสร็จ")]), status: st === "เสร็จแล้ว" ? "done" : st === "กำลังทำ" ? "doing" : "todo" };
   });
 }
-let CTASKS = [], cdemo = false, cfrom = "";
-function flower(px, base, c, r) {
-  const hgt = 40 + r() * 16;
-  return `<g class="sway grow"><path d="M${px} ${base} V${base - hgt}" stroke="#4f9a3a" stroke-width="3" stroke-linecap="round"/>
-    <ellipse cx="${px - 7}" cy="${base - hgt * .45}" rx="7" ry="3.5" fill="var(--leaf)" transform="rotate(-25 ${px - 7} ${base - hgt * .45})"/>
-    <ellipse cx="${px + 7}" cy="${base - hgt * .3}" rx="7" ry="3.5" fill="var(--leaf2)" transform="rotate(25 ${px + 7} ${base - hgt * .3})"/>
-    <g transform="translate(${px} ${base - hgt})">${[0, 72, 144, 216, 288].map(a => `<circle cx="${(7 * Math.cos(a * Math.PI / 180)).toFixed(1)}" cy="${(7 * Math.sin(a * Math.PI / 180)).toFixed(1)}" r="6.5" fill="${c}"/>`).join("")}<circle r="5" fill="#ffd84d"/></g></g>`;
+let CTASKS = [], CLIST = [], cdemo = false, cfrom = "", CSUM = {};
+/* ดอกไม้ 4 พันธุ์ หมุนตาม Step: เดซี่ ทิวลิป ทานตะวัน ลาเวนเดอร์ */
+function flowerArt(px, base, c, r, kind) {
+  const hgt = (kind === 2 ? 56 : 42) + r() * 12, bend = (r() - .5) * 8;
+  const stem = `<path d="M${f1(px)} ${base} q${f1(bend)} ${f1(-hgt / 2)} 0 ${f1(-hgt)}" stroke="#4f9a3a" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <ellipse cx="${f1(px - 7)}" cy="${f1(base - hgt * .42)}" rx="8" ry="3.5" fill="var(--leaf)" transform="rotate(-28 ${f1(px - 7)} ${f1(base - hgt * .42)})"/>
+    <ellipse cx="${f1(px + 7)}" cy="${f1(base - hgt * .28)}" rx="8" ry="3.5" fill="var(--leaf2)" transform="rotate(28 ${f1(px + 7)} ${f1(base - hgt * .28)})"/>`;
+  let head;
+  if (kind === 1) head = `<path d="M-8 -1 C-9 -13 -4 -15 0 -9 C4 -15 9 -13 8 -1 C6 7 -6 7 -8 -1z" fill="${c}"/><path d="M-3 -7 C-4 -1 -3 3 -1 5" stroke="#fff" stroke-opacity=".45" stroke-width="1.4" fill="none"/>`;
+  else if (kind === 2) head = Array.from({ length: 12 }, (_, i) => `<ellipse rx="3" ry="7" cy="-8" fill="${c}" transform="rotate(${i * 30})"/>`).join("") + `<circle r="6.5" fill="#7a5233"/><circle cx="-2" cy="-1.5" r="1" fill="#5a3d2a"/><circle cx="2" cy="1" r="1" fill="#5a3d2a"/><circle cx="0" cy="2.6" r="1" fill="#5a3d2a"/>`;
+  else if (kind === 3) head = Array.from({ length: 6 }, (_, i) => `<circle cx="${i % 2 ? 2.6 : -2.6}" cy="${-i * 4.6}" r="${3.4 - i * .3}" fill="${c}"/>`).join("");
+  else head = Array.from({ length: 6 }, (_, i) => `<ellipse rx="3.6" ry="7" cy="-6.5" fill="${c}" transform="rotate(${i * 60})"/>`).join("") + `<circle r="4.6" fill="#ffd84d"/><circle cx="-1.4" cy="-1.4" r="1.4" fill="#fff" opacity=".5"/>`;
+  return [`<g class="sway grow" style="animation-delay:-${f1(r() * 4)}s">${stem}<g transform="translate(${f1(px)} ${f1(base - hgt)})">${head}</g></g>`, base - hgt];
 }
 function renderCareer() {
   const list = cdemo ? CTASKS.map(t => ({ ...t, status: "done" })) : CTASKS;
+  CLIST = list;
   const steps = [...new Set(list.map(t => t.step))];
-  const W = 1000, G = 452, gapB = 26, pad = 16, n = list.length || 1, base = G - 27;
-  const slot = (W - 40 - gapB * (steps.length - 1) - pad * 2 * steps.length) / n;
-  const done = list.filter(t => t.status === "done").length, pct = Math.round(done / n * 100);
+  const W = 1000, L = 20, SPAN = 960, gapB = 24, pad = 14, n = list.length || 1;
+  const done = list.filter(t => t.status === "done").length, pct = done / n;
   const next = list.find(t => t.status !== "done");
-  let s = `<circle cx="860" cy="300" r="26" fill="var(--sun)"/><circle cx="860" cy="300" r="38" fill="var(--sun)" opacity=".18"/>`;
-  for (let i = 0; i < 30; i++) s += `<circle class="tw" style="animation-delay:-${(i * .43).toFixed(2)}s" cx="${(i * 137) % 990 + 5}" cy="${(i * 71) % 110 + 262}" r="${i % 3 ? 1.3 : 2}" fill="var(--star)"/>`;
-  [[0, 290, .7, ""], [0, 320, .5, "c2"]].forEach(([x, y, k, c]) => s += `<g class="cloud ${c}"><g transform="translate(${x} ${y}) scale(${k})" fill="#fff" opacity=".9"><ellipse rx="36" ry="16"/><ellipse cx="-26" cy="6" rx="22" ry="12"/><ellipse cx="28" cy="6" rx="24" ry="13"/><ellipse cx="4" cy="-10" rx="20" ry="14"/></g></g>`);
-  s += `<path d="M0 320 C200 280 360 300 520 310 S820 270 1000 300 V540 H0z" fill="var(--hill2)"/><path d="M0 392 C200 365 400 385 600 386 S860 362 1000 378 V540 H0z" fill="var(--hill)"/>`;
-  for (let x = 10; x < W; x += 38) s += `<rect x="${x}" y="${G - 62}" width="6" height="36" rx="2" fill="#e9d2a6"/>`;
-  s += `<rect x="0" y="${G - 54}" width="${W}" height="5" fill="#e9d2a6"/><rect x="0" y="${G - 40}" width="${W}" height="5" fill="#e9d2a6"/>`;
-  s += `<rect y="${G}" width="${W}" height="${540 - G}" fill="var(--grass)"/><rect y="${G}" width="${W}" height="6" fill="var(--grass2)"/>`;
-  let x = 20, nextX = null, flies = [];
-  steps.forEach((st, bi) => {
-    const ts = list.filter(t => t.step === st), bw = pad * 2 + ts.length * slot, info = CONFIG.career.beds[st] || { name: "", color: "#ff8f7a" };
-    s += `<rect x="${x}" y="${G - 26}" width="${bw}" height="26" rx="6" fill="#a8743f"/><rect x="${x}" y="${G - 31}" width="${bw}" height="8" rx="4" fill="#c48d55"/><rect x="${x + 5}" y="${G - 27}" width="${bw - 10}" height="5" fill="var(--soil)"/>`;
-    ts.forEach((t, i) => {
-      const px = x + pad + slot * (i + .5), r = rnd(seedOf(t.id + t.task));
-      if (t.status === "done") { s += flower(px, base, info.color, r); if (flies.length < 4) flies.push([px, base - 70, info.color]); }
-      else if (t.status === "doing") s += `<g class="sway pulse"><path d="M${px} ${base} V${base - 20}" stroke="#5b8f3a" stroke-width="3"/><ellipse cx="${px - 6}" cy="${base - 20}" rx="7" ry="3.5" fill="var(--leaf2)"/><ellipse cx="${px + 6}" cy="${base - 22}" rx="7" ry="3.5" fill="var(--leaf)"/></g>`;
-      else s += `<path d="M${px - 12} ${base} q12 -14 24 0z" fill="#7a5233"/><path d="M${px - 7} ${base - 4} q7 -6 14 0" stroke="#9a6b45" stroke-width="2" fill="none"/><circle cx="${px}" cy="${base - 8}" r="2.4" fill="#e8c66a"/>`;
-      s += `<title>${esc(t.id)} ${esc(t.task)}</title>`;
-      if (next && t === next) { nextX = px; s += `<line x1="${px + 13}" y1="${base}" x2="${px + 13}" y2="${base - 50}" stroke="#8a5a3c" stroke-width="2"/><path d="M${px + 13} ${base - 50} h22 l-6 6.5 l6 6.5 h-22z" fill="var(--gold)"/>`; }
-    });
-    s += `<g transform="translate(${x + bw / 2} ${G + 62})"><rect x="-${Math.min(bw / 2 - 4, 70)}" y="-13" width="${Math.min(bw - 8, 140)}" height="22" rx="11" fill="color-mix(in srgb,#000 22%,transparent)"/>
-      <text y="2" text-anchor="middle" font-family="Sarabun,sans-serif" font-size="12" font-weight="700" fill="#fff">${esc(st)} · ${ts.filter(t => t.status === "done").length}/${ts.length}</text></g>`;
-    x += bw + gapB;
-  });
-  flies.forEach(([fx, fy, c], i) => s += `<g class="fly" style="animation-delay:-${i * 1.3}s"><g transform="translate(${fx} ${fy})"><g class="flap"><ellipse cx="-4" cy="0" rx="5" ry="4" fill="${c}"/><ellipse cx="4" cy="0" rx="5" ry="4" fill="${c}"/></g><rect x="-1" y="-4" width="2" height="8" rx="1" fill="#4a3f6b"/></g></g>`);
-  const nx = nextX !== null ? Math.max(40, nextX - 40) : W / 2;
-  const drops = nextX !== null ? [0, .4, .8].map(dl => `<circle class="pour" style="animation-delay:${dl}s" cx="30" cy="-6" r="2.2" fill="var(--water)"/>`).join("") : "";
-  s += `<g transform="translate(${nx} ${G + 22})"><g class="bob">${nitisu(drops)}</g></g>`;
-  $("csvg").innerHTML = s;
-
   const hrs = list.reduce((a, t) => a + t.actual, 0), tgt = list.reduce((a, t) => a + t.target, 0);
+  const overdue = t => t.status !== "done" && t.due && t.due < TODAY;
+  CSUM = { hrs, tgt, pct, done, n, next };
+
+  /* วางแปลง: ถ้างานเยอะจนแน่น จะขึ้นแถวใหม่เอง */
+  let slot = Math.min(56, (SPAN - gapB * (steps.length - 1) - pad * 2 * steps.length) / n);
+  let rows;
+  const beds = steps.map(st => ({ st, ts: list.filter(t => t.step === st) }));
+  if (slot >= 34) rows = [beds];
+  else {
+    slot = 42; const maxPer = Math.floor((SPAN - pad * 2) / slot); rows = []; let cur = [], cw = 0;
+    beds.flatMap(b => { const out = []; for (let i = 0; i < b.ts.length; i += maxPer) out.push({ st: b.st, ts: b.ts.slice(i, i + maxPer), part: i > 0 }); return out; })
+      .forEach(b => { const bw = pad * 2 + b.ts.length * slot; if (cur.length && cw + gapB + bw > SPAN) { rows.push(cur); cur = []; cw = 0; } cw += (cur.length ? gapB : 0) + bw; cur.push(b); });
+    if (cur.length) rows.push(cur);
+  }
+  const Gs = rows.map((_, k) => 452 + k * 190), lastG = Gs[Gs.length - 1], bottom = lastG + 96;
+
+  const h2 = x => 318 + 12 * Math.sin(x / 150 + .4) + 6 * Math.sin(x / 50);
+  const mt = x => 288 + 18 * Math.sin(x / 110 + 1.3) + 10 * Math.abs(Math.sin(x / 43));
+  const h1 = x => 386 + 8 * Math.sin(x / 120 + 2) + 5 * Math.sin(x / 37);
+  let s = skyLayer(W, 195, 312);
+  s += `<path d="${ridge(mt, W, bottom)}" fill="light-dark(#cfe3ee,#16213d)"/><path d="${ridge(h2, W, bottom)}" fill="var(--hill2)"/>`;
+  const fr = rnd(41);
+  for (let i = 0; i < 18; i++) { const x = 230 + fr() * 600, k = .55 + fr() * .5; s += `<g transform="translate(${f1(x)} ${f1(h2(x) + 3)}) scale(${f1(k)})"><rect x="-1.5" y="-10" width="3" height="10" fill="light-dark(#8a6a4a,#3d3328)"/><circle cy="-16" r="9" fill="light-dark(#8cc477,#24493a)"/></g>`; }
+  /* ถังน้ำ = ชั่วโมงเรียนจริงเทียบเป้า */
+  const tx = 70, ty = h2(70), ratio = tgt ? Math.min(1, hrs / tgt) : 0, wl = Math.max(2, 40 * ratio);
+  s += `<g class="pl" data-k="tank" tabindex="0" role="button" aria-label="ถังน้ำชั่วโมงเรียน"><path d="M${tx - 16} ${f1(ty)} l4 -22 M${tx + 16} ${f1(ty)} l-4 -22" stroke="#8a5a3c" stroke-width="3"/><rect x="${tx - 20}" y="${f1(ty - 68)}" width="40" height="46" rx="6" fill="light-dark(#dfe8ee,#2a3b52)" stroke="#8a96a3" stroke-width="2"/>
+    <clipPath id="tk"><rect x="${tx - 18}" y="${f1(ty - 66)}" width="36" height="42" rx="5"/></clipPath><g clip-path="url(#tk)"><g class="wave"><rect x="${tx - 26}" y="${f1(ty - 24 - wl)}" width="52" height="${f1(wl + 2)}" fill="var(--water)" opacity=".85"/><path d="M${tx - 26} ${f1(ty - 24 - wl)} q6 -3 12 0 t12 0 t12 0 t12 0 v3 h-48z" fill="#6cc0ff"/></g></g>
+    <text x="${tx}" y="${f1(ty - 72)}" text-anchor="middle" font-family="Mitr,sans-serif" font-size="10" font-weight="600" fill="var(--ink)">${Math.round(ratio * 100)}%</text>${hit(tx - 26, ty - 86, 52, 88)}</g>`;
+  /* โรงนาเล็ก */
+  const bx = 160, by = h2(160);
+  s += `<g transform="translate(${bx} ${f1(by)})"><rect x="-22" y="-28" width="44" height="28" fill="#c8513f"/><path d="M-26 -27 L0 -46 L26 -27z" fill="#9b3a2d"/><rect x="-7" y="-16" width="14" height="16" fill="#f4efe6"/><path d="M-7 -16 L7 0 M7 -16 L-7 0" stroke="#c8513f" stroke-width="1.5"/><rect x="-4" y="-38" width="8" height="7" fill="#f4efe6"/></g>`;
+  /* ต้นไม้เป้าหมาย โตตามความคืบหน้ารวม */
+  const gx = 905, gy = h2(905), gk = .45 + .55 * pct, stepsDone = steps.filter(st => list.filter(t => t.step === st).every(t => t.status === "done")).length;
+  s += `<g class="pl" data-k="goal" tabindex="0" role="button" aria-label="ต้นไม้เป้าหมาย"><g transform="translate(${gx} ${f1(gy)}) scale(${f1(gk)})"><rect x="-5" y="-50" width="10" height="50" rx="3" fill="var(--soil)"/><circle cy="-62" r="30" fill="#2e8b57"/><circle cx="-20" cy="-50" r="20" fill="#2e8b57"/><circle cx="20" cy="-52" r="21" fill="#2e8b57"/><circle cx="-8" cy="-74" r="12" fill="var(--leaf2)" opacity=".7"/>
+    ${Array.from({ length: stepsDone }, (_, i) => `<circle cx="${-18 + i * 12}" cy="${-56 + (i % 2) * 10}" r="5" fill="var(--gold)"/>`).join("")}</g>
+    <rect x="${gx + 34}" y="${f1(gy - 58)}" width="2.5" height="58" fill="#8a5a3c"/><path class="sway" d="M${gx + 36.5} ${f1(gy - 58)} h40 l-6 7 l6 7 h-40z" fill="var(--gold)"/><text x="${gx + 54}" y="${f1(gy - 47.5)}" text-anchor="middle" font-family="Sarabun,sans-serif" font-size="8.5" font-weight="700" fill="#5a3d2a">งานใหม่</text>${hit(gx - 40, gy - 110, 110, 112)}</g>`;
+  s += `<path d="${ridge(h1, W, bottom)}" fill="var(--hill)"/>`;
+  /* รั้วหลังแปลงแถวแรก */
+  for (let x = 10; x < W; x += 38) s += `<rect x="${x}" y="${452 - 62}" width="6" height="36" rx="2" fill="#e9d2a6"/><path d="M${x} ${452 - 62} l3 -4 l3 4z" fill="#e9d2a6"/>`;
+  s += `<rect x="0" y="${452 - 54}" width="${W}" height="5" fill="#e9d2a6"/><rect x="0" y="${452 - 40}" width="${W}" height="5" fill="#e9d2a6"/>`;
+  s += `<rect y="452" width="${W}" height="${bottom - 452}" fill="var(--grass)"/><rect y="452" width="${W}" height="6" fill="var(--grass2)"/>`;
+
+  let nextPos = null; const heads = [], petals = [];
+  rows.forEach((row, k) => {
+    const G = Gs[k], base = G - 27;
+    if (k > 0) s += terrace(Gs[k - 1] + 76, W, bottom) + `<rect x="0" y="${G - 54}" width="${W}" height="4" fill="#e9d2a6" opacity=".7"/>`;
+    const gr = rnd(k * 13 + 2);
+    for (let i = 0; i < 16; i++) s += tuft(10 + gr() * (W - 20), G + 5 + gr() * 3, "var(--grass2)");
+    const rw = row.reduce((a, b) => a + pad * 2 + b.ts.length * slot, 0) + gapB * (row.length - 1);
+    let x = L + (SPAN - rw) / 2;
+    /* ทางก้อนหิน: ก้อนที่เดินผ่านมาแล้วเป็นสีทอง */
+    const stones = [];
+    row.forEach(b => {
+      const ts = b.ts, bw = pad * 2 + ts.length * slot, si = steps.indexOf(b.st), info = CONFIG.career.beds[b.st] || { name: "", color: "#ff8f7a" };
+      s += `<ellipse cx="${f1(x + bw / 2)}" cy="${G + 1}" rx="${f1(bw / 2)}" ry="4" fill="#000" opacity=".1"/><rect x="${f1(x)}" y="${G - 26}" width="${f1(bw)}" height="26" rx="6" fill="#a8743f"/><rect x="${f1(x)}" y="${G - 31}" width="${f1(bw)}" height="8" rx="4" fill="#c48d55"/><rect x="${f1(x + 5)}" y="${G - 27}" width="${f1(bw - 10)}" height="5" fill="var(--soil)"/>`;
+      for (let px = x + 10; px < x + bw - 6; px += 18) s += `<path d="M${f1(px)} ${G - 20} v14" stroke="#0001" stroke-width="2"/>`;
+      ts.forEach((t, i) => {
+        const px = x + pad + slot * (i + .5), r = rnd(seedOf(t.id + t.task)), idx = CLIST.indexOf(t), od = overdue(t);
+        let art = "", topY = base - 30;
+        if (t.status === "done") { const [a, ty2] = flowerArt(px, base, info.color, r, si % 4); art = a; topY = ty2 - 10; heads.push([px, ty2, info.color]); }
+        else if (t.status === "doing") { art = `<g class="sway"><path d="M${f1(px)} ${base} V${base - 26}" stroke="#5b8f3a" stroke-width="3"/><ellipse cx="${f1(px - 6)}" cy="${base - 16}" rx="7" ry="3.5" fill="var(--leaf2)"/><ellipse cx="${f1(px + 6)}" cy="${base - 20}" rx="7" ry="3.5" fill="var(--leaf)"/><path class="pulse" d="M${f1(px)} ${base - 26} c-6 -2 -6 -12 0 -16 c6 4 6 14 0 16z" fill="${info.color}"/></g>`; topY = base - 46; }
+        else { art = `<path d="M${f1(px - 14)} ${base + 1} q14 -20 28 0z" fill="#6a4529"/><path d="M${f1(px - 8)} ${base - 5} q8 -8 16 0" stroke="#8f6340" stroke-width="2" fill="none"/><circle cx="${f1(px - 3)}" cy="${base - 9}" r="2.2" fill="#e8c66a"/><circle cx="${f1(px + 3)}" cy="${base - 7}" r="1.8" fill="#e8c66a"/><path d="M${f1(px + 9)} ${base} v-22" stroke="#c9a36b" stroke-width="2.2" stroke-linecap="round"/><rect x="${f1(px + 5)}" y="${base - 30}" width="12" height="9" rx="2" fill="#fffaf0" stroke="#c9a36b"/><circle cx="${f1(px + 11)}" cy="${base - 25.5}" r="2" fill="${info.color}"/>`; topY = base - 36; }
+        if (od) { art += `<path d="M${f1(px - 10)} ${base} v-30" stroke="#8a5a3c" stroke-width="2"/><rect x="${f1(px - 17)}" y="${base - 38}" width="14" height="10" rx="2" fill="var(--exit)"/><text x="${f1(px - 10)}" y="${base - 30}" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">!</text>` + rainCloud(px, base - 62, .42); topY = Math.min(topY, base - 74); }
+        if (next && t === next) { nextPos = [px, k]; art += `<line x1="${f1(px + 13)}" y1="${base}" x2="${f1(px + 13)}" y2="${base - 50}" stroke="#8a5a3c" stroke-width="2"/><path class="sway" d="M${f1(px + 13)} ${base - 50} h22 l-6 6.5 l6 6.5 h-22z" fill="var(--gold)"/>`; topY = Math.min(topY, base - 54); }
+        s += `<g class="pl" data-k="c" data-i="${idx}" tabindex="0" role="button" aria-label="${esc(t.id)} ${esc(t.task)}">${art}${hit(px - slot / 2 + 1, topY, slot - 2, base - topY + 8)}</g>`;
+      });
+      for (let sx = x + 8; sx < x + bw; sx += 26) stones.push(sx);
+      const pw = Math.min(bw - 8, 150);
+      s += `<g transform="translate(${f1(x + bw / 2)} ${G + 64})"><rect x="${f1(-pw / 2)}" y="-12" width="${f1(pw)}" height="21" rx="10.5" fill="color-mix(in srgb,#000 22%,transparent)"/>
+        <text y="3" text-anchor="middle" font-family="Sarabun,sans-serif" font-size="11.5" font-weight="700" fill="#fff">${esc(b.st)}${b.part ? " (ต่อ)" : ""} · ${ts.filter(t => t.status === "done").length}/${ts.length}</text></g>`;
+      x += bw + gapB;
+    });
+    const reach = nextPos && nextPos[1] === k ? nextPos[0] : nextPos && nextPos[1] < k ? -1 : 1e9;
+    stones.forEach(sx => s += `<ellipse cx="${f1(sx)}" cy="${G + 13}" rx="9" ry="3.6" fill="${sx <= reach ? "var(--gold2)" : "light-dark(#d8d0bf,#4b4f5c)"}" opacity="${sx <= reach ? .9 : .8}"/>`);
+  });
+  heads.slice(0, 3).forEach(([hx, hy], i) => s += beeAt(hx + 10, hy - 6, i * 1.1));
+  heads.slice(3, 6).forEach(([hx, hy, c], i) => s += butterfly(hx - 12, hy - 18, ["#ff9ad5", "#9ad0ff", "#ffd84d"][i], i * 1.7));
+  heads.filter((_, i) => i % 3 === 1).slice(0, 4).forEach(([hx, hy, c], i) => s += `<ellipse class="leafFall" style="animation-delay:-${f1(i * 1.3)}s" cx="${f1(hx + 4)}" cy="${f1(hy + 4)}" rx="3.5" ry="2" fill="${c}"/>`);
+  if (NIGHT) s += fireflies(W, 340, lastG + 30, 14, 21);
+  const ng = nextPos ? Gs[nextPos[1]] : Gs[0];
+  const nx = nextPos ? Math.max(40, nextPos[0] - 40) : W / 2;
+  const drops = nextPos ? [0, .4, .8].map(dl => `<circle class="pour" style="animation-delay:${dl}s" cx="30" cy="-6" r="2.2" fill="var(--water)"/>`).join("") : "";
+  s += `<g transform="translate(${f1(nx)} ${ng + 22})">${nitisuBtn(`<g class="bob">${nitisu(drops)}</g>`)}</g>`;
+  const svg = $("csvg"); svg.setAttribute("viewBox", `0 195 ${W} ${bottom - 195}`); svg.innerHTML = s;
+
   $("ctitle").textContent = done === n ? "สวนอาชีพบานครบทุกดอกแล้ว" : done ? `ดอกไม้บานแล้ว ${done} จาก ${n} ดอก` : `เมล็ดพร้อมแล้ว ${n} เมล็ด รอ ${CONFIG.owner} ปลูก`;
-  $("cPct").textContent = pct + "%"; $("cDone").textContent = `${done} / ${n}`;
+  $("cPct").textContent = Math.round(pct * 100) + "%"; $("cDone").textContent = `${done} / ${n}`;
   $("cHrs").textContent = `${hrs.toLocaleString("en-US", { maximumFractionDigits: 1 })} / ${tgt.toLocaleString("en-US")}`;
   $("cStep").textContent = next ? next.step : "ครบทุกแปลง";
   $("cNext").textContent = next ? next.task : "ทุกงานเสร็จแล้ว";
-  if (next && next.due) { const t0 = new Date(); t0.setHours(0, 0, 0, 0); const dd = Math.round((next.due - t0) / 864e5); $("cDue").textContent = `กำหนดเสร็จ ${thDate(next.due)} · ${dd >= 0 ? "เหลือ " + dd + " วัน" : "เลยกำหนด " + (-dd) + " วัน"}`; }
+  if (next && next.due) { const dd = Math.round((next.due - TODAY) / 864e5); $("cDue").textContent = `กำหนดเสร็จ ${thDate(next.due)} · ${dd >= 0 ? "เหลือ " + dd + " วัน" : "เลยกำหนด " + (-dd) + " วัน"}`; }
   else $("cDue").textContent = "";
   $("csrc").textContent = cfrom;
   DYN.career = next ? `วันนี้ไปรดน้ำต้น "${next.task.length > 40 ? next.task.slice(0, 40) + "…" : next.task}" กันเถอะ` : "สวนอาชีพบานครบแล้ว ภูมิใจในตัวเองได้เลย";
@@ -697,6 +901,67 @@ function renderCareer() {
       <ul>${ts.map(t => `<li class="${t.status}"><s style="${t.status !== "todo" ? "background:" + info.color + ";border-color:" + info.color : ""}"></s><span>${esc(t.task)}</span><em>${esc(thDate(t.due))}</em></li>`).join("")}</ul></div>`;
   }).join("");
 }
+
+/* ---------- กล่องรายละเอียดเมื่อแตะ ---------- */
+const STATUS_TH = { done: "เสร็จแล้ว", doing: "กำลังทำ", todo: "ยังไม่เริ่ม" };
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const sunTip = () => `<h4>${NIGHT ? "ดวงจันทร์" : "ดวงอาทิตย์"}</h4><p>ตอนนี้ ${String(NOW.getHours()).padStart(2, "0")}:${String(NOW.getMinutes()).padStart(2, "0")} สวนอยู่ในช่วง${PHASE_TH[PHASE]} ท้องฟ้าในสวนเปลี่ยนตามเวลาจริงของเครื่องคุณ</p>`;
+const talk = key => `<h4>${esc(CONFIG.owner)}</h4><p class="say">${esc(DYN[key] && Math.random() < .5 ? DYN[key] : pick(CONFIG.quotes))}</p>`;
+function tipWealth(el) {
+  const k = el.dataset.k;
+  if (k === "sun") return sunTip();
+  if (k === "n") return talk("wealth");
+  if (!WD) return "";
+  const ms = CONFIG.milestones.slice().sort((a, b) => a.at - b.at), next = ms.find(m => WD.total < m.at);
+  if (k === "ms" && next) return `<h4>${esc(next.name)}</h4><p>ของสะสมชิ้นถัดไป ปลดล็อกเมื่อสวนมีมูลค่า ${usd(next.at)} ตอนนี้ขาดอีก ${usd(next.at - WD.total)}</p>`;
+  if (k === "m") return `<h4>ตู้จดหมาย rebalance</h4><div class="tr"><span>ครั้งถัดไป</span><b>${esc(WD.reb || "–")}</b></div><div class="tr"><span>เหลืออีก</span><b>${esc((WD.days || "–").replace("days", "วัน"))}</b></div><div class="tr"><span>ต้นที่ต้องดูแล</span><b>${WD.actions} ต้น</b></div><p>ธงแดงจะยกขึ้นเมื่อเหลือไม่ถึง 30 วัน</p>`;
+  if (k === "s") return `<h4>มูลค่าสวน ${usd(WD.total)}</h4><div class="tr"><span>กำไร/ขาดทุนที่ยังไม่ขาย</span><b class="${WD.pl >= 0 ? "up" : "down"}">${signUsd(WD.pl)}</b></div><div class="tr"><span>จำนวนต้นในสวน</span><b>${WD.holdings.length} ต้น</b></div>`;
+  const h = TIPW[+el.dataset.i]; if (!h) return "";
+  const a = actionInfo(h.action), z = CONFIG.zones[h.n] || { name: h.layer }, m = Math.max(h.target, h.weight, .01) * 1.25;
+  return `<h4>${esc(h.ticker)}</h4><div class="tz">${esc(z.name)}</div>
+    <div class="tr"><span>มูลค่า</span><b>${usd(h.value)}</b></div>
+    ${h.gain !== null ? `<div class="tr"><span>กำไร/ขาดทุน</span><b class="${h.gain >= 0 ? "up" : "down"}">${h.gain >= 0 ? "+" : "−"}${Math.abs(h.gain * 100).toFixed(1)}%</b></div>` : ""}
+    <div class="tr"><span>สัดส่วน จริง / เป้า</span><b>${(h.weight * 100).toFixed(1)}% / ${(h.target * 100).toFixed(1)}%</b></div>
+    <div class="w"><i style="width:${h.weight / m * 100}%"></i><u style="left:${h.target / m * 100}%"></u></div>
+    <div class="tr"><span>ตอน rebalance</span><b>${a ? a.t + (h.delta ? " " + (h.delta > 0 ? "+" : "−") + "$" + Math.abs(Math.round(h.delta)).toLocaleString("en-US") : "") : "ปล่อยให้โต"}</b></div>
+    ${h.why ? `<p>${esc(h.why.length > 140 ? h.why.slice(0, 140) + "…" : h.why)}</p>` : ""}<button type="button" data-go="card-${esc(h.ticker)}">ดูการ์ดเต็ม</button>`;
+}
+function tipCareer(el) {
+  const k = el.dataset.k;
+  if (k === "sun") return sunTip();
+  if (k === "n") return talk("career");
+  if (k === "tank") return `<h4>ถังน้ำชั่วโมงเรียน</h4><div class="tr"><span>ชั่วโมงจริง</span><b>${CSUM.hrs.toLocaleString("en-US", { maximumFractionDigits: 1 })}</b></div><div class="tr"><span>เป้าหมายรวม</span><b>${CSUM.tgt.toLocaleString("en-US")}</b></div><p>ทุกชั่วโมงที่บันทึกในชีต ช่วยเติมน้ำในถังนี้</p>`;
+  if (k === "goal") return `<h4>ต้นไม้เป้าหมาย: งานใหม่</h4><p>ต้นนี้โตตามความคืบหน้ารวม ตอนนี้ ${Math.round(CSUM.pct * 100)}% ผลสีทองหนึ่งลูก = หนึ่ง Step ที่ทำครบ</p>`;
+  const t = CLIST[+el.dataset.i]; if (!t) return "";
+  const info = CONFIG.career.beds[t.step] || { name: "" }, dd = t.due ? Math.round((t.due - TODAY) / 864e5) : null;
+  return `<h4>${esc(t.id)}</h4><div class="tz">${esc(t.step)} · ${esc(info.name)}</div><p class="task">${esc(t.task)}</p>
+    <div class="tr"><span>สถานะ</span><b>${STATUS_TH[t.status]}</b></div>
+    ${t.due ? `<div class="tr"><span>กำหนดเสร็จ</span><b>${thDate(t.due)}</b></div>` : ""}
+    ${t.status !== "done" && dd !== null ? `<div class="tr"><span>${dd >= 0 ? "เหลืออีก" : "เลยกำหนด"}</span><b class="${dd >= 0 ? "" : "down"}">${Math.abs(dd)} วัน</b></div>` : ""}
+    <div class="tr"><span>ชั่วโมง จริง / เป้า</span><b>${t.actual} / ${t.target}</b></div>`;
+}
+function bindStage(svgId, tipId, build) {
+  const svg = $(svgId), tip = $(tipId), stage = tip.parentElement;
+  const open = (el, cx, cy) => {
+    const html = build(el); if (!html) return;
+    tip.innerHTML = `<button class="x" type="button" aria-label="ปิด">×</button>${html}`; tip.hidden = false;
+    const sr = stage.getBoundingClientRect(), x = cx - sr.left, y = cy - sr.top, tw = tip.offsetWidth, th = tip.offsetHeight;
+    tip.style.left = Math.min(Math.max(8, x - tw / 2), sr.width - tw - 8) + "px";
+    tip.style.top = (y + th + 24 > sr.height ? Math.max(8, y - th - 16) : y + 16) + "px";
+  };
+  svg.addEventListener("click", e => { const el = e.target.closest(".pl"); if (el) { e.stopPropagation(); open(el, e.clientX, e.clientY); } });
+  svg.addEventListener("keydown", e => { if (e.key !== "Enter" && e.key !== " ") return; const el = e.target.closest(".pl"); if (!el) return; e.preventDefault(); const r = el.getBoundingClientRect(); open(el, r.left + r.width / 2, r.top + r.height / 2); tip.querySelector(".x").focus(); });
+  tip.addEventListener("click", e => {
+    e.stopPropagation();
+    if (e.target.closest(".x")) tip.hidden = true;
+    const g = e.target.closest("[data-go]");
+    if (g) { const c = document.getElementById(g.dataset.go); if (c) { c.scrollIntoView({ behavior: "smooth", block: "center" }); c.classList.remove("flash"); void c.offsetWidth; c.classList.add("flash"); } tip.hidden = true; }
+  });
+  document.addEventListener("click", () => { tip.hidden = true; });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") tip.hidden = true; });
+}
+bindStage("svg", "tip", tipWealth);
+bindStage("csvg", "ctip", tipCareer);
 
 /* ---------- โหลดข้อมูล: ทาง 1 Claude connector › ทาง 2 CSV › สำเนา ---------- */
 let live = false;
