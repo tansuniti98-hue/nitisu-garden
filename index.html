@@ -376,60 +376,69 @@ const CONFIG = {
 
 /* สำเนาข้อมูลจากแท็บ Portfolio (19 ธ.ค. 2026 09:59) ใช้เมื่อโหลดสดไม่ได้ */
 const SNAPSHOT = [
-["Portfolio","","","","","Open dashboard ↗","","Last updated","2026-12-19 09:59"],
-["Total value (USD)","","Unrealized P/L","","Cash","","Actions","","Next rebalance"],
-["12,148.84","","+94.30","","0.00","","12","","15 Jan 2027","27 days"],
+["Portfolio", "", "", "สวนของ Nitisu ↗", "", "Open dashboard ↗", "", "Last updated", "2026-12-19 14:59"],
+["Total value (USD)", "", "Unrealized P/L", "", "Cash", "", "Actions", "", "Next rebalance"],
+["13,674.84", "", "+106.91", "", "0.00", "", "10", "", "15 Jan 2027", "27 days"],
 [],
-["Layer","Target","Actual","Gap"],
-["1 Defense","7.0%","0.0%","-7.0%"],
-["2 Core","30.0%","0.0%","-30.0%"],
-["3 Satellite","42.0%","57.6%","15.6%"],
-["4 Stability","16.0%","36.2%","20.2%"],
-["5 Optionality","5.0%","6.2%","1.2%"],
-["Total","100.0%","100.0%"],
+["Layer", "Target", "Actual", "Gap"],
+["1 Defense", "6.0%", "0.0%", "-6.0%"],
+["2 Core", "25.7%", "0.0%", "-25.7%"],
+["3 Satellite", "36.0%", "51.2%", "15.2%"],
+["4 Stability", "28.0%", "43.3%", "15.3%"],
+["5 Optionality", "4.3%", "5.5%", "1.2%"],
+["Total", "100.0%", "100.0%"],
 [],
-["Ticker","Layer","Action","Buy (+) / Sell (−)","DCA this month","Target","Weight","Value","Gain %","Price","Shares","Avg cost","Why I own it"],
-["GLDM","1 Defense","BUY","+850","","7.0%","0.0%","0","","72.12","0.0","","Low-cost gold ETF. Diversifier when stocks fall; no earnings, no dividends."],
-["VT","2 Core","BUY","+3,645","","30.0%","0.0%","0","","148.24","0.0","","Vanguard Total World Stock ETF. Owns ~10,000 companies worldwide, so future winners come in automatically."],
-["BRK.B","3 Satellite","TRIM","-732","","9.0%","15.0%","1,825","+21.9%","576.17","3.1676","472.79","Buffett's conglomerate: insurance, BNSF railroad, utilities and a big stock portfolio. Defensive anchor with a large cash pile."],
-["NVDA","3 Satellite","TRIM","-381","","6.0%","9.1%","1,110","-7.4%","141.22","7.859","152.55","GPUs and CUDA software that power AI data centers."],
-["GOOGL","3 Satellite","HOLD","+67","","6.0%","5.5%","662","-16.5%","282.49","2.3445","338.28","Search, YouTube, Android and Google Cloud. Ad cash flow plus Cloud and AI growth."],
-["AMZN","3 Satellite","HOLD","+83","","6.0%","5.3%","646","+11.5%","264.38","2.4427","237.06","Online retail, AWS cloud and advertising. AWS is the profit engine."],
-["TSM","3 Satellite","BUY","+159","","5.0%","3.7%","448","-6.5%","355.06","1.2616","379.82","Makes the most advanced chips for Apple, Nvidia, AMD and others."],
-["PLTR","3 Satellite","TRIM","-1,017","","4.0%","12.4%","1,503","+58.3%","204.26","7.3598","129.00","Data and AI software for governments and companies. Fast growth, expensive valuation."],
-["TSLA","3 Satellite","TRIM","-343","","3.0%","5.8%","707","+8.9%","393.33","1.7974","361.06","EVs, energy storage and self-driving. Price driven by autonomy hopes more than today's profit."],
-["LLY","3 Satellite","BUY","+267","","3.0%","0.8%","97","-2.5%","1,315.00","0.074","1,348.66","Eli Lilly: diabetes and obesity drugs (Mounjaro, Zepbound) with strong growth."],
-["SCHD","4 Stability","BUY","+972","","8.0%","0.0%","0","","34.19","0.0","","Schwab US Dividend Equity ETF. Quality dividend payers to balance the growth stocks."],
-["JEPI","4 Stability","TRIM","-395","","5.0%","8.3%","1,002","+0.2%","56.24","17.8253","56.10","S&P 500 income ETF with lower volatility. Monthly income."],
-["WMT","4 Stability","HOLD","-11","","3.0%","3.1%","376","+7.5%","121.78","3.0858","113.24","World's largest retailer. Steady, defensive growth."],
-["JEPQ","4 Stability","EXIT","-3,021","","0.0%","24.9%","3,021","-6.2%","55.09","54.841","58.73","EXITING: overlaps the Nasdaq-100 names already held, caps upside, taxed income. Sell gradually into VT."],
-["RKLB","5 Optionality","TRIM","-110","","3.0%","3.9%","474","-30.1%","59.93","7.9097","85.74","Rocket Lab: small-satellite launches, spacecraft, and the Neutron rocket in development."],
-["SNDK","5 Optionality","HOLD","-34","","2.0%","2.3%","277","-50.6%","92.32","2.998","186.88","Sandisk: NAND flash memory. Profits swing with memory prices; re-check the cycle."]
+["Ticker", "Layer", "Action", "Buy (+) / Sell (−)", "DCA this month", "Target", "Weight", "Value", "Gain %", "Price", "Shares", "Avg cost", "Why I own it"],
+["GLDM", "1 Defense", "BUY", "+820", "", "6.0%", "0.0%", "0", "", "72.12", "0.0", "", "Low-cost gold ETF. Diversifier when stocks fall; no earnings, no dividends."],
+["VT", "2 Core", "BUY", "+3,516", "", "25.7%", "0.0%", "0", "", "148.24", "0.0", "", "Vanguard Total World Stock ETF. Owns ~10,000 companies worldwide, so future winners come in automatically."],
+["BRK.B", "3 Satellite", "TRIM", "-770", "", "7.7%", "13.3%", "1,825", "+21.9%", "576.17", "3.1676", "472.79", "Buffett's conglomerate: insurance, BNSF railroad, utilities and a big stock portfolio. Defensive anchor with a large cash pile."],
+["NVDA", "3 Satellite", "TRIM", "-407", "", "5.1%", "8.1%", "1,110", "-7.4%", "141.22", "7.859", "152.55", "GPUs and CUDA software that power AI data centers."],
+["GOOGL", "3 Satellite", "HOLD", "+41", "", "5.1%", "4.8%", "662", "-16.5%", "282.49", "2.3445", "338.28", "Search, YouTube, Android and Google Cloud. Ad cash flow plus Cloud and AI growth."],
+["AMZN", "3 Satellite", "HOLD", "+57", "", "5.1%", "4.7%", "646", "+11.5%", "264.38", "2.4427", "237.06", "Online retail, AWS cloud and advertising. AWS is the profit engine."],
+["TSM", "3 Satellite", "HOLD", "+138", "", "4.3%", "3.3%", "448", "-6.5%", "355.06", "1.2616", "379.82", "Makes the most advanced chips for Apple, Nvidia, AMD and others."],
+["PLTR", "3 Satellite", "TRIM", "-1,034", "", "3.4%", "11.0%", "1,503", "+58.3%", "204.26", "7.3598", "129.00", "Data and AI software for governments and companies. Fast growth, expensive valuation."],
+["TSLA", "3 Satellite", "TRIM", "-355", "", "2.6%", "5.2%", "707", "+8.9%", "393.33", "1.7974", "361.06", "EVs, energy storage and self-driving. Price driven by autonomy hopes more than today's profit."],
+["LLY", "3 Satellite", "BUY", "+254", "", "2.6%", "0.7%", "97", "-2.5%", "1,315.00", "0.074", "1,348.66", "Eli Lilly: diabetes and obesity drugs (Mounjaro, Zepbound) with strong growth."],
+["SCHD", "4 Stability", "-", "+0", "", "0.0%", "0.0%", "0", "", "34.19", "0.0", "", "Schwab US Dividend Equity ETF. Quality dividend payers to balance the growth stocks."],
+["JEPI", "4 Stability", "TRIM", "-319", "", "5.0%", "7.3%", "1,002", "+0.2%", "56.24", "17.8253", "56.10", "S&P 500 income ETF with lower volatility. Monthly income."],
+["WMT", "4 Stability", "HOLD", "+34", "", "3.0%", "2.7%", "376", "+7.5%", "121.78", "3.0858", "113.24", "World's largest retailer. Steady, defensive growth."],
+["JEPQ", "4 Stability", "TRIM", "-1,654", "", "10.0%", "22.1%", "3,021", "-6.2%", "55.09", "54.841", "58.73", "EXITING: overlaps the Nasdaq-100 names already held, caps upside, taxed income. Sell gradually into VT."],
+["BKK:PTT", "4 Stability", "HOLD", "-159", "", "10.0%", "11.2%", "1,526", "+0.8%", "1.09", "1,400.0", "1.08", "PTT: Thailand's national energy group (gas, refining, petrochemicals). Price comes in THB and is converted to USD automatically. Enter Avg cost in USD."],
+["RKLB", "5 Optionality", "TRIM", "-122", "", "2.6%", "3.5%", "474", "-30.1%", "59.93", "7.9097", "85.74", "Rocket Lab: small-satellite launches, spacecraft, and the Neutron rocket in development."],
+["SNDK", "5 Optionality", "HOLD", "-42", "", "1.7%", "2.0%", "277", "-50.6%", "92.32", "2.998", "186.88", "Sandisk: NAND flash memory. Profits swing with memory prices; re-check the cycle."]
 ];
 
 /* สำเนาข้อมูลแท็บ แผนการเรียน (19 ธ.ค. 2026) ใช้เมื่อโหลดสดไม่ได้ */
 const CAREER_SNAPSHOT = [
 ["ID", "Step", "งานที่ต้องทำ", "ชั่วโมงเป้าหมาย", "กำหนดเสร็จ", "สถานะ", "ชั่วโมงจริง"],
-["S0-1", "Step 0", "Automate รายงานที่ทำซ้ำทุกสัปดาห์ 1 ชิ้น ด้วย Python + AI", "8", "27 Dec 2026", "เสร็จแล้ว", "1.0"],
-["S0-2", "Step 0", "จดงานซ้ำและงานด่วนในทีม 2 สัปดาห์ แล้วเลือก 3 งานที่จะทำให้อัตโนมัติ", "3", "27 Dec 2026", "ยังไม่เริ่ม", "0.0"],
-["S0-3", "Step 0", "สรุปผลทดลอง: งานแบบสร้างสนุกกว่างานแบบตั้งรับจริงไหม", "1", "31 Dec 2026", "ยังไม่เริ่ม", "0.0"],
-["S1-1", "Step 1", "แก้ CV: เล่าผลงานเป็นตัวเลข วางตัวเป็นคนสร้างระบบ (ไทย + อังกฤษ)", "6", "17 Jan 2027", "ยังไม่เริ่ม", "0.0"],
-["S1-2", "Step 1", "Power BI ให้แน่น: Power Query, Data Modeling, DAX", "50", "31 Mar 2027", "ยังไม่เริ่ม", "0.0"],
-["S1-3", "Step 1", "สอบ Microsoft PL-300 (Power BI Data Analyst)", "15", "30 Apr 2027", "ยังไม่เริ่ม", "0.0"],
-["S1-4", "Step 1", "Power Automate: cloud flow, การอนุมัติ, แจ้งเตือนอัตโนมัติ", "25", "30 Apr 2027", "ยังไม่เริ่ม", "0.0"],
-["S1-5", "Step 1", "ใช้ AI ในงานทุกสัปดาห์: Copilot / Claude ช่วยเขียนสูตร สคริปต์ และ flow", "15", "30 Jun 2027", "ยังไม่เริ่ม", "0.0"],
-["S1-6", "Step 1", "ผลงานชิ้นที่ 1: แดชบอร์ด Power BI ที่ทีมเปิดดูเอง แทนรายงานทางอีเมล", "15", "31 Mar 2027", "ยังไม่เริ่ม", "0.0"],
-["S1-7", "Step 1", "ผลงานชิ้นที่ 2: Flow แจ้งสถานะส่งของหรือเลื่อนส่งอัตโนมัติ ลดการโทรตาม", "15", "31 May 2027", "ยังไม่เริ่ม", "0.0"],
-["S1-8", "Step 1", "ผลงานชิ้นที่ 3: แอป Power Apps หรือ AI agent ตอบคำถามสต๊อกและคำสั่งซื้อ", "20", "30 Jun 2027", "ยังไม่เริ่ม", "0.0"],
-["S1-9", "Step 1", "ฝึกพูดภาษาอังกฤษ สัปดาห์ละ 2 ครั้ง", "50", "30 Jun 2027", "ยังไม่เริ่ม", "0.0"],
-["S2-1", "Step 2", "เสนอหัวหน้า: ขอเป็นคนดูแลระบบอัตโนมัติและแดชบอร์ดของแผนก", "2", "31 Jul 2027", "ยังไม่เริ่ม", "0.0"],
-["S2-2", "Step 2", "ลงทะเบียนกับ recruiter สาย Data / Digital 3 ราย", "3", "15 Jul 2027", "ยังไม่เริ่ม", "0.0"],
-["S2-3", "Step 2", "สมัครงาน Power Platform / Power BI Developer / Automation CoE 50+ ตำแหน่ง", "25", "31 Dec 2027", "ยังไม่เริ่ม", "0.0"],
-["S2-4", "Step 2", "ซ้อมสัมภาษณ์ เล่าผลงาน 3 ชิ้น และใช้ 3 คำถามคัดงาน", "10", "31 Dec 2027", "ยังไม่เริ่ม", "0.0"],
-["S2-5", "Step 2", "ได้ตำแหน่งใหม่ในทีมสร้างระบบภายในองค์กร", "0", "30 Jun 2028", "ยังไม่เริ่ม", "0.0"],
-["S3-1", "Step 3", "สอบ AB-410 (Intelligent Applications Builder)", "40", "31 Dec 2028", "ยังไม่เริ่ม", "0.0"],
-["S3-2", "Step 3", "นำโปรเจกต์ AI agent / automation ระดับแผนกให้สำเร็จ 1 โปรเจกต์", "60", "31 Dec 2030", "ยังไม่เริ่ม", "0.0"],
-["S3-3", "Step 3", "ขยับสู่ Automation Lead หรือหัวหน้าทีมสร้างระบบภายใน", "20", "31 Dec 2030", "ยังไม่เริ่ม", "0.0"]
+["P1-01", "Part 1", "Excel: XLOOKUP, FILTER, SORT, UNIQUE, LET (dynamic arrays)", "4", "26 Dec 2026", "ยังไม่เริ่ม", "0"],
+["P1-02", "Part 1", "Excel: LAMBDA และสร้างฟังก์ชันที่ใช้ซ้ำได้", "3", "1 Jan 2027", "ยังไม่เริ่ม", "0"],
+["P1-03", "Part 1", "Power Query: ดึงและรวมข้อมูลหลายไฟล์ ล้างข้อมูลอัตโนมัติ", "6", "8 Jan 2027", "ยังไม่เริ่ม", "0"],
+["P1-04", "Part 1", "Power BI: นำเข้าข้อมูลและแปลงข้อมูลใน Power BI", "8", "17 Jan 2027", "ยังไม่เริ่ม", "0"],
+["P1-05", "Part 1", "Power BI: Data modeling (star schema, relationships)", "8", "26 Jan 2027", "ยังไม่เริ่ม", "0"],
+["P1-06", "Part 1", "DAX พื้นฐาน: measures, CALCULATE, filter context", "12", "9 Feb 2027", "ยังไม่เริ่ม", "0"],
+["P1-07", "Part 1", "DAX: time intelligence (YTD, MoM, YoY)", "6", "16 Feb 2027", "ยังไม่เริ่ม", "0"],
+["P1-08", "Part 1", "ออกแบบแดชบอร์ดและเล่าเรื่องด้วยข้อมูล", "6", "23 Feb 2027", "ยังไม่เริ่ม", "0"],
+["P1-09", "Part 1", "Power BI Service: publish, scheduled refresh, row-level security", "6", "2 Mar 2027", "ยังไม่เริ่ม", "0"],
+["P1-10", "Part 1", "โปรเจกต์: แดชบอร์ด Power BI จากงานจริง (ปิดชื่อลูกค้า)", "15", "20 Mar 2027", "ยังไม่เริ่ม", "0"],
+["P1-11", "Part 1", "สอบ Microsoft PL-300 (สอบเดียวของหลักสูตร)", "15", "7 Apr 2027", "ยังไม่เริ่ม", "0"],
+["P2-01", "Part 2", "SQL ทบทวน: SELECT, JOIN, GROUP BY", "5", "13 Apr 2027", "ยังไม่เริ่ม", "0"],
+["P2-02", "Part 2", "SQL: window functions และ CTE", "5", "19 Apr 2027", "ยังไม่เริ่ม", "0"],
+["P2-03", "Part 2", "SQL ใน Power BI: ดึงข้อมูลจากฐานข้อมูลโดยตรง", "3", "25 Apr 2027", "ยังไม่เริ่ม", "0"],
+["P2-04", "Part 2", "ทดลอง automate รายงานที่ทำซ้ำทุกสัปดาห์ด้วย Python + AI", "8", "27 Dec 2026", "เสร็จแล้ว", "1"],
+["P2-05", "Part 2", "Power Automate: cloud flow, trigger, เงื่อนไข, Excel/SharePoint", "8", "4 May 2027", "ยังไม่เริ่ม", "0"],
+["P2-06", "Part 2", "Power Automate: approvals และส่งรายงานอัตโนมัติทางอีเมล/Teams", "6", "11 May 2027", "ยังไม่เริ่ม", "0"],
+["P2-07", "Part 2", "AI ในงานข้อมูล: ให้ AI ช่วยเขียนสูตร DAX SQL และสรุปผล", "8", "20 May 2027", "ยังไม่เริ่ม", "0"],
+["P2-08", "Part 2", "โปรเจกต์: flow แจ้งสถานะส่งของหรือเลื่อนส่งอัตโนมัติจากงานจริง", "15", "7 Jun 2027", "ยังไม่เริ่ม", "0"],
+["P3-01", "Part 3", "อ่านงบการเงิน 3 งบ: งบกำไรขาดทุน งบดุล งบกระแสเงินสด", "8", "16 Jun 2027", "ยังไม่เริ่ม", "0"],
+["P3-02", "Part 3", "ผลตอบแทนและความเสี่ยง: return, volatility, Sharpe, drawdown, benchmark", "8", "25 Jun 2027", "ยังไม่เริ่ม", "0"],
+["P3-03", "Part 3", "กองทุนรวม ETF ตราสารหนี้ และการจัดพอร์ต/rebalance", "8", "4 Jul 2027", "ยังไม่เริ่ม", "0"],
+["P3-04", "Part 3", "KPI ธุรกิจลงทุนและ wealth: AUM, net flow, segment ลูกค้า", "4", "10 Jul 2027", "ยังไม่เริ่ม", "0"],
+["P3-05", "Part 3", "โปรเจกต์: Portfolio analytics dashboard ใน Power BI (จากชีต Stock Monitoring)", "20", "2 Aug 2027", "ยังไม่เริ่ม", "0"],
+["P4-01", "Part 4", "Python พื้นฐาน: pandas อ่าน ล้าง และสรุปข้อมูล เขียนคู่กับ AI", "12", "16 Aug 2027", "ยังไม่เริ่ม", "0"],
+["P4-02", "Part 4", "Python: ดึงราคาหุ้นและคำนวณผลตอบแทนพอร์ต", "8", "25 Aug 2027", "ยังไม่เริ่ม", "0"],
+["P4-03", "Part 4", "ภาษาอังกฤษเพื่องาน: ฝึกนำเสนอแดชบอร์ดเป็นภาษาอังกฤษ สัปดาห์ละ 1 ครั้ง", "40", "31 Dec 2027", "ยังไม่เริ่ม", "0"],
+["P4-04", "Part 4", "อัปเดต CV ด้วยทักษะและโปรเจกต์ทั้งหมด", "3", "31 Aug 2027", "ยังไม่เริ่ม", "0"]
 ];
 
 /* ===================== ด้านล่างนี้ไม่ต้องแก้ ===================== */
@@ -963,34 +972,56 @@ function bindStage(svgId, tipId, build) {
 bindStage("svg", "tip", tipWealth);
 bindStage("csvg", "ctip", tipCareer);
 
-/* ---------- โหลดข้อมูล: ทาง 1 Claude connector › ทาง 2 CSV › สำเนา ---------- */
-let live = false;
+/* ---------- โหลดข้อมูล: ทาง 1 Claude connector › ทาง 2 CSV › ข้อมูลล่าสุดที่เคยโหลด › สำเนาในไฟล์ ----------
+   - ลองโหลดซ้ำ 3 ครั้งถ้าล้มเหลว
+   - โหลดใหม่ทุก 5 นาที และทุกครั้งที่กลับมาเปิดแท็บ
+   - จำข้อมูลสดล่าสุดไว้ในเครื่อง ถ้าครั้งหน้าโหลดไม่ได้จะใช้อันนั้นแทนสำเนาเก่าในไฟล์
+   - หมายเหตุ: ลิงก์ "เผยแพร่ไปยังเว็บ" ของ Google อัปเดตช้ากว่าชีตประมาณ 5 นาที */
+const hhmm = () => { const d = new Date(); return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`; };
+const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
+const sleep = ms => new Promise(r => setTimeout(r, ms));
 function show(rows, from) { try { render(parse(rows), from); return true; } catch (e) { return false; } }
-
-show(SNAPSHOT, "ข้อมูลสำรอง (สำเนา 19 ธ.ค. 2026)");
-
-if (CONFIG.sheetCsvUrl) {
-  fetch(CONFIG.sheetCsvUrl + (CONFIG.sheetCsvUrl.includes("?") ? "&" : "?") + "t=" + Date.now())
-    .then(r => { if (!r.ok) throw 0; return r.text(); })
-    .then(t => { if (!live && show(parseCSV(t), "ข้อมูลสดจาก Google Sheet (CSV)")) live = true; })
-    .catch(() => { if (!live) $("src").textContent = "โหลดลิงก์ CSV ไม่ได้ จึงแสดงข้อมูลสำรอง"; });
-}
-
-let clive = false;
 function cshow(rows, from) { try { CTASKS = parseCareer(rows); cfrom = from; renderCareer(); return true; } catch (e) { return false; } }
-cshow(CAREER_SNAPSHOT, "ข้อมูลสำรอง (สำเนา 19 ธ.ค. 2026)");
-if (CONFIG.career.sheetCsvUrl) {
-  fetch(CONFIG.career.sheetCsvUrl + (CONFIG.career.sheetCsvUrl.includes("?") ? "&" : "?") + "t=" + Date.now())
-    .then(r => { if (!r.ok) throw 0; return r.text(); })
-    .then(t => { if (!clive && cshow(parseCSV(t), "ข้อมูลสดจาก Google Sheet (CSV)")) clive = true; })
-    .catch(() => { if (!clive) $("csrc").textContent = "โหลดลิงก์ CSV ไม่ได้ จึงแสดงข้อมูลสำรอง"; });
+const FEEDS = [
+  { key: "nitisu-wealth", url: CONFIG.sheetCsvUrl, apply: show, el: "src", snap: SNAPSHOT, snapLabel: "ข้อมูลสำรองในไฟล์ (19 ธ.ค. 2026)" },
+  { key: "nitisu-career", url: CONFIG.career.sheetCsvUrl, apply: cshow, el: "csrc", snap: CAREER_SNAPSHOT, snapLabel: "ข้อมูลสำรองในไฟล์ (19 ธ.ค. 2026)" }
+];
+FEEDS.forEach(f => {
+  f.t = 0; f.last = ""; f.mcp = false;
+  const c = store.get(f.key);
+  if (c && Array.isArray(c.rows) && f.apply(c.rows, `ข้อมูลที่โหลดไว้ล่าสุด (${c.at}) · กำลังโหลดข้อมูลสด…`)) f.base = `ข้อมูลที่โหลดไว้ล่าสุด (${c.at})`;
+  else { f.apply(f.snap, f.snapLabel + " · กำลังโหลดข้อมูลสด…"); f.base = f.snapLabel; }
+});
+const keep = (f, rows) => { f.t = Date.now(); store.set(f.key, { rows, at: new Date().toLocaleString("th-TH", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) }); };
+async function pull(f) {
+  if (!f.url || f.mcp || f.busy) return;
+  f.busy = true;
+  for (let i = 0; i < 3; i++) {
+    try {
+      const r = await fetch(f.url + (f.url.includes("?") ? "&" : "?") + "t=" + Date.now(), { cache: "no-store" });
+      const t = r.ok ? await r.text() : "";
+      if (t && !/^\s*</.test(t)) {
+        if (t === f.last) { f.t = Date.now(); f.busy = false; return; }
+        const rows = parseCSV(t);
+        if (f.apply(rows, `ข้อมูลสดจาก Google Sheet · โหลดเมื่อ ${hhmm()}`)) { f.last = t; keep(f, rows); f.busy = false; return; }
+      }
+    } catch (e) { }
+    await sleep(1500 * (i + 1));
+  }
+  f.busy = false;
+  if (!f.t && !f.mcp) $(f.el).textContent = f.base + " · โหลดข้อมูลสดไม่สำเร็จ จะลองใหม่ทุก 5 นาที";
 }
+const refreshAll = () => FEEDS.forEach(pull);
+refreshAll();
+setInterval(() => { if (!document.hidden) refreshAll(); }, 5 * 60 * 1000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden && FEEDS.some(f => Date.now() - f.t > 60 * 1000)) refreshAll(); });
+
 $("cdemo").addEventListener("click", e => {
   cdemo = !cdemo; e.currentTarget.setAttribute("aria-pressed", cdemo);
   e.currentTarget.textContent = cdemo ? "กลับไปดูของจริง" : "ดูตอนบานครบ"; renderCareer();
 });
 
-/* ทาง 1: เปิดใน Claude อ่านทั้ง 2 ชีตผ่าน Google Sheets connector */
+/* ทาง 1: เปิดใน Claude อ่านทั้ง 2 ชีตผ่าน Google Sheets connector (สดกว่าลิงก์ CSV จึงใช้แทนเมื่อได้ผล) */
 const valuesOf = ev => {
   if (ev?.type !== "data") return null;
   let p = ev.result?.payload;
@@ -1002,12 +1033,11 @@ const valuesOf = ev => {
   try {
     const mcp = await window.claude?.use?.("mcp");
     if (!mcp) return;
-    mcp.watchTool("Google Sheets", "get_values", { spreadsheetId: CONFIG.sheetId, range: CONFIG.range }, ev => {
-      const v = valuesOf(ev); if (v && show(v, "ข้อมูลสดจาก Google Sheet ผ่าน Claude")) live = true;
-    });
-    mcp.watchTool("Google Sheets", "get_values", { spreadsheetId: CONFIG.career.sheetId, range: CONFIG.career.range }, ev => {
-      const v = valuesOf(ev); if (v && cshow(v, "ข้อมูลสดจาก Google Sheet ผ่าน Claude")) clive = true;
-    });
+    [[FEEDS[0], CONFIG.sheetId, CONFIG.range], [FEEDS[1], CONFIG.career.sheetId, CONFIG.career.range]].forEach(([f, id, range]) =>
+      mcp.watchTool("Google Sheets", "get_values", { spreadsheetId: id, range }, ev => {
+        const v = valuesOf(ev);
+        if (v && f.apply(v, `ข้อมูลสดจาก Google Sheet ผ่าน Claude · โหลดเมื่อ ${hhmm()}`)) { f.mcp = true; keep(f, v); }
+      }));
   } catch (e) { /* อยู่นอก Claude หรือไม่ได้อนุญาต ใช้ทางอื่นแทน */ }
 })();
 
