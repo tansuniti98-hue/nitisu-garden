@@ -43,6 +43,1074 @@ nav a.tab[aria-current=page]{color:var(--ink);box-shadow:inset 0 -3px 0 var(--go
 </style>
 <nav><div class="wrap">
   <a class="logo" href="#garden"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="13" y="14" width="4" height="14" rx="2" fill="#9a6b45"/><circle cx="15" cy="11" r="9" fill="#3fa34d"/><circle cx="11" cy="9" r="2.4" fill="#f2b705"/><circle cx="18" cy="13" r="2.4" fill="#f2b705"/></svg><span id="brand">สวนของ Nitisu</span></a>
+  <a class="l tab" href="#wealth" data-tab="wealth">สวนความมั่งคั่ง</a><a class="l tab" href="#career" data-tab="career">สวนอาชีพ</a><a class="l" href="learn.html">📖 ห้องเรียน</a><a class="l" href="#how">วิธีอัปเดต</a>
+</div></nav>
+
+<style>
+.quote{background:var(--ink);color:var(--bg)}
+.quote .wrap{display:flex;gap:12px;align-items:center;padding:10px max(5vw,16px)}
+.quote p{margin:0;flex:1;font-size:16px}
+.quote p b{font-family:Mitr,sans-serif;font-weight:600;color:var(--gold)}
+.quote button{min-height:40px;border-color:currentColor;background:transparent;color:inherit;font-size:14px;flex:none}
+#qt{transition:opacity .35s}
+</style>
+<div class="quote" role="status"><div class="wrap">
+  <svg width="38" height="38" viewBox="-20 -36 40 44" aria-hidden="true"><circle cx="0" cy="-18" r="10" fill="#ffd9b8"/><circle cx="-3.5" cy="-18" r="1.5" fill="#22301f"/><circle cx="3.5" cy="-18" r="1.5" fill="#22301f"/><path d="M-3 -13 q3 2.5 6 0" stroke="#22301f" stroke-width="1.3" fill="none"/><ellipse cx="0" cy="-25" rx="16" ry="4" fill="#e8c66a"/><path d="M-9 -25 a9 8 0 0 1 18 0z" fill="#e8c66a"/><rect x="-10" y="-8" width="20" height="14" rx="7" fill="#3fa34d"/></svg>
+  <p><b id="qname">Nitisu</b> <span id="qt">ปลูกวันละนิด สวนก็โตทุกวัน</span></p><button id="qn" type="button">อีกข้อ</button>
+</div></div>
+
+<div id="tab-wealth">
+<style>
+#garden{background:linear-gradient(var(--sky1),var(--sky2));padding-bottom:0}
+.hero{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(16px,3vw,36px);align-items:end}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+.intro{padding-bottom:clamp(16px,3vw,40px)}
+.tag{display:inline-block;background:var(--card);color:#b88700;font-weight:700;border-radius:999px;padding:4px 14px;font-size:14px;margin-bottom:12px}
+h1{font-size:clamp(30px,3.8vw,46px);color:light-dark(#1d2a1a,#fff)}
+.goal{margin-top:18px;background:var(--card);border-radius:20px;padding:16px;box-shadow:0 3px 0 var(--line)}
+.goal small{color:var(--muted);font-size:14px}
+.goal .row{display:flex;justify-content:space-between;gap:10px;font-weight:700;margin:4px 0 8px}
+.jar{height:16px;border-radius:99px;background:var(--line);overflow:hidden}
+.jar div{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width 1s}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.stat{background:var(--card);border-radius:18px;padding:12px 14px;box-shadow:0 3px 0 var(--line)}
+.stat b{display:block;font:600 24px/1.15 Mitr,sans-serif}
+.stat span{font-size:13.5px;color:var(--muted)}
+.up{color:#1f9a4a}.down{color:#d6453b}
+#src,#csrc{display:block;font-size:13px;margin-top:12px;color:light-dark(#4d5c49,#c4cfc0)}
+.scene{overflow-x:auto}.scene svg{display:block;width:100%;min-width:720px;height:auto}
+.key{display:flex;gap:14px;flex-wrap:wrap;font-size:13.5px;color:light-dark(#3d4c39,#c4cfc0);padding:8px 2px 12px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+</style>
+<section id="garden" class="band"><div class="wrap hero">
+  <div class="intro">
+    <span class="tag">สวนความมั่งคั่ง</span>
+    <h1 id="title">สวนของคุณกำลังโต</h1>
+    <div class="goal"><small>ของสะสมชิ้นต่อไป</small><div class="row"><span id="gName">…</span><span id="gLeft"></span></div><div class="jar"><div id="gBar"></div></div></div>
+    <div class="stats">
+      <div class="stat"><b id="kTotal">–</b><span>มูลค่าสวนทั้งหมด (USD)</span></div>
+      <div class="stat"><b id="kPL">–</b><span>กำไร/ขาดทุนที่ยังไม่ขาย</span></div>
+      <div class="stat"><b id="kAct">–</b><span>ต้นที่ต้องดูแลตอน rebalance</span></div>
+      <div class="stat"><b id="kReb">–</b><span id="kRebD">วัน rebalance ครั้งถัดไป</span></div>
+    </div>
+    <span id="src">กำลังโหลดข้อมูล…</span>
+  </div>
+  <div><div class="stage"><div class="scene"><svg id="svg" viewBox="0 150 1000 390" role="img" aria-label="สวนความมั่งคั่ง หุ้นแต่ละตัวเป็นต้นไม้ แตะที่ต้นไม้เพื่อดูรายละเอียด"></svg></div><div class="tip" id="tip" role="dialog" aria-label="รายละเอียด" hidden></div></div><div class="key"><span><b>แตะต้นไม้ ป้าย ตู้จดหมาย หรือ Nitisu เพื่อดูรายละเอียด</b></span><span><i style="background:var(--water)"></i>หยดน้ำ: ควรซื้อเพิ่ม</span><span><i style="background:var(--trim)"></i>กรรไกร: ตัดแต่ง</span><span><i style="background:var(--exit)"></i>ลูกศร: ย้ายออก</span><span>เส้นประ: ขนาดเป้าหมาย · ผลสีแดง: กำไร · ใบเหลือง: ขาดทุน · เมฆฝน: ขาดทุนเกิน 20% · ประกาย: กำไรเกิน 50%</span></div></div>
+</div></section>
+
+<style>
+#collect{background:var(--grass);color:#fff}
+#collect h2,#zones h2,#plants h2,#how h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:6px}
+.sub{margin:0 0 22px;opacity:.85}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.item{background:color-mix(in srgb,#fff 16%,transparent);border-radius:20px;padding:12px;text-align:center}
+.item svg{width:100%;height:auto;max-width:110px}
+.item b{display:block;font:600 15px Mitr,sans-serif}
+.item span{font-size:13px;opacity:.9}
+.item.lock svg{filter:grayscale(1) brightness(.75);opacity:.45}
+.item.next{background:var(--card);color:var(--ink);box-shadow:0 0 0 3px var(--gold)}
+</style>
+<section id="collect" class="band"><div class="wrap">
+  <h2>ของสะสมในสวน</h2>
+  <p class="sub">มูลค่าพอร์ตถึงหลักไหน ของชิ้นนั้นจะไปตั้งอยู่ในสวนให้เห็นทุกวัน</p>
+  <div class="shelf" id="shelf"></div>
+</div></section>
+
+<style>
+#zones{background:var(--bg)}
+.zones{display:grid;gap:14px;max-width:900px}
+.z{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr) auto;gap:14px;align-items:center}
+@media(max-width:600px){.z{grid-template-columns:minmax(0,1fr) auto}.z .track{grid-column:1/-1;grid-row:2}}
+.z b{font-family:Mitr,sans-serif;font-weight:600}
+.z small{display:block;color:var(--muted);font-size:13px}
+.track{position:relative;height:22px;border-radius:99px;background:var(--line)}
+.track i{position:absolute;inset:0 auto 0 0;border-radius:99px}
+.track u{position:absolute;top:-5px;bottom:-5px;width:3px;border-radius:2px;background:var(--ink)}
+.z em{font-style:normal;font-weight:700;font-size:14px;white-space:nowrap}
+.legend{font-size:14px;color:var(--muted);margin-top:14px}
+</style>
+<section id="zones" class="band"><div class="wrap">
+  <h2>สมดุลของแต่ละโซน</h2>
+  <p class="sub">แถบสีคือสัดส่วนจริงตอนนี้ ขีดดำคือเป้าหมาย ยิ่งใกล้ขีด สวนยิ่งสมดุล</p>
+  <div class="zones" id="zl"></div>
+</div></section>
+
+<style>
+#plants{background:light-dark(#f2f8e8,#132233)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.pc{background:var(--card);border-radius:20px;padding:16px;display:grid;gap:6px;box-shadow:0 3px 0 var(--line)}
+.pc .h{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pc h3{font-size:20px}
+.badge{font-size:13px;font-weight:700;border-radius:99px;padding:2px 10px;color:#fff;white-space:nowrap}
+.pc .n{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.pc .n b{color:var(--ink)}
+.pc p{margin:0;font-size:14.5px}
+.pc .w{height:8px;border-radius:99px;background:var(--line);position:relative}
+.pc .w i{position:absolute;inset:0 auto 0 0;border-radius:99px;background:var(--leaf)}
+.pc .w u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+</style>
+<section id="plants" class="band"><div class="wrap">
+  <h2>ต้นไม้ทุกต้นในสวน</h2>
+  <p class="sub">เรียงตามโซน ข้อความ "ทำไมถือ" มาจากคอลัมน์ Why I own it ในชีต</p>
+  <div class="cards" id="cards"></div>
+</div></section>
+</div>
+
+<div id="tab-career" hidden>
+<style>
+#cgarden{background:linear-gradient(var(--sky1),var(--sky2));padding-bottom:0}
+#cgarden .hero{grid-template-columns:minmax(0,1fr)}
+#cgarden .intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 28px;align-items:start;padding-bottom:8px}
+#cgarden .intro>*{grid-column:1}
+#cgarden .intro .tag{justify-self:start}
+#cgarden .intro .stats{grid-column:2;grid-row:1/span 5;margin-top:0;align-self:end}
+@media(max-width:860px){#cgarden .intro{grid-template-columns:minmax(0,1fr)}#cgarden .intro .stats{grid-column:1;grid-row:auto;margin-top:10px}}
+.next{margin-top:18px;background:var(--card);border-radius:18px;padding:14px 16px;box-shadow:0 3px 0 var(--line)}
+.next small{display:block;color:var(--muted);font-size:13.5px}
+.ctrl{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#beds{background:var(--grass);color:#fff}
+#beds h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:6px}
+.beds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:760px){.beds{grid-template-columns:minmax(0,1fr)}}
+.bd{background:var(--card);color:var(--ink);border-radius:22px;padding:18px 20px}
+.bd h3{font-size:19px;display:flex;gap:10px;align-items:center}
+.bd h3 i{width:18px;height:18px;border-radius:50%;flex:none}
+.bd .meta{font-size:14px;color:var(--muted);margin:4px 0 10px}
+.bd .bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.bd .bar div{height:100%;border-radius:99px;transition:width .8s}
+.bd ul{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px}
+.bd li{display:flex;gap:10px;font-size:15px;align-items:flex-start}
+.bd li s{flex:none;width:14px;height:14px;border-radius:50%;margin-top:5px;border:2px dashed var(--ghost)}
+.bd li.done{color:var(--muted);text-decoration:line-through}
+.bd li.done s{border:0}
+.bd li.doing s{border-style:solid}
+.bd li em{font-style:normal;color:var(--muted);font-size:13px;margin-left:auto;white-space:nowrap}
+</style>
+<section id="cgarden" class="band"><div class="wrap hero">
+  <div class="intro">
+    <span class="tag">สวนอาชีพ</span>
+    <h1 id="ctitle">สวนอาชีพของ Nitisu</h1>
+    <div class="next"><small>ต้นที่ Nitisu กำลังรดน้ำ</small><strong id="cNext">…</strong><small id="cDue"></small></div>
+    <div class="stats">
+      <div class="stat"><b id="cPct">0%</b><span>ดอกไม้บานแล้ว</span></div>
+      <div class="stat"><b id="cDone">0 / 0</b><span>งานที่เสร็จ</span></div>
+      <div class="stat"><b id="cHrs">0</b><span>ชั่วโมงจริง / เป้าหมาย</span></div>
+      <div class="stat"><b id="cStep">Step 0</b><span>แปลงที่กำลังปลูก</span></div>
+    </div>
+    <div class="ctrl"><button id="cdemo" type="button" aria-pressed="false">ดูตอนบานครบ</button><a href="learn.html#home"><button type="button">📖 เปิดห้องเรียน (ติวเตอร์)</button></a><a href="learn.html#certs"><button type="button">🏅 เส้นทาง Cert</button></a></div>
+    <span id="csrc">กำลังโหลดข้อมูล…</span>
+  </div>
+  <div><div class="stage"><div class="scene"><svg id="csvg" viewBox="0 195 1000 347" role="img" aria-label="สวนอาชีพ แปลงดอกไม้แต่ละ Step แตะดอกไม้เพื่อดูรายละเอียด"></svg></div><div class="tip" id="ctip" role="dialog" aria-label="รายละเอียด" hidden></div></div>
+  <div class="key"><span><b>แตะดอกไม้ ถังน้ำ หรือต้นไม้เป้าหมายเพื่อดูรายละเอียด</b></span><span>เนินดิน: ยังไม่เริ่ม</span><span>ต้นอ่อน: กำลังทำ</span><span>ดอกบาน: เสร็จแล้ว</span><span>ธงเหลือง: งานถัดไป</span><span>ป้ายแดงและเมฆฝน: เลยกำหนด</span><span>ถังน้ำ: ชั่วโมงเรียน</span></div></div>
+</div></section>
+<section id="beds" class="band"><div class="wrap">
+  <h2>แปลงดอกไม้แต่ละ Step</h2>
+  <p class="sub">ทุกอย่างมาจากแท็บ "แผนการเรียน" ใน Career Learning Tracker</p>
+  <div class="beds" id="bl"></div>
+</div></section>
+</div>
+
+<style>
+#how{background:var(--bg)}
+.routes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:800px){.routes{grid-template-columns:minmax(0,1fr)}}
+.rt{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px}
+.rt h3{font-size:20px;margin-bottom:4px}
+.rt .who{color:var(--muted);font-size:14px;margin-bottom:10px}
+.rt ol{margin:0;padding-left:20px;display:grid;gap:6px}
+.daily{margin-top:16px;background:var(--grass);color:#fff;border-radius:22px;padding:20px}
+.daily h3{font-size:20px;margin-bottom:8px}
+.daily ul{margin:0;padding-left:20px;display:grid;gap:6px}
+pre{background:light-dark(#1d2a1a,#081220);color:#eef3e8;border-radius:16px;padding:16px;font-size:14px;margin:12px 0 0}
+</style>
+<section id="how" class="band"><div class="wrap">
+  <h2>ดูแลง่ายทั้ง 2 ทาง</h2>
+  <p class="sub">ใช้งานปกติไม่ต้องแก้โค้ดเลย สวนความมั่งคั่งมาจากชีต Stock Monitoring ส่วนสวนอาชีพมาจากชีต Career Learning Tracker</p>
+  <div class="routes">
+    <div class="rt"><h3>ทาง 1: เปิดใน Claude</h3><div class="who">ข้อมูลสดผ่าน Google Sheets connector ของคุณ</div>
+      <ol><li>เปิดหน้านี้ใน Claude ครั้งแรก กดอนุญาตให้อ่าน Google Sheets</li><li>จากนั้นทุกครั้งที่เปิด ทั้ง 2 สวนดึงข้อมูลล่าสุดเอง</li><li>ไม่ต้องตั้งค่าอะไรเพิ่ม</li></ol></div>
+    <div class="rt"><h3>ทาง 2: บนเว็บส่วนตัว</h3><div class="who">ตั้งค่าครั้งเดียว แล้วอัปเดตเองตลอด</div>
+      <ol><li>ในแต่ละชีต: ไฟล์ › แชร์ › เผยแพร่ไปยังเว็บ › เลือกแท็บ › CSV › คัดลอกลิงก์ (Portfolio และ แผนการเรียน)</li><li>เปิดไฟล์ index.html วางลิงก์ทั้ง 2 ใน CONFIG ท้ายไฟล์</li><li>อัปโหลดขึ้น GitHub Pages หรือ Netlify</li></ol>
+      <pre>const CONFIG = {
+  sheetCsvUrl: "",        // CSV แท็บ Portfolio
+  career: {
+    sheetCsvUrl: "",      // CSV แท็บ แผนการเรียน
+  },
+  quotes: [ ... ]         // คำคมของ Nitisu แก้ได้
+};</pre></div>
+  </div>
+  <div class="daily"><h3>สิ่งที่คุณทำในชีต (เว็บเปลี่ยนตามเอง)</h3>
+    <ul><li>ราคาหุ้นอัปเดตเองด้วย GOOGLEFINANCE ไม่ต้องทำอะไร</li><li>ทุกเดือนที่ซื้อเพิ่ม: แก้ Shares และ Avg cost ในแท็บ Portfolio ต้นไม้จะโตขึ้นทันที</li><li>ปีละครั้งตอน rebalance: ทำตามคอลัมน์ Action แล้วเปลี่ยนวันใน Settings</li><li>สวนอาชีพ: เปลี่ยนสถานะเป็น กำลังทำ หรือ เสร็จแล้ว ในแท็บแผนการเรียน ดอกไม้จะงอกและบานเอง</li><li>อยากเปลี่ยนของสะสม หลักมูลค่า หรือคำคม: แก้ milestones และ quotes ใน CONFIG</li></ul></div>
+</div></section>
+
+<style>
+footer{background:var(--ink);color:var(--bg);font-size:14px}
+footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+</style>
+<footer class="band"><div class="wrap"><span>ข้อมูลทั้งหมดมาจาก Google Sheet ของ Nitisu เป้าหมายและ Action เป็นแผนส่วนตัว ไม่ใช่คำแนะนำการลงทุน</span><span id="upd"></span></div></footer>
+
+<style>
+.cloud{animation:drift 70s linear infinite}.cloud.c2{animation-duration:95s;animation-delay:-40s}
+@keyframes drift{from{transform:translateX(-240px)}to{transform:translateX(1240px)}}
+.sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 4s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+.bee{animation:bee 3s linear infinite}
+@keyframes bee{0%{transform:translate(0,0)}25%{transform:translate(14px,-10px)}50%{transform:translate(0,-18px)}75%{transform:translate(-14px,-8px)}100%{transform:translate(0,0)}}
+.drip{animation:drip 2.4s ease-in infinite}
+@keyframes drip{0%{transform:translateY(0);opacity:1}80%{opacity:1}100%{transform:translateY(16px);opacity:0}}
+.leafFall{animation:fall 5s linear infinite}
+@keyframes fall{from{transform:translate(0,0) rotate(0);opacity:1}to{transform:translate(18px,60px) rotate(160deg);opacity:0}}
+.pulse{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.45}}
+.walk{animation:walk 30s linear infinite}
+@keyframes walk{from{transform:translateX(-60px)}to{transform:translateX(1060px)}}
+.bob{animation:bob .5s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(-3px)}}
+.spin{transform-box:fill-box;transform-origin:center;animation:spin 6s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.tw{animation:pulse 3s infinite}
+.fly{animation:fly 6s ease-in-out infinite}
+@keyframes fly{0%,100%{transform:translate(0,0)}25%{transform:translate(18px,-12px)}50%{transform:translate(32px,2px)}75%{transform:translate(12px,10px)}}
+.flap{transform-box:fill-box;transform-origin:50% 50%;animation:flap .25s ease-in-out infinite alternate}
+@keyframes flap{to{transform:scaleX(.35)}}
+.pour{animation:pour 1.2s linear infinite}
+@keyframes pour{from{transform:translate(0,0);opacity:1}to{transform:translate(10px,26px);opacity:0}}
+.grow{transform-box:fill-box;transform-origin:50% 100%;animation:grow .9s cubic-bezier(.3,1.5,.6,1) both}
+@keyframes grow{from{transform:scale(.2);opacity:0}}
+.stage{position:relative}
+.pl{cursor:pointer;outline:none}
+.pl .hit{fill:#fff;fill-opacity:0}
+.pl:hover .hit{fill-opacity:.1}
+.pl:focus-visible .hit{fill-opacity:.12;stroke:var(--gold);stroke-width:3}
+.tip{position:absolute;z-index:4;width:min(290px,calc(100% - 16px));background:var(--card);color:var(--ink);border-radius:18px;padding:14px 16px;box-shadow:0 10px 30px #0003,0 0 0 2px var(--line);font-size:14px}
+.tip h4{margin:0 34px 2px 0;font:600 18px/1.2 Mitr,sans-serif}
+.tip .tz{color:var(--muted);font-size:13px;margin-bottom:8px}
+.tip .tr{display:flex;justify-content:space-between;gap:12px;padding:2px 0}
+.tip .tr span{color:var(--muted)}
+.tip p{margin:8px 0 0;font-size:13.5px;color:var(--muted)}
+.tip p.say,.tip p.task{color:var(--ink);font-size:15px;margin:4px 0 6px}
+.tip .w{height:8px;border-radius:99px;background:var(--line);position:relative;margin:4px 0 6px}
+.tip .w i{position:absolute;inset:0 auto 0 0;border-radius:99px;background:var(--leaf)}
+.tip .w u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+.tip button[data-go]{margin-top:10px;min-height:40px;font-size:14px}
+.tip .x{position:absolute;top:6px;right:6px;min-height:36px;width:36px;padding:0;border:0;background:none;font-size:22px;line-height:1}
+.pc.flash{animation:flash 1.8s}
+@keyframes flash{0%,60%{box-shadow:0 0 0 4px var(--gold)}}
+.cloud.c3{animation-duration:120s;animation-delay:-80s}
+.birds{animation:birds 34s linear infinite}
+@keyframes birds{from{transform:translate(-120px,0)}to{transform:translate(1120px,-30px)}}
+.wing{transform-box:fill-box;transform-origin:center;animation:wing .35s ease-in-out infinite alternate}
+@keyframes wing{to{transform:scaleY(.35)}}
+.shoot{animation:shoot 11s linear infinite}
+@keyframes shoot{0%,88%{transform:translate(0,0);opacity:0}90%{opacity:1}100%{transform:translate(-220px,90px);opacity:0}}
+.rain{animation:rain .9s linear infinite}
+@keyframes rain{to{transform:translateY(20px);opacity:0}}
+.ff{animation:ff 5s ease-in-out infinite}
+@keyframes ff{0%,100%{transform:translate(0,0);opacity:.15}50%{transform:translate(14px,-16px);opacity:1}}
+.drop{animation:drop 7s ease-in infinite}
+@keyframes drop{0%,72%{transform:translateY(0);opacity:1}86%{transform:translateY(var(--d));opacity:1}100%{transform:translateY(var(--d));opacity:0}}
+.wave{animation:wave 2.4s ease-in-out infinite alternate}
+@keyframes wave{to{transform:translateX(-10px)}}
+.smoke{animation:smoke 4s ease-out infinite}
+@keyframes smoke{from{transform:translate(0,0) scale(.6);opacity:.7}to{transform:translate(8px,-26px) scale(1.4);opacity:0}}
+</style>
+
+<script>
+/* =====================================================================
+   CONFIG — ส่วนเดียวที่อาจต้องแก้
+   ทาง 1 (เปิดใน Claude): ใช้ sheetId + range อ่านผ่าน Google Sheets connector อัตโนมัติ
+   ทาง 2 (เว็บส่วนตัว): วางลิงก์ CSV ของแท็บ Portfolio ใน sheetCsvUrl
+   ถ้าโหลดไม่ได้ทั้งสองทาง จะใช้ SNAPSHOT (สำเนาข้อมูลวันที่ 19 ธ.ค. 2026)
+   ===================================================================== */
+const CONFIG = {
+  sheetId: "1XRGCM8sB30ZctsZafahwkdSLLZqpVc8G9lJltIRr7mo",
+  range: "Portfolio!A1:M60",
+  sheetCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRDW7dH_RFH5zPJMjboXrHnV9rhs709ODJLI6CcfkDx-lzIaNqKEBSE3Akzf_h7cRvuFscSexbX85Z6/pub?gid=3001&single=true&output=csv",
+  owner: "Nitisu",
+  /* ของสะสม: มูลค่าพอร์ต (USD) ที่ปลดล็อก + ชื่อ + รูป (sign, well, greenhouse, pond, windmill, treehouse, goldtree, castle, island) */
+  milestones: [
+    { at: 1000, name: "ป้ายหน้าสวน", art: "sign" },
+    { at: 5000, name: "บ่อน้ำ", art: "well" },
+    { at: 10000, name: "เรือนกระจก", art: "greenhouse" },
+    { at: 15000, name: "บ่อปลาคาร์ฟ", art: "pond" },
+    { at: 25000, name: "กังหันลม", art: "windmill" },
+    { at: 50000, name: "บ้านต้นไม้", art: "treehouse" },
+    { at: 100000, name: "ต้นไม้ทองคำ", art: "goldtree" },
+    { at: 250000, name: "ปราสาทในสวน", art: "castle" },
+    { at: 1000000, name: "เกาะลอยฟ้า", art: "island" }
+  ],
+  /* ===== สวนอาชีพ (ชีต Career Learning Tracker) ===== */
+  career: {
+    sheetId: "1Loz92Uno0RJ9g2RfI73TwuwJHYNakMJRqHR7Ai68dAU",
+    range: "'แผนการเรียน'!A1:J",
+    /* ลิงก์ CSV ของแท็บ career_feed ในชีต Stock Monitoring (ดึงข้อมูลมาจากชีตอาชีพด้วย IMPORTRANGE) */
+    sheetCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRDW7dH_RFH5zPJMjboXrHnV9rhs709ODJLI6CcfkDx-lzIaNqKEBSE3Akzf_h7cRvuFscSexbX85Z6/pub?gid=3010&single=true&output=csv",
+    beds: {
+      "Part 1": { name: "Excel ขั้นสูง + Power BI", color: "#ffc23d" },
+      "Part 2": { name: "SQL + ระบบอัตโนมัติ + AI", color: "#ff8f7a" },
+      "Part 3": { name: "การเงินการลงทุนสำหรับงานข้อมูล", color: "#ff7fb6" },
+      "Part 4": { name: "Python + ภาษาอังกฤษ + CV", color: "#7fa8ff" }
+    }
+  },
+  /* ===== คำคมของ Nitisu (เพิ่ม ลบ แก้ได้ตามใจ) ===== */
+  quotes: [
+    "ต้นไม้ใหญ่ทุกต้น เริ่มจากเมล็ดที่มีคนกล้าปลูก",
+    "เงินก้อนเล็กที่ลงทุนทุกเดือน คือปุ๋ยที่ดีที่สุดของสวนนี้",
+    "วันนี้ไม่ต้องโตเยอะ แค่ไม่หยุดโตก็พอ",
+    "รดน้ำทุกเดือน ไม่ต้องขุดดูรากทุกวัน",
+    "ตลาดลงคือหน้าฝน ต้นไม้ที่รากแข็งแรงจะได้น้ำมากที่สุด",
+    "หนึ่งชั่วโมงที่เรียนวันนี้ คือร่มเงาในอีกห้าปี",
+    "ทักษะก็ทบต้นได้เหมือนเงิน ยิ่งเริ่มเร็ว ยิ่งงอกเงยมาก",
+    "เทียบกับสวนของตัวเองเมื่อวาน ไม่ใช่สวนของคนอื่น",
+    "ตัดแต่งกิ่งไม่ได้แปลว่าแพ้ แต่ทำให้ต้นโตตรงขึ้น",
+    "อดทนกับต้นไม้ แล้วต้นไม้จะใจดีกับเรา"
+  ],
+  /* ชื่อโซนภาษาไทย (key คือเลขหน้าชื่อ Layer ในชีต) */
+  zones: {
+    1: { name: "กองทองป้องกัน", color: "var(--gold)" },
+    2: { name: "ต้นไม้แกนหลัก", color: "#2e8b57" },
+    3: { name: "สวนผลไม้คัดเลือก", color: "#4caf50" },
+    4: { name: "รังผึ้งปันผล", color: "var(--honey)" },
+    5: { name: "กระถางต้นกล้า", color: "#8b6fd6" }
+  }
+};
+
+/* สำเนาข้อมูลจากแท็บ Portfolio (19 ธ.ค. 2026 09:59) ใช้เมื่อโหลดสดไม่ได้ */
+const SNAPSHOT = [
+["Portfolio", "", "", "สวนของ Nitisu ↗", "", "Open dashboard ↗", "", "Last updated", "2026-12-19 14:59"],
+["Total value (USD)", "", "Unrealized P/L", "", "Cash", "", "Actions", "", "Next rebalance"],
+["13,674.84", "", "+106.91", "", "0.00", "", "10", "", "15 Jan 2027", "27 days"],
+[],
+["Layer", "Target", "Actual", "Gap"],
+["1 Defense", "6.0%", "0.0%", "-6.0%"],
+["2 Core", "25.7%", "0.0%", "-25.7%"],
+["3 Satellite", "36.0%", "51.2%", "15.2%"],
+["4 Stability", "28.0%", "43.3%", "15.3%"],
+["5 Optionality", "4.3%", "5.5%", "1.2%"],
+["Total", "100.0%", "100.0%"],
+[],
+["Ticker", "Layer", "Action", "Buy (+) / Sell (−)", "DCA this month", "Target", "Weight", "Value", "Gain %", "Price", "Shares", "Avg cost", "Why I own it"],
+["GLDM", "1 Defense", "BUY", "+820", "", "6.0%", "0.0%", "0", "", "72.12", "0.0", "", "Low-cost gold ETF. Diversifier when stocks fall; no earnings, no dividends."],
+["VT", "2 Core", "BUY", "+3,516", "", "25.7%", "0.0%", "0", "", "148.24", "0.0", "", "Vanguard Total World Stock ETF. Owns ~10,000 companies worldwide, so future winners come in automatically."],
+["BRK.B", "3 Satellite", "TRIM", "-770", "", "7.7%", "13.3%", "1,825", "+21.9%", "576.17", "3.1676", "472.79", "Buffett's conglomerate: insurance, BNSF railroad, utilities and a big stock portfolio. Defensive anchor with a large cash pile."],
+["NVDA", "3 Satellite", "TRIM", "-407", "", "5.1%", "8.1%", "1,110", "-7.4%", "141.22", "7.859", "152.55", "GPUs and CUDA software that power AI data centers."],
+["GOOGL", "3 Satellite", "HOLD", "+41", "", "5.1%", "4.8%", "662", "-16.5%", "282.49", "2.3445", "338.28", "Search, YouTube, Android and Google Cloud. Ad cash flow plus Cloud and AI growth."],
+["AMZN", "3 Satellite", "HOLD", "+57", "", "5.1%", "4.7%", "646", "+11.5%", "264.38", "2.4427", "237.06", "Online retail, AWS cloud and advertising. AWS is the profit engine."],
+["TSM", "3 Satellite", "HOLD", "+138", "", "4.3%", "3.3%", "448", "-6.5%", "355.06", "1.2616", "379.82", "Makes the most advanced chips for Apple, Nvidia, AMD and others."],
+["PLTR", "3 Satellite", "TRIM", "-1,034", "", "3.4%", "11.0%", "1,503", "+58.3%", "204.26", "7.3598", "129.00", "Data and AI software for governments and companies. Fast growth, expensive valuation."],
+["TSLA", "3 Satellite", "TRIM", "-355", "", "2.6%", "5.2%", "707", "+8.9%", "393.33", "1.7974", "361.06", "EVs, energy storage and self-driving. Price driven by autonomy hopes more than today's profit."],
+["LLY", "3 Satellite", "BUY", "+254", "", "2.6%", "0.7%", "97", "-2.5%", "1,315.00", "0.074", "1,348.66", "Eli Lilly: diabetes and obesity drugs (Mounjaro, Zepbound) with strong growth."],
+["SCHD", "4 Stability", "-", "+0", "", "0.0%", "0.0%", "0", "", "34.19", "0.0", "", "Schwab US Dividend Equity ETF. Quality dividend payers to balance the growth stocks."],
+["JEPI", "4 Stability", "TRIM", "-319", "", "5.0%", "7.3%", "1,002", "+0.2%", "56.24", "17.8253", "56.10", "S&P 500 income ETF with lower volatility. Monthly income."],
+["WMT", "4 Stability", "HOLD", "+34", "", "3.0%", "2.7%", "376", "+7.5%", "121.78", "3.0858", "113.24", "World's largest retailer. Steady, defensive growth."],
+["JEPQ", "4 Stability", "TRIM", "-1,654", "", "10.0%", "22.1%", "3,021", "-6.2%", "55.09", "54.841", "58.73", "EXITING: overlaps the Nasdaq-100 names already held, caps upside, taxed income. Sell gradually into VT."],
+["BKK:PTT", "4 Stability", "HOLD", "-159", "", "10.0%", "11.2%", "1,526", "+0.8%", "1.09", "1,400.0", "1.08", "PTT: Thailand's national energy group (gas, refining, petrochemicals). Price comes in THB and is converted to USD automatically. Enter Avg cost in USD."],
+["RKLB", "5 Optionality", "TRIM", "-122", "", "2.6%", "3.5%", "474", "-30.1%", "59.93", "7.9097", "85.74", "Rocket Lab: small-satellite launches, spacecraft, and the Neutron rocket in development."],
+["SNDK", "5 Optionality", "HOLD", "-42", "", "1.7%", "2.0%", "277", "-50.6%", "92.32", "2.998", "186.88", "Sandisk: NAND flash memory. Profits swing with memory prices; re-check the cycle."]
+];
+
+/* สำเนาข้อมูลแท็บ แผนการเรียน (19 ธ.ค. 2026) ใช้เมื่อโหลดสดไม่ได้ */
+const CAREER_SNAPSHOT = [
+["ID", "Step", "งานที่ต้องทำ", "ชั่วโมงเป้าหมาย", "กำหนดเสร็จ", "สถานะ", "ชั่วโมงจริง"],
+["P1-01", "Part 1", "Excel: XLOOKUP, FILTER, SORT, UNIQUE, LET (dynamic arrays)", "4", "26 Dec 2026", "ยังไม่เริ่ม", "0"],
+["P1-02", "Part 1", "Excel: LAMBDA และสร้างฟังก์ชันที่ใช้ซ้ำได้", "3", "1 Jan 2027", "ยังไม่เริ่ม", "0"],
+["P1-03", "Part 1", "Power Query: ดึงและรวมข้อมูลหลายไฟล์ ล้างข้อมูลอัตโนมัติ", "6", "8 Jan 2027", "ยังไม่เริ่ม", "0"],
+["P1-04", "Part 1", "Power BI: นำเข้าข้อมูลและแปลงข้อมูลใน Power BI", "8", "17 Jan 2027", "ยังไม่เริ่ม", "0"],
+["P1-05", "Part 1", "Power BI: Data modeling (star schema, relationships)", "8", "26 Jan 2027", "ยังไม่เริ่ม", "0"],
+["P1-06", "Part 1", "DAX พื้นฐาน: measures, CALCULATE, filter context", "12", "9 Feb 2027", "ยังไม่เริ่ม", "0"],
+["P1-07", "Part 1", "DAX: time intelligence (YTD, MoM, YoY)", "6", "16 Feb 2027", "ยังไม่เริ่ม", "0"],
+["P1-08", "Part 1", "ออกแบบแดชบอร์ดและเล่าเรื่องด้วยข้อมูล", "6", "23 Feb 2027", "ยังไม่เริ่ม", "0"],
+["P1-09", "Part 1", "Power BI Service: publish, scheduled refresh, row-level security", "6", "2 Mar 2027", "ยังไม่เริ่ม", "0"],
+["P1-10", "Part 1", "โปรเจกต์: แดชบอร์ด Power BI จากงานจริง (ปิดชื่อลูกค้า)", "15", "20 Mar 2027", "ยังไม่เริ่ม", "0"],
+["P1-11", "Part 1", "สอบ Microsoft PL-300 (สอบเดียวของหลักสูตร)", "15", "7 Apr 2027", "ยังไม่เริ่ม", "0"],
+["P2-01", "Part 2", "SQL ทบทวน: SELECT, JOIN, GROUP BY", "5", "13 Apr 2027", "ยังไม่เริ่ม", "0"],
+["P2-02", "Part 2", "SQL: window functions และ CTE", "5", "19 Apr 2027", "ยังไม่เริ่ม", "0"],
+["P2-03", "Part 2", "SQL ใน Power BI: ดึงข้อมูลจากฐานข้อมูลโดยตรง", "3", "25 Apr 2027", "ยังไม่เริ่ม", "0"],
+["P2-04", "Part 2", "ทดลอง automate รายงานที่ทำซ้ำทุกสัปดาห์ด้วย Python + AI", "8", "27 Dec 2026", "เสร็จแล้ว", "1"],
+["P2-05", "Part 2", "Power Automate: cloud flow, trigger, เงื่อนไข, Excel/SharePoint", "8", "4 May 2027", "ยังไม่เริ่ม", "0"],
+["P2-06", "Part 2", "Power Automate: approvals และส่งรายงานอัตโนมัติทางอีเมล/Teams", "6", "11 May 2027", "ยังไม่เริ่ม", "0"],
+["P2-07", "Part 2", "AI ในงานข้อมูล: ให้ AI ช่วยเขียนสูตร DAX SQL และสรุปผล", "8", "20 May 2027", "ยังไม่เริ่ม", "0"],
+["P2-08", "Part 2", "โปรเจกต์: flow แจ้งสถานะส่งของหรือเลื่อนส่งอัตโนมัติจากงานจริง", "15", "7 Jun 2027", "ยังไม่เริ่ม", "0"],
+["P3-01", "Part 3", "อ่านงบการเงิน 3 งบ: งบกำไรขาดทุน งบดุล งบกระแสเงินสด", "8", "16 Jun 2027", "ยังไม่เริ่ม", "0"],
+["P3-02", "Part 3", "ผลตอบแทนและความเสี่ยง: return, volatility, Sharpe, drawdown, benchmark", "8", "25 Jun 2027", "ยังไม่เริ่ม", "0"],
+["P3-03", "Part 3", "กองทุนรวม ETF ตราสารหนี้ และการจัดพอร์ต/rebalance", "8", "4 Jul 2027", "ยังไม่เริ่ม", "0"],
+["P3-04", "Part 3", "KPI ธุรกิจลงทุนและ wealth: AUM, net flow, segment ลูกค้า", "4", "10 Jul 2027", "ยังไม่เริ่ม", "0"],
+["P3-05", "Part 3", "โปรเจกต์: Portfolio analytics dashboard ใน Power BI (จากชีต Stock Monitoring)", "20", "2 Aug 2027", "ยังไม่เริ่ม", "0"],
+["P4-01", "Part 4", "Python พื้นฐาน: pandas อ่าน ล้าง และสรุปข้อมูล เขียนคู่กับ AI", "12", "16 Aug 2027", "ยังไม่เริ่ม", "0"],
+["P4-02", "Part 4", "Python: ดึงราคาหุ้นและคำนวณผลตอบแทนพอร์ต", "8", "25 Aug 2027", "ยังไม่เริ่ม", "0"],
+["P4-03", "Part 4", "ภาษาอังกฤษเพื่องาน: ฝึกนำเสนอแดชบอร์ดเป็นภาษาอังกฤษ สัปดาห์ละ 1 ครั้ง", "40", "31 Dec 2027", "ยังไม่เริ่ม", "0"],
+["P4-04", "Part 4", "อัปเดต CV ด้วยทักษะและโปรเจกต์ทั้งหมด", "3", "31 Aug 2027", "ยังไม่เริ่ม", "0"]
+];
+
+/* ===================== ด้านล่างนี้ไม่ต้องแก้ ===================== */
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const num = s => { const n = parseFloat(String(s ?? "").replace(/[,$%+\s]/g, "").replace(/[−–]/g, "-")); return isFinite(n) ? n : 0; };
+const pctv = s => num(s) / 100;
+const usd = (n, d = 0) => "$" + Math.round(n).toLocaleString("en-US", { maximumFractionDigits: d });
+const DYN = {};
+const signUsd = n => (n >= 0 ? "+" : "−") + "$" + Math.abs(n).toLocaleString("en-US", { maximumFractionDigits: 2, minimumFractionDigits: 2 });
+
+function parseCSV(text) {
+  const rows = []; let row = [], cell = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += c; }
+    else if (c === '"') q = true; else if (c === ",") { row.push(cell); cell = ""; }
+    else if (c === "\n" || c === "\r") { if (c === "\r" && text[i + 1] === "\n") i++; row.push(cell); rows.push(row); row = []; cell = ""; }
+    else cell += c;
+  }
+  if (cell !== "" || row.length) { row.push(cell); rows.push(row); }
+  return rows;
+}
+
+/* อ่านแท็บ Portfolio ด้วยการหาป้ายชื่อ จึงทนต่อการเลื่อนแถว */
+function parse(rows) {
+  rows = rows.map(r => (r || []).map(c => String(c ?? "").trim()));
+  const at = (pred) => rows.findIndex(pred);
+  const out = { total: 0, pl: 0, actions: 0, reb: "", days: "", updated: "", layers: [], holdings: [] };
+  const lu = rows[0] ? rows[0].indexOf("Last updated") : -1; if (lu >= 0) out.updated = rows[0][lu + 1] || "";
+  const k = at(r => r[0] === "Total value (USD)");
+  if (k >= 0 && rows[k + 1]) {
+    const h = rows[k], v = rows[k + 1], g = name => v[h.indexOf(name)] ?? "";
+    out.total = num(v[0]); out.pl = num(g("Unrealized P/L")); out.actions = num(g("Actions"));
+    const ri = h.indexOf("Next rebalance"); out.reb = v[ri] || ""; out.days = v[ri + 1] || "";
+  }
+  const L = at(r => r[0] === "Layer" && r[1] === "Target");
+  if (L >= 0) for (let i = L + 1; i < rows.length && rows[i][0] && rows[i][0] !== "Total"; i++)
+    out.layers.push({ name: rows[i][0], n: parseInt(rows[i][0]) || 0, target: pctv(rows[i][1]), actual: pctv(rows[i][2]) });
+  const T = at(r => r[0] === "Ticker");
+  if (T < 0) throw new Error("ไม่พบหัวตาราง Ticker");
+  const H = rows[T], c = name => H.indexOf(name);
+  const iD = H.findIndex(x => x.startsWith("Buy"));
+  for (let i = T + 1; i < rows.length; i++) {
+    const r = rows[i]; if (!r[0]) continue;
+    out.holdings.push({ ticker: r[0], layer: r[c("Layer")] || "", n: parseInt(r[c("Layer")]) || 0, action: (r[c("Action")] || "").toUpperCase(),
+      delta: num(r[iD]), target: pctv(r[c("Target")]), weight: pctv(r[c("Weight")]), value: num(r[c("Value")]),
+      gain: r[c("Gain %")] ? pctv(r[c("Gain %")]) : null, why: r[c("Why I own it")] || "" });
+  }
+  if (!out.total) out.total = out.holdings.reduce((a, h) => a + h.value, 0);
+  return out;
+}
+
+/* ---------- รูปของสะสม ---------- */
+const ART = {
+  sign: `<rect x="27" y="40" width="6" height="34" fill="#8a5a3c"/><rect x="10" y="18" width="40" height="26" rx="5" fill="#c98b4f"/><rect x="15" y="24" width="30" height="4" rx="2" fill="#fff8" /><rect x="15" y="32" width="20" height="4" rx="2" fill="#fff8"/>`,
+  well: `<rect x="12" y="44" width="36" height="28" rx="4" fill="#9aa3ad"/><rect x="12" y="44" width="36" height="6" fill="#c3cad1"/><rect x="14" y="20" width="4" height="26" fill="#8a5a3c"/><rect x="42" y="20" width="4" height="26" fill="#8a5a3c"/><path d="M6 22 L30 8 L54 22z" fill="#d6453b"/><rect x="28" y="24" width="4" height="14" fill="#555"/><rect x="25" y="36" width="10" height="8" rx="2" fill="#2f9bff"/>`,
+  greenhouse: `<path d="M6 72 V38 L30 18 L54 38 V72z" fill="#bfe8ff" stroke="#6aa9c9" stroke-width="2"/><path d="M30 18 V72 M6 52 H54" stroke="#6aa9c9" stroke-width="2"/><circle cx="18" cy="64" r="6" fill="#3fa34d"/><circle cx="42" cy="64" r="6" fill="#6cc56f"/>`,
+  pond: `<ellipse cx="30" cy="58" rx="27" ry="14" fill="#2f9bff"/><ellipse cx="30" cy="56" rx="22" ry="10" fill="#6cc0ff"/><path d="M18 56 q6 -6 12 0 q-6 6 -12 0z" fill="#ff7a3d"/><path d="M34 60 q6 -5 11 0 q-5 5 -11 0z" fill="#fff"/><circle cx="12" cy="48" r="5" fill="#3fa34d"/>`,
+  windmill: `<path d="M24 72 L28 30 H32 L36 72z" fill="#f4efe6" stroke="#c9b9a3"/><g class="spin"><rect x="28" y="6" width="4" height="48" rx="2" fill="#d6453b"/><rect x="6" y="28" width="48" height="4" rx="2" fill="#d6453b"/></g><circle cx="30" cy="30" r="4" fill="#555"/>`,
+  treehouse: `<rect x="26" y="34" width="8" height="38" fill="#8a5a3c"/><circle cx="30" cy="24" r="20" fill="#3fa34d"/><rect x="16" y="30" width="28" height="16" fill="#c98b4f"/><path d="M14 30 L30 20 L46 30z" fill="#d6453b"/><rect x="26" y="36" width="8" height="10" fill="#5a3d2a"/>`,
+  goldtree: `<rect x="26" y="36" width="8" height="36" fill="#b88700"/><circle cx="30" cy="26" r="22" fill="#f2b705"/><circle cx="20" cy="22" r="4" fill="#fff4b0"/><circle cx="38" cy="30" r="4" fill="#fff4b0"/><circle cx="30" cy="14" r="3" fill="#fff4b0"/>`,
+  castle: `<rect x="10" y="34" width="40" height="38" fill="#c9c2d9"/><rect x="6" y="22" width="12" height="50" fill="#b3abc8"/><rect x="42" y="22" width="12" height="50" fill="#b3abc8"/><path d="M4 22 L12 8 L20 22z M40 22 L48 8 L56 22z" fill="#8b6fd6"/><rect x="24" y="50" width="12" height="22" rx="6" fill="#5a3d2a"/>`,
+  island: `<path d="M8 40 Q30 76 52 40z" fill="#9a6b45"/><ellipse cx="30" cy="40" rx="24" ry="7" fill="#7cc576"/><rect x="28" y="20" width="4" height="20" fill="#8a5a3c"/><circle cx="30" cy="18" r="10" fill="#3fa34d"/><ellipse cx="12" cy="16" rx="9" ry="4" fill="#fff"/>`
+};
+const artSvg = (a, w = 60) => `<svg viewBox="0 0 60 76" width="${w}" aria-hidden="true">${ART[a] || ""}</svg>`;
+
+/* ---------- ชิ้นส่วนในฉาก ---------- */
+const actionInfo = a => a === "BUY" ? { c: "var(--water)", t: "รดน้ำ" } : a === "TRIM" ? { c: "var(--trim)", t: "ตัดแต่ง" } : a === "EXIT" ? { c: "var(--exit)", t: "ย้ายออก" } : null;
+function badge(x, y, h) {
+  const a = actionInfo(h.action); if (!a) return "";
+  const g = h.action === "BUY" ? `<path d="M0 -6 C3 -2 5 0 5 2.5 A5 5 0 0 1 -5 2.5 C-5 0 -3 -2 0 -6z" fill="#fff"/>`
+    : h.action === "TRIM" ? `<circle cx="-3" cy="3" r="2.4" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="3" cy="3" r="2.4" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M-2 1 L4 -6 M2 1 L-4 -6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>`
+    : `<path d="M-5 0 H4 M1 -4 L5 0 L1 4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  return `<g class="pulse" transform="translate(${x} ${y})"><circle r="10" fill="${a.c}"/>${g}<path d="M-3 9 L0 13 L3 9z" fill="${a.c}"/></g>`;
+}
+const rnd = (seed) => { let s = seed; return () => (s = (s * 9301 + 49297) % 233280) / 233280; };
+const seedOf = t => [...t].reduce((a, ch) => a + ch.charCodeAt(0), 0);
+const f1 = n => n.toFixed(1);
+
+/* ---------- เวลาจริง: ท้องฟ้าเปลี่ยนตามช่วงเวลาของวัน ---------- */
+const NOW = new Date(), HR = NOW.getHours() + NOW.getMinutes() / 60;
+const PHASE = HR >= 19 || HR < 5 ? "night" : HR < 7 ? "dawn" : HR >= 17 ? "dusk" : "day";
+const OS_DARK = matchMedia("(prefers-color-scheme: dark)").matches;
+const NIGHT = PHASE === "night" || OS_DARK;
+const PHASE_TH = { night: "กลางคืน", dawn: "รุ่งเช้า", dusk: "ยามเย็น", day: "กลางวัน" };
+["garden", "cgarden"].forEach(id => {
+  const el = $(id); if (!el) return;
+  if (PHASE === "night") el.style.colorScheme = "dark";
+  else if (!OS_DARK && PHASE !== "day") { const c = PHASE === "dusk" ? ["#ffb48a", "#ffe3b8"] : ["#ffd3df", "#fff1d6"]; el.style.setProperty("--sky1", c[0]); el.style.setProperty("--sky2", c[1]); }
+});
+
+const ridge = (fn, W, bottom) => { let d = `M0 ${f1(fn(0))}`; for (let x = 10; x <= W; x += 10) d += ` L${x} ${f1(fn(x))}`; return d + ` V${bottom} H0z`; };
+const line = (fn, W, dy = 0) => { let d = `M0 ${f1(fn(0) + dy)}`; for (let x = 10; x <= W; x += 10) d += ` L${x} ${f1(fn(x) + dy)}`; return d; };
+const cloud = (x, y, k, cls, op) => `<g class="cloud ${cls}"><g transform="translate(${x} ${y}) scale(${k})" fill="#fff" opacity="${op}"><ellipse rx="36" ry="16"/><ellipse cx="-26" cy="6" rx="22" ry="12"/><ellipse cx="28" cy="6" rx="24" ry="13"/><ellipse cx="4" cy="-10" rx="20" ry="14"/></g></g>`;
+const rainCloud = (cx, cy, k = 1) => `<g transform="translate(${f1(cx)} ${f1(cy)}) scale(${k})"><g fill="#9aa7b4"><ellipse rx="22" ry="10"/><ellipse cx="-14" cy="4" rx="13" ry="8"/><ellipse cx="15" cy="4" rx="14" ry="8"/><ellipse cx="3" cy="-7" rx="12" ry="9"/></g>${[-14, -6, 2, 10, 18].map((rx, i) => `<line class="rain" style="animation-delay:-${(i * .23).toFixed(2)}s" x1="${rx}" y1="11" x2="${rx - 3}" y2="19" stroke="#5aa9ff" stroke-width="1.8" stroke-linecap="round"/>`).join("")}</g>`;
+const tuft = (x, y, c) => `<path class="sway" style="animation-delay:-${(x % 4).toFixed(1)}s" d="M${f1(x - 4)} ${f1(y)} q2 -7 3 -10 M${f1(x)} ${f1(y)} q0 -9 1 -12 M${f1(x + 4)} ${f1(y)} q-1 -7 -3 -10" stroke="${c}" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
+const wildflower = (x, y, c) => `<path d="M${f1(x)} ${f1(y)} v-7" stroke="#4f9a3a" stroke-width="1.4"/><g transform="translate(${f1(x)} ${f1(y - 8)})" fill="${c}"><circle cx="-2" r="2"/><circle cx="2" r="2"/><circle cy="-2" r="2"/><circle cy="2" r="2"/><circle r="1.3" fill="#ffd84d"/></g>`;
+const butterfly = (x, y, c, dl) => `<g class="fly" style="animation-delay:-${dl}s"><g transform="translate(${f1(x)} ${f1(y)})"><g class="flap"><path d="M0 0 C-8 -9 -12 -2 -6 3 C-10 7 -4 10 0 4z" fill="${c}"/><path d="M0 0 C8 -9 12 -2 6 3 C10 7 4 10 0 4z" fill="${c}"/></g><rect x="-.8" y="-3" width="1.6" height="8" rx=".8" fill="#4a3f6b"/></g></g>`;
+const beeAt = (x, y, dl) => `<g class="bee" style="animation-delay:-${dl}s"><g transform="translate(${f1(x)} ${f1(y)})"><ellipse rx="4" ry="3" fill="#ffd84d"/><rect x="-1" y="-3" width="2" height="6" fill="#333"/><ellipse cx="0" cy="-4" rx="3" ry="2" fill="#fff" opacity=".8"/></g></g>`;
+const sparkle = (x, y, dl) => `<path class="tw" style="animation-delay:-${dl}s" transform="translate(${f1(x)} ${f1(y)})" d="M0 -5 L1.2 -1.2 L5 0 L1.2 1.2 L0 5 L-1.2 1.2 L-5 0 L-1.2 -1.2z" fill="#fff6a8"/>`;
+const fireflies = (W, y0, y1, n, seed) => { const r = rnd(seed); let s = ""; for (let i = 0; i < n; i++) { const x = 20 + r() * (W - 40), y = y0 + r() * (y1 - y0); s += `<g class="ff" style="animation-delay:-${f1(r() * 5)}s;animation-duration:${f1(4 + r() * 3)}s"><circle cx="${f1(x)}" cy="${f1(y)}" r="6" fill="#fff3a0" opacity=".25"/><circle cx="${f1(x)}" cy="${f1(y)}" r="2" fill="#fff3a0"/></g>`; } return s; };
+const hit = (x, y, w, h) => `<rect class="hit" x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" rx="10"/>`;
+
+/* ท้องฟ้า: ดวงอาทิตย์/ดวงจันทร์เลื่อนตามเวลาจริง ดาว นก เมฆ */
+function skyLayer(W, top, hor) {
+  let s = "";
+  const t = PHASE === "night" ? ((HR - 18 + 24) % 24) / 12 : (HR - 6) / 12, tt = Math.min(1, Math.max(0, t));
+  const cx = 70 + tt * (W - 140), cy = hor - Math.sin(Math.PI * tt) * (hor - top - 46);
+  if (NIGHT) {
+    for (let i = 0; i < 46; i++) s += `<circle class="tw" style="animation-delay:-${(i * .37).toFixed(2)}s" cx="${(i * 131 + 17) % (W - 10) + 5}" cy="${f1(top + 8 + (i * 67) % Math.max(20, hor - top - 10))}" r="${i % 4 ? 1.2 : 2}" fill="#fff6a8"/>`;
+    s += `<g class="shoot"><line x1="${W * .72}" y1="${top + 22}" x2="${W * .72 + 46}" y2="${top + 8}" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>`;
+    s += `<g class="pl" data-k="sun" tabindex="0" role="button" aria-label="ดวงจันทร์"><circle cx="${f1(cx)}" cy="${f1(cy)}" r="42" fill="#f3efd9" opacity=".12"/><circle cx="${f1(cx)}" cy="${f1(cy)}" r="22" fill="#f3efd9"/><circle cx="${f1(cx - 7)}" cy="${f1(cy - 4)}" r="4" fill="#ddd6b8"/><circle cx="${f1(cx + 6)}" cy="${f1(cy + 7)}" r="3" fill="#ddd6b8"/><circle cx="${f1(cx + 8)}" cy="${f1(cy - 8)}" r="2" fill="#ddd6b8"/>${hit(cx - 30, cy - 30, 60, 60)}</g>`;
+  } else {
+    const rays = Array.from({ length: 12 }, (_, i) => { const a = i * Math.PI / 6; return `<line x1="${f1(cx + Math.cos(a) * 38)}" y1="${f1(cy + Math.sin(a) * 38)}" x2="${f1(cx + Math.cos(a) * 50)}" y2="${f1(cy + Math.sin(a) * 50)}" stroke="var(--sun)" stroke-width="3" stroke-linecap="round" opacity=".55"/>`; }).join("");
+    s += `<g class="pl" data-k="sun" tabindex="0" role="button" aria-label="ดวงอาทิตย์"><g class="spin" style="animation-duration:40s">${rays}</g><circle cx="${f1(cx)}" cy="${f1(cy)}" r="30" fill="var(--sun)"/><circle cx="${f1(cx - 9)}" cy="${f1(cy - 9)}" r="9" fill="#fff" opacity=".35"/>${hit(cx - 40, cy - 40, 80, 80)}</g>`;
+    s += `<g class="birds"><g transform="translate(0 ${top + 46})" stroke="#3a4a3a" stroke-width="1.8" fill="none" stroke-linecap="round">${[[0, 0], [18, 9], [34, -3]].map(([bx, by]) => `<path class="wing" d="M${bx} ${by} q5 -6 10 0 q5 -6 10 0"/>`).join("")}</g></g>`;
+  }
+  const op = NIGHT ? .3 : .9;
+  s += cloud(0, top + 30, .8, "", op) + cloud(0, top + 70, .6, "c2", op) + cloud(0, top + 50, .5, "c3", op);
+  return s;
+}
+
+/* ---------- ต้นไม้แต่ละแบบ ---------- */
+function tree(x, G, H, HG, h, big, maxR) {
+  let R = Math.min(maxR, Math.max(10, H * (big ? .36 : .32))), RG = Math.min(maxR, Math.max(10, HG * (big ? .36 : .32)));
+  const trunkH = Math.max(10, H - R * 1.4), cy = G - trunkH - R * .5, cyG = G - Math.max(10, HG - RG * 1.4) - RG * .5;
+  const wilt = h.gain !== null && h.gain < 0, col = wilt ? "var(--wilt)" : big ? "#2e8b57" : "var(--leaf)", col2 = wilt ? "#ddd08a" : "var(--leaf2)";
+  let s = `<circle cx="${f1(x)}" cy="${f1(cyG)}" r="${f1(RG)}" fill="none" stroke="var(--ghost)" stroke-width="1.6" stroke-dasharray="5 5" opacity=".55"/>`;
+  const r = rnd(seedOf(h.ticker));
+  if (h.value <= 0) {
+    return s + `<path d="M${f1(x - 11)} ${G} q11 -9 22 0z" fill="#7a5233"/><g class="sway"><path d="M${x} ${G} V${G - 18}" stroke="#5b8f3a" stroke-width="3"/><ellipse cx="${x - 7}" cy="${G - 20}" rx="7" ry="4" fill="var(--leaf2)"/><ellipse cx="${x + 7}" cy="${G - 22}" rx="7" ry="4" fill="var(--leaf)"/></g>
+      <g transform="translate(${f1(x + 15)} ${G - 2})"><path d="M-6 0 h12 l-1 -13 h-10z" fill="#e8d2a0"/><path d="M-5 -13 h10 l-1 -3 h-8z" fill="#cbb07a"/><circle cy="-6" r="2.5" fill="#6cc56f"/></g>`;
+  }
+  s += `<ellipse cx="${f1(x)}" cy="${G + 2}" rx="${f1(R * .95)}" ry="4.5" fill="#000" opacity=".12"/>`;
+  s += `<g class="sway grow" style="animation-delay:-${f1(r() * 4)}s"><rect x="${f1(x - Math.max(3, R * .16))}" y="${f1(G - trunkH)}" width="${f1(Math.max(6, R * .32))}" height="${f1(trunkH)}" rx="3" fill="var(--soil)"/>
+    <path d="M${f1(x - 1)} ${f1(G - trunkH * .7)} v${f1(trunkH * .25)} M${f1(x + 2)} ${f1(G - trunkH * .4)} v${f1(trunkH * .2)}" stroke="#0003" stroke-width="1.4" stroke-linecap="round"/>
+    <circle cx="${f1(x)}" cy="${f1(cy)}" r="${f1(R)}" fill="${col}"/><circle cx="${f1(x - R * .55)}" cy="${f1(cy + R * .25)}" r="${f1(R * .7)}" fill="${col}"/><circle cx="${f1(x + R * .55)}" cy="${f1(cy + R * .2)}" r="${f1(R * .72)}" fill="${col}"/>
+    <ellipse cx="${f1(x)}" cy="${f1(cy + R * .62)}" rx="${f1(R * 1.15)}" ry="${f1(R * .3)}" fill="#000" opacity=".08"/>
+    <circle cx="${f1(x - R * .25)}" cy="${f1(cy - R * .35)}" r="${f1(R * .45)}" fill="${col2}" opacity=".7"/>`;
+  if (h.gain > 0) { const n = Math.min(8, Math.max(1, Math.ceil(h.gain * 14))); for (let i = 0; i < n; i++) s += `<circle cx="${f1(x + (r() - .5) * R * 1.6)}" cy="${f1(cy + (r() - .3) * R * .9)}" r="${f1(Math.max(2.6, R * .1))}" fill="${big ? "var(--gold)" : "var(--fruit)"}"/>`; }
+  s += `</g>`;
+  if (h.gain > .2) s += `<circle class="drop" style="--d:${f1(G - cy - 4)}px;animation-delay:-${f1(r() * 7)}s" cx="${f1(x + R * .4)}" cy="${f1(cy)}" r="${f1(Math.max(2.6, R * .1))}" fill="${big ? "var(--gold)" : "var(--fruit)"}"/>`;
+  if (h.gain > .15) s += `<g transform="translate(${f1(x - R * .9 - 4)} ${G})"><circle cx="-3" cy="-9" r="3" fill="var(--fruit)"/><circle cx="3" cy="-9" r="3" fill="var(--fruit)"/><circle cy="-12" r="3" fill="#ff7b6e"/><path d="M-9 -8 h18 l-2 8 h-14z" fill="#c48d55"/><path d="M-8 -5 h16" stroke="#9a6b45" stroke-width="1"/></g>`;
+  if (h.gain > .5) for (let i = 0; i < 3; i++) s += sparkle(x + (r() - .5) * R * 1.8, cy - R * .6 + r() * R, r() * 3);
+  if (wilt) s += `<ellipse class="leafFall" style="animation-delay:-${f1(r() * 5)}s" cx="${f1(x + R * .6)}" cy="${f1(cy + R * .6)}" rx="4" ry="2.4" fill="var(--wilt)"/>`;
+  if (h.gain !== null && h.gain < -.2) s += rainCloud(x, cy - R - 16, .62);
+  return s;
+}
+function chest(x, G, H, HG, h) {
+  let s = `<rect x="${x - 26}" y="${f1(G - HG)}" width="52" height="${f1(HG)}" rx="6" fill="none" stroke="var(--ghost)" stroke-width="1.6" stroke-dasharray="5 5" opacity=".55"/>`;
+  s += `<ellipse cx="${x}" cy="${G + 2}" rx="26" ry="4" fill="#000" opacity=".12"/><rect x="${x - 22}" y="${G - 20}" width="44" height="20" rx="4" fill="#9a6b45"/><rect x="${x - 22}" y="${G - 24}" width="44" height="8" rx="4" fill="#b8844f"/><path d="M${x - 22} ${G - 10} h44" stroke="#7a5233" stroke-width="1.5"/><rect x="${x - 4}" y="${G - 18}" width="8" height="8" rx="2" fill="var(--gold)"/>`;
+  if (h.value > 0) { const c = Math.max(1, Math.round((H - 20) / 6)); for (let i = 0; i < c; i++) s += `<ellipse class="grow" cx="${x + ((i % 3) - 1) * 12}" cy="${G - 26 - Math.floor(i / 3) * 6}" rx="7" ry="3" fill="${i % 2 ? "var(--gold)" : "var(--gold2)"}"/>`; s += sparkle(x + 10, G - 30 - c * 2, 0) + sparkle(x - 12, G - 26, 1.4); }
+  else s += `<text x="${x}" y="${G - 32}" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="Sarabun,sans-serif">ว่าง</text>`;
+  return s;
+}
+function hive(x, G, H, HG, h) {
+  let s = `<rect x="${x - 18}" y="${f1(G - HG)}" width="36" height="${f1(HG)}" rx="10" fill="none" stroke="var(--ghost)" stroke-width="1.6" stroke-dasharray="5 5" opacity=".55"/>`;
+  s += `<ellipse cx="${x}" cy="${G + 2}" rx="18" ry="3.5" fill="#000" opacity=".12"/><rect x="${x - 1.5}" y="${G - 26}" width="3" height="26" fill="#8a5a3c"/>${wildflower(x - 14, G, "#ff9ad5")}${wildflower(x + 14, G, "#fff")}`;
+  if (h.value > 0) {
+    const n = Math.max(1, Math.round((H - 22) / 16));
+    for (let i = 0; i < n; i++) s += `<rect class="grow" x="${x - 16 + (i % 2) * 2}" y="${G - 26 - (i + 1) * 15}" width="${32 - (i % 2) * 4}" height="14" rx="6" fill="${i % 2 ? "#f5b84a" : "var(--honey)"}"/>`;
+    const tp = G - 26 - n * 15;
+    s += `<circle cx="${x}" cy="${G - 34}" r="3" fill="#5a3d2a"/><path class="drip" d="M${x + 10} ${G - 30} q2 4 0 6 q-2 -2 0 -6z" fill="var(--honey)"/>` + beeAt(x + 18, tp, 0) + beeAt(x - 16, tp + 20, 1.5);
+    if (h.action === "EXIT") s += `<g transform="translate(${x + 24} ${G})"><path d="M0 -10 h22 l-4 9 h-16z" fill="#8a96a3"/><circle cx="6" cy="0" r="3.5" fill="#444"/><path d="M22 -10 l8 -6" stroke="#8a5a3c" stroke-width="2.5" stroke-linecap="round"/></g>`;
+  } else s += `<rect x="${x - 14}" y="${G - 38}" width="28" height="12" rx="5" fill="none" stroke="var(--honey)" stroke-width="2" stroke-dasharray="4 3"/>`;
+  return s;
+}
+function pot(x, G, H, HG, h) {
+  const wilt = h.gain !== null && h.gain < 0;
+  let s = `<ellipse cx="${x}" cy="${G + 2}" rx="15" ry="3" fill="#000" opacity=".12"/><path d="M${x - 14} ${G - 18} h28 l-4 18 h-20z" fill="#d07a4a"/><rect x="${x - 16}" y="${G - 22}" width="32" height="6" rx="3" fill="#e0905e"/><path d="M${x - 8} ${G - 10} h16" stroke="#b5643a" stroke-width="1.5"/>`;
+  s += `<line x1="${x}" y1="${G - 22}" x2="${x}" y2="${f1(G - 22 - HG * .7)}" stroke="var(--ghost)" stroke-width="1.6" stroke-dasharray="4 4" opacity=".55"/>`;
+  if (h.value > 0) {
+    const sh = Math.max(10, H * .7);
+    s += `<g class="sway grow"><path d="M${x} ${G - 22} V${f1(G - 22 - sh)}" stroke="${wilt ? "#a99a4a" : "#5b8f3a"}" stroke-width="3"/>
+      <ellipse cx="${x - 8}" cy="${f1(G - 22 - sh * .55)}" rx="8" ry="4" fill="${wilt ? "var(--wilt)" : "var(--leaf2)"}"/><ellipse cx="${x + 8}" cy="${f1(G - 22 - sh * .8)}" rx="8" ry="4" fill="${wilt ? "var(--wilt)" : "var(--leaf)"}"/>
+      <circle cx="${x}" cy="${f1(G - 24 - sh)}" r="5" fill="#8b6fd6"/><circle cx="${x - 1.5}" cy="${f1(G - 25.5 - sh)}" r="1.6" fill="#fff" opacity=".6"/></g>`;
+    if (h.gain !== null && h.gain < -.2) s += rainCloud(x, G - 40 - sh, .5);
+  }
+  return s;
+}
+function nitisu(extra = "") {
+  return `<ellipse cx="0" cy="20" rx="12" ry="3" fill="#000" opacity=".12"/><rect x="-6" y="8" width="4" height="10" rx="2" fill="#4a3f6b"/><rect x="2" y="8" width="4" height="10" rx="2" fill="#4a3f6b"/>
+    <rect x="-10" y="-8" width="20" height="20" rx="9" fill="#3fa34d"/><circle cx="0" cy="-18" r="10" fill="var(--skin)"/>
+    <circle cx="-3.5" cy="-18" r="1.5" fill="#22301f"/><circle cx="3.5" cy="-18" r="1.5" fill="#22301f"/><path d="M-3 -13 q3 2.5 6 0" stroke="#22301f" stroke-width="1.3" fill="none"/>
+    <circle cx="-6.5" cy="-14" r="2" fill="#ff9f9f" opacity=".7"/><circle cx="6.5" cy="-14" r="2" fill="#ff9f9f" opacity=".7"/>
+    <ellipse cx="0" cy="-25" rx="16" ry="4" fill="#e8c66a"/><path d="M-9 -25 a9 8 0 0 1 18 0z" fill="#e8c66a"/>
+    <path d="M12 0 h12 l6 -6 M12 0 v8 h12 v-8" stroke="#2f9bff" stroke-width="3" fill="#6cc0ff"/>
+    <rect x="-24" y="-52" width="48" height="17" rx="8.5" fill="var(--card)" stroke="var(--gold)" stroke-width="1.5"/>
+    <text y="-39.5" text-anchor="middle" font-family="Mitr,sans-serif" font-size="11" font-weight="600" fill="var(--ink)">${esc(CONFIG.owner)}</text>${extra}${hit(-26, -54, 60, 78)}`;
+}
+const nitisuBtn = (inner) => `<g class="pl" data-k="n" tabindex="0" role="button" aria-label="${esc(CONFIG.owner)}">${inner}</g>`;
+const terrace = (y, W, bottom) => {
+  let s = `<rect y="${y}" width="${W}" height="${bottom - y}" fill="var(--grass)"/><rect y="${y}" width="${W}" height="13" fill="light-dark(#b9b2a3,#3e4656)"/>`;
+  for (let x = 0, i = 0; x < W; x += 30, i++) s += `<path d="M${x + (i % 2) * 15} ${y} v6 M${x + 15 - (i % 2) * 15} ${y + 6} v7" stroke="#0002" stroke-width="1.2"/>`;
+  return s + `<rect y="${y + 6}" width="${W}" height="1.2" fill="#0002"/><rect y="${y + 13}" width="${W}" height="5" fill="var(--grass2)"/>`;
+};
+
+/* ---------- วาดสวนความมั่งคั่ง ---------- */
+let TIPW = [], WD = null;
+function render(d, from) {
+  WD = d;
+  const W = 1000, L = 20, SPAN = 960;
+  const hs = d.holdings.slice().sort((a, b) => a.n - b.n);
+  TIPW = hs;
+  const tgtV = h => h.target * d.total;
+  const maxV = Math.max(1, ...hs.map(h => Math.max(h.value, tgtV(h))));
+  const Hf = v => 24 + 190 * Math.sqrt(Math.max(0, v) / maxV);
+  const SW = { 1: 66, 2: 120, 3: 72, 4: 62, 5: 56 }, sw = h => SW[h.n] || 64;
+  const ms = CONFIG.milestones.slice().sort((a, b) => a.at - b.at);
+  const unlocked = ms.filter(m => d.total >= m.at), next = ms.find(m => d.total < m.at), prev = unlocked.length ? unlocked[unlocked.length - 1].at : 0;
+  const plPct = d.pl / Math.max(1, d.total - d.pl);
+
+  /* จัดต้นไม้เป็นขั้นบันได: เพิ่มหุ้นเท่าไรก็เพิ่มแถวเอง */
+  const totW = hs.reduce((a, h) => a + sw(h), 0), nr = Math.max(1, Math.ceil(totW / SPAN)), tgtRow = totW / nr;
+  const rows = []; let cur = [], cw = 0;
+  hs.forEach(h => { const w = sw(h); if (cur.length && rows.length < nr - 1 && cw + w / 2 > tgtRow) { rows.push(cur); cur = []; cw = 0; } cur.push(h); cw += w; });
+  if (cur.length) rows.push(cur);
+  const Gs = [];
+  rows.forEach((r, k) => { const mh = Math.max(...r.map(h => Math.max(Hf(h.value), Hf(tgtV(h))))); Gs.push(k === 0 ? 452 : Gs[k - 1] + 72 + mh + 40); });
+  const lastG = Gs[Gs.length - 1], pathY = lastG + 68, bottom = pathY + 44;
+
+  const h2 = x => 272 + 16 * Math.sin(x / 160 + .8) + 8 * Math.sin(x / 55);
+  const mt = x => 236 + 22 * Math.sin(x / 120 + 2) + 12 * Math.abs(Math.sin(x / 47));
+  const h1 = x => 386 + 9 * Math.sin(x / 130 + 1) + 5 * Math.sin(x / 41);
+
+  let s = skyLayer(W, 150, 300);
+  if (plPct > .03) s += `<g opacity="${NIGHT ? .25 : .5}" fill="none" stroke-width="7">${["#ff5a4e", "#ffa53d", "#ffd84d", "#6cc56f", "#2f9bff", "#8b6fd6"].map((c, i) => `<path d="M140 ${300} A360 150 0 0 1 860 300" transform="translate(0 ${i * 7})" stroke="${c}"/>`).join("")}</g>`;
+  s += `<path d="${ridge(mt, W, bottom)}" fill="light-dark(#cfe3ee,#16213d)"/>`;
+  s += `<path d="${ridge(h2, W, bottom)}" fill="var(--hill2)"/>`;
+  /* ป่าเล็ก ๆ บนเนินหลัง */
+  const spotsX = { sign: 30, well: 400, greenhouse: 470, pond: 545, windmill: 615, treehouse: 690, goldtree: 770, castle: 860, island: 300 };
+  const taken = [...unlocked, ...(next ? [next] : [])].map(m => spotsX[m.art] ?? -99);
+  const fr = rnd(77);
+  for (let i = 0; i < 26; i++) { const x = fr() * W, k = .6 + fr() * .6; if (taken.some(t => Math.abs(t + 27 - x) < 38)) continue; const y = h2(x) + 3; s += `<g transform="translate(${f1(x)} ${f1(y)}) scale(${f1(k)})"><rect x="-1.5" y="-10" width="3" height="10" fill="light-dark(#8a6a4a,#3d3328)"/><circle cy="-16" r="9" fill="light-dark(#8cc477,#24493a)"/><circle cx="-4" cy="-19" r="4" fill="light-dark(#a5d690,#2c5745)"/></g>`; }
+  /* ของสะสมที่ปลดล็อกแล้ว + ชิ้นถัดไปแบบโปร่งใส */
+  const spotY = m => m.art === "island" ? 160 : h2((spotsX[m.art] ?? 500) + 27) - 66;
+  unlocked.forEach(m => { s += `<g transform="translate(${spotsX[m.art] ?? 500} ${f1(spotY(m))}) scale(.9)"><g class="grow">${ART[m.art] || ""}</g></g>`; if (m.art === "treehouse" || m.art === "castle") s += `<circle class="smoke" cx="${(spotsX[m.art] ?? 500) + 40}" cy="${f1(spotY(m) + 10)}" r="5" fill="#fff" opacity=".6"/>`; });
+  if (next) { const px = spotsX[next.art] ?? 500, py = spotY(next), p = Math.round((d.total - prev) / (next.at - prev) * 100);
+    s += `<g class="pl" data-k="ms" tabindex="0" role="button" aria-label="ของสะสมชิ้นถัดไป ${esc(next.name)}"><g transform="translate(${px} ${f1(py)}) scale(.9)" opacity=".3" style="filter:grayscale(1)">${ART[next.art] || ""}</g>
+      <g transform="translate(${px + 27} ${f1(py - 8)})"><rect x="-24" y="-11" width="48" height="18" rx="9" fill="var(--card)" stroke="var(--gold)" stroke-width="1.5"/><text y="2" text-anchor="middle" font-family="Mitr,sans-serif" font-size="11" font-weight="600" fill="var(--ink)">${p}%</text></g>${hit(px - 4, py - 22, 62, 90)}</g>`; }
+  /* เนินกลาง + รั้วไม้ */
+  s += `<path d="${ridge(h1, W, bottom)}" fill="var(--hill)"/>`;
+  for (let x = 6; x < W; x += 42) s += `<rect x="${x}" y="${f1(h1(x) + 2)}" width="5" height="20" rx="2" fill="light-dark(#e9d2a6,#6b5a40)"/>`;
+  s += `<path d="${line(h1, W, 8)}" stroke="light-dark(#e9d2a6,#6b5a40)" stroke-width="3" fill="none"/><path d="${line(h1, W, 15)}" stroke="light-dark(#e9d2a6,#6b5a40)" stroke-width="3" fill="none"/>`;
+  for (let i = 0; i < 9; i++) { const x = 50 + i * 115 + fr() * 40; s += `<g transform="translate(${f1(x)} ${f1(h1(x) + 24)})"><circle r="10" fill="light-dark(#5fae5a,#1f4a35)"/><circle cx="9" cy="2" r="8" fill="light-dark(#6dbb66,#24543c)"/><circle cx="-8" cy="3" r="7" fill="light-dark(#57a352,#1c432f)"/></g>`; }
+  s += `<rect y="452" width="${W}" height="${bottom - 452}" fill="var(--grass)"/><rect y="452" width="${W}" height="6" fill="var(--grass2)"/>`;
+
+  /* ต้นไม้ทีละแถว */
+  const flyCand = [];
+  rows.forEach((row, k) => {
+    const G = Gs[k];
+    if (k > 0) s += terrace(Gs[k - 1] + 64, W, bottom);
+    const rw = row.reduce((a, h) => a + sw(h), 0), fct = Math.min(1.3, SPAN / rw), x0s = L + (SPAN - rw * fct) / 2;
+    const gr = rnd(k * 31 + 5);
+    for (let i = 0; i < 22; i++) { const tx = 10 + gr() * (W - 20); s += i % 4 ? tuft(tx, G + 4 + gr() * 4, "var(--grass2)") : wildflower(tx, G + 6, ["#fff", "#ff9ad5", "#ffd84d", "#9ad0ff"][i % 4]); }
+    let x0 = x0s; const zoneSpan = {};
+    row.forEach(h => {
+      const w = sw(h) * fct, x = x0 + w / 2; x0 += w;
+      (zoneSpan[h.n] = zoneSpan[h.n] || [x - w / 2, 0])[1] = x + w / 2;
+      const v = Hf(h.value), g = Hf(tgtV(h)), mx = Math.max(v, g), idx = TIPW.indexOf(h);
+      const art = h.n === 1 ? chest(x, G, v, g, h) : h.n === 2 ? tree(x, G, v, g, h, true, w * .58) : h.n === 4 ? hive(x, G, v, g, h) : h.n === 5 ? pot(x, G, v, g, h) : tree(x, G, v, g, h, false, w * .6);
+      const top = h.n === 4 ? G - Math.max(v, g) - 4 : h.n === 5 ? G - 22 - mx * .7 - 12 : G - mx - 6;
+      const a = actionInfo(h.action);
+      s += `<g class="pl" data-k="w" data-i="${idx}" tabindex="0" role="button" aria-label="${esc(h.ticker)} มูลค่า ${usd(h.value)}${a ? " ควร" + a.t : ""}">${art}${badge(x, Math.max(k === 0 ? 166 : Gs[k - 1] + 84, top - 6), h)}
+        <text x="${f1(x)}" y="${G + 19}" text-anchor="middle" font-family="Mitr,sans-serif" font-size="12.5" font-weight="600" fill="#fff">${esc(h.ticker)}</text>
+        <text x="${f1(x)}" y="${G + 32}" text-anchor="middle" font-family="Sarabun,sans-serif" font-size="10.5" fill="#fff" opacity=".85">${h.value > 0 ? usd(h.value) : "รอปลูก"}</text>${hit(x - w / 2 + 2, top - 18, w - 4, G - top + 52)}</g>`;
+      if ((h.n === 2 || h.n === 3) && h.gain > 0) flyCand.push([x, G - v * .75]);
+    });
+    Object.entries(zoneSpan).forEach(([n, [a, b]]) => {
+      const z = CONFIG.zones[n] || { name: "โซน " + n, color: "#999" }, pw = Math.min(124, b - a - 6);
+      if (pw > 40) s += `<g transform="translate(${f1((a + b) / 2)} ${G + 50})"><rect x="${f1(-pw / 2)}" y="-11" width="${f1(pw)}" height="20" rx="10" fill="color-mix(in srgb,#000 22%,transparent)"/>
+        <text y="3" text-anchor="middle" font-family="Sarabun,sans-serif" font-size="11.5" font-weight="700" fill="#fff">${esc(z.name)}</text></g>`;
+    });
+  });
+  flyCand.slice(0, 4).forEach(([x, y], i) => s += butterfly(x + 14, y, ["#ff9ad5", "#ffd84d", "#9ad0ff", "#fff"][i], i * 1.6));
+  if (plPct < -.03) s += rainCloud(500, 190, 1.4);
+  if (NIGHT) s += fireflies(W, 330, lastG + 40, 16, 9);
+
+  /* ทางเดินหน้าสวน ตู้จดหมาย ป้าย และ Nitisu */
+  s += `<rect x="0" y="${pathY}" width="${W}" height="30" rx="14" fill="light-dark(#dcc49a,#5a4a36)"/>`;
+  const pr = rnd(3); for (let i = 0; i < 40; i++) s += `<ellipse cx="${f1(pr() * W)}" cy="${f1(pathY + 5 + pr() * 20)}" rx="${f1(2 + pr() * 3)}" ry="${f1(1.2 + pr() * 1.5)}" fill="light-dark(#c4aa7c,#4a3c2b)"/>`;
+  const dd = parseInt(d.days) || 0, flagUp = dd > 0 && dd <= 30;
+  s += `<g class="pl" data-k="m" tabindex="0" role="button" aria-label="ตู้จดหมาย rebalance"><rect x="38" y="${pathY - 30}" width="4" height="32" fill="#8a5a3c"/><rect x="26" y="${pathY - 44}" width="30" height="18" rx="9" fill="#2f6fd6"/><rect x="26" y="${pathY - 35}" width="30" height="9" fill="#2f6fd6"/>
+    <g class="${flagUp ? "pulse" : ""}"><rect x="54" y="${pathY - (flagUp ? 58 : 40)}" width="3" height="${flagUp ? 20 : 12}" fill="#555"/><rect x="57" y="${pathY - (flagUp ? 58 : 40)}" width="12" height="8" fill="var(--exit)"/></g>${hit(20, pathY - 62, 54, 66)}</g>`;
+  s += `<g class="pl" data-k="s" tabindex="0" role="button" aria-label="ป้ายสวน มูลค่า ${usd(d.total)}"><rect x="938" y="${pathY - 34}" width="4" height="36" fill="#8a5a3c"/><rect x="972" y="${pathY - 34}" width="4" height="36" fill="#8a5a3c"/><rect x="926" y="${pathY - 58}" width="62" height="30" rx="6" fill="#c98b4f"/>
+    <text x="957" y="${pathY - 46}" text-anchor="middle" font-family="Sarabun,sans-serif" font-size="9" font-weight="700" fill="#fff">มูลค่าสวน</text><text x="957" y="${pathY - 34}" text-anchor="middle" font-family="Mitr,sans-serif" font-size="11" font-weight="600" fill="#fff">${usd(d.total)}</text>${hit(922, pathY - 62, 70, 66)}</g>`;
+  s += `<g class="walk"><g transform="translate(0 ${pathY - 8})">${nitisuBtn(`<g class="bob">${nitisu()}</g>`)}</g></g>`;
+  const svg = $("svg"); svg.setAttribute("viewBox", `0 150 ${W} ${bottom - 150}`); svg.innerHTML = s;
+
+  /* ตัวเลขด้านซ้าย */
+  $("title").textContent = next ? `สวนมีค่า ${usd(d.total)} อีก ${usd(next.at - d.total)} จะได้${next.name}` : `สวนมีค่า ${usd(d.total)} สะสมครบทุกชิ้นแล้ว`;
+  DYN.wealth = next ? `อีกแค่ ${usd(next.at - d.total)} สวนเราจะมี${next.name}แล้ว รดน้ำต่ออีกนิดนะ` : "";
+  $("gName").textContent = next ? `${next.name} ที่ ${usd(next.at)}` : "ครบทุกชิ้นแล้ว";
+  $("gLeft").textContent = next ? `${Math.round((d.total - prev) / (next.at - prev) * 100)}%` : "100%";
+  requestAnimationFrame(() => $("gBar").style.width = (next ? (d.total - prev) / (next.at - prev) * 100 : 100) + "%");
+  $("kTotal").textContent = usd(d.total);
+  $("kPL").textContent = signUsd(d.pl); $("kPL").className = d.pl >= 0 ? "up" : "down";
+  $("kAct").textContent = d.actions + " ต้น";
+  $("kReb").textContent = d.reb || "–"; $("kRebD").textContent = d.days ? `rebalance ครั้งถัดไป · อีก ${d.days.replace("days", "วัน")}` : "วัน rebalance ครั้งถัดไป";
+  $("src").textContent = from + (d.updated ? ` · ชีตอัปเดต ${d.updated}` : "");
+  $("upd").textContent = d.updated ? "ข้อมูล ณ " + d.updated : "";
+
+  $("shelf").innerHTML = ms.map(m => `<div class="item ${d.total >= m.at ? "" : m === next ? "next" : "lock"}">${artSvg(m.art, 90)}<b>${esc(m.name)}</b><span>${d.total >= m.at ? "ได้แล้ว" : m === next ? "อีก " + usd(m.at - d.total) : usd(m.at)}</span></div>`).join("");
+
+  const mxl = Math.max(.5, ...d.layers.map(l => Math.max(l.target, l.actual)));
+  $("zl").innerHTML = d.layers.map(l => {
+    const z = CONFIG.zones[l.n] || { name: l.name, color: "#999" }, gap = l.actual - l.target;
+    return `<div class="z"><div><b>${esc(z.name)}</b><small>${esc(l.name)} · เป้า ${(l.target * 100).toFixed(0)}%</small></div>
+      <div class="track"><i style="width:${l.actual / mxl * 100}%;background:${z.color}"></i><u style="left:${l.target / mxl * 100}%"></u></div>
+      <em class="${Math.abs(gap) < .03 ? "up" : "down"}">${(l.actual * 100).toFixed(1)}% (${gap >= 0 ? "+" : "−"}${Math.abs(gap * 100).toFixed(1)})</em></div>`;
+  }).join("");
+
+  $("cards").innerHTML = hs.map(h => {
+    const a = actionInfo(h.action), z = CONFIG.zones[h.n] || { name: h.layer };
+    const m = Math.max(h.target, h.weight, .01) * 1.25;
+    return `<div class="pc" id="card-${esc(h.ticker)}"><div class="h"><h3>${esc(h.ticker)}</h3>${a ? `<span class="badge" style="background:${a.c}">${a.t} ${h.delta ? (h.delta > 0 ? "+" : "−") + "$" + Math.abs(Math.round(h.delta)).toLocaleString("en-US") : ""}</span>` : `<span class="badge" style="background:#7a8a76">ปล่อยให้โต</span>`}</div>
+      <div class="n"><span>${esc(z.name)}</span><span>มูลค่า <b>${usd(h.value)}</b></span>${h.gain !== null ? `<span class="${h.gain >= 0 ? "up" : "down"}">${h.gain >= 0 ? "+" : "−"}${Math.abs(h.gain * 100).toFixed(1)}%</span>` : ""}</div>
+      <div class="w" title="สัดส่วนจริงเทียบเป้า"><i style="width:${h.weight / m * 100}%"></i><u style="left:${h.target / m * 100}%"></u></div>
+      <div class="n"><span>จริง ${(h.weight * 100).toFixed(1)}%</span><span>เป้า ${(h.target * 100).toFixed(1)}%</span></div>
+      <p>${esc(h.why)}</p></div>`;
+  }).join("");
+}
+
+/* ---------- สวนอาชีพ ---------- */
+const MON = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
+const TH_MON = ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."];
+function parseDate(s) {
+  s = String(s || "").trim(); let m;
+  if ((m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))) return new Date(+m[1], m[2] - 1, +m[3]);
+  if ((m = s.match(/^(\d{1,2})\s+([A-Za-z]{3})[a-z]*\s+(\d{4})/)) && MON[m[2].toLowerCase()] !== undefined) return new Date(+m[3], MON[m[2].toLowerCase()], +m[1]);
+  if ((m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/))) return new Date(+m[3], m[1] - 1, +m[2]);
+  return null;
+}
+const thDate = d => d ? `${d.getDate()} ${TH_MON[d.getMonth()]} ${d.getFullYear()}` : "";
+const TODAY = (() => { const t = new Date(); t.setHours(0, 0, 0, 0); return t; })();
+function parseCareer(rows) {
+  rows = rows.map(r => (r || []).map(c => String(c ?? "").trim()));
+  const hi = rows.findIndex(r => r.includes("งานที่ต้องทำ")); if (hi < 0) throw new Error("ไม่พบคอลัมน์ งานที่ต้องทำ");
+  const H = rows[hi], c = n => H.indexOf(n);
+  const iS = c("Step"), iT = c("งานที่ต้องทำ"), iSt = c("สถานะ");
+  return rows.slice(hi + 1).filter(r => r[iT]).map(r => {
+    const st = r[iSt] || "";
+    return { id: r[c("ID")] || "", step: r[iS] || "", task: r[iT], target: num(r[c("ชั่วโมงเป้าหมาย")]), actual: num(r[c("ชั่วโมงจริง")]),
+      due: parseDate(r[c("กำหนดเสร็จ")]), status: st === "เสร็จแล้ว" ? "done" : st === "กำลังทำ" ? "doing" : "todo" };
+  });
+}
+let CTASKS = [], CLIST = [], cdemo = false, cfrom = "", CSUM = {};
+/* ดอกไม้ 4 พันธุ์ หมุนตาม Step: เดซี่ ทิวลิป ทานตะวัน ลาเวนเดอร์ */
+function flowerArt(px, base, c, r, kind) {
+  const hgt = (kind === 2 ? 56 : 42) + r() * 12, bend = (r() - .5) * 8;
+  const stem = `<path d="M${f1(px)} ${base} q${f1(bend)} ${f1(-hgt / 2)} 0 ${f1(-hgt)}" stroke="#4f9a3a" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <ellipse cx="${f1(px - 7)}" cy="${f1(base - hgt * .42)}" rx="8" ry="3.5" fill="var(--leaf)" transform="rotate(-28 ${f1(px - 7)} ${f1(base - hgt * .42)})"/>
+    <ellipse cx="${f1(px + 7)}" cy="${f1(base - hgt * .28)}" rx="8" ry="3.5" fill="var(--leaf2)" transform="rotate(28 ${f1(px + 7)} ${f1(base - hgt * .28)})"/>`;
+  let head;
+  if (kind === 1) head = `<path d="M-8 -1 C-9 -13 -4 -15 0 -9 C4 -15 9 -13 8 -1 C6 7 -6 7 -8 -1z" fill="${c}"/><path d="M-3 -7 C-4 -1 -3 3 -1 5" stroke="#fff" stroke-opacity=".45" stroke-width="1.4" fill="none"/>`;
+  else if (kind === 2) head = Array.from({ length: 12 }, (_, i) => `<ellipse rx="3" ry="7" cy="-8" fill="${c}" transform="rotate(${i * 30})"/>`).join("") + `<circle r="6.5" fill="#7a5233"/><circle cx="-2" cy="-1.5" r="1" fill="#5a3d2a"/><circle cx="2" cy="1" r="1" fill="#5a3d2a"/><circle cx="0" cy="2.6" r="1" fill="#5a3d2a"/>`;
+  else if (kind === 3) head = Array.from({ length: 6 }, (_, i) => `<circle cx="${i % 2 ? 2.6 : -2.6}" cy="${-i * 4.6}" r="${3.4 - i * .3}" fill="${c}"/>`).join("");
+  else head = Array.from({ length: 6 }, (_, i) => `<ellipse rx="3.6" ry="7" cy="-6.5" fill="${c}" transform="rotate(${i * 60})"/>`).join("") + `<circle r="4.6" fill="#ffd84d"/><circle cx="-1.4" cy="-1.4" r="1.4" fill="#fff" opacity=".5"/>`;
+  return [`<g class="sway grow" style="animation-delay:-${f1(r() * 4)}s">${stem}<g transform="translate(${f1(px)} ${f1(base - hgt)})">${head}</g></g>`, base - hgt];
+}
+function renderCareer() {
+  const list = cdemo ? CTASKS.map(t => ({ ...t, status: "done" })) : CTASKS;
+  CLIST = list;
+  const steps = [...new Set(list.map(t => t.step))];
+  const W = 1000, L = 20, SPAN = 960, gapB = 24, pad = 14, n = list.length || 1;
+  const done = list.filter(t => t.status === "done").length, pct = done / n;
+  const next = list.find(t => t.status !== "done");
+  const hrs = list.reduce((a, t) => a + t.actual, 0), tgt = list.reduce((a, t) => a + t.target, 0);
+  const overdue = t => t.status !== "done" && t.due && t.due < TODAY;
+  CSUM = { hrs, tgt, pct, done, n, next };
+
+  /* วางแปลง: ถ้างานเยอะจนแน่น จะขึ้นแถวใหม่เอง */
+  let slot = Math.min(56, (SPAN - gapB * (steps.length - 1) - pad * 2 * steps.length) / n);
+  let rows;
+  const beds = steps.map(st => ({ st, ts: list.filter(t => t.step === st) }));
+  if (slot >= 34) rows = [beds];
+  else {
+    slot = 42; const maxPer = Math.floor((SPAN - pad * 2) / slot); rows = []; let cur = [], cw = 0;
+    beds.flatMap(b => { const out = []; for (let i = 0; i < b.ts.length; i += maxPer) out.push({ st: b.st, ts: b.ts.slice(i, i + maxPer), part: i > 0 }); return out; })
+      .forEach(b => { const bw = pad * 2 + b.ts.length * slot; if (cur.length && cw + gapB + bw > SPAN) { rows.push(cur); cur = []; cw = 0; } cw += (cur.length ? gapB : 0) + bw; cur.push(b); });
+    if (cur.length) rows.push(cur);
+  }
+  const Gs = rows.map((_, k) => 452 + k * 190), lastG = Gs[Gs.length - 1], bottom = lastG + 96;
+
+  const h2 = x => 318 + 12 * Math.sin(x / 150 + .4) + 6 * Math.sin(x / 50);
+  const mt = x => 288 + 18 * Math.sin(x / 110 + 1.3) + 10 * Math.abs(Math.sin(x / 43));
+  const h1 = x => 386 + 8 * Math.sin(x / 120 + 2) + 5 * Math.sin(x / 37);
+  let s = skyLayer(W, 195, 312);
+  s += `<path d="${ridge(mt, W, bottom)}" fill="light-dark(#cfe3ee,#16213d)"/><path d="${ridge(h2, W, bottom)}" fill="var(--hill2)"/>`;
+  const fr = rnd(41);
+  for (let i = 0; i < 18; i++) { const x = 230 + fr() * 600, k = .55 + fr() * .5; s += `<g transform="translate(${f1(x)} ${f1(h2(x) + 3)}) scale(${f1(k)})"><rect x="-1.5" y="-10" width="3" height="10" fill="light-dark(#8a6a4a,#3d3328)"/><circle cy="-16" r="9" fill="light-dark(#8cc477,#24493a)"/></g>`; }
+  /* ถังน้ำ = ชั่วโมงเรียนจริงเทียบเป้า */
+  const tx = 70, ty = h2(70), ratio = tgt ? Math.min(1, hrs / tgt) : 0, wl = Math.max(2, 40 * ratio);
+  s += `<g class="pl" data-k="tank" tabindex="0" role="button" aria-label="ถังน้ำชั่วโมงเรียน"><path d="M${tx - 16} ${f1(ty)} l4 -22 M${tx + 16} ${f1(ty)} l-4 -22" stroke="#8a5a3c" stroke-width="3"/><rect x="${tx - 20}" y="${f1(ty - 68)}" width="40" height="46" rx="6" fill="light-dark(#dfe8ee,#2a3b52)" stroke="#8a96a3" stroke-width="2"/>
+    <clipPath id="tk"><rect x="${tx - 18}" y="${f1(ty - 66)}" width="36" height="42" rx="5"/></clipPath><g clip-path="url(#tk)"><g class="wave"><rect x="${tx - 26}" y="${f1(ty - 24 - wl)}" width="52" height="${f1(wl + 2)}" fill="var(--water)" opacity=".85"/><path d="M${tx - 26} ${f1(ty - 24 - wl)} q6 -3 12 0 t12 0 t12 0 t12 0 v3 h-48z" fill="#6cc0ff"/></g></g>
+    <text x="${tx}" y="${f1(ty - 72)}" text-anchor="middle" font-family="Mitr,sans-serif" font-size="10" font-weight="600" fill="var(--ink)">${Math.round(ratio * 100)}%</text>${hit(tx - 26, ty - 86, 52, 88)}</g>`;
+  /* โรงนาเล็ก */
+  const bx = 160, by = h2(160);
+  s += `<g transform="translate(${bx} ${f1(by)})"><rect x="-22" y="-28" width="44" height="28" fill="#c8513f"/><path d="M-26 -27 L0 -46 L26 -27z" fill="#9b3a2d"/><rect x="-7" y="-16" width="14" height="16" fill="#f4efe6"/><path d="M-7 -16 L7 0 M7 -16 L-7 0" stroke="#c8513f" stroke-width="1.5"/><rect x="-4" y="-38" width="8" height="7" fill="#f4efe6"/></g>`;
+  /* ต้นไม้เป้าหมาย โตตามความคืบหน้ารวม */
+  const gx = 905, gy = h2(905), gk = .45 + .55 * pct, stepsDone = steps.filter(st => list.filter(t => t.step === st).every(t => t.status === "done")).length;
+  s += `<g class="pl" data-k="goal" tabindex="0" role="button" aria-label="ต้นไม้เป้าหมาย"><g transform="translate(${gx} ${f1(gy)}) scale(${f1(gk)})"><rect x="-5" y="-50" width="10" height="50" rx="3" fill="var(--soil)"/><circle cy="-62" r="30" fill="#2e8b57"/><circle cx="-20" cy="-50" r="20" fill="#2e8b57"/><circle cx="20" cy="-52" r="21" fill="#2e8b57"/><circle cx="-8" cy="-74" r="12" fill="var(--leaf2)" opacity=".7"/>
+    ${Array.from({ length: stepsDone }, (_, i) => `<circle cx="${-18 + i * 12}" cy="${-56 + (i % 2) * 10}" r="5" fill="var(--gold)"/>`).join("")}</g>
+    <rect x="${gx + 34}" y="${f1(gy - 58)}" width="2.5" height="58" fill="#8a5a3c"/><path class="sway" d="M${gx + 36.5} ${f1(gy - 58)} h40 l-6 7 l6 7 h-40z" fill="var(--gold)"/><text x="${gx + 54}" y="${f1(gy - 47.5)}" text-anchor="middle" font-family="Sarabun,sans-serif" font-size="8.5" font-weight="700" fill="#5a3d2a">งานใหม่</text>${hit(gx - 40, gy - 110, 110, 112)}</g>`;
+  s += `<path d="${ridge(h1, W, bottom)}" fill="var(--hill)"/>`;
+  /* รั้วหลังแปลงแถวแรก */
+  for (let x = 10; x < W; x += 38) s += `<rect x="${x}" y="${452 - 62}" width="6" height="36" rx="2" fill="#e9d2a6"/><path d="M${x} ${452 - 62} l3 -4 l3 4z" fill="#e9d2a6"/>`;
+  s += `<rect x="0" y="${452 - 54}" width="${W}" height="5" fill="#e9d2a6"/><rect x="0" y="${452 - 40}" width="${W}" height="5" fill="#e9d2a6"/>`;
+  s += `<rect y="452" width="${W}" height="${bottom - 452}" fill="var(--grass)"/><rect y="452" width="${W}" height="6" fill="var(--grass2)"/>`;
+
+  let nextPos = null; const heads = [], petals = [];
+  rows.forEach((row, k) => {
+    const G = Gs[k], base = G - 27;
+    if (k > 0) s += terrace(Gs[k - 1] + 76, W, bottom) + `<rect x="0" y="${G - 54}" width="${W}" height="4" fill="#e9d2a6" opacity=".7"/>`;
+    const gr = rnd(k * 13 + 2);
+    for (let i = 0; i < 16; i++) s += tuft(10 + gr() * (W - 20), G + 5 + gr() * 3, "var(--grass2)");
+    const rw = row.reduce((a, b) => a + pad * 2 + b.ts.length * slot, 0) + gapB * (row.length - 1);
+    let x = L + (SPAN - rw) / 2;
+    /* ทางก้อนหิน: ก้อนที่เดินผ่านมาแล้วเป็นสีทอง */
+    const stones = [];
+    row.forEach(b => {
+      const ts = b.ts, bw = pad * 2 + ts.length * slot, si = steps.indexOf(b.st), info = CONFIG.career.beds[b.st] || { name: "", color: "#ff8f7a" };
+      s += `<ellipse cx="${f1(x + bw / 2)}" cy="${G + 1}" rx="${f1(bw / 2)}" ry="4" fill="#000" opacity=".1"/><rect x="${f1(x)}" y="${G - 26}" width="${f1(bw)}" height="26" rx="6" fill="#a8743f"/><rect x="${f1(x)}" y="${G - 31}" width="${f1(bw)}" height="8" rx="4" fill="#c48d55"/><rect x="${f1(x + 5)}" y="${G - 27}" width="${f1(bw - 10)}" height="5" fill="var(--soil)"/>`;
+      for (let px = x + 10; px < x + bw - 6; px += 18) s += `<path d="M${f1(px)} ${G - 20} v14" stroke="#0001" stroke-width="2"/>`;
+      ts.forEach((t, i) => {
+        const px = x + pad + slot * (i + .5), r = rnd(seedOf(t.id + t.task)), idx = CLIST.indexOf(t), od = overdue(t);
+        let art = "", topY = base - 30;
+        if (t.status === "done") { const [a, ty2] = flowerArt(px, base, info.color, r, si % 4); art = a; topY = ty2 - 10; heads.push([px, ty2, info.color]); }
+        else if (t.status === "doing") { art = `<g class="sway"><path d="M${f1(px)} ${base} V${base - 26}" stroke="#5b8f3a" stroke-width="3"/><ellipse cx="${f1(px - 6)}" cy="${base - 16}" rx="7" ry="3.5" fill="var(--leaf2)"/><ellipse cx="${f1(px + 6)}" cy="${base - 20}" rx="7" ry="3.5" fill="var(--leaf)"/><path class="pulse" d="M${f1(px)} ${base - 26} c-6 -2 -6 -12 0 -16 c6 4 6 14 0 16z" fill="${info.color}"/></g>`; topY = base - 46; }
+        else { art = `<path d="M${f1(px - 14)} ${base + 1} q14 -20 28 0z" fill="#6a4529"/><path d="M${f1(px - 8)} ${base - 5} q8 -8 16 0" stroke="#8f6340" stroke-width="2" fill="none"/><circle cx="${f1(px - 3)}" cy="${base - 9}" r="2.2" fill="#e8c66a"/><circle cx="${f1(px + 3)}" cy="${base - 7}" r="1.8" fill="#e8c66a"/><path d="M${f1(px + 9)} ${base} v-22" stroke="#c9a36b" stroke-width="2.2" stroke-linecap="round"/><rect x="${f1(px + 5)}" y="${base - 30}" width="12" height="9" rx="2" fill="#fffaf0" stroke="#c9a36b"/><circle cx="${f1(px + 11)}" cy="${base - 25.5}" r="2" fill="${info.color}"/>`; topY = base - 36; }
+        if (od) { art += `<path d="M${f1(px - 10)} ${base} v-30" stroke="#8a5a3c" stroke-width="2"/><rect x="${f1(px - 17)}" y="${base - 38}" width="14" height="10" rx="2" fill="var(--exit)"/><text x="${f1(px - 10)}" y="${base - 30}" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">!</text>` + rainCloud(px, base - 62, .42); topY = Math.min(topY, base - 74); }
+        if (next && t === next) { nextPos = [px, k]; art += `<line x1="${f1(px + 13)}" y1="${base}" x2="${f1(px + 13)}" y2="${base - 50}" stroke="#8a5a3c" stroke-width="2"/><path class="sway" d="M${f1(px + 13)} ${base - 50} h22 l-6 6.5 l6 6.5 h-22z" fill="var(--gold)"/>`; topY = Math.min(topY, base - 54); }
+        s += `<g class="pl" data-k="c" data-i="${idx}" tabindex="0" role="button" aria-label="${esc(t.id)} ${esc(t.task)}">${art}${hit(px - slot / 2 + 1, topY, slot - 2, base - topY + 8)}</g>`;
+      });
+      for (let sx = x + 8; sx < x + bw; sx += 26) stones.push(sx);
+      const pw = Math.min(bw - 8, 150);
+      s += `<g transform="translate(${f1(x + bw / 2)} ${G + 64})"><rect x="${f1(-pw / 2)}" y="-12" width="${f1(pw)}" height="21" rx="10.5" fill="color-mix(in srgb,#000 22%,transparent)"/>
+        <text y="3" text-anchor="middle" font-family="Sarabun,sans-serif" font-size="11.5" font-weight="700" fill="#fff">${esc(b.st)}${b.part ? " (ต่อ)" : ""} · ${ts.filter(t => t.status === "done").length}/${ts.length}</text></g>`;
+      x += bw + gapB;
+    });
+    const reach = nextPos && nextPos[1] === k ? nextPos[0] : nextPos && nextPos[1] < k ? -1 : 1e9;
+    stones.forEach(sx => s += `<ellipse cx="${f1(sx)}" cy="${G + 13}" rx="9" ry="3.6" fill="${sx <= reach ? "var(--gold2)" : "light-dark(#d8d0bf,#4b4f5c)"}" opacity="${sx <= reach ? .9 : .8}"/>`);
+  });
+  heads.slice(0, 3).forEach(([hx, hy], i) => s += beeAt(hx + 10, hy - 6, i * 1.1));
+  heads.slice(3, 6).forEach(([hx, hy, c], i) => s += butterfly(hx - 12, hy - 18, ["#ff9ad5", "#9ad0ff", "#ffd84d"][i], i * 1.7));
+  heads.filter((_, i) => i % 3 === 1).slice(0, 4).forEach(([hx, hy, c], i) => s += `<ellipse class="leafFall" style="animation-delay:-${f1(i * 1.3)}s" cx="${f1(hx + 4)}" cy="${f1(hy + 4)}" rx="3.5" ry="2" fill="${c}"/>`);
+  if (NIGHT) s += fireflies(W, 340, lastG + 30, 14, 21);
+  const ng = nextPos ? Gs[nextPos[1]] : Gs[0];
+  const nx = nextPos ? Math.max(40, nextPos[0] - 40) : W / 2;
+  const drops = nextPos ? [0, .4, .8].map(dl => `<circle class="pour" style="animation-delay:${dl}s" cx="30" cy="-6" r="2.2" fill="var(--water)"/>`).join("") : "";
+  s += `<g transform="translate(${f1(nx)} ${ng + 22})">${nitisuBtn(`<g class="bob">${nitisu(drops)}</g>`)}</g>`;
+  const svg = $("csvg"); svg.setAttribute("viewBox", `0 195 ${W} ${bottom - 195}`); svg.innerHTML = s;
+
+  $("ctitle").textContent = done === n ? "สวนอาชีพบานครบทุกดอกแล้ว" : done ? `ดอกไม้บานแล้ว ${done} จาก ${n} ดอก` : `เมล็ดพร้อมแล้ว ${n} เมล็ด รอ ${CONFIG.owner} ปลูก`;
+  $("cPct").textContent = Math.round(pct * 100) + "%"; $("cDone").textContent = `${done} / ${n}`;
+  $("cHrs").textContent = `${hrs.toLocaleString("en-US", { maximumFractionDigits: 1 })} / ${tgt.toLocaleString("en-US")}`;
+  $("cStep").textContent = next ? next.step : "ครบทุกแปลง";
+  $("cNext").textContent = next ? next.task : "ทุกงานเสร็จแล้ว";
+  if (next && next.due) { const dd = Math.round((next.due - TODAY) / 864e5); $("cDue").textContent = `กำหนดเสร็จ ${thDate(next.due)} · ${dd >= 0 ? "เหลือ " + dd + " วัน" : "เลยกำหนด " + (-dd) + " วัน"}`; }
+  else $("cDue").textContent = "";
+  $("csrc").textContent = cfrom;
+  DYN.career = next ? `วันนี้ไปรดน้ำต้น "${next.task.length > 40 ? next.task.slice(0, 40) + "…" : next.task}" กันเถอะ` : "สวนอาชีพบานครบแล้ว ภูมิใจในตัวเองได้เลย";
+  $("bl").innerHTML = steps.map(st => {
+    const ts = list.filter(t => t.step === st), dn = ts.filter(t => t.status === "done").length, info = CONFIG.career.beds[st] || { name: "", color: "#ff8f7a" }, p = Math.round(dn / ts.length * 100);
+    return `<div class="bd"><h3><i style="background:${info.color}"></i>${esc(st)} · ${esc(info.name)}</h3><div class="meta">${dn}/${ts.length} งาน · ${p}%</div>
+      <div class="bar"><div style="width:${p}%;background:${info.color}"></div></div>
+      <ul>${ts.map(t => `<li class="${t.status}"><s style="${t.status !== "todo" ? "background:" + info.color + ";border-color:" + info.color : ""}"></s><span>${esc(t.task)}</span><em>${esc(thDate(t.due))}</em></li>`).join("")}</ul></div>`;
+  }).join("");
+}
+
+/* ---------- กล่องรายละเอียดเมื่อแตะ ---------- */
+const STATUS_TH = { done: "เสร็จแล้ว", doing: "กำลังทำ", todo: "ยังไม่เริ่ม" };
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const sunTip = () => `<h4>${NIGHT ? "ดวงจันทร์" : "ดวงอาทิตย์"}</h4><p>ตอนนี้ ${String(NOW.getHours()).padStart(2, "0")}:${String(NOW.getMinutes()).padStart(2, "0")} สวนอยู่ในช่วง${PHASE_TH[PHASE]} ท้องฟ้าในสวนเปลี่ยนตามเวลาจริงของเครื่องคุณ</p>`;
+const talk = key => `<h4>${esc(CONFIG.owner)}</h4><p class="say">${esc(DYN[key] && Math.random() < .5 ? DYN[key] : pick(CONFIG.quotes))}</p>`;
+function tipWealth(el) {
+  const k = el.dataset.k;
+  if (k === "sun") return sunTip();
+  if (k === "n") return talk("wealth");
+  if (!WD) return "";
+  const ms = CONFIG.milestones.slice().sort((a, b) => a.at - b.at), next = ms.find(m => WD.total < m.at);
+  if (k === "ms" && next) return `<h4>${esc(next.name)}</h4><p>ของสะสมชิ้นถัดไป ปลดล็อกเมื่อสวนมีมูลค่า ${usd(next.at)} ตอนนี้ขาดอีก ${usd(next.at - WD.total)}</p>`;
+  if (k === "m") return `<h4>ตู้จดหมาย rebalance</h4><div class="tr"><span>ครั้งถัดไป</span><b>${esc(WD.reb || "–")}</b></div><div class="tr"><span>เหลืออีก</span><b>${esc((WD.days || "–").replace("days", "วัน"))}</b></div><div class="tr"><span>ต้นที่ต้องดูแล</span><b>${WD.actions} ต้น</b></div><p>ธงแดงจะยกขึ้นเมื่อเหลือไม่ถึง 30 วัน</p>`;
+  if (k === "s") return `<h4>มูลค่าสวน ${usd(WD.total)}</h4><div class="tr"><span>กำไร/ขาดทุนที่ยังไม่ขาย</span><b class="${WD.pl >= 0 ? "up" : "down"}">${signUsd(WD.pl)}</b></div><div class="tr"><span>จำนวนต้นในสวน</span><b>${WD.holdings.length} ต้น</b></div>`;
+  const h = TIPW[+el.dataset.i]; if (!h) return "";
+  const a = actionInfo(h.action), z = CONFIG.zones[h.n] || { name: h.layer }, m = Math.max(h.target, h.weight, .01) * 1.25;
+  return `<h4>${esc(h.ticker)}</h4><div class="tz">${esc(z.name)}</div>
+    <div class="tr"><span>มูลค่า</span><b>${usd(h.value)}</b></div>
+    ${h.gain !== null ? `<div class="tr"><span>กำไร/ขาดทุน</span><b class="${h.gain >= 0 ? "up" : "down"}">${h.gain >= 0 ? "+" : "−"}${Math.abs(h.gain * 100).toFixed(1)}%</b></div>` : ""}
+    <div class="tr"><span>สัดส่วน จริง / เป้า</span><b>${(h.weight * 100).toFixed(1)}% / ${(h.target * 100).toFixed(1)}%</b></div>
+    <div class="w"><i style="width:${h.weight / m * 100}%"></i><u style="left:${h.target / m * 100}%"></u></div>
+    <div class="tr"><span>ตอน rebalance</span><b>${a ? a.t + (h.delta ? " " + (h.delta > 0 ? "+" : "−") + "$" + Math.abs(Math.round(h.delta)).toLocaleString("en-US") : "") : "ปล่อยให้โต"}</b></div>
+    ${h.why ? `<p>${esc(h.why.length > 140 ? h.why.slice(0, 140) + "…" : h.why)}</p>` : ""}<button type="button" data-go="card-${esc(h.ticker)}">ดูการ์ดเต็ม</button>`;
+}
+function tipCareer(el) {
+  const k = el.dataset.k;
+  if (k === "sun") return sunTip();
+  if (k === "n") return talk("career");
+  if (k === "tank") return `<h4>ถังน้ำชั่วโมงเรียน</h4><div class="tr"><span>ชั่วโมงจริง</span><b>${CSUM.hrs.toLocaleString("en-US", { maximumFractionDigits: 1 })}</b></div><div class="tr"><span>เป้าหมายรวม</span><b>${CSUM.tgt.toLocaleString("en-US")}</b></div><p>ทุกชั่วโมงที่บันทึกในชีต ช่วยเติมน้ำในถังนี้</p>`;
+  if (k === "goal") return `<h4>ต้นไม้เป้าหมาย: งานใหม่</h4><p>ต้นนี้โตตามความคืบหน้ารวม ตอนนี้ ${Math.round(CSUM.pct * 100)}% ผลสีทองหนึ่งลูก = หนึ่ง Step ที่ทำครบ</p>`;
+  const t = CLIST[+el.dataset.i]; if (!t) return "";
+  const info = CONFIG.career.beds[t.step] || { name: "" }, dd = t.due ? Math.round((t.due - TODAY) / 864e5) : null;
+  return `<h4>${esc(t.id)}</h4><div class="tz">${esc(t.step)} · ${esc(info.name)}</div><p class="task">${esc(t.task)}</p>
+    <div class="tr"><span>สถานะ</span><b>${STATUS_TH[t.status]}</b></div>
+    ${t.due ? `<div class="tr"><span>กำหนดเสร็จ</span><b>${thDate(t.due)}</b></div>` : ""}
+    ${t.status !== "done" && dd !== null ? `<div class="tr"><span>${dd >= 0 ? "เหลืออีก" : "เลยกำหนด"}</span><b class="${dd >= 0 ? "" : "down"}">${Math.abs(dd)} วัน</b></div>` : ""}
+    <div class="tr"><span>ชั่วโมง จริง / เป้า</span><b>${t.actual} / ${t.target}</b></div>`;
+}
+function bindStage(svgId, tipId, build) {
+  const svg = $(svgId), tip = $(tipId), stage = tip.parentElement;
+  const open = (el, cx, cy) => {
+    const html = build(el); if (!html) return;
+    tip.innerHTML = `<button class="x" type="button" aria-label="ปิด">×</button>${html}`; tip.hidden = false;
+    const sr = stage.getBoundingClientRect(), x = cx - sr.left, y = cy - sr.top, tw = tip.offsetWidth, th = tip.offsetHeight;
+    tip.style.left = Math.min(Math.max(8, x - tw / 2), sr.width - tw - 8) + "px";
+    tip.style.top = (y + th + 24 > sr.height ? Math.max(8, y - th - 16) : y + 16) + "px";
+  };
+  svg.addEventListener("click", e => { const el = e.target.closest(".pl"); if (el) { e.stopPropagation(); open(el, e.clientX, e.clientY); } });
+  svg.addEventListener("keydown", e => { if (e.key !== "Enter" && e.key !== " ") return; const el = e.target.closest(".pl"); if (!el) return; e.preventDefault(); const r = el.getBoundingClientRect(); open(el, r.left + r.width / 2, r.top + r.height / 2); tip.querySelector(".x").focus(); });
+  tip.addEventListener("click", e => {
+    e.stopPropagation();
+    if (e.target.closest(".x")) tip.hidden = true;
+    const g = e.target.closest("[data-go]");
+    if (g) { const c = document.getElementById(g.dataset.go); if (c) { c.scrollIntoView({ behavior: "smooth", block: "center" }); c.classList.remove("flash"); void c.offsetWidth; c.classList.add("flash"); } tip.hidden = true; }
+  });
+  document.addEventListener("click", () => { tip.hidden = true; });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") tip.hidden = true; });
+}
+bindStage("svg", "tip", tipWealth);
+bindStage("csvg", "ctip", tipCareer);
+
+/* ---------- โหลดข้อมูล: ทาง 1 Claude connector › ทาง 2 CSV › ข้อมูลล่าสุดที่เคยโหลด › สำเนาในไฟล์ ----------
+   - ลองโหลดซ้ำ 3 ครั้งถ้าล้มเหลว
+   - โหลดใหม่ทุก 5 นาที และทุกครั้งที่กลับมาเปิดแท็บ
+   - จำข้อมูลสดล่าสุดไว้ในเครื่อง ถ้าครั้งหน้าโหลดไม่ได้จะใช้อันนั้นแทนสำเนาเก่าในไฟล์
+   - หมายเหตุ: ลิงก์ "เผยแพร่ไปยังเว็บ" ของ Google อัปเดตช้ากว่าชีตประมาณ 5 นาที */
+const hhmm = () => { const d = new Date(); return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`; };
+const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+function show(rows, from) { try { render(parse(rows), from); return true; } catch (e) { return false; } }
+function cshow(rows, from) { try { CTASKS = parseCareer(rows); cfrom = from; renderCareer(); return true; } catch (e) { return false; } }
+const FEEDS = [
+  { key: "nitisu-wealth", url: CONFIG.sheetCsvUrl, apply: show, el: "src", snap: SNAPSHOT, snapLabel: "ข้อมูลสำรองในไฟล์ (19 ธ.ค. 2026)" },
+  { key: "nitisu-career", url: CONFIG.career.sheetCsvUrl, apply: cshow, el: "csrc", snap: CAREER_SNAPSHOT, snapLabel: "ข้อมูลสำรองในไฟล์ (19 ธ.ค. 2026)" }
+];
+FEEDS.forEach(f => {
+  f.t = 0; f.last = ""; f.mcp = false;
+  const c = store.get(f.key);
+  if (c && Array.isArray(c.rows) && f.apply(c.rows, `ข้อมูลที่โหลดไว้ล่าสุด (${c.at}) · กำลังโหลดข้อมูลสด…`)) f.base = `ข้อมูลที่โหลดไว้ล่าสุด (${c.at})`;
+  else { f.apply(f.snap, f.snapLabel + " · กำลังโหลดข้อมูลสด…"); f.base = f.snapLabel; }
+});
+const keep = (f, rows) => { f.t = Date.now(); store.set(f.key, { rows, at: new Date().toLocaleString("th-TH", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) }); };
+async function pull(f) {
+  if (!f.url || f.mcp || f.busy) return;
+  f.busy = true;
+  for (let i = 0; i < 3; i++) {
+    try {
+      const r = await fetch(f.url + (f.url.includes("?") ? "&" : "?") + "t=" + Date.now(), { cache: "no-store" });
+      const t = r.ok ? await r.text() : "";
+      if (t && !/^\s*</.test(t)) {
+        if (t === f.last) { f.t = Date.now(); f.busy = false; return; }
+        const rows = parseCSV(t);
+        if (f.apply(rows, `ข้อมูลสดจาก Google Sheet · โหลดเมื่อ ${hhmm()}`)) { f.last = t; keep(f, rows); f.busy = false; return; }
+      }
+    } catch (e) { }
+    await sleep(1500 * (i + 1));
+  }
+  f.busy = false;
+  if (!f.t && !f.mcp) $(f.el).textContent = f.base + " · โหลดข้อมูลสดไม่สำเร็จ จะลองใหม่ทุก 5 นาที";
+}
+const refreshAll = () => FEEDS.forEach(pull);
+refreshAll();
+setInterval(() => { if (!document.hidden) refreshAll(); }, 5 * 60 * 1000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden && FEEDS.some(f => Date.now() - f.t > 60 * 1000)) refreshAll(); });
+
+$("cdemo").addEventListener("click", e => {
+  cdemo = !cdemo; e.currentTarget.setAttribute("aria-pressed", cdemo);
+  e.currentTarget.textContent = cdemo ? "กลับไปดูของจริง" : "ดูตอนบานครบ"; renderCareer();
+});
+
+/* ทาง 1: เปิดใน Claude อ่านทั้ง 2 ชีตผ่าน Google Sheets connector (สดกว่าลิงก์ CSV จึงใช้แทนเมื่อได้ผล) */
+const valuesOf = ev => {
+  if (ev?.type !== "data") return null;
+  let p = ev.result?.payload;
+  if (typeof p === "string") { try { p = JSON.parse(p); } catch { p = null; } }
+  const v = p?.values || p?.content?.values;
+  return Array.isArray(v) ? v : null;
+};
+(async () => {
+  try {
+    const mcp = await window.claude?.use?.("mcp");
+    if (!mcp) return;
+    [[FEEDS[0], CONFIG.sheetId, CONFIG.range], [FEEDS[1], CONFIG.career.sheetId, CONFIG.career.range]].forEach(([f, id, range]) =>
+      mcp.watchTool("Google Sheets", "get_values", { spreadsheetId: id, range }, ev => {
+        const v = valuesOf(ev);
+        if (v && f.apply(v, `ข้อมูลสดจาก Google Sheet ผ่าน Claude · โหลดเมื่อ ${hhmm()}`)) { f.mcp = true; keep(f, v); }
+      }));
+  } catch (e) { /* อยู่นอก Claude หรือไม่ได้อนุญาต ใช้ทางอื่นแทน */ }
+})();
+
+/* แท็บ: #wealth และ #career */
+function route() {
+  const hsh = location.hash.slice(1); if (hsh === "how") return;
+  const t = hsh === "career" ? "career" : "wealth";
+  $("tab-wealth").hidden = t !== "wealth"; $("tab-career").hidden = t !== "career";
+  document.querySelectorAll("a.tab").forEach(a => a.setAttribute("aria-current", a.dataset.tab === t ? "page" : "false"));
+}
+addEventListener("hashchange", route); route();
+
+/* คำคมของ Nitisu */
+$("qname").textContent = CONFIG.owner;
+let qi = Math.floor(Math.random() * CONFIG.quotes.length);
+function nextQuote() {
+  const all = [...CONFIG.quotes, ...Object.values(DYN).filter(Boolean)];
+  if (!all.length) return;
+  qi = (qi + 1) % all.length; const el = $("qt");
+  el.style.opacity = 0; setTimeout(() => { el.textContent = all[qi]; el.style.opacity = 1; }, 300);
+}
+nextQuote();
+$("qn").addEventListener("click", nextQuote);
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(nextQuote, 10000);
+}
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nitisu Garden</title>
+<meta name="claude:search" content="สวนความมั่งคั่งแบบแอนิเมชันน่ารัก หุ้นแต่ละตัวในพอร์ตเป็นต้นไม้ กองทอง รังผึ้ง หรือกระถางต้นกล้าที่โตตามมูลค่า มีเส้นประบอกขนาดเป้าหมาย และของสะสมที่ปลดล็อกเมื่อมูลค่าพอร์ตถึงหลักใหม่ มีแท็บสวนอาชีพที่แต่ละงานเป็นดอกไม้ในแปลง ตัวละครคนสวนชื่อ Nitisu และคำคมสร้างกำลังใจที่หมุนเปลี่ยน ดึงข้อมูลจาก Google Sheet ได้ทั้งเมื่อเปิดใน Claude และบนเว็บส่วนตัว คล้ายเกมปลูกผักหรือ portfolio tracker">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== สีทั้งหน้า (แก้ได้ตรงนี้) ===== */
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#0f1a2b);--ink:light-dark(#22301f,#eef3e8);--muted:light-dark(#5f6f5a,#b4c2b0);
+--card:light-dark(#ffffff,#18263a);--line:light-dark(#e8efd9,#2a3b52);
+--sky1:light-dark(#bfe6ff,#0b1630);--sky2:light-dark(#fff0d4,#243063);--sun:light-dark(#ffcf4a,#f3efd9);--star:light-dark(transparent,#fff6a8);
+--hill2:light-dark(#d4efbf,#1d2c4d);--hill:light-dark(#a9dc8e,#1c3a3c);--grass:light-dark(#7cc576,#22553c);--grass2:light-dark(#62ad5d,#1b4631);--soil:light-dark(#9a6b45,#5a3d2a);
+--leaf:#3fa34d;--leaf2:#6cc56f;--wilt:#c8b85a;--fruit:#ff5a4e;--gold:#f2b705;--gold2:#ffd84d;--honey:#f5a623;
+--water:#2f9bff;--trim:#ff7a3d;--exit:#e0445a;--ghost:light-dark(#2f5d34,#a9e0b0);--skin:#ffd9b8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Sarabun,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.logo{font-family:Mitr,Sarabun,sans-serif;font-weight:600;line-height:1.1;margin:0}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+pre,.scroll{overflow-x:auto}
+button{font:600 15px Sarabun,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:12px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;font-size:20px;text-decoration:none;margin-right:auto}
+nav a.l{text-decoration:none;color:var(--muted);font-weight:600;padding:10px 2px}
+nav a.l:hover{color:var(--ink)}
+nav a.tab[aria-current=page]{color:var(--ink);box-shadow:inset 0 -3px 0 var(--gold)}
+</style>
+<nav><div class="wrap">
+  <a class="logo" href="#garden"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="13" y="14" width="4" height="14" rx="2" fill="#9a6b45"/><circle cx="15" cy="11" r="9" fill="#3fa34d"/><circle cx="11" cy="9" r="2.4" fill="#f2b705"/><circle cx="18" cy="13" r="2.4" fill="#f2b705"/></svg><span id="brand">สวนของ Nitisu</span></a>
   <a class="l tab" href="#wealth" data-tab="wealth">สวนความมั่งคั่ง</a><a class="l tab" href="#career" data-tab="career">สวนอาชีพ</a><a class="l" href="#how">วิธีอัปเดต</a>
 </div></nav>
 
