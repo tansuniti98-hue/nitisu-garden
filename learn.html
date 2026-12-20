@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ห้องเรียนของ Nitisu · หลักสูตร Data/BI สายลงทุน</title>
+<meta name="claude:search" content="Self-study tutor site for a 28-lesson course toward a Data/BI analyst role: Excel, Power BI, DAX, SQL, Power Automate, AI, finance metrics, Python and CV. Each lesson has explanations, music analogies, worked examples, common mistakes, quizzes with reveal answers and a saved checklist. Cozy garden style with a lesson sidebar, progress tracking and diagrams. Like an online course syllabus or e-learning notebook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#0f1a2b);--ink:light-dark(#22301f,#eef3e8);--muted:light-dark(#5f6f5a,#b4c2b0);
+--card:light-dark(#ffffff,#18263a);--card2:light-dark(#f6f1e4,#1f2f46);--line:light-dark(#e8e1cf,#2a3b52);
+--gold:#f2b705;--leaf:#3fa34d;--grass:light-dark(#7cc576,#22553c);--sky:light-dark(#d9f0ff,#16234a);
+--codebg:light-dark(#1f2a1c,#0b1220);--codefg:#e9f5e1;--good:#2e9d4f;--bad:#d9475b;
+--p1:#ffc23d;--p2:#ff8f7a;--p3:#ff7fb6;--p4:#7fa8ff;--pc:var(--p1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Sarabun,"Noto Sans Thai",system-ui,sans-serif}
+h1,h2,h3,.mitr{font-family:Mitr,Sarabun,sans-serif;font-weight:600;line-height:1.25;margin:0}
+a{color:inherit}
+code{font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:color-mix(in srgb,var(--pc) 22%,transparent);padding:1px 6px;border-radius:6px;white-space:normal;overflow-wrap:anywhere}
+button{font:600 15px Sarabun,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+button:hover{transform:translateY(-1px)}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav>.wrap{display:flex;align-items:center;gap:14px;height:62px}
+.logo{font:600 20px Mitr,sans-serif;text-decoration:none;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.logo svg{width:34px;height:34px}
+nav .sp{flex:1}
+nav .lnk{color:var(--muted);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+nav .lnk:hover{color:var(--ink)}
+#menuBtn{display:none;min-height:40px;padding:0 14px;white-space:nowrap}
+.toprog{height:4px;background:var(--line)}.toprog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--p1),var(--p2),var(--p3),var(--p4));transition:width .6s}
+
+/* layout */
+.layout{display:grid;grid-template-columns:300px 1fr;gap:28px;align-items:start;padding-top:22px;padding-bottom:80px}
+aside{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto;padding-right:6px;scrollbar-width:thin}
+aside .search{width:100%;min-height:42px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px;font:15px Sarabun,sans-serif;margin-bottom:10px}
+.sgrp{margin:12px 0 4px;font:600 14px Mitr,sans-serif;display:flex;align-items:center;gap:8px}
+.sgrp i{width:12px;height:12px;border-radius:50%;flex:none}
+.sgrp small{margin-left:auto;color:var(--muted);font:600 12px Sarabun}
+.sl{display:flex;gap:10px;align-items:flex-start;padding:7px 10px;border-radius:12px;text-decoration:none;font-size:14.5px;line-height:1.4;color:var(--muted)}
+.sl:hover{background:var(--card2);color:var(--ink)}
+.sl[aria-current=page]{background:var(--card);color:var(--ink);box-shadow:inset 4px 0 0 var(--pc),0 2px 10px #0001}
+.sl b{font:600 12px Mitr,sans-serif;min-width:44px;padding-top:1px}
+.dot{width:18px;height:18px;border-radius:50%;border:2px solid var(--line);flex:none;margin-top:1px;display:grid;place-items:center;font-size:11px;color:#fff}
+.dot.done{background:var(--good);border-color:var(--good)}.dot.doing{border-color:var(--gold);background:conic-gradient(var(--gold) var(--pp,30%),transparent 0)}
+
+/* home */
+.hero{border-radius:30px;overflow:hidden;background:linear-gradient(180deg,var(--sky),var(--bg));position:relative;padding:34px 34px 0;display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:end}
+.hero h1{font-size:clamp(30px,4vw,46px)}
+.hero p.sub{color:var(--muted);font-size:18px;max-width:560px}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 30px}
+.btn-main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.hero svg{width:100%;height:auto;display:block}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0}
+.stat{background:var(--card);border-radius:20px;padding:16px 18px;box-shadow:0 2px 14px #0000000d}
+.stat b{display:block;font:600 28px Mitr,sans-serif}.stat span{color:var(--muted);font-size:14px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin:34px 0 14px}.sec-h h2{font-size:26px}.sec-h span{color:var(--muted)}
+.tech{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tc{background:var(--card);border-radius:20px;padding:18px;border-top:5px solid var(--c,var(--gold));box-shadow:0 2px 14px #0000000d}
+.tc .ic{font-size:30px}.tc h3{font-size:18px;margin:6px 0}.tc p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.6}
+.partcard{background:var(--card);border-radius:26px;padding:22px;margin-bottom:18px;box-shadow:0 2px 14px #0000000d;border-left:8px solid var(--pc)}
+.partcard header{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.partcard header svg{width:52px;height:52px;flex:none}
+.partcard h3{font-size:21px}.partcard header p{margin:0;color:var(--muted);font-size:15px}
+.partcard .bar{flex-basis:100%;height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:6px}.partcard .bar i{display:block;height:100%;background:var(--pc)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:16px}
+.tile{display:flex;flex-direction:column;gap:6px;text-decoration:none;background:var(--card2);border-radius:18px;padding:14px;border:2px solid transparent;transition:.15s}
+.tile:hover{border-color:var(--pc);transform:translateY(-2px)}
+.tile .t1{display:flex;justify-content:space-between;align-items:center;font:600 13px Mitr,sans-serif;color:var(--muted)}
+.tile .t2{font-weight:700;line-height:1.4}
+.tile .t3{font-size:13px;color:var(--muted)}
+
+/* lesson */
+.lhero{border-radius:30px;padding:28px 30px;background:linear-gradient(135deg,color-mix(in srgb,var(--pc) 55%,var(--card)),color-mix(in srgb,var(--pc) 18%,var(--card)));position:relative;overflow:hidden}
+.lhero .crumb{font:600 14px Mitr,sans-serif;opacity:.75}
+.lhero h1{font-size:clamp(26px,3.2vw,38px);margin:6px 0 12px;max-width:820px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:color-mix(in srgb,var(--card) 82%,transparent);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600}
+.lhero .deco{position:absolute;right:6px;top:-4px;width:120px;opacity:.55;z-index:0}.lhero>*:not(.deco){position:relative;z-index:1}
+.hook{font-size:18.5px;margin:22px 4px 6px;line-height:1.8}
+.card{background:var(--card);border-radius:24px;padding:22px 24px;margin-top:18px;box-shadow:0 2px 16px #0000000f}
+.card>h2{font-size:21px;display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.card>h2 .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--pc) 30%,transparent);font-size:20px;flex:none}
+.goals{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.goals li{display:flex;gap:10px}.goals li:before{content:"🎯";flex:none}
+.analogy{background:linear-gradient(135deg,#fff4d6,#ffe6f1);color:#3b2a1a;border-radius:24px;padding:20px 24px 20px 84px;margin-top:18px;position:relative;font-size:17px}
+@media (prefers-color-scheme:dark){.analogy{background:linear-gradient(135deg,#3a3320,#3a2234);color:#fbe9d0}}
+.analogy svg{position:absolute;left:18px;top:20px;width:50px}
+.analogy .lab{font:600 13px Mitr,sans-serif;letter-spacing:.5px;opacity:.7;display:block;margin-bottom:2px}
+.concept{border-top:1px dashed var(--line);padding:16px 0 4px}
+.concept:first-of-type{border-top:0;padding-top:4px}
+.concept h3{font-size:18px;margin-bottom:6px;color:color-mix(in srgb,var(--ink) 85%,var(--pc))}
+.concept p{margin:0 0 8px}
+pre{position:relative;background:var(--codebg);color:var(--codefg);border-radius:16px;padding:16px 18px;overflow:auto;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:10px 0}
+pre code.blk{background:none;padding:0;white-space:pre;font:inherit;color:inherit;display:block;overflow-wrap:normal}
+pre .copy{position:absolute;top:8px;right:8px;min-height:30px;padding:0 12px;font-size:12px;border:1px solid #ffffff44;background:#ffffff14;color:#fff;border-radius:9px}
+pre .cm{color:#9fc79a}pre .kw{color:#ffd27a}pre .st{color:#ffb3c7}
+.diagram{background:var(--card2);border-radius:18px;padding:12px;margin:6px 0 14px;text-align:center}
+.diagram svg{max-width:100%;height:auto}
+.diagram figcaption{font-size:13.5px;color:var(--muted);margin-top:4px}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+ol.steps li{counter-increment:s;position:relative;padding:8px 0 8px 48px;border-left:2px dashed var(--line);margin-left:16px}
+ol.steps li:before{content:counter(s);position:absolute;left:-17px;top:6px;width:32px;height:32px;border-radius:50%;background:var(--pc);color:#2a1f10;font:600 15px Mitr,sans-serif;display:grid;place-items:center}
+.note{background:color-mix(in srgb,var(--gold) 15%,transparent);border-radius:14px;padding:10px 14px;font-size:15.5px;margin-top:10px}
+.mist{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.mist li{background:color-mix(in srgb,var(--bad) 9%,transparent);border-radius:14px;padding:10px 14px 10px 44px;position:relative}
+.mist li:before{content:"⚠️";position:absolute;left:14px;top:10px}
+details.q{background:var(--card2);border-radius:16px;margin:10px 0;overflow:hidden}
+details.q summary{cursor:pointer;padding:14px 16px 14px 52px;position:relative;font-weight:600;list-style:none}
+details.q summary::-webkit-details-marker{display:none}
+details.q summary:before{content:"Q";position:absolute;left:14px;top:12px;width:28px;height:28px;border-radius:9px;background:var(--pc);color:#2a1f10;font:600 14px Mitr,sans-serif;display:grid;place-items:center}
+details.q summary:after{content:"แตะเพื่อดูเฉลย ▾";display:block;font-weight:400;font-size:13px;color:var(--muted)}
+details.q[open] summary:after{content:"เฉลย ▴"}
+details.q .a{padding:0 16px 14px 52px;border-top:1px dashed var(--line);padding-top:10px}
+.check label{display:flex;gap:12px;align-items:flex-start;padding:8px 6px;border-radius:12px;cursor:pointer}
+.check label:hover{background:var(--card2)}
+.check input{width:22px;height:22px;accent-color:var(--good);flex:none;margin-top:3px}
+.check input:checked+span{text-decoration:line-through;color:var(--muted)}
+.tip{background:linear-gradient(135deg,#e3f6e6,#e6f0ff);color:#1d3a24;border-radius:24px;padding:20px 24px 20px 84px;margin-top:18px;position:relative}
+@media (prefers-color-scheme:dark){.tip{background:linear-gradient(135deg,#1f3a2a,#1f2c48);color:#e3f6e6}}
+.tip .em{position:absolute;left:24px;top:18px;font-size:38px}
+.cvbox{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.cvbox .cv{font:600 17px Mitr,sans-serif;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:14px}
+.res{margin:0;padding-left:20px}
+.donebar{position:sticky;bottom:14px;margin-top:26px;background:var(--card);border-radius:22px;padding:12px 14px;box-shadow:0 8px 30px #0000002a;display:flex;gap:10px;align-items:center;flex-wrap:wrap;z-index:5}
+.donebar .prog{flex:1;min-width:140px;font-size:14px;color:var(--muted)}
+.donebar .prog i{display:block;height:8px;border-radius:9px;background:var(--line);margin-top:4px;overflow:hidden}.donebar .prog i u{display:block;height:100%;background:var(--good);text-decoration:none}
+#doneBtn[aria-pressed=true]{background:var(--good);border-color:var(--good);color:#fff}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.pn a{display:block;text-decoration:none;background:var(--card);border-radius:18px;padding:14px 18px;box-shadow:0 2px 12px #0000000d}
+.pn a small{color:var(--muted);display:block}.pn a.nx{text-align:right}
+.toc{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 0}
+.toc a{font-size:13.5px;text-decoration:none;background:var(--card);border-radius:999px;padding:4px 12px;border:1px solid var(--line)}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;opacity:0;transition:.3s;pointer-events:none;z-index:50;font-weight:600}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:60}
+.src{font-size:13px;color:var(--muted);margin-top:8px}
+.links{display:grid;gap:8px;margin:0 0 10px}
+.lk{display:flex;gap:12px;align-items:center;text-decoration:none;background:var(--card2);border-radius:14px;padding:10px 14px;border:2px solid transparent}
+.lk:hover{border-color:var(--pc)}.lk b{font:600 12px Mitr,sans-serif;padding:2px 9px;border-radius:999px;flex:none;color:#2a1f10}
+.lk span{flex:1}.lk i{font-style:normal;color:var(--muted);font-size:13px}
+.lk.cert{background:color-mix(in srgb,var(--gold) 16%,var(--card))}
+.certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.cc{background:var(--card);border-radius:20px;padding:18px;box-shadow:0 2px 14px #0000000d;display:flex;flex-direction:column;gap:6px}
+.cc.main{grid-column:1/-1;background:linear-gradient(135deg,#fff3d0,#ffe6f1);color:#2a1f10}
+@media (prefers-color-scheme:dark){.cc.main{background:linear-gradient(135deg,#3a3320,#3a2234);color:#fbe9d0}}
+.cc h3{font-size:18px}.cc .pt{font:600 12px Mitr,sans-serif;opacity:.7}.cc p{margin:0;font-size:15px}
+.cc .bt{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.cc .bt a{font-weight:600;font-size:14px;text-decoration:none;border:2px solid currentColor;border-radius:999px;padding:4px 12px}
+.certbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px;background:color-mix(in srgb,var(--card) 82%,transparent);border-radius:14px;padding:8px 12px;font-size:14.5px}
+.certbar a{font-weight:700}
+footer{color:var(--muted);font-size:14px;text-align:center;padding:30px 0 50px}
+
+@media (max-width:980px){
+ .layout{grid-template-columns:1fr}
+ aside{position:fixed;inset:62px 0 0 0;max-height:none;background:var(--bg);z-index:15;padding:16px 20px 40px;transform:translateX(-100%);transition:.25s}
+ aside.open{transform:none}
+ #menuBtn{display:inline-block}
+ .hero{grid-template-columns:1fr;padding:24px 22px 0}
+ .stats{grid-template-columns:repeat(2,1fr)}.tech{grid-template-columns:1fr 1fr}
+}
+@media (max-width:600px){.tech{grid-template-columns:1fr}.pn{grid-template-columns:1fr}.card{padding:18px}.analogy,.tip{padding-left:22px;padding-top:70px}.lhero .deco{width:110px;opacity:.35}nav .hide-s{display:none}.logo{font-size:17px}.logo svg{width:28px;height:28px}nav>.wrap{gap:10px}.donebar .nextb{display:none}.donebar{padding:10px 12px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{nav,aside,.donebar,.pn,pre .copy{display:none!important}.layout{display:block}details.q .a{display:block}body{font-size:14px}}
+.sway{animation:sway 4s ease-in-out infinite;transform-origin:bottom center;transform-box:fill-box}
+@keyframes sway{50%{transform:rotate(3deg)}}
+.float{animation:fl 3.5s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-5px)}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="toprog"><i id="topProg"></i></div>
+  <div class="wrap">
+    <button id="menuBtn" aria-label="เปิดรายการบทเรียน">☰ บทเรียน</button>
+    <a class="logo" href="#home"><svg viewBox="-30 -40 60 64" aria-hidden="true"><g id="nitisuMini"></g></svg>ห้องเรียน Nitisu</a>
+    <span class="sp"></span>
+    <a class="lnk hide-s" href="#home">ภาพรวมหลักสูตร</a>
+    <a class="lnk" href="https://tansuniti98-hue.github.io/nitisu-garden/#career">🌻 <span class="hide-s">กลับ</span>สวน<span class="hide-s">อาชีพ</span></a>
+  </div>
+</nav>
+
+<div class="wrap layout">
+  <aside id="side" aria-label="รายการบทเรียน">
+    <input class="search" id="q" type="search" placeholder="🔎 ค้นหา เช่น DAX, Sharpe, JOIN">
+    <div id="sideList"></div>
+  </aside>
+  <main id="main" tabindex="-1"></main>
+</div>
+<div class="toast" id="toast"></div>
+<canvas class="confetti" id="conf"></canvas>
+
+<script>
+const LESSONS=[];
+</script>
+<script>
+// ===== PART 1 : Excel ขั้นสูง + Power BI =====
+LESSONS.push(
+{
+id:"P1-01", part:1, hours:4,
+title:"Excel ยุคใหม่: XLOOKUP, FILTER, SORT, UNIQUE, LET",
+cv:"Advanced Excel (XLOOKUP, dynamic arrays, LET)",
+hook:"คุณเก่ง Excel อยู่แล้ว บทนี้คือการ \"อัปเกรดเครื่องดนตรี\" จาก VLOOKUP + ลากสูตรลงทีละแถว ไปเป็นสูตรเดียวที่คืนผลทั้งตาราง (dynamic arrays) งานรายงานที่เคยใช้ 30 นาทีจะเหลือ 5 นาที และนี่คือคำที่ HR สาย Data มองหาใน CV",
+goals:["ใช้ XLOOKUP แทน VLOOKUP/INDEX-MATCH ได้ทุกกรณี","เข้าใจ \"spill\" และใช้ FILTER / SORT / UNIQUE สร้างตารางสรุปที่อัปเดตเอง","ใช้ LET ตั้งชื่อตัวแปรในสูตร ทำให้สูตรยาวอ่านง่ายและเร็วขึ้น"],
+analogy:"<b>Dynamic array = คอร์ด ไม่ใช่โน้ตเดี่ยว</b> สูตรแบบเก่าเหมือนเล่นโน้ตทีละตัว (หนึ่งสูตรต่อหนึ่งเซลล์) ส่วน FILTER/UNIQUE เหมือนกดคอร์ดทีเดียวได้หลายเสียงพร้อมกัน ผลลัพธ์ \"กระจาย\" (spill) ลงหลายเซลล์เอง ส่วน LET เหมือนการเขียน <i>motif</i> ไว้ครั้งเดียวแล้วเรียกใช้ซ้ำทั้งเพลง",
+concepts:[
+{h:"1) XLOOKUP — หาค่าแบบไม่ต้องนับคอลัมน์",
+p:"โครงสร้าง: <code>XLOOKUP(สิ่งที่หา, คอลัมน์ที่หา, คอลัมน์ผลลัพธ์, [ถ้าไม่เจอ], [โหมดจับคู่], [โหมดค้นหา])</code><br>ข้อดีเหนือ VLOOKUP: (1) หาไปทางซ้ายได้ (2) แทรกคอลัมน์แล้วสูตรไม่พัง (3) ค่าเริ่มต้นคือ exact match ไม่ต้องใส่ FALSE (4) ใส่ข้อความเมื่อหาไม่เจอได้เลย ไม่ต้องครอบ IFERROR (5) ค้นจากล่างขึ้นบนได้ (search_mode = -1) เหมาะกับ \"หาราคาล่าสุด\"",
+code:"=XLOOKUP(A2, Parts[PartNo], Parts[Price], \"ไม่พบ\")\n=XLOOKUP(A2, Log[PartNo], Log[Date], , 0, -1)   ← หาครั้งล่าสุด (ค้นจากล่าง)"},
+{h:"2) Spill และเครื่องหมาย #",
+p:"เมื่อสูตรคืนค่าหลายเซลล์ Excel จะเทผลลงเซลล์ข้างล่าง/ข้างขวาเอง เรียกว่า <b>spill range</b> ถ้ามีอะไรขวางอยู่จะขึ้น <code>#SPILL!</code> การอ้างถึงผลทั้งก้อนใช้ <code>D2#</code> (เซลล์ต้นทาง + #) ซึ่งจะยืด-หดตามข้อมูลเอง"},
+{h:"3) FILTER / SORT / SORTBY / UNIQUE",
+p:"<code>FILTER(ข้อมูล, เงื่อนไข, [ถ้าว่าง])</code> — เงื่อนไขหลายข้อ: AND ใช้ <code>*</code>, OR ใช้ <code>+</code><br><code>UNIQUE(ช่วง)</code> — ค่าไม่ซ้ำ<br><code>SORT(ช่วง, คอลัมน์ที่, 1/-1)</code> — เรียง (1 = น้อยไปมาก, -1 = มากไปน้อย)<br><code>SORTBY(ช่วง, ช่วงที่ใช้เรียง, -1)</code> — เรียงตามคอลัมน์อื่น",
+code:"=FILTER(Sales, (Sales[Customer]=\"TMT\")*(Sales[Qty]>100), \"ไม่มีข้อมูล\")\n=SORT(UNIQUE(Sales[Customer]))\n=SORTBY(UNIQUE(Sales[Customer]), SUMIFS(Sales[Qty],Sales[Customer],UNIQUE(Sales[Customer])), -1)"},
+{h:"4) LET — ตั้งชื่อให้ส่วนของสูตร",
+p:"<code>LET(ชื่อ1, ค่า1, ชื่อ2, ค่า2, ..., ผลลัพธ์)</code> คำนวณแต่ละชื่อครั้งเดียว จึงเร็วขึ้นเมื่อสูตรใช้ค่าเดิมหลายรอบ และอ่านเหมือนภาษาคน",
+code:"=LET(\n  cust, UNIQUE(Sales[Customer]),\n  qty,  SUMIFS(Sales[Qty], Sales[Customer], cust),\n  SORTBY(HSTACK(cust, qty), qty, -1)\n)"},
+{h:"5) ตัวช่วยเสริมที่ควรรู้",
+p:"<code>HSTACK / VSTACK</code> ต่อช่วงแนวนอน/แนวตั้ง · <code>TAKE(ช่วง, 5)</code> เอา 5 แถวแรก (Top 5) · <code>CHOOSECOLS</code> เลือกคอลัมน์ · <code>SEQUENCE</code> สร้างเลขลำดับ · <code>TEXTSPLIT</code> แยกข้อความ"}
+],
+example:{title:"ตัวอย่างงานจริง: Top 5 ลูกค้าตามยอดส่งเดือนนี้ ในสูตรเดียว",
+steps:["แปลงข้อมูลเป็น Table ก่อน (Ctrl+T) ตั้งชื่อ Sales","เขียนสูตรด้านล่างในเซลล์เดียว ผลจะ spill เป็นตาราง 2 คอลัมน์","เพิ่มข้อมูลใหม่ใน Sales → ตาราง Top 5 อัปเดตเองทันที"],
+code:"=LET(\n  m,    FILTER(Sales, TEXT(Sales[Date],\"yyyymm\")=TEXT(TODAY(),\"yyyymm\")),\n  cust, UNIQUE(CHOOSECOLS(m,2)),\n  qty,  SUMIFS(CHOOSECOLS(m,4), CHOOSECOLS(m,2), cust),\n  TAKE(SORTBY(HSTACK(cust,qty), qty, -1), 5)\n)",
+note:"สมมติคอลัมน์ที่ 2 = Customer และคอลัมน์ที่ 4 = Qty ปรับเลขตามไฟล์จริง"},
+mistakes:["ลืมเว้นที่ว่างใต้สูตร → #SPILL! (ลบสิ่งที่ขวางออก)","ใส่ dynamic array ใน Table ไม่ได้ ต้องเขียนไว้นอก Table","ใช้ AND()/OR() ใน FILTER ไม่ได้ เพราะคืนค่าเดียว ต้องใช้ * และ + แทน","XLOOKUP คืนค่าแรกที่เจอเท่านั้น ถ้าต้องการทุกแถวที่ตรง ให้ใช้ FILTER"],
+practice:[
+{q:"อยากรู้ \"วันที่ส่งของครั้งล่าสุด\" ของ Part A-100 จากตาราง Log ที่เรียงตามวันที่ ต้องเขียนอย่างไร?",a:"<code>=XLOOKUP(\"A-100\", Log[PartNo], Log[Date], \"ไม่เคยส่ง\", 0, -1)</code> — search_mode = -1 ค้นจากล่างขึ้นบน จึงได้แถวล่าสุด"},
+{q:"กรองรายการที่ลูกค้าเป็น TMT <i>หรือ</i> HMT และยอด > 50",a:"<code>=FILTER(Sales, ((Sales[Customer]=\"TMT\")+(Sales[Customer]=\"HMT\"))*(Sales[Qty]>50))</code> — วงเล็บ OR ไว้ก่อน แล้วคูณ (AND) กับเงื่อนไขยอด"},
+{q:"ทำไมสูตรที่ใช้ LET จึงมักเร็วกว่าสูตรเดิมที่เขียนซ้ำ?",a:"เพราะ LET คำนวณค่าของแต่ละชื่อครั้งเดียวแล้วนำไปใช้ซ้ำ ไม่ต้องคำนวณ SUMIFS ก้อนเดิมหลายรอบ"}
+],
+checklist:["เปลี่ยน VLOOKUP ในไฟล์งานจริงอย่างน้อย 3 จุดเป็น XLOOKUP","สร้างตารางสรุปลูกค้าด้วย UNIQUE + SUMIFS ที่อัปเดตเอง","เขียนสูตรที่มี LET อย่างน้อย 1 สูตร","อธิบายให้เพื่อนฟังได้ว่า spill คืออะไร"],
+tip:"<b>เทคนิคจำ \"* = AND, + = OR\"</b>: คูณด้วย 0 ได้ 0 เสมอ (ต้องจริงทุกข้อ) บวกขอแค่มีเลขสักตัวก็ไม่เป็น 0 (จริงข้อเดียวพอ)",
+resources:["Microsoft Support: XLOOKUP function / FILTER function","ExcelJet — dynamic array formulas (มีตัวอย่างดาวน์โหลด)"]
+},
+{
+id:"P1-02", part:1, hours:3,
+title:"LAMBDA: สร้างฟังก์ชัน Excel ของคุณเอง",
+cv:"Excel LAMBDA custom functions",
+hook:"ถ้ามีสูตรยาวที่คุณก๊อปไปใช้ทุกไฟล์ เช่น คำนวณ Days of Supply หรือ % บรรลุเป้า LAMBDA ให้คุณตั้งชื่อมันเป็นฟังก์ชันใหม่ เช่น <code>=DOS(Stock, Demand)</code> แล้วทั้งทีมใช้ได้เหมือนฟังก์ชันในตัว",
+goals:["เขียน LAMBDA และทดสอบในเซลล์ก่อนบันทึก","บันทึกเป็นชื่อใน Name Manager เพื่อเรียกใช้ทั้งไฟล์","รู้จัก MAP / BYROW / REDUCE สำหรับทำงานกับทั้งช่วง"],
+analogy:"<b>LAMBDA = การเรียบเรียงเพลง (arrangement) ไว้ครั้งเดียว</b> แล้วใส่ \"คีย์\" ใหม่ (พารามิเตอร์) ทีไหร่ก็เล่นได้ทันที ไม่ต้องเขียนโน้ตใหม่ทุกครั้ง",
+concepts:[
+{h:"1) โครงสร้าง",
+p:"<code>=LAMBDA(พารามิเตอร์1, พารามิเตอร์2, ..., การคำนวณ)</code> ถ้าเขียนในเซลล์เฉย ๆ จะได้ #CALC! เพราะยังไม่ได้ส่งค่าเข้าไป ทดสอบโดยใส่ค่าไว้ท้ายวงเล็บ:",
+code:"=LAMBDA(stock, demand, IF(demand=0, \"\", stock/demand))(B2, C2)"},
+{h:"2) บันทึกเป็นฟังก์ชัน",
+p:"Formulas → Name Manager → New → Name: <code>DOS</code> · Refers to: วางสูตร LAMBDA (ไม่ต้องใส่ (B2,C2) ท้าย) · Comment: อธิบายสั้น ๆ จากนั้นพิมพ์ <code>=DOS(B2,C2)</code> ได้ทั้งไฟล์"},
+{h:"3) ฟังก์ชันคู่หู: MAP, BYROW, BYCOL, REDUCE, SCAN",
+p:"<code>BYROW(ช่วง, LAMBDA(r, ...))</code> คำนวณทีละแถว คืนผลแถวละค่า<br><code>MAP(ช่วง1, ช่วง2, LAMBDA(a,b, ...))</code> จับคู่ทีละช่องจากหลายช่วง<br><code>REDUCE(ค่าเริ่ม, ช่วง, LAMBDA(acc, x, ...))</code> สะสมค่าจนเหลือค่าเดียว<br><code>SCAN</code> เหมือน REDUCE แต่คืนทุกขั้น (ใช้ทำยอดสะสม running total)",
+code:"=BYROW(B2:M20, LAMBDA(r, AVERAGE(r)))          ← ค่าเฉลี่ยแต่ละแถว\n=SCAN(0, C2:C13, LAMBDA(acc, x, acc + x))       ← ยอดสะสมรายเดือน"},
+{h:"4) ใส่ค่าเลือกได้ด้วย ISOMITTED",
+p:"ประกาศพารามิเตอร์ในวงเล็บเหลี่ยม <code>[target]</code> แล้วเช็กด้วย <code>ISOMITTED(target)</code> เพื่อให้ค่าเริ่มต้น",
+code:"=LAMBDA(actual, [target], LET(t, IF(ISOMITTED(target), 1, target), actual/t))"}
+],
+example:{title:"ตัวอย่าง: ฟังก์ชัน GROWTH% ที่ใช้ได้ทั้งไฟล์",
+steps:["ทดสอบในเซลล์: =LAMBDA(new, old, IF(old=0, \"\", new/old-1))(C2, B2)","ถ้าผลถูก ไป Name Manager สร้างชื่อ GROWTH","เรียกใช้ =GROWTH(C2,B2) และจัดรูปแบบเป็น %"],
+code:"Name: GROWTH\nRefers to: =LAMBDA(new, old, IF(old=0, \"\", new/old-1))",
+note:"เคล็ดลับ: ติดตั้ง Add-in \"Advanced Formula Environment\" (ฟรีจาก Microsoft Garage) เพื่อเขียน LAMBDA แบบหลายบรรทัดพร้อม comment"},
+mistakes:["ลืมทดสอบด้วย (ค่า) ท้ายสูตร แล้วงงว่าทำไมได้ #CALC!","ตั้งชื่อซ้ำกับชื่อเซลล์ เช่น DOS1 (เป็นที่อยู่เซลล์ได้) — เลี่ยงชื่อแบบตัวอักษร+ตัวเลข","LAMBDA อยู่ในไฟล์นั้นเท่านั้น ไฟล์ใหม่ต้องคัดลอกชื่อไปด้วย (คัดลอกชีตที่ใช้มันไปไฟล์ใหม่ ชื่อจะติดไปด้วย)"],
+practice:[
+{q:"สร้าง LAMBDA ชื่อ ACHIEVE คำนวณ actual/target แต่ถ้า target = 0 ให้คืน \"-\"",a:"<code>=LAMBDA(actual, target, IF(target=0, \"-\", actual/target))</code>"},
+{q:"มียอดขาย 12 เดือนใน C2:C13 อยากได้ยอดสะสมทุกเดือนในสูตรเดียว",a:"<code>=SCAN(0, C2:C13, LAMBDA(acc, x, acc+x))</code>"}
+],
+checklist:["สร้าง LAMBDA ที่ใช้จริงในงานอย่างน้อย 2 ตัว","ใส่ comment อธิบายใน Name Manager","ใช้ BYROW หรือ SCAN ได้อย่างน้อย 1 ครั้ง"],
+tip:"<b>สูตรไหนที่คุณก๊อปเกิน 3 ไฟล์ = ควรเป็น LAMBDA</b> จดรายการสูตรเหล่านี้ไว้ จะได้ไอเดียทำ LAMBDA ทันที",
+resources:["Microsoft Support: LAMBDA function","Microsoft Garage: Advanced Formula Environment add-in"]
+},
+{
+id:"P1-03", part:1, hours:6,
+title:"Power Query: ดึง รวม และล้างข้อมูลอัตโนมัติ",
+cv:"Power Query (ETL, data cleaning)",
+hook:"งานที่ต้องเปิด 10 ไฟล์ ก๊อปมาต่อกัน ลบแถวว่าง แก้วันที่ ทุกสัปดาห์ — Power Query ทำให้เหลือแค่กด <b>Refresh</b> ครั้งเดียว และทักษะนี้ใช้ได้ทั้งใน Excel และ Power BI (เป็นเครื่องมือเดียวกัน)",
+goals:["เข้าใจแนวคิด ETL: Extract → Transform → Load","รวมไฟล์ทั้งโฟลเดอร์เป็นตารางเดียว","ล้างข้อมูลด้วยเมนู: แยกคอลัมน์ เปลี่ยนชนิด Unpivot Merge Append","อ่าน Applied Steps และภาษา M เบื้องต้น"],
+analogy:"<b>Power Query = เครื่องอัดเสียงที่จำทุกขั้นตอนการมิกซ์</b> คุณมิกซ์ครั้งแรกครั้งเดียว (EQ, ตัดเสียงรบกวน, ปรับระดับ) ทุกขั้นถูกบันทึกเป็น Applied Steps พอมีเทคใหม่ (ข้อมูลใหม่) กด Refresh มันมิกซ์ให้แบบเดิมเป๊ะ",
+concepts:[
+{h:"1) ข้อมูลเข้าจากไหนได้บ้าง",
+p:"Data → Get Data → จากไฟล์ (Excel, CSV, PDF), <b>From Folder</b> (ทั้งโฟลเดอร์), จาก Web, SharePoint, ฐานข้อมูล SQL ทุกแหล่งจบที่หน้าต่าง Power Query Editor เหมือนกัน"},
+{h:"2) Applied Steps — หัวใจของ Power Query",
+p:"ทุกคลิกจะถูกบันทึกเป็นขั้นทางขวา คลิกขั้นไหนเพื่อดูข้อมูล ณ ขั้นนั้นได้ ลบหรือแก้ขั้นได้ เบื้องหลังคือภาษา <b>M</b> (ดูได้ใน View → Advanced Editor) ตั้งชื่อขั้นให้สื่อความหมาย เช่น \"ลบแถวยอดรวม\" จะช่วยตอนกลับมาแก้"},
+{h:"3) คำสั่งล้างข้อมูลที่ใช้บ่อยที่สุด",
+p:"• <b>Use First Row as Headers</b> · <b>Remove Rows</b> (top/blank/errors) · <b>Change Type</b> (ทำท้ายสุดหรือหลังหัวคอลัมน์นิ่งแล้ว)<br>• <b>Split Column</b> by delimiter · <b>Trim/Clean</b> ตัดช่องว่าง · <b>Replace Values</b><br>• <b>Fill Down</b> เติมค่าว่างจากแถวบน (รายงาน SAP ชอบเว้นว่าง)<br>• <b>Unpivot Columns</b> เปลี่ยนตารางแนวกว้าง (Jan, Feb, Mar เป็นคอลัมน์) ให้เป็นแนวยาว (Month, Value) — สำคัญมากก่อนเข้า Power BI<br>• <b>Group By</b> สรุปยอด · <b>Add Column → Conditional Column</b> / <b>Column From Examples</b>"},
+{h:"4) Append vs Merge",
+p:"<b>Append</b> = ต่อแถว (ซ้อนตารางที่มีหัวคอลัมน์เหมือนกัน เช่น ม.ค. + ก.พ.)<br><b>Merge</b> = จับคู่คอลัมน์ เหมือน XLOOKUP/JOIN (เช่น เอาชื่อลูกค้ามาใส่ตารางขาย) ชนิด Join ที่ใช้บ่อย: Left Outer (เก็บทุกแถวตารางซ้าย), Inner (เฉพาะที่เจอทั้งสองฝั่ง), Left Anti (หาตัวที่ไม่มีคู่ — ใช้หาข้อมูลตกหล่น)"},
+{h:"5) รวมทั้งโฟลเดอร์ (From Folder)",
+p:"Get Data → From Folder → เลือกโฟลเดอร์ → <b>Combine & Transform</b> → เลือกชีตตัวอย่าง Power Query จะสร้าง \"Sample File\" และฟังก์ชันให้อัตโนมัติ ทุกขั้นล้างข้อมูลที่ทำกับไฟล์ตัวอย่างจะใช้กับทุกไฟล์ วางไฟล์เดือนใหม่ในโฟลเดอร์ → Refresh จบ",
+code:"// ตัวอย่างภาษา M ที่ Power Query สร้างให้\nlet\n    Source = Folder.Files(\"C:\\Reports\\Shipments\"),\n    OnlyXlsx = Table.SelectRows(Source, each [Extension] = \".xlsx\"),\n    Combined = Table.Combine(...),\n    Typed = Table.TransformColumnTypes(Combined, {{\"Date\", type date}, {\"Qty\", Int64.Type}})\nin\n    Typed"}
+],
+example:{title:"ตัวอย่างงานจริง: รวมแผนส่งของ 12 เดือนจาก 12 ไฟล์",
+steps:["เก็บไฟล์ทั้งหมดในโฟลเดอร์เดียว ชื่อชีตเหมือนกัน","Get Data → From Folder → Combine & Transform Data","ลบคอลัมน์ Source.Name หรือเก็บไว้เพื่อรู้ว่ามาจากไฟล์ไหน","Remove Top Rows (หัวรายงาน) → Use First Row as Headers → Fill Down คอลัมน์ Customer","Unpivot คอลัมน์วันที่ให้เป็น Date + Qty → Change Type","Close & Load To → Only Create Connection + Add to Data Model (หรือโหลดเป็นตาราง)"],
+code:"",note:"ทดสอบ: ลบไฟล์หนึ่งออกจากโฟลเดอร์แล้ว Refresh ตัวเลขต้องลดลงเท่ากับไฟล์นั้นพอดี"},
+mistakes:["Change Type อัตโนมัติขั้นแรกล็อกชื่อคอลัมน์ไว้ พอไฟล์ใหม่เปลี่ยนหัวคอลัมน์จะ error — ลบขั้นนั้นแล้วตั้งชนิดเองทีหลัง","วันที่สลับ วัน/เดือน — ใช้ Change Type → Using Locale เลือก English (United States) หรือ Thai ให้ตรงต้นทาง","ไฟล์เปิดค้างหรือมีไฟล์ชั่วคราว ~$ ในโฟลเดอร์ — กรอง Name ไม่ให้ขึ้นต้นด้วย ~$","Merge แล้วแถวเพิ่มขึ้น = ตารางขวามีคีย์ซ้ำ ตรวจด้วย Remove Duplicates ก่อน Merge"],
+practice:[
+{q:"รายงานมีคอลัมน์ Part, Jan, Feb, ..., Dec ต้องทำอะไรก่อนนำไปทำกราฟรายเดือนใน Power BI?",a:"เลือกคอลัมน์ Part → <b>Unpivot Other Columns</b> จะได้ 3 คอลัมน์ Part / Attribute (เดือน) / Value แล้วเปลี่ยนชื่อเป็น Month, Qty"},
+{q:"อยากรู้ว่ามี Part ไหนในแผนส่งที่ไม่มีใน Master ราคา ใช้ Join แบบไหน?",a:"Merge แผนส่ง (ซ้าย) กับ Master (ขวา) แบบ <b>Left Anti</b> — ได้เฉพาะแถวที่ไม่มีคู่"},
+{q:"Append ต่างจาก Merge อย่างไร ใน 1 ประโยค",a:"Append ต่อตารางในแนวตั้ง (เพิ่มแถว) ส่วน Merge จับคู่ข้อมูลข้ามตารางในแนวนอน (เพิ่มคอลัมน์)"}
+],
+checklist:["รวมไฟล์จากโฟลเดอร์ได้สำเร็จ และ Refresh แล้วได้ข้อมูลใหม่","ใช้ Unpivot อย่างน้อย 1 ครั้ง","ใช้ Merge แบบ Left Outer และ Left Anti","ตั้งชื่อ Applied Steps ให้อ่านรู้เรื่อง","เปิด Advanced Editor ดูภาษา M"],
+tip:"<b>กฎ \"ข้อมูลยาวดีกว่ากว้าง\"</b>: ถ้าหัวคอลัมน์เป็น \"ค่า\" (เดือน, ปี, สาขา) ให้ Unpivot เสมอ หัวคอลัมน์ควรเป็น \"ชื่อชนิดข้อมูล\" เท่านั้น",
+resources:["DataCamp: Data Analyst in Power BI — Power Query sections","Microsoft Learn: Get data with Power BI Desktop / Clean, transform and load data"]
+},
+{
+id:"P1-04", part:1, hours:8,
+title:"Power BI Desktop: นำเข้าและแปลงข้อมูล",
+cv:"Power BI Desktop",
+hook:"Power BI คือ Excel + Power Query + Pivot + กราฟสวย ๆ รวมในโปรแกรมเดียว เป็นเครื่องมือที่ประกาศงาน Data/BI ในไทยถามหามากที่สุดคู่กับ SQL บทนี้พาเข้าโปรแกรมครั้งแรกจนสร้างรายงานหน้าแรกได้",
+goals:["รู้จัก 3 มุมมอง: Report, Table (Data), Model","นำเข้าข้อมูล Excel/CSV/Folder และแปลงใน Power Query","สร้าง visual พื้นฐาน: card, bar, line, table, slicer","เข้าใจ Import vs DirectQuery"],
+analogy:"<b>Power BI = วงออร์เคสตรา</b> Power Query คือฝ่ายเตรียมโน้ต (ล้างข้อมูล), Model คือการจัดผังที่นั่งนักดนตรี (ความสัมพันธ์ตาราง), DAX คือวาทยกรที่สั่งว่าเล่นอะไรเมื่อไหร่ และ Report คือเวทีที่ผู้ชมเห็น",
+concepts:[
+{h:"1) หน้าตาโปรแกรม",
+p:"แถบซ้ายมี 3 ไอคอนหลัก: <b>Report</b> (วาง visual) · <b>Table view</b> (ดูข้อมูลในตาราง) · <b>Model view</b> (ดู/สร้างความสัมพันธ์) ด้านขวามีแผง <b>Visualizations</b>, <b>Data</b> (รายชื่อตารางและฟิลด์) และ <b>Filters</b>"},
+{h:"2) Get Data → Transform Data",
+p:"กด Get Data เลือกแหล่ง แล้วเลือก <b>Transform Data</b> (อย่ากด Load ตรง ๆ) เพื่อเปิด Power Query — ทุกอย่างที่เรียนใน P1-03 ใช้ได้เลย เสร็จแล้วกด Close & Apply"},
+{h:"3) Import vs DirectQuery",
+p:"<b>Import</b> = ก๊อปข้อมูลมาเก็บในไฟล์ .pbix เร็วที่สุด ใช้ DAX ได้ครบ ต้อง refresh เพื่อได้ข้อมูลใหม่ (ใช้ 90% ของงาน)<br><b>DirectQuery</b> = ไม่เก็บข้อมูล ถามฐานข้อมูลทุกครั้งที่ดู เหมาะข้อมูลใหญ่มากหรือต้องเรียลไทม์ แต่ช้ากว่าและมีข้อจำกัด DAX"},
+{h:"4) Visual แรก ๆ ที่ต้องทำเป็น",
+p:"• <b>Card</b> ตัวเลขใหญ่ (ยอดรวม) · <b>Clustered bar/column</b> เปรียบเทียบหมวด · <b>Line</b> แนวโน้มตามเวลา · <b>Table/Matrix</b> ตารางและ pivot · <b>Slicer</b> ตัวกรองให้ผู้ใช้กด<br>ลากฟิลด์ไปช่อง X-axis / Y-axis / Legend ตัวเลขจะถูกรวม (Sum) อัตโนมัติ — เรียกว่า <i>implicit measure</i> ซึ่งบทถัดไปจะเปลี่ยนเป็น DAX measure ที่ดีกว่า"},
+{h:"5) การโต้ตอบ (Interactions)",
+p:"คลิกแท่งกราฟหนึ่ง visual อื่นจะกรองตาม (cross-filter) ปรับได้ที่ Format → Edit interactions · Drill down ตามลำดับชั้น (ปี → ไตรมาส → เดือน) · Tooltip เมื่อชี้"}
+],
+example:{title:"Mini project: รายงานยอดส่งหน้าแรก",
+steps:["Get Data → Excel → เลือกตาราง Shipments → Transform Data","ตั้งชนิด Date/Qty ให้ถูก → Close & Apply","วาง Card = Sum of Qty, Line chart = Date (Month) × Qty, Bar = Customer × Qty","เพิ่ม Slicer = Customer และ Slicer = Date (Between)","กดแท่งลูกค้าหนึ่งราย ดูว่า visual อื่นกรองตาม","บันทึกไฟล์ .pbix"],
+code:"",note:"ดาวน์โหลด Power BI Desktop ฟรีจาก Microsoft Store (ใช้บน Windows เท่านั้น ถ้าใช้ Mac ต้องใช้ Parallels/เครื่อง Windows)"},
+mistakes:["กด Load ตรงโดยไม่ผ่าน Transform → ชนิดข้อมูลผิด แก้ทีหลังยาก","ลากคอลัมน์ตัวเลขที่เป็นรหัส (เช่น Part No เป็นตัวเลข) แล้วถูก Sum — ตั้ง Summarization = Don't summarize","ใส่ visual เยอะเกินในหน้าเดียว (เกิน ~8) ทำให้ช้าและอ่านยาก"],
+practice:[
+{q:"งานที่ข้อมูล 50,000 แถว อัปเดตวันละครั้ง ควรใช้ Import หรือ DirectQuery?",a:"<b>Import</b> — ข้อมูลไม่ใหญ่ อัปเดตวันละครั้งตั้ง scheduled refresh ได้ เร็วและใช้ DAX ได้เต็มที่"},
+{q:"ทำไมรหัสสินค้า 1001, 1002 ถึงโผล่เป็นยอดรวม 2003 ในตาราง?",a:"Power BI มองเป็นตัวเลขและรวมให้อัตโนมัติ แก้ที่ Column tools → Summarization = Don't summarize หรือเปลี่ยนชนิดเป็น Text"}
+],
+checklist:["ติดตั้ง Power BI Desktop","นำเข้าข้อมูลผ่าน Transform Data","สร้าง visual 5 ชนิด + slicer","ทดลอง cross-filter และ Edit interactions"],
+tip:"<b>ลำดับคิดก่อนวาง visual: คำถาม → ตัวเลข → รูปแบบกราฟ</b> เขียนคำถามธุรกิจไว้บนกระดาษก่อน (เช่น \"ลูกค้าไหนสั่งลดลง?\") แล้วค่อยเลือกกราฟที่ตอบคำถามนั้น",
+resources:["DataCamp: Introduction to Power BI","Microsoft Learn: Get started building with Power BI"]
+},
+{
+id:"P1-05", part:1, hours:8,
+title:"Data Modeling: Star Schema และ Relationships",
+cv:"Data modeling (star schema)",
+hook:"นี่คือบทที่แยก \"คนทำกราฟ\" ออกจาก \"Data Analyst ตัวจริง\" โมเดลที่ดีทำให้ DAX ง่าย ตัวเลขถูก และรายงานเร็ว โมเดลที่แย่ทำให้ตัวเลขซ้ำซ้อนโดยไม่รู้ตัว ข้อสอบ PL-300 ถามเรื่องนี้เยอะมาก",
+goals:["แยก Fact table กับ Dimension table ได้","ออกแบบ Star schema และสร้าง relationship แบบ 1-to-many","เข้าใจทิศทางการกรอง (filter direction) และ cardinality","สร้าง Date table ของตัวเอง"],
+analogy:"<b>Star schema = วงดนตรีที่มีนักร้องนำตรงกลาง</b> Fact table (ยอดขาย/ยอดส่ง) คือนักร้องนำที่มีเนื้อหาเยอะ ส่วน Dimension (ลูกค้า สินค้า วันที่) คือนักดนตรีรอบ ๆ ที่ให้ \"บริบท\" ทุกคนหันมาส่งสัญญาณถึงนักร้องนำ (relationship ชี้เข้าหา Fact) ไม่ได้คุยกันเอง",
+svg:"star",
+concepts:[
+{h:"1) Fact vs Dimension",
+p:"<b>Fact</b> = เหตุการณ์ที่วัดได้ มีหลายแถว มีตัวเลข เช่น Sales (วันที่, รหัสลูกค้า, รหัสสินค้า, จำนวน, ยอดเงิน)<br><b>Dimension</b> = คำอธิบาย ใช้กรอง/จัดกลุ่ม แถวน้อยกว่า มีคีย์ไม่ซ้ำ เช่น Customer (รหัส, ชื่อ, ภูมิภาค), Product, Date<br>ถามตัวเองว่า: \"คอลัมน์นี้ใช้ <i>บวก</i> หรือใช้ <i>แบ่งกลุ่ม</i>?\" บวก → Fact, แบ่งกลุ่ม → Dimension"},
+{h:"2) Relationship และ Cardinality",
+p:"เชื่อมด้วยคีย์ เช่น Customer[CustomerID] (ไม่ซ้ำ = ฝั่ง <b>1</b>) → Sales[CustomerID] (ซ้ำได้ = ฝั่ง <b>*</b> many) ชนิดที่ควรใช้เกือบทุกกรณีคือ <b>One-to-many</b><br>Many-to-many เกิดเมื่อทั้งสองฝั่งมีค่าซ้ำ — มักเป็นสัญญาณว่าต้องสร้าง dimension กลาง"},
+{h:"3) Filter direction",
+p:"ค่าเริ่มต้นคือ <b>Single</b>: กรองจากฝั่ง 1 ไปฝั่ง many (เลือกลูกค้า → ยอดขายถูกกรอง) หลีกเลี่ยง <b>Both</b> (สองทาง) เว้นแต่จำเป็น เพราะทำให้เกิดความกำกวมและผลแปลก"},
+{h:"4) Date table — ต้องมีเสมอ",
+p:"สร้างตารางวันที่ต่อเนื่องครบทุกวัน แล้ว <b>Mark as date table</b> จำเป็นสำหรับ time intelligence (P1-07)",
+code:"Date =\nADDCOLUMNS(\n    CALENDAR(DATE(2024,1,1), DATE(2027,12,31)),\n    \"Year\", YEAR([Date]),\n    \"Month No\", MONTH([Date]),\n    \"Month\", FORMAT([Date], \"MMM\"),\n    \"YearMonth\", FORMAT([Date], \"YYYY-MM\"),\n    \"Quarter\", \"Q\" & QUARTER([Date])\n)"},
+{h:"5) แนวปฏิบัติที่ดี",
+p:"• ซ่อนคอลัมน์คีย์ฝั่ง Fact (ให้ผู้ใช้กรองจาก Dimension) • ตั้ง Sort by column: Month เรียงตาม Month No • ลบคอลัมน์ที่ไม่ใช้ (โมเดลเล็ก = เร็ว) • ตั้งชื่อตารางให้คนอ่านเข้าใจ (ไม่ใช่ Sheet1)"}
+],
+example:{title:"ออกแบบโมเดลงานส่งของ",
+steps:["Fact: Shipments (ShipDate, CustomerID, PartNo, Qty, Value)","Dim: Customer (CustomerID, Name, Group), Part (PartNo, Grade, Thickness), Date","Model view: ลาก CustomerID จาก Customer ไปวางบน Shipments[CustomerID] → ตรวจว่าเป็น 1:* Single","ทำซ้ำกับ Part และ Date[Date] → Shipments[ShipDate]","Mark Date as date table แล้วทดสอบ: Bar chart Customer[Group] × Sum Qty"],
+code:"",note:"ถ้ามี 2 วันที่ใน Fact (OrderDate, ShipDate) จะมีเส้นทึบได้เส้นเดียว อีกเส้นเป็นเส้นประ (inactive) ใช้ USERELATIONSHIP ใน DAX เปิดใช้"},
+mistakes:["ใช้ตาราง flat ตารางเดียวกว้าง 40 คอลัมน์ — DAX ยากและไฟล์ใหญ่","ใช้คอลัมน์วันที่จาก Fact ทำแกนเวลา แทนที่จะใช้ Date table → วันที่ไม่มียอดหายไปจากกราฟ","เปิด Both direction ทุกเส้น จนตัวเลขผิดหรือเกิด ambiguous path","คีย์มีช่องว่าง/ตัวพิมพ์ต่างกัน → ความสัมพันธ์จับคู่ไม่ครบ (ล้างใน Power Query ก่อน)"],
+practice:[
+{q:"คอลัมน์ต่อไปนี้ควรอยู่ Fact หรือ Dimension: ยอดเงิน, ภูมิภาคลูกค้า, จำนวนชิ้น, เกรดเหล็ก",a:"Fact: ยอดเงิน, จำนวนชิ้น · Dimension: ภูมิภาคลูกค้า (Customer), เกรดเหล็ก (Part)"},
+{q:"ทำไมเลือกลูกค้าใน slicer แล้วตาราง Product ไม่ถูกกรอง (แสดงสินค้าทุกตัว)?",a:"เพราะ filter ไหลจาก Customer → Sales (single) แต่ไม่ไหลย้อนจาก Sales → Product โดยปกติ ใช้ measure (เช่น นับยอด) แทนการโชว์รายชื่อสินค้าเฉย ๆ หรือกรอง visual ด้วย measure ไม่ว่าง"}
+],
+checklist:["วาดโมเดลบนกระดาษก่อนสร้าง","สร้าง star schema อย่างน้อย 1 Fact + 3 Dimension","สร้างและ mark Date table","ตั้ง Sort by column ให้ชื่อเดือน","ซ่อนคีย์ฝั่ง Fact"],
+tip:"<b>จำว่า \"ลูกศรไหลจาก 1 ไป many\"</b> เหมือนเสียงจากวาทยกร (1 คน) ส่งไปถึงนักดนตรีทั้งวง (many) ไม่ไหลย้อน",
+resources:["Microsoft Learn: Understand star schema and the importance for Power BI","SQLBI: Data modeling articles"]
+},
+{
+id:"P1-06", part:1, hours:12,
+title:"DAX พื้นฐาน: Measures, CALCULATE, Filter Context",
+cv:"DAX measures",
+hook:"DAX คือภาษาสูตรของ Power BI หน้าตาคล้าย Excel แต่คิดคนละแบบ — Excel คิดเป็น \"เซลล์\" DAX คิดเป็น \"ตาราง + ตัวกรอง\" เข้าใจ <b>filter context</b> และ <b>CALCULATE</b> ได้ เท่ากับผ่าน DAX ไปแล้ว 70% บทนี้ใช้เวลามากที่สุดใน Part 1 เพราะคุ้มที่สุด",
+goals:["เขียน measure แทน implicit measure ทุกตัว","เข้าใจ filter context vs row context","ใช้ CALCULATE เปลี่ยนตัวกรอง พร้อม ALL / REMOVEFILTERS / FILTER","ใช้ DIVIDE, iterator (SUMX) และ VAR"],
+analogy:"<b>Filter context = ไฟเวทีที่ส่องเฉพาะนักดนตรีบางคน</b> measure ตัวเดียวกัน (เช่น Total Qty) ให้ค่าต่างกันในแต่ละช่องของตาราง เพราะไฟ (ตัวกรองจากแถว คอลัมน์ slicer) ส่องคนละกลุ่ม ส่วน <b>CALCULATE คือคนคุมไฟ</b> ที่สั่งได้ว่า \"เปิดไฟทั้งเวที\" (ALL) หรือ \"ส่องเฉพาะกลุ่มเครื่องเป่า\" (เพิ่มเงื่อนไข)",
+svg:"filter",
+concepts:[
+{h:"1) Measure vs Calculated column",
+p:"<b>Calculated column</b> คำนวณทีละแถวตอน refresh เก็บในโมเดล (ใช้แบ่งกลุ่ม เช่น ช่วงขนาด) <br><b>Measure</b> คำนวณตอนดู ตามตัวกรองปัจจุบัน ไม่กินพื้นที่ (ใช้กับตัวเลขสรุปทุกชนิด) — กฎ: ถ้าจะเอาไปวางในช่อง Values ให้ใช้ measure",
+code:"Total Qty = SUM(Shipments[Qty])\nTotal Value = SUM(Shipments[Value])\nAvg Price = DIVIDE([Total Value], [Total Qty])"},
+{h:"2) Filter context",
+p:"ทุกช่องในตาราง/กราฟมีตัวกรองชุดหนึ่ง: จากแถว (เช่น Customer = TMT), คอลัมน์ (Month = Jan), slicer, filter pane measure คำนวณใหม่ภายใต้ตัวกรองนั้น นี่คือเหตุผลที่สูตรเดียวให้ผลต่างกันในแต่ละช่อง"},
+{h:"3) CALCULATE — ฟังก์ชันที่สำคัญที่สุด",
+p:"<code>CALCULATE(นิพจน์, ตัวกรอง1, ตัวกรอง2, ...)</code> ประเมินนิพจน์ภายใต้ตัวกรองที่ถูกแก้ไข ตัวกรองแบบ <code>Table[Col] = ค่า</code> จะ <b>แทนที่</b> ตัวกรองเดิมบนคอลัมน์นั้น",
+code:"Qty TMT = CALCULATE([Total Qty], Customer[Name] = \"TMT\")\nQty All Customers = CALCULATE([Total Qty], REMOVEFILTERS(Customer))\n% of Total = DIVIDE([Total Qty], [Qty All Customers])"},
+{h:"4) ALL, REMOVEFILTERS, ALLSELECTED, KEEPFILTERS",
+p:"<b>REMOVEFILTERS / ALL</b> ลบตัวกรอง (ใช้หา % ของทั้งหมด) · <b>ALLSELECTED</b> ลบตัวกรองในวิชวลแต่เคารพ slicer (% ของสิ่งที่ผู้ใช้เลือก) · <b>KEEPFILTERS</b> ให้เงื่อนไขใหม่ \"ซ้อน\" แทนที่จะแทนที่"},
+{h:"5) Row context และ Iterator (SUMX, AVERAGEX, COUNTROWS, FILTER)",
+p:"ฟังก์ชันลงท้ายด้วย X วนทีละแถวของตาราง (row context) แล้วรวมผล ใช้เมื่อต้องคูณ/คำนวณก่อนรวม",
+code:"Revenue = SUMX(Shipments, Shipments[Qty] * RELATED(Part[UnitPrice]))\nBig Orders = COUNTROWS(FILTER(Shipments, Shipments[Qty] > 1000))"},
+{h:"6) VAR และ DIVIDE — นิสัยที่ดี",
+p:"<code>VAR</code> เก็บค่ากลางไว้ใช้ซ้ำ (เหมือน LET ใน Excel) · <code>DIVIDE(a, b)</code> ปลอดภัยกว่า a/b เพราะคืนค่าว่างเมื่อหารด้วย 0",
+code:"Achievement % =\nVAR Actual = [Total Qty]\nVAR Target = SUM(Target[Qty])\nRETURN DIVIDE(Actual, Target)"}
+],
+example:{title:"ชุด measure มาตรฐานที่ทุกแดชบอร์ดควรมี",
+steps:["สร้างตารางว่างชื่อ _Measures (Enter data → ไม่ต้องใส่ข้อมูล) เพื่อเก็บ measure รวมไว้ที่เดียว","สร้าง measure ตามโค้ดด้านล่าง","วาง Matrix: Rows = Customer, Values = Total Qty, % of Total, Rank","ตั้ง format ของ % เป็น Percentage"],
+code:"Total Qty = SUM(Shipments[Qty])\n\n% of Total =\nDIVIDE([Total Qty], CALCULATE([Total Qty], ALLSELECTED(Customer)))\n\nCustomer Rank =\nRANKX(ALLSELECTED(Customer[Name]), [Total Qty], , DESC, Dense)\n\nAvg Qty per Order =\nAVERAGEX(VALUES(Shipments[OrderNo]), [Total Qty])",
+note:"ลองเลือก slicer แล้วดูว่า % of Total ยังรวมได้ 100% ในสิ่งที่เลือก (เพราะใช้ ALLSELECTED)"},
+mistakes:["ใช้ calculated column ทำยอดสรุป → ผิดเมื่อกรอง และไฟล์บวม","ใส่ FILTER(ทั้งตาราง, ...) ใน CALCULATE ทั้งที่กรองคอลัมน์เดียวพอ → ช้า","ลืมว่า CALCULATE แทนที่ตัวกรองเดิม (เลือก slicer = HMT แต่ measure ที่กรอง TMT ยังโชว์ TMT)","อ้างคอลัมน์ข้ามตารางใน iterator โดยไม่ใช้ RELATED"],
+practice:[
+{q:"เขียน measure ยอดส่งเฉพาะสินค้าเกรด SPCC",a:"<code>Qty SPCC = CALCULATE([Total Qty], Part[Grade] = \"SPCC\")</code>"},
+{q:"ในตาราง Customer × Total Qty อยากได้ % ของทั้งบริษัท (ไม่สน slicer) ต้องใช้ ALL หรือ ALLSELECTED?",a:"<b>ALL / REMOVEFILTERS</b> เพราะไม่สนตัวกรองใด ๆ — ALLSELECTED จะยังเคารพ slicer"},
+{q:"ทำไม Revenue ต้องใช้ SUMX แทน SUM(Qty) * SUM(Price)?",a:"เพราะต้องคูณ <i>ทีละแถว</i> แล้วค่อยรวม ถ้ารวมก่อนแล้วคูณจะได้ (ผลรวม Qty × ผลรวมราคา) ซึ่งผิด"}
+],
+checklist:["ปิดการใช้ implicit measure (สร้าง measure เองทุกตัว)","เขียน CALCULATE ได้ 5 แบบ","ทำ % of Total และ Rank ได้","อธิบาย filter context ด้วยคำพูดตัวเองได้ใน 2 ประโยค","ใช้ VAR ในทุก measure ที่ยาวเกิน 2 บรรทัด"],
+tip:"<b>เทคนิค Feynman สำหรับ DAX</b>: ก่อนเขียน measure ให้พูดออกเสียงว่า \"ในช่องนี้ ตัวกรองคืออะไร และฉันอยากเปลี่ยนตัวกรองไหน\" ถ้าตอบได้ สูตร CALCULATE จะเขียนตัวเองออกมา",
+resources:["dax.guide — คู่มือฟังก์ชัน DAX ทุกตัวพร้อมตัวอย่าง","SQLBI: Introducing CALCULATE in DAX (บทความฟรี)","DataCamp: Introduction to DAX in Power BI"]
+},
+{
+id:"P1-07", part:1, hours:6,
+title:"DAX Time Intelligence: YTD, MoM, YoY",
+cv:"DAX time intelligence",
+hook:"ผู้บริหารถามเสมอว่า \"เทียบเดือนก่อน/ปีก่อนเป็นยังไง\" และ \"สะสมทั้งปีเท่าไหร่\" Time intelligence ตอบคำถามพวกนี้ด้วย measure ไม่กี่บรรทัด และใช้ได้ทั้งงาน Supply chain และงานพอร์ตลงทุน (ผลตอบแทน YTD)",
+goals:["ใช้ TOTALYTD / DATESYTD","ใช้ SAMEPERIODLASTYEAR และ DATEADD ทำ YoY และ MoM","ทำ Rolling 3 เดือน/12 เดือนด้วย DATESINPERIOD","รู้ว่าทำไมต้องมี Date table ที่ mark แล้ว"],
+analogy:"<b>Time intelligence = การย้อนเล่นท่อนเดิมในเพลง</b> SAMEPERIODLASTYEAR คือ \"ท่อนเดียวกันของรอบที่แล้ว\" DATEADD -1 MONTH คือ \"ถอยไปหนึ่งห้อง\" ส่วน YTD คือ \"เล่นต่อเนื่องตั้งแต่ต้นเพลงถึงตรงนี้\"",
+concepts:[
+{h:"1) เงื่อนไขก่อนใช้",
+p:"ต้องมี Date table ที่ต่อเนื่องครบทุกวัน เชื่อมกับ Fact และ Mark as date table (จาก P1-05) และใช้คอลัมน์จาก Date table บนแกนกราฟเสมอ"},
+{h:"2) YTD / QTD / MTD",
+code:"Qty YTD = TOTALYTD([Total Qty], 'Date'[Date])\nQty YTD (Apr FY) = TOTALYTD([Total Qty], 'Date'[Date], \"3/31\")   ← ปีบัญชีจบ 31 มี.ค.\nQty MTD = TOTALMTD([Total Qty], 'Date'[Date])",
+p:"บริษัทญี่ปุ่นอย่าง Toyota Tsusho ใช้ปีบัญชี เม.ย.–มี.ค. ใส่วันสิ้นปีบัญชีเป็นพารามิเตอร์ที่ 3"},
+{h:"3) YoY — เทียบปีก่อน",
+code:"Qty LY = CALCULATE([Total Qty], SAMEPERIODLASTYEAR('Date'[Date]))\nYoY % = DIVIDE([Total Qty] - [Qty LY], [Qty LY])"},
+{h:"4) MoM — เทียบเดือนก่อน",
+code:"Qty PM = CALCULATE([Total Qty], DATEADD('Date'[Date], -1, MONTH))\nMoM % = DIVIDE([Total Qty] - [Qty PM], [Qty PM])"},
+{h:"5) Rolling (เฉลี่ยเคลื่อนที่)",
+p:"ลดความผันผวนของ demand ช่วยให้เห็นแนวโน้มจริง",
+code:"Qty Rolling 3M =\nCALCULATE([Total Qty],\n    DATESINPERIOD('Date'[Date], MAX('Date'[Date]), -3, MONTH))\n\nAvg Monthly Qty 3M = DIVIDE([Qty Rolling 3M], 3)"}
+],
+example:{title:"หน้า \"Trend\" มาตรฐาน",
+steps:["Line chart: แกน X = Date[YearMonth] (Sort by Year*100+Month) · ค่า = Total Qty และ Qty LY","Card 3 ใบ: Qty YTD, YoY %, MoM %","Conditional formatting ของ YoY %: เขียวถ้า > 0 แดงถ้า &lt; 0","เพิ่มเส้น Qty Rolling 3M ให้เห็นแนวโน้มที่เรียบขึ้น"],
+code:"",note:"ตรวจตัวเลข: เลือกเดือนหนึ่งแล้วคำนวณใน Excel เทียบ อย่างน้อย 2 เดือน ก่อนส่งงานจริง"},
+mistakes:["ใช้วันที่จาก Fact บนแกน → ฟังก์ชันเวลาคืนค่าผิดหรือว่าง","Date table ไม่ครอบคลุมปีก่อน → Qty LY ว่าง","เดือนปัจจุบันยังไม่จบ ทำให้ MoM ดูตกฮวบ — พิจารณาเทียบแบบ MTD กับช่วงเดียวกันของเดือนก่อน","ลืมระบุปีบัญชีใน TOTALYTD"],
+practice:[
+{q:"เขียน measure YTD ของปีบัญชีที่เริ่ม 1 เม.ย.",a:"<code>Qty FYTD = TOTALYTD([Total Qty], 'Date'[Date], \"3/31\")</code>"},
+{q:"ถ้าเดือนนี้ 1,200 เดือนก่อน 1,000 ปีก่อนเดือนเดียวกัน 1,500 MoM% และ YoY% เท่ากับเท่าไร?",a:"MoM = (1200−1000)/1000 = <b>+20%</b> · YoY = (1200−1500)/1500 = <b>−20%</b> — บอกเรื่องราวคนละแบบ จึงควรโชว์คู่กัน"}
+],
+checklist:["สร้าง YTD, LY, YoY%, PM, MoM%, Rolling 3M","ใช้ปีบัญชีที่ถูกต้อง","ทำหน้า Trend ที่มี conditional formatting","ตรวจตัวเลขกับ Excel อย่างน้อย 2 เดือน"],
+tip:"<b>สูตร % เปลี่ยนแปลงจำแบบเดียวพอ: (ใหม่ − เก่า) ÷ เก่า</b> ทุก measure YoY / MoM ใช้โครงเดียวกัน ต่างกันแค่ \"เก่า\" มาจากไหน",
+resources:["dax.guide: Time intelligence functions","SQLBI: Time intelligence in Power BI (บทความ + DAX patterns)"]
+},
+{
+id:"P1-08", part:1, hours:6,
+title:"ออกแบบแดชบอร์ดและเล่าเรื่องด้วยข้อมูล",
+cv:"Dashboard design & data storytelling",
+hook:"แดชบอร์ดที่ตัวเลขถูกแต่ไม่มีใครอ่าน = ไม่มีประโยชน์ คุณมีพื้นฐานดนตรี ซึ่งได้เปรียบมาก เพราะดนตรีคือการ \"จัดลำดับความสนใจของผู้ฟัง\" — แดชบอร์ดก็คือสิ่งเดียวกันในรูปภาพ",
+goals:["วางเลย์เอาต์ตามลำดับการอ่าน (Z-pattern / บนลงล่าง)","เลือกกราฟให้ตรงกับคำถาม","ใช้สีอย่างมีความหมาย ไม่ใช่ตกแต่ง","เขียนหัวข้อเป็น insight ไม่ใช่ชื่อกราฟ"],
+analogy:"<b>แดชบอร์ด = เพลงหนึ่งเพลง</b> Intro (KPI ด้านบน: ตอบทันทีว่าดีหรือแย่) → Verse (แนวโน้ม: เกิดอะไรขึ้น) → Chorus (ไฮไลต์หลัก: ปัญหา/โอกาสสำคัญสุด ใช้สีเน้นที่เดียว) → Bridge (รายละเอียดเจาะลึก) ถ้าทุกเครื่องเล่นดังเท่ากัน ผู้ฟังจะไม่รู้ว่าทำนองหลักอยู่ไหน — สีก็เช่นกัน",
+concepts:[
+{h:"1) เริ่มจากผู้ใช้และคำถาม",
+p:"ก่อนเปิดโปรแกรม ตอบ 3 ข้อ: <b>ใครดู?</b> (ผู้จัดการ/ทีมปฏิบัติการ) · <b>ดูเพื่อตัดสินใจอะไร?</b> · <b>ดูบ่อยแค่ไหน?</b> แล้วเขียน 3–5 คำถามที่แดชบอร์ดต้องตอบ แต่ละ visual ต้องตอบคำถามข้อใดข้อหนึ่ง ไม่ตอบ = ตัดทิ้ง"},
+{h:"2) เลย์เอาต์",
+p:"• แถวบน: KPI cards 3–5 ใบ (ตัวเลข + เทียบเป้า/ปีก่อน)<br>• กลาง: กราฟแนวโน้มหลัก (ใหญ่สุด)<br>• ล่าง: รายละเอียด/ตาราง<br>• Slicer อยู่ด้านบนหรือซ้ายที่เดียว · เว้นช่องว่าง (white space) ให้หายใจ · จัดขอบให้ตรงกันด้วย Format → Align"},
+{h:"3) เลือกกราฟให้ถูก",
+p:"• เปรียบเทียบหมวด → <b>Bar แนวนอน</b> (อ่านชื่อยาวได้ เรียงมากไปน้อย)<br>• แนวโน้มตามเวลา → <b>Line</b><br>• ส่วนประกอบ (ไม่เกิน 4–5 ส่วน) → Stacked bar ดีกว่า Pie<br>• ตัวเลขเดียว → <b>Card</b> · เทียบเป้า → Bullet/KPI visual<br>• ความสัมพันธ์ 2 ตัวแปร → Scatter<br>• หลีกเลี่ยง: กราฟ 3D, pie ที่มีหลายชิ้น, แกน Y ไม่เริ่มที่ 0 ในกราฟแท่ง"},
+{h:"4) สีอย่างมีความหมาย",
+p:"ใช้สีเทาเป็นพื้น และสีเน้น 1 สีสำหรับสิ่งที่อยากให้มอง · แดง/เขียว ใช้กับดี/แย่เท่านั้น (และระวังคนตาบอดสี — ใช้ไอคอนหรือ ▲▼ ประกอบ) · ใช้ธีมสีเดียวทั้งไฟล์ (View → Themes)"},
+{h:"5) หัวข้อแบบ insight",
+p:"แทน \"Shipment by Customer\" ให้เขียน <b>\"TMT ลดลง 18% จากไตรมาสก่อน — มากสุดในกลุ่ม\"</b> ใน Power BI ทำหัวข้อแบบไดนามิกได้ด้วย measure ข้อความแล้วใช้ Format → Title → fx",
+code:"Title Trend =\n\"ยอดส่งเดือนนี้ \" & FORMAT([Total Qty], \"#,0\") &\n\" ตัน (\" & FORMAT([MoM %], \"+0%;-0%\") & \" จากเดือนก่อน)\""}
+],
+example:{title:"แบบฝึก: ปรับแดชบอร์ดเดิมของคุณ (before → after)",
+steps:["แคปหน้าจอแดชบอร์ด/รายงาน Excel เดิมที่ใช้อยู่","เขียน 3 คำถามที่ผู้ใช้ต้องการคำตอบ","ตัด visual ที่ไม่ตอบคำถามออก","จัด KPI ขึ้นบน กราฟแนวโน้มกลาง ตารางล่าง","เปลี่ยนสีทั้งหมดเป็นเทา เหลือสีเน้นจุดเดียว","เปลี่ยนหัวข้อเป็นประโยค insight แล้วแคป after เก็บไว้ใส่ portfolio"],
+code:"",note:"ภาพ before/after คือหลักฐานที่ดีที่สุดเวลาสัมภาษณ์งาน"},
+mistakes:["ใส่ทุกอย่างที่ทำได้ (\"ยิ่งเยอะยิ่งดูขยัน\")","ใช้สีคนละสีทุกแท่ง","ไม่มีบริบท: ตัวเลข 1,250 โดดเดี่ยว ไม่รู้ว่าดีหรือแย่ (ต้องมีเป้า/ปีก่อน)","ฟอนต์หลายแบบ ขนาดไม่สม่ำเสมอ"],
+practice:[
+{q:"อยากโชว์สัดส่วนยอดขายของลูกค้า 9 ราย ใช้ pie ดีไหม?",a:"ไม่ดี — 9 ชิ้นอ่านยาก ใช้ <b>Bar แนวนอนเรียงมากไปน้อย</b> หรือรวมรายเล็กเป็น \"อื่น ๆ\" แล้วใช้ stacked bar"},
+{q:"เขียนหัวข้อ insight สำหรับกราฟที่แสดงว่าสต็อกเกินเป้า 3 เดือนติด",a:"เช่น \"สต็อกสูงกว่าเป้า 3 เดือนติดต่อกัน — ล่าสุดเกิน 22% ควรชะลอสั่งซื้อ\""}
+],
+checklist:["ทำ before/after ของแดชบอร์ดจริง 1 ชิ้น","ใช้ธีมสีเดียว + สีเน้น 1 สี","ทุก KPI มีตัวเทียบ (เป้า/ปีก่อน)","มีหัวข้อแบบ insight อย่างน้อย 1 อันที่เป็นไดนามิก"],
+tip:"<b>ทดสอบ 5 วินาที</b>: ให้คนอื่นดูแดชบอร์ด 5 วินาทีแล้วถามว่า \"เรื่องสำคัญที่สุดคืออะไร\" ถ้าตอบไม่ได้ = ยังเน้นไม่ชัด",
+resources:["หนังสือ Storytelling with Data — Cole Nussbaumer Knaflic","Microsoft Learn: Design Power BI reports"]
+},
+{
+id:"P1-09", part:1, hours:6,
+title:"Power BI Service: Publish, Scheduled Refresh, RLS",
+cv:"Power BI Service, RLS",
+hook:"แดชบอร์ดที่อยู่แค่ในเครื่องคุณยังไม่ใช่ \"ระบบ\" บทนี้คือการนำขึ้นเว็บ ให้ข้อมูลอัปเดตเองทุกเช้า และให้แต่ละคนเห็นเฉพาะข้อมูลของตัวเอง (RLS) — ส่วนนี้คือสิ่งที่ทำให้คุณดูเป็น BI Developer ไม่ใช่แค่คนทำรายงาน",
+goals:["เข้าใจ Workspace, Semantic model, Report, Dashboard, App","Publish และตั้ง Scheduled refresh พร้อม Gateway","สร้าง Row-Level Security (RLS) แบบ static และ dynamic","รู้ว่าแชร์แบบไหนต้องใช้ License อะไร"],
+analogy:"<b>Desktop = ห้องอัด, Service = เวทีคอนเสิร์ต</b> Gateway คือสายส่งสัญญาณจากเครื่องดนตรีในห้อง (ข้อมูลในเครื่อง/เซิร์ฟเวอร์บริษัท) ขึ้นเวที RLS คือบัตรเข้างานคนละโซน — ทุกคนดูคอนเสิร์ตเดียวกัน แต่เห็นได้เฉพาะโซนตัวเอง",
+concepts:[
+{h:"1) องค์ประกอบใน Service",
+p:"<b>Workspace</b> = โฟลเดอร์ทีม · <b>Semantic model</b> (ชื่อเดิม Dataset) = โมเดล + ข้อมูล · <b>Report</b> = หน้ารายงานหลายหน้า · <b>Dashboard</b> = หน้าเดียวที่ปักหมุด tile จากหลาย report · <b>App</b> = แพ็กเกจรายงานที่แจกผู้ใช้ปลายทาง"},
+{h:"2) Publish และ Refresh",
+p:"Desktop → Home → Publish → เลือก Workspace ข้อมูลแบบ Import ต้อง refresh: ไปที่ Semantic model → Settings → <b>Scheduled refresh</b> (Pro ได้ 8 ครั้ง/วัน) ถ้าข้อมูลอยู่บนเครื่อง/เซิร์ฟเวอร์ในบริษัท ต้องติดตั้ง <b>On-premises data gateway</b> ถ้าอยู่บน SharePoint/OneDrive ไม่ต้องใช้ gateway"},
+{h:"3) Row-Level Security (RLS)",
+p:"Desktop → Modeling → <b>Manage roles</b> → สร้าง role แล้วใส่ DAX filter (คืนค่า TRUE/FALSE ต่อแถว) จากนั้นใน Service → Semantic model → Security → ใส่อีเมลสมาชิกใน role ทดสอบได้ด้วย <b>View as</b>",
+code:"// Static RLS: role \"North\"\n[Region] = \"North\"\n\n// Dynamic RLS: ตาราง UserMap(Email, Region) เชื่อมกับ Customer[Region]\n[Email] = USERPRINCIPALNAME()"},
+{h:"4) License โดยย่อ",
+p:"<b>Free</b> = ใช้ส่วนตัว แชร์ไม่ได้ · <b>Pro</b> = แชร์ได้ แต่คนดูต้องมี Pro ด้วย · <b>Premium Per User / Fabric capacity</b> = ฟีเจอร์มากขึ้นหรือให้คนดูฟรีบน capacity — ในการสัมภาษณ์ แค่อธิบายความต่างได้ก็พอ"},
+{h:"5) ฟีเจอร์ที่ควรรู้ชื่อ (ออกสอบ PL-300)",
+p:"Subscriptions (ส่งอีเมลรายงานตามเวลา) · Data alerts บน card/KPI · Sensitivity labels · Endorsement (Promoted/Certified) · Lineage view · Deployment pipelines (Dev/Test/Prod)"}
+],
+example:{title:"ทดลองแบบไม่เสี่ยง: Publish รายงานส่วนตัว",
+steps:["สมัคร Power BI ด้วยอีเมลบริษัท (หรือใช้ Microsoft 365 Developer/Trial)","Publish ไฟล์จาก P1-08 ไปที่ My workspace","วางไฟล์ข้อมูลใน OneDrive แล้วเชื่อมใหม่ → ตั้ง scheduled refresh 07:00 ทุกวัน","สร้าง role \"TMT only\" ใน Desktop → Publish → ทดสอบด้วย View as","ตั้ง Subscription ส่งรายงานเข้าอีเมลตัวเองทุกจันทร์"],
+code:"",note:"ถ้าใช้ข้อมูลงานจริง ให้ปิดชื่อลูกค้าและตรวจนโยบาย IT บริษัทก่อนอัปโหลดทุกครั้ง"},
+mistakes:["ข้อมูลอยู่ใน C:\\ เครื่องตัวเอง แล้ว refresh ไม่ได้ (ต้องมี gateway หรือย้ายไป OneDrive/SharePoint)","คิดว่า RLS ใช้กับคนที่เป็น Admin/Member ของ workspace — ไม่ใช่ RLS มีผลกับ Viewer เท่านั้น","แชร์ทีละรายงานจนสับสน — ควรใช้ App","ลืมทดสอบ View as ก่อนเปิดให้ใช้จริง"],
+practice:[
+{q:"ข้อมูลอยู่บน SQL Server ในบริษัท อยากให้รายงานอัปเดตทุกเช้า ต้องมีอะไร?",a:"Import mode + <b>On-premises data gateway</b> ที่ติดตั้งบนเครื่องที่เข้าถึง SQL Server ได้ + ตั้ง Scheduled refresh"},
+{q:"เขียน DAX สำหรับ dynamic RLS ที่ตาราง UserMap มีคอลัมน์ Email",a:"<code>[Email] = USERPRINCIPALNAME()</code> ใส่ใน role ของตาราง UserMap ซึ่งเชื่อมไปยังตารางที่ต้องการกรอง"}
+],
+checklist:["Publish รายงานขึ้น Service ได้","ตั้ง scheduled refresh สำเร็จ","สร้างและทดสอบ RLS ด้วย View as","อธิบายความต่าง Report / Dashboard / App ได้"],
+tip:"<b>จำ RLS ด้วยคำว่า \"แถวไหนเห็นได้ ให้สูตรตอบ TRUE\"</b> สูตร RLS ไม่ใช่การคำนวณ แต่เป็นคำถามใช่/ไม่ใช่ต่อแต่ละแถว",
+resources:["Microsoft Learn: PL-300 learning path — Deploy and maintain assets","Microsoft Learn: Row-level security (RLS) with Power BI"]
+},
+{
+id:"P1-10", part:1, hours:15,
+title:"โปรเจกต์: แดชบอร์ด Power BI จากงานจริง",
+cv:"Project: operations dashboard in Power BI",
+hook:"โปรเจกต์นี้คือ \"ผลงานชิ้นเอก\" ชิ้นแรกที่ใส่ CV ได้ และใช้เล่าในการสัมภาษณ์ได้ทุกที่ คุณมีข้อได้เปรียบคือรู้ปัญหาจริงของงาน Supply chain — แดชบอร์ดที่แก้ปัญหาจริงมีค่ามากกว่าแดชบอร์ดจาก dataset ตัวอย่างร้อยเท่า",
+goals:["รวมทุกทักษะใน Part 1 ในงานเดียว","ทำงานแบบ end-to-end: ปัญหา → ข้อมูล → โมเดล → DAX → ออกแบบ → publish","วัดผลลัพธ์เป็นตัวเลข (เวลาที่ประหยัด/ความแม่นยำ)","ทำเวอร์ชันปิดข้อมูลลับไว้โชว์"],
+analogy:"<b>โปรเจกต์นี้ = Recital ปลายภาค</b> ไม่ใช่การฝึก scale อีกต่อไป แต่คือการเล่นเพลงเต็มเพลงต่อหน้าผู้ฟัง ทุกทักษะที่ซ้อมมาต้องออกมาพร้อมกัน และต้องมีการบันทึกเสียง (เอกสาร + ภาพ) ไว้ใช้ยื่นสมัคร",
+concepts:[
+{h:"ขั้น 1: เลือกปัญหา (1 ชม.)",
+p:"เลือกรายงานที่ทำซ้ำบ่อยและเสียเวลาที่สุด หรือคำถามที่ผู้จัดการถามบ่อย ตัวอย่าง: <b>แผนส่ง vs ส่งจริง (delivery performance)</b>, ความแม่นยำของ forecast, สต็อกคงคลังวัน (Days of supply), สถานะเลื่อนส่ง เขียน problem statement 1 ประโยค เช่น \"ทีมใช้ 3 ชม./สัปดาห์ รวมรายงาน และไม่เห็นลูกค้าที่เสี่ยงส่งช้าล่วงหน้า\""},
+{h:"ขั้น 2: ข้อมูลและ Power Query (3 ชม.)",
+p:"รวบรวมไฟล์ → From Folder → ล้างข้อมูล → <b>ปิดชื่อลูกค้า</b>: ใช้ Merge กับตาราง mapping (TMT → Customer A) หรือ Replace Values · คูณตัวเลขด้วยค่าคงที่ถ้าเป็นข้อมูลอ่อนไหว"},
+{h:"ขั้น 3: โมเดลและ DAX (4 ชม.)",
+p:"Star schema: Fact Shipments/Plan + Dim Customer, Part, Date · measure ขั้นต่ำ: Total Qty, Plan Qty, Achievement %, On-time %, YoY %, Rolling 3M, Rank",
+code:"On-time % =\nDIVIDE(\n    COUNTROWS(FILTER(Shipments, Shipments[ShipDate] <= Shipments[DueDate])),\n    COUNTROWS(Shipments))\n\nForecast Accuracy % =\n1 - DIVIDE(SUMX(VALUES(Part[PartNo]), ABS([Actual Qty] - [Forecast Qty])), [Actual Qty])"},
+{h:"ขั้น 4: ออกแบบ 3 หน้า (4 ชม.)",
+p:"<b>หน้า 1 Overview</b>: KPI + แนวโน้ม + top issues · <b>หน้า 2 Customer/Part drill-down</b> · <b>หน้า 3 Exceptions</b>: รายการที่ต้องลงมือ (ส่งช้า, ต่ำกว่าแผน) พร้อม conditional formatting ใช้หลัก P1-08 ทั้งหมด"},
+{h:"ขั้น 5: Publish + เอกสาร (3 ชม.)",
+p:"Publish + scheduled refresh · เขียน README 1 หน้า: ปัญหา, ข้อมูล, วิธี, ภาพหน้าจอ, ผลลัพธ์ · บันทึกวิดีโอสั้น 2 นาทีพากย์อธิบาย (ฝึกภาษาอังกฤษไปด้วย = P4-03)"}
+],
+example:{title:"ตัวอย่าง CV bullet จากโปรเจกต์ (เขียนแบบมีผลลัพธ์)",
+steps:["Built a Power BI operations dashboard (star schema, 25+ DAX measures) consolidating 12 monthly shipment files via Power Query","Reduced weekly reporting time from 3 hours to 15 minutes and added an exceptions page that flags late deliveries 2 weeks ahead","Deployed to Power BI Service with scheduled refresh and row-level security for 3 customer groups"],
+code:"",note:"ใส่ตัวเลขจริงของคุณ ถ้ายังไม่มีตัวเลข ให้จับเวลาก่อนและหลังทำโปรเจกต์ตั้งแต่วันนี้"},
+mistakes:["เลือกโปรเจกต์ใหญ่เกิน — ทำ 3 หน้าที่สมบูรณ์ดีกว่า 10 หน้าที่ครึ่ง ๆ กลาง ๆ","ไม่ได้ปิดข้อมูลลับก่อนโชว์ (ผิดนโยบายบริษัท)","ไม่ได้เก็บตัวเลข before/after ไว้","ไม่มีภาพหน้าจอและ README — คนสัมภาษณ์มองไม่เห็นงาน"],
+practice:[
+{q:"เขียน problem statement ของโปรเจกต์ที่คุณจะทำ (1 ประโยค ระบุปัญหา + ผลกระทบ)",a:"ตัวอย่าง: \"ทีมวางแผนใช้เวลา 3 ชั่วโมง/สัปดาห์ รวมไฟล์ส่งของ 12 ไฟล์ด้วยมือ และไม่เห็นรายการเสี่ยงส่งช้าจนสายเกินไป\" — ของคุณควรมีตัวเลขเวลาและผลกระทบแบบเดียวกัน"},
+{q:"ถ้า Achievement % เกิน 100% บางเดือนทั้งที่ไม่น่าเป็นไปได้ ควรตรวจอะไรก่อน?",a:"ตรวจ (1) relationship ว่ามีคีย์ซ้ำใน dimension ทำให้ยอดซ้ำหรือไม่ (2) แผนกับยอดจริงใช้หน่วยเดียวกันไหม (ตัน vs ชิ้น) (3) Date filter ของแผนและยอดจริงตรงกันไหม"}
+],
+checklist:["Problem statement + ตัวเลข before","ข้อมูลปิดชื่อลับแล้ว","Star schema + measure ≥ 15 ตัว","3 หน้ารายงานตามหลักออกแบบ","Publish + refresh","README + ภาพหน้าจอ + วิดีโอ 2 นาที","CV bullet 3 ข้อพร้อมตัวเลข"],
+tip:"<b>แบ่งเป็น 5 ขั้นตามตารางเวลา ไม่ใช่ทำรวดเดียว</b> เหมือนการซ้อมเพลงยาว: ซ้อมทีละท่อนจนเนียน แล้วค่อยเล่นรวด",
+resources:["ไฟล์งานจริงของคุณ (ปิดชื่อลูกค้า)","Microsoft Learn: Power BI report design best practices"]
+},
+{
+id:"P1-11", part:1, hours:15,
+title:"เตรียมสอบ Microsoft PL-300",
+cv:"Microsoft Certified: Power BI Data Analyst (PL-300)",
+hook:"ใบรับรองเดียวของหลักสูตรนี้ เลือกเพราะเป็นใบที่ประกาศงาน BI ในไทยระบุชื่อบ่อยที่สุด และพิสูจน์ว่าคุณเปลี่ยนสายมาจริงจัง ถ้าทำ P1-01 ถึง P1-10 ครบ คุณรู้เนื้อหาไปแล้วประมาณ 80% ที่เหลือคือฝึกทำข้อสอบ",
+goals:["รู้โครงสร้างและสัดส่วนข้อสอบ","ทบทวนจุดที่ข้อสอบชอบถาม","ทำ Practice Assessment ฟรีของ Microsoft จนได้ ≥ 80% สม่ำเสมอ","วางแผนวันสอบ"],
+analogy:"<b>สอบ PL-300 = สอบเกรดดนตรี (เช่น ABRSM)</b> คุณเล่นเพลงได้แล้ว แต่ต้องรู้ \"รูปแบบการสอบ\" — มี sight-reading (โจทย์สถานการณ์) และ scales (ความรู้พื้นฐาน) การฝึกข้อสอบเก่าสำคัญพอ ๆ กับฝีมือ",
+concepts:[
+{h:"1) หัวข้อสอบ (ตรวจสัดส่วนล่าสุดใน Study guide ก่อนสอบเสมอ)",
+p:"• <b>Prepare the data</b> — Power Query, คุณภาพข้อมูล<br>• <b>Model the data</b> — โมเดล, relationships, DAX, performance<br>• <b>Visualize and analyze the data</b> — visual, ออกแบบ, AI visuals<br>• <b>Manage and secure Power BI</b> — workspace, refresh, RLS, sharing<br>สัดส่วนแต่ละหมวดอาจเปลี่ยน ให้เปิด Study guide ของ PL-300 บน Microsoft Learn ตรวจก่อนสอบทุกครั้ง"},
+{h:"2) จุดที่ข้อสอบชอบถาม",
+p:"• Merge vs Append · Join kinds (Left anti!) · Column profiling (Column quality/distribution)<br>• Cardinality, cross-filter direction, inactive relationship + USERELATIONSHIP<br>• CALCULATE + ALL/ALLSELECTED · time intelligence · Calculated column vs measure<br>• Performance analyzer · ลดขนาดโมเดล (ลบคอลัมน์, เปลี่ยนชนิด)<br>• Decomposition tree, Key influencers, Q&A, Smart narrative<br>• Workspace roles (Admin/Member/Contributor/Viewer) · App · Gateway · RLS · Sensitivity labels"},
+{h:"3) รูปแบบข้อสอบ",
+p:"มีทั้งปรนัย, เลือกหลายข้อ, ลากเรียงลำดับขั้นตอน, Case study (อ่านสถานการณ์บริษัทแล้วตอบหลายข้อ) ระยะเวลาและเกณฑ์ผ่านตรวจจากหน้าใบรับรอง (เกณฑ์ผ่านของ Microsoft คือ 700 จาก 1000) สอบออนไลน์ที่บ้านได้ (Pearson VUE) ต้องมีห้องเงียบและกล้อง"},
+{h:"4) แผน 15 ชั่วโมง (2.5 สัปดาห์)",
+p:"สัปดาห์ 1: ทำ Practice Assessment รอบแรกโดยไม่เตรียม (รู้จุดอ่อน) → ทบทวน Microsoft Learn path เฉพาะหมวดที่อ่อน<br>สัปดาห์ 2: ทำแบบฝึกซ้ำ จดทุกข้อที่ผิดในไฟล์ \"Error log\" พร้อมเหตุผลที่ถูก<br>สัปดาห์ 3: ทบทวน Error log + ลอง Exam sandbox (จำลองหน้าจอสอบ) → สอบ"}
+],
+example:{title:"เทมเพลต Error log (ทำใน Excel)",
+steps:["คอลัมน์: วันที่ | หมวด | คำถามสั้น ๆ | ฉันตอบ | คำตอบที่ถูก | ทำไม | ทบทวนแล้ว(✓)","ทบทวนข้อที่ไม่มี ✓ ทุก 2–3 วัน (spaced repetition)","นับข้อผิดตามหมวด → หมวดที่ผิดเยอะสุดคือที่ต้องฝึกเพิ่ม"],
+code:"",note:"Microsoft เคยมีโปรแกรมส่วนลดหรือ Cloud Skills Challenge ที่แจก voucher ตรวจหน้าใบรับรองก่อนจ่ายเต็มราคา"},
+mistakes:["อ่านอย่างเดียวไม่ลงมือ — ข้อสอบถามสถานการณ์ ต้องเคยทำจริง","ข้ามหมวด Manage & secure เพราะไม่เคยใช้ Service","ไม่จัดการเวลาใน case study","ไม่ทดสอบระบบกล้อง/อินเทอร์เน็ตก่อนวันสอบออนไลน์"],
+practice:[
+{q:"ต้องการรวมตาราง Sales_2026 และ Sales_2027 ที่มีคอลัมน์เหมือนกัน ใช้คำสั่งใด?",a:"<b>Append queries</b>"},
+{q:"Fact มี OrderDate และ ShipDate ทั้งคู่เชื่อมกับ Date ต้องการ measure ยอดตามวันส่ง ทำอย่างไร?",a:"เส้น ShipDate จะเป็น inactive ใช้ <code>CALCULATE([Total Qty], USERELATIONSHIP(Sales[ShipDate], 'Date'[Date]))</code>"},
+{q:"ผู้ใช้กลุ่มหนึ่งต้องดูรายงานได้แต่แก้ไม่ได้ และต้องโดน RLS ให้สิทธิ์ role ใดใน workspace?",a:"<b>Viewer</b> (หรือแจกผ่าน App) — RLS มีผลกับ Viewer ไม่มีผลกับ Admin/Member/Contributor"}
+],
+checklist:["อ่าน Study guide PL-300 ฉบับล่าสุด","ทำ Practice Assessment ฟรีรอบแรก","มี Error log และทบทวนสม่ำเสมอ","Practice ได้ ≥ 80% สามครั้งติด","ลองระบบสอบออนไลน์/จองศูนย์สอบ","สอบผ่าน 🎉 แล้วเพิ่ม badge ใน LinkedIn"],
+tip:"<b>Active recall ดีกว่าอ่านซ้ำ 2 เท่า</b>: ปิดหนังสือแล้วเขียนจากความจำว่า \"RLS ตั้งค่าอย่างไร 5 ขั้น\" ส่วนที่เขียนไม่ออกคือส่วนที่ต้องทบทวน",
+resources:["Microsoft Learn: Exam PL-300 — Study guide + Free Practice Assessment","Microsoft Learn: Exam sandbox (ทดลองหน้าจอสอบ)"]
+}
+);
+
+// ===== PART 2 : SQL + ระบบอัตโนมัติ + AI =====
+LESSONS.push(
+{
+id:"P2-01", part:2, hours:5,
+title:"SQL ทบทวน: SELECT, JOIN, GROUP BY",
+cv:"SQL (joins, aggregation)",
+hook:"คุณบอกว่าไม่ชอบ SQL — ข่าวดีคือ SQL ที่ Data Analyst ใช้จริง 80% มีแค่ 6 คำสั่ง และคุณรู้แนวคิดทั้งหมดแล้วจาก Excel (FILTER = WHERE, Pivot = GROUP BY, XLOOKUP = JOIN) บทนี้คือการ \"แปล\" สิ่งที่คุณเก่งอยู่แล้วเป็นภาษา SQL",
+goals:["เขียน SELECT ... FROM ... WHERE ... GROUP BY ... HAVING ... ORDER BY ได้คล่อง","เข้าใจลำดับการทำงานจริงของ SQL","ใช้ INNER / LEFT JOIN ถูกต้องและรู้ว่าทำไมแถวซ้ำ","ใช้ CASE WHEN สร้างกลุ่ม"],
+analogy:"<b>SQL = การเขียนโน้ตให้วงเล่น</b> คุณไม่ได้เล่นเอง (ไม่ได้คลิก) แต่เขียนคำสั่งว่า \"จากตารางนี้ เอาแถวที่... จัดกลุ่มตาม... เรียงตาม...\" แล้วฐานข้อมูลเล่นให้ และเหมือนโน้ตดนตรี — อ่านจากบนลงล่าง แต่ <i>เล่น</i> ตามลำดับของมันเอง",
+svg:"sqlorder",
+concepts:[
+{h:"1) แปลจาก Excel เป็น SQL",
+p:"• เลือกคอลัมน์ → <code>SELECT</code> · ตาราง → <code>FROM</code> · ตัวกรอง/FILTER → <code>WHERE</code><br>• Pivot table (รวมยอดตามกลุ่ม) → <code>GROUP BY</code> + SUM/COUNT/AVG<br>• กรองหลังรวมยอด (เช่น ลูกค้าที่ยอดรวม > 1000) → <code>HAVING</code><br>• Sort → <code>ORDER BY</code> · Top 10 → <code>LIMIT 10</code> (หรือ <code>TOP 10</code> ใน SQL Server)<br>• XLOOKUP → <code>JOIN</code> · IF → <code>CASE WHEN</code>"},
+{h:"2) ลำดับการทำงานจริง (สำคัญมาก)",
+p:"เขียน: SELECT → FROM → WHERE → GROUP BY → HAVING → ORDER BY<br>แต่ <b>ทำงาน</b>: <b>FROM/JOIN → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT</b><br>นี่คือเหตุผลที่ใช้ alias จาก SELECT ใน WHERE ไม่ได้ (WHERE ทำก่อน SELECT) แต่ใช้ใน ORDER BY ได้"},
+{h:"3) GROUP BY + HAVING",
+code:"SELECT customer,\n       COUNT(*)      AS orders,\n       SUM(qty)      AS total_qty,\n       AVG(qty)      AS avg_qty\nFROM shipments\nWHERE ship_date >= '2027-01-01'\nGROUP BY customer\nHAVING SUM(qty) > 1000\nORDER BY total_qty DESC;",
+p:"กฎ: ทุกคอลัมน์ใน SELECT ที่ไม่ได้อยู่ในฟังก์ชันรวม ต้องอยู่ใน GROUP BY"},
+{h:"4) JOIN",
+p:"<b>INNER JOIN</b> = เฉพาะแถวที่จับคู่ได้ทั้งสองฝั่ง · <b>LEFT JOIN</b> = เก็บทุกแถวตารางซ้าย ฝั่งขวาที่ไม่เจอเป็น NULL (ใช้บ่อยสุด) · หาแถวที่ไม่มีคู่: LEFT JOIN แล้ว <code>WHERE ขวา.key IS NULL</code>",
+code:"SELECT s.ship_date, c.customer_name, s.qty\nFROM shipments AS s\nLEFT JOIN customers AS c\n       ON s.customer_id = c.customer_id;\n\n-- หาการส่งที่ไม่มีข้อมูลลูกค้าใน master\nSELECT s.*\nFROM shipments s\nLEFT JOIN customers c ON s.customer_id = c.customer_id\nWHERE c.customer_id IS NULL;"},
+{h:"5) CASE WHEN และ NULL",
+code:"SELECT part_no, qty,\n  CASE WHEN qty >= 1000 THEN 'Large'\n       WHEN qty >= 100  THEN 'Medium'\n       ELSE 'Small' END AS order_size\nFROM shipments;",
+p:"NULL ไม่เท่ากับอะไรเลย แม้แต่ NULL ด้วยกัน — ใช้ <code>IS NULL</code> / <code>IS NOT NULL</code> และ <code>COALESCE(col, 0)</code> แทนค่าว่าง"}
+],
+example:{title:"ฝึกฟรีทันทีโดยไม่ต้องติดตั้ง",
+steps:["ใช้ DataCamp คอร์สที่เรียนไว้ หรือเว็บฝึก SQL ฟรีที่รันในเบราว์เซอร์ (เช่น SQLite online / sqlbolt)","สร้างตารางเล็ก ๆ ตามโค้ดด้านล่าง","ลองเขียน 5 คำถามในส่วนแบบฝึกหัด"],
+code:"CREATE TABLE shipments (ship_date DATE, customer_id TEXT, part_no TEXT, qty INT);\nINSERT INTO shipments VALUES\n('2027-01-05','C1','A100',500),('2027-01-09','C2','A100',1200),\n('2027-02-03','C1','B200',300),('2027-02-15','C3','A100',800);\nCREATE TABLE customers (customer_id TEXT, customer_name TEXT);\nINSERT INTO customers VALUES ('C1','Customer A'),('C2','Customer B');",
+note:"C3 ไม่มีใน customers — ใช้ทดสอบความต่างของ INNER กับ LEFT JOIN"},
+mistakes:["ใช้ WHERE กับผลรวม (WHERE SUM(qty) > 100) → ต้องใช้ HAVING","JOIN กับตารางที่คีย์ซ้ำ → แถวเพิ่มและยอดเบิ้ล (ตรวจด้วย COUNT ก่อน/หลัง JOIN)","เขียน = NULL แทน IS NULL","ลืมวงเล็บเมื่อผสม AND/OR"],
+practice:[
+{q:"จากข้อมูลตัวอย่าง หายอดรวมต่อลูกค้า เฉพาะลูกค้าที่ยอดรวมมากกว่า 700 เรียงมากไปน้อย",a:"<code>SELECT customer_id, SUM(qty) AS total FROM shipments GROUP BY customer_id HAVING SUM(qty) > 700 ORDER BY total DESC;</code> → C2 1200, C1 800, C3 800"},
+{q:"INNER JOIN shipments กับ customers จะได้กี่แถว? LEFT JOIN ได้กี่แถว?",a:"INNER = <b>3 แถว</b> (C3 ไม่มีคู่จึงหายไป) · LEFT = <b>4 แถว</b> (C3 อยู่ แต่ customer_name เป็น NULL)"},
+{q:"ทำไม SELECT qty*2 AS dbl FROM t WHERE dbl > 100 ถึง error?",a:"เพราะ WHERE ทำงานก่อน SELECT จึงยังไม่รู้จัก alias dbl ต้องเขียน WHERE qty*2 > 100"}
+],
+checklist:["เขียนคำสั่งครบ 6 ส่วนได้โดยไม่ดูโน้ต","อธิบายลำดับการทำงานของ SQL ได้","หาแถวที่ไม่มีคู่ด้วย LEFT JOIN + IS NULL","ใช้ CASE WHEN จัดกลุ่ม"],
+tip:"<b>ท่องลำดับการทำงานด้วยประโยค \"ฟ้า-วัน-กรุ๊ป-ฮัฟ-เซเลค-ออร์เดอร์\"</b> (FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY) หรือคิดเป็นสายพาน: หยิบตาราง → คัดแถว → จับกลุ่ม → คัดกลุ่ม → เลือกคอลัมน์ → เรียง",
+resources:["DataCamp: Introduction to SQL / Joining Data in SQL","SQLBolt — บทเรียนสั้น ๆ ฝึกในเบราว์เซอร์"]
+},
+{
+id:"P2-02", part:2, hours:5,
+title:"SQL: Window Functions และ CTE",
+cv:"SQL window functions, CTE",
+hook:"Window function คือสิ่งที่ข้อสอบสัมภาษณ์งาน Data ชอบถามที่สุด เพราะแยกคนที่ \"พอใช้ SQL\" กับ \"ใช้ SQL วิเคราะห์ได้\" ทำได้ทั้ง ranking, ยอดสะสม, เทียบกับเดือนก่อน — แบบเดียวกับที่ทำใน DAX แต่ในฐานข้อมูล",
+goals:["เข้าใจ OVER (PARTITION BY ... ORDER BY ...)","ใช้ ROW_NUMBER / RANK / DENSE_RANK","ใช้ LAG / LEAD และ SUM() OVER ทำ running total","ใช้ CTE (WITH) แบ่งคำสั่งยาวเป็นขั้น"],
+analogy:"<b>GROUP BY = ยุบทั้งท่อนเป็นคอร์ดเดียว</b> (แถวหายไปเหลือผลรวม) ส่วน <b>Window function = เล่นเบสไลน์ใต้ทำนองเดิม</b> ทุกโน้ต (แถว) ยังอยู่ครบ แต่แต่ละโน้ตรู้ว่าตัวเองอยู่ตรงไหนในวลี (อันดับ, ผลรวมสะสม, โน้ตก่อนหน้า) <b>CTE</b> คือการแบ่งเพลงเป็นท่อน A, B แล้วค่อยประกอบ",
+concepts:[
+{h:"1) โครงสร้าง OVER()",
+p:"<code>ฟังก์ชัน() OVER (PARTITION BY กลุ่ม ORDER BY ลำดับ)</code><br><b>PARTITION BY</b> = แบ่งกลุ่ม (เหมือน GROUP BY แต่ไม่ยุบแถว) · <b>ORDER BY</b> = ลำดับภายในกลุ่ม"},
+{h:"2) Ranking",
+p:"ข้อมูล 100, 90, 90, 80 → <b>ROW_NUMBER</b>: 1,2,3,4 · <b>RANK</b>: 1,2,2,4 (ข้ามเลข) · <b>DENSE_RANK</b>: 1,2,2,3 (ไม่ข้าม)",
+code:"SELECT customer_id, part_no, qty,\n  ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY qty DESC) AS rn\nFROM shipments;\n-- rn = 1 คือรายการที่ใหญ่สุดของแต่ละลูกค้า"},
+{h:"3) LAG / LEAD — ค่าแถวก่อน/ถัดไป",
+code:"SELECT month, qty,\n  LAG(qty) OVER (ORDER BY month)                AS prev_qty,\n  qty - LAG(qty) OVER (ORDER BY month)          AS diff,\n  1.0*qty / LAG(qty) OVER (ORDER BY month) - 1  AS mom_pct\nFROM monthly_qty;"},
+{h:"4) ยอดสะสมและค่าเฉลี่ยเคลื่อนที่",
+code:"SELECT month, qty,\n  SUM(qty) OVER (ORDER BY month) AS running_total,\n  AVG(qty) OVER (ORDER BY month ROWS BETWEEN 2 PRECEDING AND CURRENT ROW) AS ma_3m\nFROM monthly_qty;"},
+{h:"5) CTE — WITH ... AS",
+p:"ตั้งชื่อผลลัพธ์ชั่วคราวแล้วใช้ต่อ อ่านง่ายกว่า subquery ซ้อนหลายชั้น และกรองผล window function ได้ (เพราะ WHERE ใช้กับ window function ตรง ๆ ไม่ได้)",
+code:"WITH monthly AS (\n  SELECT customer_id,\n         DATE_TRUNC('month', ship_date) AS month,\n         SUM(qty) AS qty\n  FROM shipments\n  GROUP BY customer_id, DATE_TRUNC('month', ship_date)\n),\nranked AS (\n  SELECT *, RANK() OVER (PARTITION BY month ORDER BY qty DESC) AS rnk\n  FROM monthly\n)\nSELECT * FROM ranked WHERE rnk <= 3;   -- Top 3 ลูกค้าแต่ละเดือน"}
+],
+example:{title:"โจทย์สัมภาษณ์ยอดนิยม: Top N ต่อกลุ่ม และ % เปลี่ยนแปลง",
+steps:["สรุปยอดรายเดือนใน CTE แรก","ใส่ RANK() OVER (PARTITION BY month ...) ใน CTE ที่สอง","กรอง rnk &lt;= 3 ใน SELECT สุดท้าย","ลองเพิ่ม LAG เพื่อดูว่าลูกค้าแต่ละรายเพิ่ม/ลดจากเดือนก่อนกี่ %"],
+code:"",note:"DATE_TRUNC ใช้ใน PostgreSQL · SQL Server ใช้ DATEFROMPARTS(YEAR(d), MONTH(d), 1) · SQLite ใช้ strftime('%Y-%m', d)"},
+mistakes:["ใส่ window function ใน WHERE → error ต้องห่อด้วย CTE ก่อน","ลืม PARTITION BY → อันดับรวมทั้งตารางแทนที่จะแยกกลุ่ม","หารจำนวนเต็มได้ 0 (5/10 = 0 ในบาง DB) → คูณ 1.0 ก่อน","ใช้ ROW_NUMBER ทั้งที่ต้องการให้ค่าเท่ากันได้อันดับเดียวกัน (ควรใช้ RANK/DENSE_RANK)"],
+practice:[
+{q:"ยอด 300, 500, 500, 200 เรียงมากไปน้อย RANK และ DENSE_RANK ของ 200 คือเท่าไร?",a:"RANK = <b>4</b> · DENSE_RANK = <b>3</b>"},
+{q:"หา \"การส่งครั้งล่าสุด\" ของแต่ละลูกค้า",a:"<code>WITH r AS (SELECT *, ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY ship_date DESC) rn FROM shipments) SELECT * FROM r WHERE rn = 1;</code>"}
+],
+checklist:["เขียน ROW_NUMBER / RANK / DENSE_RANK และบอกความต่างได้","ทำ running total และ moving average","ใช้ LAG หา MoM %","เขียน CTE 2 ชั้นได้","ทำโจทย์ Top N per group ได้โดยไม่ดูเฉลย"],
+tip:"<b>เทียบกับ DAX ที่รู้แล้ว</b>: RANK() OVER = RANKX, LAG = DATEADD -1, SUM() OVER (ORDER BY) = TOTALYTD/ยอดสะสม เรียนครั้งเดียวได้สองภาษา",
+resources:["DataCamp: PostgreSQL Summary Stats and Window Functions","Mode SQL Tutorial: Window Functions"]
+},
+{
+id:"P2-03", part:2, hours:3,
+title:"SQL ใน Power BI: ดึงข้อมูลจากฐานข้อมูลโดยตรง",
+cv:"SQL data source in Power BI",
+hook:"บทเชื่อม Part 1 กับ Part 2: ในบริษัทใหญ่ ข้อมูลอยู่ในฐานข้อมูล ไม่ใช่ไฟล์ Excel คนที่ดึงข้อมูลจากฐานข้อมูลเข้า Power BI เองได้ ไม่ต้องรอ IT export ให้ คือคนที่ทีมขาดไม่ได้",
+goals:["เชื่อม Power BI กับ SQL Server / PostgreSQL","เลือกระหว่างเลือกตาราง กับเขียน SQL query เอง","เข้าใจ Query folding","ใช้ Parameters เปลี่ยนเซิร์ฟเวอร์/ช่วงวันที่"],
+analogy:"<b>Query folding = ส่งโน้ตให้วงเล่นแทนที่จะอัดเสียงทั้งหมดมาตัดเอง</b> ถ้า Power Query \"พับ\" ขั้นตอนเป็น SQL ส่งให้ฐานข้อมูลทำ ฐานข้อมูลส่งมาแค่ผลที่ต้องการ (เร็ว) ถ้าไม่พับ ต้องดึงข้อมูลทั้งหมดมาประมวลผลในเครื่อง (ช้า)",
+concepts:[
+{h:"1) การเชื่อมต่อ",
+p:"Get Data → SQL Server database → ใส่ Server (เช่น <code>sql01.company.local</code>) และ Database → เลือก Import หรือ DirectQuery → Windows/Database credentials → Navigator เลือกตาราง/วิว"},
+{h:"2) เลือกตาราง vs เขียน SQL",
+p:"<b>เลือกตาราง/วิวแล้วแปลงใน Power Query</b> — แนะนำ เพราะ query folding ทำงานอัตโนมัติ ดูแลง่าย<br><b>เขียน SQL ใน Advanced options</b> — ใช้เมื่อต้องการ logic ซับซ้อน แต่ขั้นตอนหลังจากนั้นมักไม่ fold<br>ทางที่ดีที่สุดในองค์กร: ขอให้ IT/DBA สร้าง <b>View</b> ในฐานข้อมูล แล้ว Power BI ดึง View"},
+{h:"3) ตรวจ Query folding",
+p:"คลิกขวาที่ Applied Step → ถ้า <b>View Native Query</b> กดได้ = ขั้นนั้นยัง fold อยู่ ขั้นที่ fold ได้: กรองแถว, เลือกคอลัมน์, group by, merge (แหล่งเดียวกัน), เปลี่ยนชนิดพื้นฐาน ขั้นที่มักทำให้หยุด fold: Index column, บางคำสั่งแปลงข้อความ, merge ข้ามแหล่ง — เรียงขั้นที่ fold ได้ไว้ก่อน"},
+{h:"4) Parameters",
+p:"Home → Manage Parameters → สร้าง <code>ServerName</code>, <code>StartDate</code> แล้วใช้ในขั้น Source/Filter เปลี่ยนจากฐานข้อมูลทดสอบเป็นของจริงได้ในคลิกเดียว และใช้คู่กับ Incremental refresh (ดึงเฉพาะข้อมูลใหม่) ซึ่งต้องใช้พารามิเตอร์ชื่อ <code>RangeStart</code> / <code>RangeEnd</code>"},
+{h:"5) ฝึกได้แม้ไม่มีฐานข้อมูลที่ทำงาน",
+p:"ติดตั้ง <b>SQL Server Express</b> หรือ <b>PostgreSQL</b> (ฟรี) บนเครื่อง แล้วนำเข้าตัวอย่าง เช่น AdventureWorks (ฐานข้อมูลตัวอย่างของ Microsoft) จากนั้นเชื่อม Power BI กับ localhost"}
+],
+example:{title:"Lab: AdventureWorks → Power BI",
+steps:["ติดตั้ง SQL Server Express + SSMS แล้ว restore ไฟล์ AdventureWorksDW (.bak)","Power BI → Get Data → SQL Server → localhost → เลือก FactInternetSales, DimCustomer, DimProduct, DimDate","กรองปีใน Power Query แล้วคลิกขวา → View Native Query เพื่อดู SQL ที่ถูกสร้าง","สร้างโมเดล + measure จาก Part 1 ทับข้อมูลนี้"],
+code:"-- ตัวอย่าง SQL ที่ Power Query สร้างให้หลังกรอง (ดูจาก View Native Query)\nselect [_].[ProductKey], [_].[OrderDateKey], [_].[SalesAmount]\nfrom [dbo].[FactInternetSales] as [_]\nwhere [_].[OrderDateKey] >= 20130101",
+note:"AdventureWorksDW เป็นโมเดลแบบ star schema อยู่แล้ว เหมาะฝึก P1-05 ซ้ำด้วย"},
+mistakes:["ใช้ SELECT * ดึงทุกคอลัมน์ → โมเดลใหญ่ ช้า","เขียน SQL ยาวใน Power BI แล้วตามด้วยหลายขั้น → ไม่ fold ทุกขั้นช้า","ฝังชื่อเซิร์ฟเวอร์ตายตัว ย้ายไป Prod ต้องแก้ทุก query (ใช้ Parameter)","ลืมว่าการ refresh บน Service ต้องใช้ gateway สำหรับฐานข้อมูลในบริษัท"],
+practice:[
+{q:"รู้ได้อย่างไรว่าขั้นตอน Power Query ยัง fold อยู่?",a:"คลิกขวาที่ขั้นนั้นแล้วดูว่า <b>View Native Query</b> กดได้หรือไม่ (บางแหล่งข้อมูลแสดงไอคอน folding indicator ข้าง step)"},
+{q:"ทำไมการให้ DBA สร้าง View ดีกว่าเขียน SQL ยาวใน Power BI?",a:"logic อยู่ในฐานข้อมูลที่เดียว คนอื่นใช้ซ้ำได้ ดูแลง่าย และ Power BI ยัง fold ขั้นต่อจาก View ได้"}
+],
+checklist:["ติดตั้งฐานข้อมูลฝึก + AdventureWorks","เชื่อม Power BI กับ SQL และดู Native Query","สร้าง Parameter อย่างน้อย 1 ตัว","สร้างรายงานจากฐานข้อมูลได้ 1 หน้า"],
+tip:"<b>กฎ \"กรองให้เร็ว ตัดให้เร็ว\"</b>: ขั้นแรก ๆ ใน Power Query ควรเป็นการเลือกคอลัมน์และกรองแถว เพื่อให้ฐานข้อมูลทำงานหนักแทนเครื่องคุณ",
+resources:["Microsoft Learn: Get data from relational data sources","Microsoft Learn: Query folding guidance in Power BI Desktop"]
+},
+{
+id:"P2-04", part:2, hours:8, done:true,
+title:"Automate รายงานที่ทำซ้ำด้วย Python + AI ✅",
+cv:"Report automation with Python + AI",
+hook:"บทนี้คุณทำเสร็จแล้ว 🎉 (ทำร่วมกับ Claude ตอนสร้างระบบสวน Nitisu และชีต) หน้านี้สรุปสิ่งที่ได้เรียนรู้ เพื่อให้คุณเล่าเป็นผลงานได้ และต่อยอดไปยังรายงานงานจริง",
+goals:["สรุปสิ่งที่ทำได้แล้วเป็นภาษาที่ใส่ CV ได้","เข้าใจขั้นตอน automate: input → process → output → schedule","รู้จักวิธีสั่ง AI ให้เขียนโค้ดที่ถูกต้อง","เลือกรายงานงานจริงชิ้นต่อไปที่จะ automate"],
+analogy:"<b>Automation = เครื่อง loop pedal</b> คุณเล่นท่อนหนึ่งให้ถูกครั้งเดียว (เขียนสคริปต์) แล้วให้เครื่องเล่นซ้ำตลอด คุณมีเวลาไปเล่นท่อนที่ต้องใช้ฝีมือจริง (วิเคราะห์ ตัดสินใจ)",
+concepts:[
+{h:"1) สิ่งที่คุณทำไปแล้ว (นับเป็นประสบการณ์จริง)",
+p:"• ดึงราคาหุ้นอัตโนมัติจากแหล่งข้อมูลภายนอก (GOOGLEFINANCE + IMPORTDATA สำหรับหุ้นไทย)<br>• เผยแพร่ข้อมูลจาก Google Sheets เป็น CSV แล้วให้เว็บอ่านทุก 5 นาที<br>• ทำแดชบอร์ดบนเว็บ (GitHub Pages) ที่อัปเดตเอง<br>• แก้ปัญหาข้อมูลไม่ตรง (cache, การ publish ช้า) อย่างเป็นระบบ"},
+{h:"2) โครงสร้างของงาน automate ทุกชิ้น",
+p:"<b>Input</b> (ไฟล์/ฐานข้อมูล/API) → <b>Process</b> (ล้าง รวม คำนวณ) → <b>Output</b> (Excel, อีเมล, แดชบอร์ด) → <b>Schedule</b> (Task Scheduler, Power Automate, cron) → <b>Monitor</b> (แจ้งเตือนเมื่อพัง)"},
+{h:"3) Python ขั้นต่ำที่ใช้กับรายงาน",
+code:"import pandas as pd\nfrom pathlib import Path\n\nfiles = Path(r\"C:\\Reports\\Weekly\").glob(\"*.xlsx\")\ndf = pd.concat([pd.read_excel(f) for f in files], ignore_index=True)\n\nsummary = (df.groupby(\"Customer\", as_index=False)[\"Qty\"].sum()\n             .sort_values(\"Qty\", ascending=False))\nsummary.to_excel(\"weekly_summary.xlsx\", index=False)",
+p:"รายละเอียด pandas เรียนเต็มใน P4-01"},
+{h:"4) วิธีสั่ง AI ให้ได้โค้ดที่ใช้ได้จริง",
+p:"บอก (1) <b>input</b> หน้าตาเป็นอย่างไร (ชื่อคอลัมน์ ตัวอย่าง 3 แถว) (2) <b>output</b> ที่ต้องการ (3) <b>ข้อจำกัด</b> (Windows, ไม่มีสิทธิ์ติดตั้งโปรแกรม) (4) ขอให้อธิบายทีละบรรทัด และ (5) ทดสอบกับข้อมูลเล็กก่อนเสมอ"}
+],
+example:{title:"เขียนผลงานนี้ลง CV",
+steps:["Automated a personal portfolio tracker: live prices for US and Thai stocks via Google Sheets, published as CSV feed to a self-built web dashboard (GitHub Pages) refreshing every 5 minutes","Built AI-assisted workflows to generate and debug code, cutting manual update time to zero"],
+code:"",note:"ขั้นถัดไป: เลือกรายงานรายสัปดาห์ในงานจริง 1 ชิ้น แล้วใช้เทคนิคเดียวกัน (Power Query หรือ Python) ทำให้กดปุ่มเดียวจบ"},
+mistakes:["ให้ AI เขียนโค้ดแล้วใช้กับข้อมูลจริงทันทีโดยไม่ทดสอบ","ไม่มีการแจ้งเตือนเมื่อสคริปต์พัง (รายงานผิดเงียบ ๆ)","เก็บรหัสผ่านไว้ในโค้ด"],
+practice:[
+{q:"ระบุ 5 ขั้นของงาน automate สำหรับรายงานยอดส่งรายสัปดาห์ของคุณ",a:"Input: ไฟล์ export จาก SAP ในโฟลเดอร์ · Process: รวม + ล้าง + สรุปตามลูกค้า · Output: Excel สรุป + กราฟ · Schedule: ทุกจันทร์ 08:00 (Power Automate/Task Scheduler) · Monitor: อีเมลแจ้งถ้าไม่มีไฟล์ใหม่"}
+],
+checklist:["✅ ทำระบบสวน Nitisu + ชีตเสร็จแล้ว","เขียน CV bullet จากผลงานนี้","เลือกรายงานงานจริงชิ้นถัดไปที่จะ automate"],
+tip:"<b>กฎ 3 ครั้ง</b>: งานไหนทำซ้ำเกิน 3 ครั้งด้วยขั้นตอนเดิม = ควร automate",
+resources:["บทสนทนากับ Claude เรื่องระบบสวน (ใช้อ้างอิงขั้นตอน)","pandas documentation: Getting started"]
+},
+{
+id:"P2-05", part:2, hours:8,
+title:"Power Automate: Cloud Flow, Trigger, Condition",
+cv:"Power Automate cloud flows",
+hook:"Power Automate คือ \"หุ่นยนต์ทำงานแทน\" ที่มากับ Microsoft 365 ของบริษัทอยู่แล้ว ไม่ต้องเขียนโค้ด ใช้ลากวางเหมือน flowchart — เหมาะกับคุณที่เบื่องาน urgent routine มาก เพราะมันจัดการงานซ้ำ ๆ ให้ (และเป็นทักษะที่ AI แทนที่ยาก เพราะต้องเข้าใจกระบวนการธุรกิจ)",
+goals:["เข้าใจ Trigger → Actions → Conditions","สร้าง Automated / Scheduled / Instant flow","ทำงานกับ Excel Online (Table) และ SharePoint List","ใช้ Dynamic content และ expression พื้นฐาน"],
+analogy:"<b>Flow = บทเพลงที่มีคิว (cue)</b> Trigger คือคิวเริ่ม (\"เมื่อมีอีเมลเข้า\") Actions คือท่อนที่เล่นตามลำดับ Condition คือทางแยก (\"ถ้าเป็นลูกค้า A เล่นท่อนนี้ ไม่งั้นเล่นอีกท่อน\") Apply to each คือการวน (repeat) ท่อนเดิมกับทุกโน้ต",
+svg:"flow",
+concepts:[
+{h:"1) ชนิดของ Flow",
+p:"<b>Automated</b> — เริ่มเมื่อเกิดเหตุการณ์ (มีอีเมลเข้า, มีไฟล์ใหม่ใน SharePoint, มีแถวใหม่ใน List)<br><b>Scheduled</b> — เริ่มตามเวลา (ทุกวันจันทร์ 08:00)<br><b>Instant</b> — กดปุ่มเอง (จากมือถือ/Teams)<br>(Desktop flow/RPA สำหรับโปรแกรมบนเครื่อง เช่น SAP GUI — ต้องใช้ license เพิ่ม)"},
+{h:"2) Connector, Trigger, Action",
+p:"Connector = การเชื่อมกับแอป (Outlook, Excel Online, SharePoint, Teams, Approvals) แต่ละ connector มี trigger และ action ของตัวเอง ข้อมูลจากขั้นก่อนหน้าเรียกว่า <b>Dynamic content</b> — คลิกเลือกใส่ในขั้นถัดไปได้"},
+{h:"3) Excel Online และ SharePoint List",
+p:"Excel ต้องอยู่บน OneDrive/SharePoint และข้อมูลต้องเป็น <b>Table</b> (Ctrl+T) action ที่ใช้บ่อย: List rows present in a table, Add a row, Update a row<br>สำหรับข้อมูลที่หลายคนแก้พร้อมกัน <b>SharePoint List</b> เสถียรกว่า Excel มาก — แนะนำให้ใช้เป็น \"ฐานข้อมูลเล็ก\" ของทีม"},
+{h:"4) Condition, Switch, Apply to each",
+p:"<b>Condition</b> = IF (มีทาง Yes/No) · <b>Switch</b> = หลายกรณี · <b>Apply to each</b> = วนทุกแถว (เกิดอัตโนมัติเมื่อใช้ข้อมูลที่เป็นรายการ) · <b>Filter array</b> = กรองรายการก่อนวน (เร็วกว่าวนแล้วเช็กทีละแถว)"},
+{h:"5) Expressions ที่ใช้บ่อย",
+code:"utcNow()                                         ← เวลาปัจจุบัน (UTC)\nconvertFromUtc(utcNow(),'SE Asia Standard Time','yyyy-MM-dd')   ← เวลาไทย\naddDays(utcNow(), 7)                             ← อีก 7 วัน\nformatNumber(items('Apply_to_each')?['Qty'],'N0') ← ใส่ comma\nconcat('สวัสดี ', triggerOutputs()?['body/Name'])\nequals(...), greater(...), empty(...), length(...)",
+p:"ระวัง: วันที่ใน Excel มักถูกส่งมาเป็นตัวเลข serial (เช่น 46388) ให้ตั้งค่า DateTime Format = ISO 8601 ใน action List rows"}
+],
+example:{title:"Flow แรก: สรุปรายการส่งพรุ่งนี้ส่งอีเมลทุกเช้า",
+steps:["สร้าง Scheduled cloud flow: ทุกวัน 07:30 (Time zone: Bangkok)","Action: Excel Online → List rows present in a table (ไฟล์แผนส่งบน OneDrive) ตั้ง DateTime Format = ISO 8601","Action: Filter array → ShipDate เท่ากับ formatDateTime(addDays(utcNow(),1),'yyyy-MM-dd')","Action: Create HTML table จากผล Filter array","Condition: length(body('Filter_array')) greater than 0 → Yes: Send an email (V2) ใส่ HTML table · No: ไม่ทำอะไร","Test → Manually แล้วดูประวัติการรัน (run history)"],
+code:"Filter array condition (Edit in advanced mode):\n@equals(formatDateTime(item()?['ShipDate'],'yyyy-MM-dd'), formatDateTime(addDays(utcNow(),1),'yyyy-MM-dd'))",
+note:"ถ้าบริษัทจำกัดการใช้ Power Automate ฝึกได้ด้วยบัญชี Microsoft 365 Developer Program หรือบัญชีส่วนตัวที่มีสิทธิ์"},
+mistakes:["Excel ไม่เป็น Table → หาไม่เจอใน action","ลืมเรื่อง time zone (utcNow เป็น UTC ช้ากว่าไทย 7 ชม.)","List rows ดึงได้ค่าเริ่มต้น 256 แถว — เปิด Pagination ใน Settings ถ้าข้อมูลเยอะ","วนลูปส่งอีเมลทีละแถว (ส่ง 200 ฉบับ!) ทั้งที่ควรรวมเป็นตารางเดียว"],
+practice:[
+{q:"อยากให้ flow ทำงานเมื่อมีไฟล์ใหม่ในโฟลเดอร์ SharePoint ใช้ flow ชนิดไหน?",a:"<b>Automated cloud flow</b> trigger = SharePoint: When a file is created in a folder"},
+{q:"เขียน expression วันที่ของพรุ่งนี้ในรูปแบบ yyyy-MM-dd ตามเวลาไทย",a:"<code>convertFromUtc(addDays(utcNow(),1),'SE Asia Standard Time','yyyy-MM-dd')</code>"}
+],
+checklist:["สร้าง flow ครบ 3 ชนิด (automated / scheduled / instant)","อ่าน/เขียน Excel Table และ SharePoint List","ใช้ Condition + Filter array","แก้ time zone ได้","อ่าน run history หาสาเหตุ error ได้"],
+tip:"<b>วาด flow บนกระดาษก่อนเปิดโปรแกรม</b>: วงกลม = trigger, สี่เหลี่ยม = action, ข้าวหลามตัด = condition ถ้าวาดไม่ได้ ลากวางก็ไม่ได้",
+resources:["Microsoft Learn: Get started with Power Automate (ฟรี)","Microsoft Learn: Use expressions in conditions in Power Automate"]
+},
+{
+id:"P2-06", part:2, hours:6,
+title:"Power Automate: Approvals และส่งรายงานอัตโนมัติ",
+cv:"Automated reporting & approval workflows",
+hook:"บทนี้ตอบโจทย์สิ่งที่คุณเบื่อตรง ๆ: การไล่ถาม ไล่ขออนุมัติ ไล่ตอบคำถามเดิม ๆ ให้ระบบส่งคำขอ เตือน และเก็บประวัติให้ คุณแค่ดูผล",
+goals:["สร้าง Approval flow (อนุมัติ/ไม่อนุมัติ พร้อมความเห็น)","ส่งรายงานอัตโนมัติทางอีเมลและ Teams","ส่ง Power BI report/ภาพแดชบอร์ดตามเวลา","ใส่ error handling (Configure run after) และการแจ้งเตือน"],
+analogy:"<b>Approval flow = Call and response ในดนตรีแจ๊ส/บลูส์</b> ระบบ \"ถาม\" (ส่งคำขอ) แล้วรอ \"ตอบ\" (Approve/Reject) ก่อนเล่นท่อนต่อไป ไม่ต้องมีคนคอยตะโกนถามซ้ำ",
+concepts:[
+{h:"1) Approvals connector",
+p:"Action: <b>Start and wait for an approval</b> ชนิด: Approve/Reject – First to respond (ใครตอบก่อนนับ) หรือ Everyone must approve (ทุกคนต้องอนุมัติ) ผู้อนุมัติได้รับใน Outlook, Teams (แอป Approvals) และมือถือ ผลลัพธ์อยู่ใน <code>outcome</code> (Approve/Reject) และ <code>responses</code> (ความเห็น)"},
+{h:"2) โครงสร้าง approval มาตรฐาน",
+p:"Trigger (มีแถวใหม่ใน SharePoint List \"คำขอเลื่อนส่ง\") → Start and wait for an approval → Condition: outcome = Approve → อัปเดตสถานะใน List + แจ้งผู้ขอ · ไม่อนุมัติ → อัปเดต + แจ้งพร้อมเหตุผล"},
+{h:"3) ส่งรายงานทาง Teams",
+p:"Action: <b>Post message in a chat or channel</b> (ข้อความ/HTML) หรือ <b>Post adaptive card</b> (การ์ดสวยมีปุ่ม) เหมาะกับสรุปประจำวันที่ทีมเห็นพร้อมกัน แทนการส่งอีเมลรายคน"},
+{h:"4) Power BI + Power Automate",
+p:"• Power BI Service มี <b>Subscriptions</b> ส่งภาพรายงานทางอีเมลตามเวลาโดยไม่ต้องใช้ flow<br>• Power Automate: trigger <b>When a data driven alert is triggered</b> (เมื่อ KPI เกินค่าที่ตั้ง) → ส่ง Teams/อีเมล<br>• Action <b>Export to File for Power BI Reports</b> (ต้องใช้ Premium/Fabric capacity) ส่งไฟล์ PDF/PPTX"},
+{h:"5) Error handling",
+p:"ทุก action มี <b>Configure run after</b>: ตั้งให้ action แจ้งเตือนทำงานเมื่อขั้นก่อนหน้า <i>has failed</i> หรือ <i>has timed out</i> · จัดกลุ่มด้วย <b>Scope</b> (Try / Catch) · ตั้ง timeout ของ approval (เช่น 3 วัน) แล้วส่งเตือนซ้ำ"}
+],
+example:{title:"Flow: ขออนุมัติเลื่อนส่งแบบไม่ต้องไล่ถาม",
+steps:["สร้าง SharePoint List \"Delivery Change Requests\": Customer, PartNo, OldDate, NewDate, Reason, Status, Approver Comment","Trigger: When an item is created","Start and wait for an approval → Title: concat('เลื่อนส่ง ', Customer, ' → ', NewDate) · Assigned to: หัวหน้า","Condition outcome = Approve → Update item: Status = Approved + Post message ใน Teams channel ของทีม","No → Update item: Status = Rejected + ใส่ responses comments + แจ้งผู้ขอ","Scope ครอบทั้งหมด + action แจ้งเตือนที่ run after = failed"],
+code:"Expression ดึงความเห็นของผู้อนุมัติคนแรก:\nfirst(outputs('Start_and_wait_for_an_approval')?['body/responses'])?['comments']",
+note:"ใช้ข้อมูลสมมติฝึกก่อน แล้วเสนอหัวหน้าเป็นไอเดียปรับปรุงงาน (เป็นผลงานใส่ CV ได้)"},
+mistakes:["ใช้ approval แบบ Everyone must approve แต่มีคนลาพักร้อน → ค้าง (ตั้ง timeout)","ไม่บันทึกผลกลับลงใน List → ไม่มีประวัติตรวจสอบ","ส่งข้อความ Teams ทุกแถวแทนการสรุปครั้งเดียว","ไม่มีการแจ้งเตือนเมื่อ flow พัง"],
+practice:[
+{q:"ผู้อนุมัติ 3 คน ใครอนุมัติก่อนก็ได้ ใช้ approval type ไหน?",a:"<b>Approve/Reject – First to respond</b>"},
+{q:"อยากให้ส่งอีเมลแจ้งคุณเมื่อขั้น \"Update item\" ล้มเหลว ทำอย่างไร?",a:"เพิ่ม Send an email หลัง Update item แล้วตั้ง <b>Configure run after</b> = has failed (และ has timed out)"}
+],
+checklist:["สร้าง approval flow ครบวงจรพร้อมบันทึกผล","ส่งสรุปลง Teams channel","ลอง Power BI subscription หรือ data alert","ใส่ error handling ด้วย Scope + run after"],
+tip:"<b>คิดแบบ \"ไม่มีคนต้องจำ\"</b>: ทุกขั้นที่ต้องอาศัยคนจำ (ไล่ถาม เตือน บันทึก) คือจุดที่ flow ควรทำแทน",
+resources:["Microsoft Learn: Create and test an approval workflow with Power Automate","Microsoft Learn: Power Automate — error handling (Configure run after)"]
+},
+{
+id:"P2-07", part:2, hours:8,
+title:"AI ในงานข้อมูล: ให้ AI ช่วยเขียน DAX, SQL และสรุปผล",
+cv:"AI-assisted analytics (Copilot / LLM)",
+hook:"นี่คือทักษะที่ทำให้คุณ \"ไม่ถูก AI แทนที่\" แต่เป็น \"คนที่ใช้ AI เก่ง\" นักวิเคราะห์ที่ใช้ AI ทำงานเร็วขึ้นหลายเท่า แต่ต้องรู้พอที่จะ <b>ตรวจ</b> ว่า AI ผิด — ซึ่ง Part 1–2 ที่เรียนมาเตรียมคุณไว้แล้ว",
+goals:["เขียน prompt ที่ได้สูตร DAX/SQL ถูกตั้งแต่ครั้งแรก","มีขั้นตอนตรวจสอบผลจาก AI ทุกครั้ง","ใช้ AI สรุป insight และร่างอีเมล/รายงาน","รู้ข้อห้ามเรื่องข้อมูลลับของบริษัท"],
+analogy:"<b>AI = นักดนตรี session ฝีมือดีที่อ่านโน้ตเร็วมาก แต่ไม่รู้จักเพลงของคุณ</b> ถ้าคุณบอกคีย์ จังหวะ และสไตล์ชัด (context) เขาเล่นได้ดีทันที ถ้าบอกคลุมเครือ เขาเล่นมั่นใจแต่ผิดคีย์ และคุณคือโปรดิวเซอร์ที่ต้องฟังว่าผิดตรงไหน",
+concepts:[
+{h:"1) สูตร prompt: บริบท – งาน – ข้อมูล – รูปแบบ – ตรวจ",
+p:"<b>บริบท</b>: \"ฉันใช้ Power BI โมเดล star schema มีตาราง...\" · <b>งาน</b>: \"เขียน measure YoY % ตามปีบัญชีเริ่ม เม.ย.\" · <b>ข้อมูล</b>: ชื่อตาราง/คอลัมน์จริง ความสัมพันธ์ · <b>รูปแบบ</b>: \"ใช้ VAR, DIVIDE, อธิบายทีละบรรทัด\" · <b>ตรวจ</b>: \"บอกกรณีที่สูตรนี้อาจผิด\""},
+{h:"2) ตัวอย่าง prompt ที่ดี",
+code:"ฉันใช้ Power BI ตาราง Shipments(ShipDate, CustomerID, Qty) เชื่อม 'Date'[Date]\nซึ่ง mark เป็น date table แล้ว ปีบัญชีเริ่ม 1 เม.ย.\nช่วยเขียน DAX measure:\n1) Qty FYTD  2) Qty FYTD ปีก่อน  3) % เปลี่ยนแปลง\nใช้ VAR และ DIVIDE อธิบายแต่ละบรรทัดสั้น ๆ\nและบอกว่าต้องตรวจอะไรเพื่อยืนยันว่าตัวเลขถูก"},
+{h:"3) ตรวจผลจาก AI ทุกครั้ง (ห้ามข้าม)",
+p:"• รันกับข้อมูลเล็กที่รู้คำตอบอยู่แล้ว (คำนวณมือใน Excel เทียบ)<br>• ตรวจชื่อฟังก์ชันว่ามีจริง (AI บางครั้งแต่งฟังก์ชันขึ้นมา) → เช็กที่ dax.guide<br>• ตรวจ edge case: หาร 0, ค่าว่าง, เดือนที่ยังไม่จบ, ข้อมูลซ้ำ<br>• ถาม AI กลับ: \"สูตรนี้ผิดได้ในกรณีไหน?\""},
+{h:"4) งานที่ AI ช่วยได้มากในงานข้อมูล",
+p:"เขียน/แก้สูตร DAX, SQL, M, Excel · อธิบายสูตรที่คนอื่นเขียน · หา bug จากข้อความ error · ร่างสรุป insight จากตารางตัวเลข · เขียนเอกสาร README/คู่มือ · ร่างอีเมลแจ้งลูกค้า (ลดความอึดอัดในการเขียนขอเลื่อนส่ง!) · Copilot ใน Power BI/Excel สร้าง visual และสรุปหน้า (ขึ้นกับ license ขององค์กร)"},
+{h:"5) ความปลอดภัยของข้อมูล",
+p:"ห้ามวางข้อมูลลูกค้า ราคา หรือข้อมูลลับลงใน AI สาธารณะ ใช้ <b>เครื่องมือที่บริษัทอนุมัติ</b> (เช่น Copilot ในบัญชีองค์กร) หรือใช้ <b>ข้อมูลจำลอง</b>: เปลี่ยนชื่อเป็น Customer A และใส่แค่ <i>โครงสร้าง</i> (ชื่อคอลัมน์ + ตัวอย่างปลอม 3 แถว) ซึ่ง AI ต้องการแค่นั้นก็เขียนสูตรได้"}
+],
+example:{title:"Workflow ประจำสัปดาห์: AI เป็นผู้ช่วยวิเคราะห์",
+steps:["Export ตารางสรุป (ตัวเลขรวม ไม่ระบุลูกค้าจริง)","Prompt: \"นี่คือยอดส่งรายเดือน 12 เดือนของ 5 กลุ่มสินค้า ช่วยหา 3 ข้อสังเกตที่สำคัญที่สุด และคำถามที่ผู้จัดการน่าจะถาม\"","ตรวจทุกข้อสังเกตกับตัวเลขจริงด้วยตัวเอง","ให้ AI ร่างย่อหน้าสรุป → คุณแก้ให้ถูกบริบทงาน","เก็บ prompt ที่ได้ผลดีไว้ในไฟล์ \"Prompt library\" ใช้ซ้ำ"],
+code:"",note:"เก็บสถิติ: งานแบบนี้เคยใช้กี่นาที ตอนนี้กี่นาที — เป็นตัวเลขใส่ CV ได้"},
+mistakes:["เชื่อสูตรจาก AI โดยไม่ทดสอบ","prompt สั้นเกินไม่มีชื่อตาราง/คอลัมน์ → ได้สูตรทั่วไปที่ใช้ไม่ได้","วางข้อมูลลับลงในเครื่องมือที่ไม่ได้รับอนุญาต","ให้ AI สรุป insight แล้วส่งต่อโดยไม่ตรวจ (AI อาจสรุปแนวโน้มผิด)"],
+practice:[
+{q:"ปรับ prompt นี้ให้ดีขึ้น: \"เขียน SQL หายอดขายเดือนละ\"",a:"เช่น \"ใช้ PostgreSQL ตาราง shipments(ship_date DATE, customer_id TEXT, qty INT) ช่วยเขียน SQL สรุป qty รวมรายเดือนแยกตามลูกค้า ปี 2027 เรียงตามเดือน และเพิ่มคอลัมน์ MoM % ด้วย LAG อธิบายแต่ละส่วน\""},
+{q:"AI ให้ DAX ที่ใช้ฟังก์ชัน TOTALFYTD — ควรทำอย่างไร?",a:"ตรวจที่ dax.guide จะพบว่า <b>ไม่มีฟังก์ชันนี้</b> ที่ถูกคือ TOTALYTD พร้อมระบุ year_end_date เช่น \"3/31\" — ตัวอย่างว่าทำไมต้องตรวจทุกครั้ง"}
+],
+checklist:["มี Prompt library อย่างน้อย 10 prompt","ใช้ AI กับงานจริงทุกสัปดาห์ (เครื่องมือที่ได้รับอนุญาต)","มีขั้นตอนตรวจสอบที่ทำทุกครั้ง","เก็บตัวเลขเวลาที่ประหยัดได้"],
+tip:"<b>\"Trust, but verify\" แบบนักดนตรี</b>: ฟังเพลงที่ AI เล่นด้วยหูของคุณเองเสมอ — ทดสอบกับข้อมูลเล็กที่รู้คำตอบแล้วทุกครั้ง",
+resources:["Microsoft Learn: Copilot in Power BI overview","dax.guide (ตรวจว่าฟังก์ชันมีจริง)"]
+},
+{
+id:"P2-08", part:2, hours:15,
+title:"โปรเจกต์: Flow แจ้งสถานะส่งของ/เลื่อนส่งอัตโนมัติ",
+cv:"Project: shipment-status automation",
+hook:"โปรเจกต์ที่แก้ความเจ็บปวดของคุณเองโดยตรง: การโทรตอบคำถามสถานะ และการขอเลื่อนส่ง ถ้าระบบแจ้งลูกค้า/ทีมขายอัตโนมัติ คุณจะได้รับโทรศัพท์น้อยลง และได้ผลงาน automation ที่วัดผลได้ชัด",
+goals:["ออกแบบกระบวนการใหม่ (to-be) จากกระบวนการเดิม (as-is)","สร้างระบบด้วย SharePoint List + Power Automate + Power BI","ใช้ AI ช่วยร่างข้อความแจ้งที่สุภาพและชัดเจน","วัดผล: จำนวนสาย/อีเมลที่ลดลง เวลาที่ประหยัด"],
+analogy:"<b>โปรเจกต์นี้ = การเรียบเรียงเพลงให้วงเล่นได้เองโดยไม่ต้องมีคุณบนเวที</b> คุณเป็นผู้แต่งและวาทยกรเบื้องหลัง ไม่ต้องเล่นทุกโน้ตเอง",
+concepts:[
+{h:"ขั้น 1: แผนผังกระบวนการเดิม (2 ชม.)",
+p:"เขียนขั้นตอนปัจจุบัน: ใครถาม → ถามทางไหน → คุณไปหาข้อมูลที่ไหน → ตอบอย่างไร · นับความถี่: สัปดาห์ละกี่ครั้ง ครั้งละกี่นาที → นี่คือตัวเลข \"before\""},
+{h:"ขั้น 2: ออกแบบระบบใหม่ (2 ชม.)",
+p:"• <b>SharePoint List \"Shipment Status\"</b>: Order, Customer, Part, Plan date, Status (On track / At risk / Delayed / Shipped), New date, Reason, Contact email<br>• <b>Flow A</b> (Automated): เมื่อ Status เปลี่ยนเป็น Delayed → ขออนุมัติหัวหน้า (P2-06) → อนุมัติแล้วส่งอีเมลแจ้งผู้เกี่ยวข้องอัตโนมัติ<br>• <b>Flow B</b> (Scheduled): ทุกเช้าส่งสรุปรายการ At risk ลง Teams<br>• <b>Power BI</b>: หน้าสถานะที่ทีมขายเปิดดูเองได้ (self-service) — ลดคำถามซ้ำ"},
+{h:"ขั้น 3: สร้าง (7 ชม.)",
+p:"สร้าง List → Flow A → Flow B → รายงาน Power BI เชื่อม SharePoint List · ใช้ข้อมูลจำลองก่อน · ข้อความอีเมลให้ AI ช่วยร่างแบบสุภาพ ภาษาไทย/อังกฤษ แล้วใช้เป็นเทมเพลตใน flow",
+code:"Condition ใน Flow A (Trigger: When an item is created or modified):\n@and(\n  equals(triggerOutputs()?['body/Status/Value'], 'Delayed'),\n  not(empty(triggerOutputs()?['body/NewDate']))\n)\n// ป้องกันส่งซ้ำ: เพิ่มคอลัมน์ Notified (Yes/No) และเช็กว่า Notified = No"},
+{h:"ขั้น 4: ทดสอบและวัดผล (2 ชม.)",
+p:"ทดสอบทุกเส้นทาง (อนุมัติ/ไม่อนุมัติ/พัง) · ให้เพื่อนร่วมทีม 1–2 คนลองใช้ · วัดผล 2–4 สัปดาห์: จำนวนคำถามทางโทรศัพท์ เวลาที่ใช้ต่อสัปดาห์"},
+{h:"ขั้น 5: เอกสารและนำเสนอ (2 ชม.)",
+p:"แผนภาพ before/after, ภาพหน้าจอ flow, ตัวเลขผลลัพธ์ · นำเสนอหัวหน้าเป็นไอเดียปรับปรุงงาน (ได้ทั้งผลงานในบริษัทและเรื่องเล่าตอนสัมภาษณ์)"}
+],
+example:{title:"CV bullet ตัวอย่าง",
+steps:["Designed and deployed a shipment-status automation (SharePoint + Power Automate + Power BI) with approval workflow for delivery changes","Cut status-inquiry calls by ~X% and saved ~Y hours/week by enabling self-service status tracking and automatic notifications"],
+code:"",note:"แทน X และ Y ด้วยตัวเลขจริงที่วัดได้ในขั้น 4"},
+mistakes:["ทำระบบโดยไม่ถามผู้ใช้ (ทีมขาย/หัวหน้า) → ไม่มีใครใช้","Flow trigger ซ้ำวนไม่รู้จบ (flow แก้ item แล้ว trigger ตัวเองอีก) — ใช้ Trigger conditions หรือคอลัมน์ Notified","ส่งอีเมลหาลูกค้าจริงตอนทดสอบ","ไม่ได้ขออนุญาต IT/หัวหน้าก่อนใช้กับงานจริง"],
+practice:[
+{q:"Flow A แก้คอลัมน์ Notified ใน item เดียวกัน แล้ว trigger ตัวเองซ้ำ ป้องกันอย่างไร?",a:"ใส่ <b>Trigger condition</b> ใน Settings ของ trigger เช่น <code>@equals(triggerOutputs()?['body/Notified'], false)</code> เพื่อให้ทำงานเฉพาะเมื่อยังไม่เคยแจ้ง"}
+],
+checklist:["ตัวเลข before (ความถี่ × เวลา)","SharePoint List + Flow A + Flow B + Power BI","ทดสอบครบทุกเส้นทาง","ตัวเลข after หลังใช้งาน 2–4 สัปดาห์","เอกสาร + ภาพ + CV bullet"],
+tip:"<b>เริ่มจากเล็กที่สุดที่ใช้ได้ (MVP)</b>: แค่ List + Flow B ส่งสรุปทุกเช้าก็ลดคำถามได้แล้ว ค่อยเพิ่ม approval ทีหลัง",
+resources:["Microsoft Learn: SharePoint and Power Automate","Microsoft Learn: Trigger conditions in Power Automate"]
+}
+);
+
+// ===== PART 3 : การเงินการลงทุนสำหรับงานข้อมูล =====
+LESSONS.push(
+{
+id:"P3-01", part:3, hours:8,
+title:"อ่านงบการเงิน 3 งบ",
+cv:"Financial statement analysis",
+hook:"เป้าหมายของคุณคืองาน Data/BI ในบริษัทลงทุนและ wealth ที่นั่นทุกคนพูดภาษาการเงิน การอ่านงบได้ทำให้คุณ \"คุยภาษาเดียวกับธุรกิจ\" และยังช่วยวิเคราะห์หุ้นในพอร์ตตัวเอง (BRK.B, GOOGL, PTT) ได้ลึกขึ้นด้วย",
+goals:["เข้าใจโครงสร้างงบกำไรขาดทุน งบดุล งบกระแสเงินสด","รู้ว่า 3 งบเชื่อมกันอย่างไร","คำนวณอัตราส่วนสำคัญ: margin, ROE, D/E, FCF","อ่านงบบริษัทจริงจาก SET หรือ 10-K ได้"],
+analogy:"<b>3 งบ = 3 มุมของการแสดงคอนเสิร์ต</b> งบกำไรขาดทุน = <i>ผลงานการแสดงช่วงหนึ่ง</i> (ปีนี้เล่นดีไหม ได้กำไรเท่าไร) · งบดุล = <i>ภาพถ่าย ณ วันหนึ่ง</i> (มีเครื่องดนตรีอะไร เป็นหนี้ใครอยู่) · งบกระแสเงินสด = <i>เงินที่เข้าออกจริงในกระเป๋า</i> (ขายบัตรได้แต่ยังไม่ได้เงิน = กำไรแต่ไม่มีเงินสด)",
+svg:"fin3",
+concepts:[
+{h:"1) งบกำไรขาดทุน (Income Statement)",
+p:"รายได้ (Revenue) − ต้นทุนขาย (COGS) = <b>กำไรขั้นต้น</b> (Gross profit)<br>− ค่าใช้จ่ายขายและบริหาร (SG&A) = <b>กำไรจากการดำเนินงาน</b> (Operating profit / EBIT)<br>− ดอกเบี้ย − ภาษี = <b>กำไรสุทธิ</b> (Net income)<br>อัตราส่วน: Gross margin = กำไรขั้นต้น/รายได้ · Operating margin · Net margin · EPS = กำไรสุทธิ/จำนวนหุ้น"},
+{h:"2) งบดุล / งบแสดงฐานะการเงิน (Balance Sheet)",
+p:"<b>สินทรัพย์ = หนี้สิน + ส่วนของผู้ถือหุ้น</b> (สมการนี้สมดุลเสมอ)<br>สินทรัพย์: เงินสด, ลูกหนี้, <b>สินค้าคงคลัง</b> (คุณรู้จักดี), ที่ดินอาคารอุปกรณ์ · หนี้สิน: เจ้าหนี้, เงินกู้ · ส่วนของผู้ถือหุ้น: ทุน + กำไรสะสม<br>อัตราส่วน: Current ratio = สินทรัพย์หมุนเวียน/หนี้สินหมุนเวียน · D/E = หนี้สินที่มีดอกเบี้ย/ส่วนของผู้ถือหุ้น · ROE = กำไรสุทธิ/ส่วนของผู้ถือหุ้น · ROA = กำไรสุทธิ/สินทรัพย์รวม"},
+{h:"3) งบกระแสเงินสด (Cash Flow Statement)",
+p:"<b>CFO</b> กระแสเงินสดจากการดำเนินงาน (เงินที่ธุรกิจหาได้จริง) · <b>CFI</b> จากการลงทุน (ซื้อเครื่องจักร = ติดลบ) · <b>CFF</b> จากการจัดหาเงิน (กู้, จ่ายปันผล, ซื้อหุ้นคืน)<br><b>Free Cash Flow (FCF) = CFO − รายจ่ายลงทุน (CapEx)</b> — เงินที่เหลือจริงสำหรับปันผล/ลดหนี้/ซื้อหุ้นคืน นักลงทุนอย่าง Buffett ให้ความสำคัญมาก"},
+{h:"4) งบเชื่อมกันอย่างไร",
+p:"กำไรสุทธิ (งบกำไรขาดทุน) → เป็นจุดเริ่มต้นของ CFO (งบกระแสเงินสด) และเพิ่มกำไรสะสม (งบดุล) · เงินสดปลายงวดในงบกระแสเงินสด = เงินสดในงบดุล · สินค้าคงคลังเพิ่ม → เงินสดลด (เงินจมในสต็อก — เรื่องที่คนทำ supply chain เข้าใจดีที่สุด!)"},
+{h:"5) สัญญาณที่ควรระวัง",
+p:"กำไรโตแต่ CFO ไม่โต (คุณภาพกำไรต่ำ) · ลูกหนี้/สินค้าคงคลังโตเร็วกว่ารายได้ · หนี้เพิ่มเร็ว · margin ลดต่อเนื่อง · ต้องกู้มาจ่ายปันผล"}
+],
+example:{title:"ฝึกในชีต: วิเคราะห์ PTT หรือหุ้นในพอร์ต",
+steps:["ดาวน์โหลดงบย่อจาก SET (set.or.th → ค้นหาหุ้น → งบการเงิน) หรือ 10-K/Annual report ของหุ้น US","ทำตาราง 5 ปี: รายได้, กำไรขั้นต้น, กำไรสุทธิ, CFO, CapEx, หนี้สิน, ส่วนของผู้ถือหุ้น","คำนวณ: Gross margin, Net margin, ROE, D/E, FCF, การเติบโตรายได้ (YoY)","สรุป 3 ประโยค: ธุรกิจทำเงินดีขึ้นหรือแย่ลง เพราะอะไร"],
+code:"Excel:\nGross margin  = Gross_Profit / Revenue\nROE           = Net_Income / AVERAGE(Equity_this_year, Equity_last_year)\nFCF           = CFO - CapEx          (CapEx มักแสดงเป็นค่าติดลบในงบ ให้ใช้ค่าบวก)\nRevenue YoY   = Revenue / Revenue_prev - 1",
+note:"ROE ที่ใช้ส่วนของผู้ถือหุ้นเฉลี่ยต้นปี-ปลายปีจะแม่นกว่าใช้ค่าปลายปี"},
+mistakes:["สับสนกำไรกับเงินสด","เทียบ margin ข้ามอุตสาหกรรม (ค้าปลีก margin ต่ำปกติ ซอฟต์แวร์สูงปกติ)","ROE สูงเพราะหนี้สูง (ส่วนทุนน้อย) — ต้องดูคู่กับ D/E","ดูแค่ปีเดียว — ต้องดูแนวโน้มอย่างน้อย 3–5 ปี"],
+practice:[
+{q:"รายได้ 1,000 ต้นทุนขาย 700 SG&A 150 ดอกเบี้ย 20 ภาษี 26 — Gross margin, Operating margin, Net margin เท่าไร?",a:"Gross profit 300 → <b>30%</b> · EBIT 150 → <b>15%</b> · Net income = 150−20−26 = 104 → <b>10.4%</b>"},
+{q:"CFO 500 CapEx 180 จ่ายปันผล 250 — FCF เท่าไร และบริษัทจ่ายปันผลไหวไหม?",a:"FCF = 500−180 = <b>320</b> มากกว่าปันผล 250 → จ่ายไหวจากเงินที่หาได้จริง (เหลือ 70)"}
+],
+checklist:["อธิบาย 3 งบด้วยคำพูดตัวเองได้","บอกได้ว่างบเชื่อมกันตรงไหน","ทำตารางอัตราส่วน 5 ปีของหุ้น 1 ตัว","เขียนสรุปผลวิเคราะห์ 3 ประโยค"],
+tip:"<b>จำ 3 งบด้วยคำถาม 3 ข้อ</b>: \"ทำกำไรไหม?\" (P&L) · \"แข็งแรงไหม?\" (Balance sheet) · \"เงินสดเข้าจริงไหม?\" (Cash flow)",
+resources:["SET e-Learning (ฟรี): หลักสูตรการอ่านงบการเงิน","ข้อมูลงบบนเว็บ set.or.th และ SEC EDGAR (10-K) สำหรับหุ้น US"]
+},
+{
+id:"P3-02", part:3, hours:8,
+title:"ผลตอบแทนและความเสี่ยง: Return, Volatility, Sharpe, Drawdown",
+cv:"Return & risk metrics",
+hook:"นี่คือ \"KPI ของการลงทุน\" — ทุกแดชบอร์ดในบริษัทจัดการกองทุนและ wealth มีตัวเลขพวกนี้ และคุณจะได้ใช้คำนวณพอร์ตของตัวเองจริง (ชีต Stock Monitoring) ทำให้เข้าใจลึกกว่าคนที่อ่านแค่ทฤษฎี",
+goals:["คำนวณผลตอบแทนแบบง่าย, สะสม, ต่อปี (CAGR)","คำนวณ Volatility (ส่วนเบี่ยงเบนมาตรฐาน) และแปลงเป็นรายปี","คำนวณ Sharpe ratio และ Maximum drawdown","เทียบกับ benchmark (alpha, beta เบื้องต้น)"],
+analogy:"<b>Return = ความดังของเพลง, Volatility = ความผันผวนของระดับเสียง</b> เพลงที่ดังเฉลี่ยเท่ากัน แต่เพลงหนึ่งสม่ำเสมอ อีกเพลงเบาสุดแล้วดังสุดสลับกัน ฟังแล้วเหนื่อยกว่า Sharpe คือ \"ความดังต่อความเหนื่อย\" ส่วน Drawdown คือช่วงที่เสียงตกลงลึกที่สุดจากจุดดังสุด",
+svg:"drawdown",
+concepts:[
+{h:"1) ผลตอบแทน",
+p:"<b>ผลตอบแทนช่วงเดียว</b> = ราคาปลาย/ราคาต้น − 1 (รวมปันผล: (ราคาปลาย + ปันผล)/ราคาต้น − 1)<br><b>ผลตอบแทนสะสม</b> = (1+r₁)(1+r₂)...(1+rₙ) − 1 — ห้ามบวกกันตรง ๆ<br><b>CAGR</b> (ต่อปีเฉลี่ยทบต้น) = (มูลค่าปลาย/มูลค่าต้น)^(1/จำนวนปี) − 1",
+code:"Excel:\nรายเดือน  = C3/C2-1\nสะสม     = PRODUCT(1+D3:D14)-1\nCAGR     = (End/Start)^(1/Years)-1"},
+{h:"2) Volatility",
+p:"ส่วนเบี่ยงเบนมาตรฐานของผลตอบแทน แปลงเป็นรายปีด้วยการคูณรากที่สองของจำนวนงวดต่อปี: รายวัน × √252 · รายเดือน × √12",
+code:"Vol รายปี (จากรายเดือน) = STDEV.S(D3:D38)*SQRT(12)"},
+{h:"3) Sharpe ratio",
+p:"<b>Sharpe = (ผลตอบแทนต่อปี − ผลตอบแทนไร้ความเสี่ยง) / Volatility ต่อปี</b> ไร้ความเสี่ยง = ดอกเบี้ยพันธบัตรระยะสั้น (US T-bill หรือพันธบัตรไทย) ยิ่งสูงยิ่งดี: ได้ผลตอบแทนส่วนเกินมากต่อความเสี่ยง 1 หน่วย ประมาณคร่าว ๆ ~0.5 พอใช้, ~1 ดี, >1 ดีมาก (ขึ้นกับช่วงเวลา)"},
+{h:"4) Maximum drawdown",
+p:"การตกลงมากที่สุดจากจุดสูงสุดเดิม (peak) ถึงจุดต่ำสุด (trough) ก่อนกลับขึ้น — วัด \"ความเจ็บปวด\" ที่นักลงทุนต้องทนจริง",
+code:"Excel (มูลค่าพอร์ตใน B2:B100):\nC2  = MAX($B$2:B2)          ← จุดสูงสุดถึงวันนั้น (ลากลง)\nD2  = B2/C2-1               ← drawdown ณ วันนั้น\nMDD = MIN(D2:D100)"},
+{h:"5) Benchmark, Beta, Alpha",
+p:"เทียบพอร์ตกับดัชนีที่เหมาะสม (VT สำหรับหุ้นโลก, S&P 500 สำหรับหุ้น US, SET สำหรับหุ้นไทย)<br><b>Beta</b> = ความไวต่อตลาด: Beta 1.2 = ตลาดขึ้น 10% พอร์ตมักขึ้น ~12% → Excel: <code>=SLOPE(ผลตอบแทนพอร์ต, ผลตอบแทนตลาด)</code><br><b>Alpha</b> = ผลตอบแทนที่อธิบายด้วย beta ไม่ได้ (ฝีมือหรือโชค)"}
+],
+example:{title:"ฝึกกับพอร์ตจริงของคุณ",
+steps:["ในชีต Stock Monitoring สร้างแท็บ History บันทึกมูลค่าพอร์ต (Portfolio!A3) ทุกสิ้นเดือน","คำนวณผลตอบแทนรายเดือน (ระวังเงินเติมเข้า: ใช้ (มูลค่าปลาย − เงินเติม)/มูลค่าต้น − 1)","คำนวณ Vol รายปี, Sharpe, Max drawdown","ดึงราคา VT ด้วย GOOGLEFINANCE(\"VT\",\"close\",วันเริ่ม,วันจบ,\"MONTHLY\") มาเทียบ","ใส่ผลลง dashboard: ตัวเลข 4 ตัว + กราฟพอร์ต vs VT"],
+code:"ผลตอบแทนเดือนที่มีเงินเติมกลางเดือน (แบบง่าย):\n= (Value_end - Contribution) / Value_start - 1",
+note:"วิธีมาตรฐานของอุตสาหกรรมคือ Time-weighted return (TWR) ซึ่งตัดผลของเงินเติม/ถอนออก — สูตรข้างบนเป็นการประมาณที่ดีพอสำหรับเงินเติมรายเดือน"},
+mistakes:["บวกผลตอบแทนรายเดือนกันแทนการคูณทบต้น","ใช้ STDEV รายวันโดยไม่แปลงเป็นรายปี","นับเงินที่เติมเข้าพอร์ตเป็นกำไร","เทียบกับ benchmark ที่ไม่เหมาะ (พอร์ตหุ้นเทคเทียบกับดัชนีพันธบัตร)"],
+practice:[
+{q:"ปีที่ 1 +50% ปีที่ 2 −50% ผลตอบแทนสะสมเท่าไร?",a:"1.5 × 0.5 − 1 = <b>−25%</b> (ไม่ใช่ 0%) — นี่คือเหตุผลที่ volatility ทำร้ายผลตอบแทนทบต้น"},
+{q:"พอร์ตได้ 12%/ปี Vol 20% ดอกเบี้ยไร้ความเสี่ยง 2% Sharpe เท่าไร?",a:"(12% − 2%) / 20% = <b>0.5</b>"},
+{q:"มูลค่า 100 → 130 → 91 → 120 Max drawdown เท่าไร?",a:"จุดสูงสุด 130 ลงมา 91 = 91/130 − 1 = <b>−30%</b>"}
+],
+checklist:["คำนวณ return, CAGR, Vol, Sharpe, MDD ใน Excel ได้","เริ่มบันทึกมูลค่าพอร์ตรายเดือน","เทียบพอร์ตกับ VT","อธิบาย Sharpe และ drawdown ด้วยภาษาง่าย ๆ ได้"],
+tip:"<b>จำว่า \"ผลตอบแทนคูณ ไม่ใช่บวก\"</b> และ \"เสียไป 50% ต้องขึ้น 100% ถึงจะกลับมาเท่าเดิม\" — สองประโยคนี้อธิบายว่าทำไมการคุม drawdown สำคัญ",
+resources:["SET e-Learning: ผลตอบแทนและความเสี่ยงจากการลงทุน","CFA Institute / Investopedia: Sharpe ratio, Maximum drawdown (บทความอธิบาย)"]
+},
+{
+id:"P3-03", part:3, hours:8,
+title:"กองทุนรวม ETF ตราสารหนี้ และการจัดพอร์ต/Rebalance",
+cv:"Asset allocation & fund products",
+hook:"บริษัท wealth/บลจ. ขาย \"ผลิตภัณฑ์\" เหล่านี้ และข้อมูลที่คุณจะวิเคราะห์ในงานคือข้อมูลของกองทุน ลูกค้า และพอร์ต การเข้าใจผลิตภัณฑ์ทำให้ตั้งคำถามกับข้อมูลได้ถูก — และพอร์ตของคุณเองก็ใช้หลักนี้ (Core VT + Satellite + Income)",
+goals:["แยกประเภทสินทรัพย์และบทบาทในพอร์ต","เข้าใจกองทุนรวม vs ETF, active vs passive, ค่าธรรมเนียม","เข้าใจตราสารหนี้: yield, duration, ความเสี่ยงดอกเบี้ย","ออกแบบ asset allocation และวิธี rebalance"],
+analogy:"<b>Asset allocation = การเรียบเรียงวง</b> หุ้น = เครื่องเป่าที่ดังและเร้าใจ (โตสูง ผันผวน) · ตราสารหนี้ = เบสและกลองที่คุมจังหวะ (มั่นคง) · ทองคำ = เครื่องสายที่ช่วยในช่วงเพลงเศร้า (ป้องกันวิกฤต) · <b>Rebalance = การปรับมิกซ์</b> เมื่อเครื่องไหนดังเกินไปก็ลดลง",
+concepts:[
+{h:"1) ประเภทสินทรัพย์",
+p:"<b>เงินสด/ตลาดเงิน</b> — สภาพคล่อง ผลตอบแทนต่ำ · <b>ตราสารหนี้</b> — ดอกเบี้ยสม่ำเสมอ ผันผวนน้อยกว่าหุ้น · <b>หุ้น</b> — โตระยะยาว ผันผวนสูง · <b>ทางเลือก</b> — ทองคำ, REITs, สินค้าโภคภัณฑ์ · หลัก: สินทรัพย์ที่ไม่ขึ้นลงพร้อมกัน (correlation ต่ำ) ช่วยลดความเสี่ยงรวม"},
+{h:"2) กองทุนรวม vs ETF",
+p:"<b>กองทุนรวม</b> ซื้อขายที่ราคา NAV สิ้นวัน · <b>ETF</b> ซื้อขายในตลาดเหมือนหุ้นระหว่างวัน มักค่าธรรมเนียมต่ำ<br><b>Passive</b> (ตามดัชนี เช่น VT) ค่าธรรมเนียมต่ำ · <b>Active</b> ผู้จัดการเลือกหุ้นเอง ค่าธรรมเนียมสูงกว่า ระยะยาวส่วนใหญ่ชนะดัชนีได้ยาก<br><b>Expense ratio</b> สำคัญมากในระยะยาว: ต่าง 1%/ปี × 30 ปี ทำให้เงินปลายทางต่างกันราว 25%"},
+{h:"3) ตราสารหนี้",
+p:"<b>Yield</b> = ผลตอบแทนถ้าถือถึงครบกำหนด · <b>ราคาพันธบัตรสวนทางกับดอกเบี้ย</b>: ดอกเบี้ยขึ้น → ราคาพันธบัตรลง · <b>Duration</b> = ความไวต่อดอกเบี้ย: duration 5 ปี ดอกเบี้ยขึ้น 1% → ราคาลงประมาณ 5% · ความเสี่ยงเครดิต: บริษัทอันดับเครดิตต่ำให้ yield สูงกว่าเพราะเสี่ยงผิดนัด"},
+{h:"4) Asset allocation แบบ Core–Satellite",
+p:"<b>Core</b> (ฐาน 50–70%): กองทุนดัชนีกว้าง เช่น VT · <b>Satellite</b>: หุ้นรายตัว/ธีมที่เชื่อมั่น · <b>Income</b>: ปันผล/covered call (JEPI, JEPQ) · <b>Defense</b>: ทองคำ (GLDM), ตราสารหนี้ — คือโครงสร้างเดียวกับชีต Stock Monitoring ของคุณ"},
+{h:"5) Rebalance",
+p:"<b>ตามเวลา</b>: ทุก 6/12 เดือนปรับกลับสู่เป้า · <b>ตามเกณฑ์</b>: ปรับเมื่อสัดส่วนเบี่ยงจากเป้าเกิน ±5 จุด · <b>ใช้เงินใหม่</b>: เติมเงินเข้าสินทรัพย์ที่ต่ำกว่าเป้า (ไม่ต้องขาย = ไม่มีภาษีและค่าธรรมเนียม) — วิธีที่เหมาะกับคนที่ DCA ทุกเดือน",
+code:"Excel — เงินที่ต้องเติมเพื่อให้ถึงเป้า:\nGap       = Target% * (TotalValue + NewMoney) - CurrentValue\nBuy (≥0)  = MAX(0, Gap)\n→ แบ่งเงินใหม่ตามสัดส่วน Buy ของแต่ละตัว"}
+],
+example:{title:"ฝึก: แผน rebalance ด้วยเงินใหม่ในชีตของคุณ",
+steps:["ในชีต Stock Monitoring มีคอลัมน์เป้าหมาย (F) และสัดส่วนจริง (G) อยู่แล้ว","เพิ่มคอลัมน์ Gap = F × (มูลค่ารวม + เงินเติมเดือนนี้) − มูลค่าปัจจุบัน","คอลัมน์ Buy = MAX(0, Gap) แล้วแบ่งเงินเติมตามสัดส่วน Buy","ตัวที่ Gap ติดลบมาก (เกินเป้าเยอะ) พิจารณาขายบางส่วนตอน rebalance ประจำปี"],
+code:"",note:"เป็นข้อมูลเพื่อการเรียนรู้ ไม่ใช่คำแนะนำการลงทุน"},
+mistakes:["กระจายหลายกองแต่ถือสินทรัพย์ซ้ำกัน (หลายกองหุ้นเทค US = ไม่ได้กระจายจริง)","มองข้ามค่าธรรมเนียม","rebalance บ่อยเกินจนเสียค่าธรรมเนียม/ภาษี","คิดว่าตราสารหนี้ไม่มีความเสี่ยง (มีทั้งดอกเบี้ยและเครดิต)"],
+practice:[
+{q:"พันธบัตร duration 7 ปี ถ้าดอกเบี้ยตลาดลด 0.5% ราคาเปลี่ยนประมาณเท่าไร?",a:"ราคา <b>ขึ้น</b> ประมาณ 7 × 0.5% = <b>+3.5%</b>"},
+{q:"พอร์ต 10,000 เป้า VT 30% ตอนนี้ VT 2,000 เติมเงินใหม่ 1,000 ควรซื้อ VT เท่าไรเพื่อให้ถึงเป้า?",a:"Gap = 30% × 11,000 − 2,000 = <b>1,300</b> > เงินใหม่ 1,000 → ใส่เงินใหม่ทั้งหมดใน VT ก็ยังไม่ถึงเป้า (จะได้ 3,000/11,000 = 27.3%)"}
+],
+checklist:["อธิบายบทบาทของสินทรัพย์ 4 ประเภทได้","บอกความต่างกองทุนรวม/ETF และ active/passive","เข้าใจความสัมพันธ์ราคาพันธบัตรกับดอกเบี้ย","เพิ่มคอลัมน์ Gap/Buy ในชีตพอร์ต"],
+tip:"<b>คิดเป็น \"บทบาท\" ไม่ใช่ \"ชื่อ\"</b>: ทุกสินทรัพย์ในพอร์ตต้องตอบได้ว่ามีหน้าที่อะไร (โต / รายได้ / ป้องกัน) ถ้าตอบไม่ได้ อาจไม่จำเป็นต้องมี",
+resources:["SET e-Learning: กองทุนรวมและ ETF / การจัดสรรสินทรัพย์","เว็บ ก.ล.ต. (sec.or.th) และ Morningstar Thailand สำหรับข้อมูลกองทุน"]
+},
+{
+id:"P3-04", part:3, hours:4,
+title:"KPI ธุรกิจลงทุนและ Wealth: AUM, Net Flow, Segment ลูกค้า",
+cv:"Wealth management KPIs",
+hook:"ในการสัมภาษณ์งาน BI ที่ บลจ./ธนาคาร/บริษัทหลักทรัพย์ ถ้าคุณพูดคำว่า AUM, net flow, client segmentation ได้ถูกต้องและรู้ว่าคำนวณอย่างไร คุณจะดูเหมือนคนในวงการทันที บทนี้สั้นแต่คุ้มที่สุดต่อการสัมภาษณ์",
+goals:["อธิบายและคำนวณ AUM, net flow, market effect","รู้ KPI ด้านลูกค้า: จำนวนลูกค้า, AUM ต่อลูกค้า, retention, churn","รู้ KPI ด้านรายได้: fee rate, revenue per client","ออกแบบแดชบอร์ดสำหรับผู้บริหาร wealth"],
+analogy:"<b>AUM = จำนวนผู้ชมทั้งหมดในฮอลล์</b> คนเข้าใหม่ − คนเดินออก = <b>net flow</b> (ผลจากการตลาด/การขาย) ส่วนการที่ผู้ชมเดิม \"ตัวใหญ่ขึ้น\" เพราะตลาดขึ้น คือ <b>market effect</b> — ผู้บริหารอยากรู้ว่าฮอลล์เต็มเพราะเราขายบัตรเก่ง หรือเพราะโชคดี",
+concepts:[
+{h:"1) AUM และการแยกที่มาการเปลี่ยนแปลง",
+p:"<b>AUM</b> (Assets Under Management) = มูลค่าสินทรัพย์ทั้งหมดที่บริหาร<br><b>AUM ปลาย = AUM ต้น + Net flow + Market effect</b><br>Net flow = เงินเข้า (subscriptions) − เงินออก (redemptions) · Market effect = ส่วนที่เหลือ (ผลตอบแทนตลาด)<br><b>Organic growth rate</b> = Net flow / AUM ต้นงวด — KPI ที่ผู้บริหารดูมากที่สุดเพราะวัดความสามารถในการหาลูกค้า"},
+{h:"2) KPI ด้านลูกค้า",
+p:"จำนวนลูกค้าที่มีบัญชี/ที่ active · <b>AUM ต่อลูกค้า</b> · ลูกค้าใหม่ · <b>Retention / Churn rate</b> (สัดส่วนที่ปิดบัญชีหรือถอนหมด) · <b>Share of wallet</b> (สัดส่วนเงินลงทุนของลูกค้าที่อยู่กับเรา) · Product per client (ลูกค้าถือกี่ผลิตภัณฑ์)"},
+{h:"3) Client segmentation",
+p:"แบ่งตามระดับทรัพย์สิน: Mass / Affluent / HNW (High Net Worth) / UHNW — เกณฑ์แต่ละบริษัทต่างกัน · ตามอายุ/ช่วงชีวิต · ตามพฤติกรรม (ซื้อขายบ่อย/ถือยาว) · ตามความเสี่ยงที่รับได้ (Suitability score) · ใช้สร้าง Matrix ใน Power BI: Segment × Product × AUM"},
+{h:"4) KPI ด้านรายได้และผลิตภัณฑ์",
+p:"<b>Fee rate (bps)</b> = รายได้ค่าธรรมเนียม / AUM เฉลี่ย (1 bp = 0.01%) · Revenue per client · Revenue per RM (Relationship Manager) · ผลการดำเนินงานกองทุนเทียบ benchmark และ peer · สัดส่วน AUM ตามประเภทกองทุน"},
+{h:"5) DAX ตัวอย่าง",
+code:"AUM = SUM(Holdings[MarketValue])\nNet Flow = SUM(Transactions[Subscription]) - SUM(Transactions[Redemption])\nAUM Start = CALCULATE([AUM], PREVIOUSMONTH('Date'[Date]))\nMarket Effect = [AUM] - [AUM Start] - [Net Flow]\nOrganic Growth % = DIVIDE([Net Flow], [AUM Start])",
+p:"ตาราง Holdings เป็น snapshot ณ สิ้นเดือน — AUM ห้ามรวมข้ามเดือน (เป็น semi-additive) ใช้ LASTDATE หรือกรองวันสุดท้ายของช่วง"}
+],
+example:{title:"อ่านรายงานจริงเพื่อเรียนภาษาวงการ",
+steps:["เปิดรายงานประจำปี (56-1 One Report) ของ บลจ. หรือธนาคารในไทย ส่วน wealth/asset management","จดตัวเลข AUM, การเติบโต, จำนวนลูกค้า, KPI ที่เขาเลือกโชว์","ดู Investor presentation ของบริษัทจัดการสินทรัพย์ต่างประเทศ (เช่น BlackRock) หน้า Net flows","ร่างแดชบอร์ดผู้บริหาร 1 หน้า: AUM, Net flow, Organic growth, Clients, Fee rate, Segment mix"],
+code:"",note:"ร่างนี้ใช้เป็นโครงของโปรเจกต์ P3-05 ได้เลย"},
+mistakes:["รวม AUM ข้ามเดือนเหมือนยอดขาย (AUM เป็นยอดคงเหลือ ไม่ใช่ยอดสะสม)","มองว่า AUM โต = ธุรกิจดี โดยไม่แยก net flow ออกจาก market effect","ใช้คำว่า HNW โดยไม่ระบุเกณฑ์ของบริษัท"],
+practice:[
+{q:"AUM ต้นเดือน 10,000 ล้าน ปลายเดือน 10,600 ล้าน เงินเข้า 900 เงินออก 500 — Net flow, Market effect, Organic growth?",a:"Net flow = 900−500 = <b>400</b> · Market effect = 10,600−10,000−400 = <b>200</b> · Organic growth = 400/10,000 = <b>4%</b> ต่อเดือน"},
+{q:"รายได้ค่าธรรมเนียม 60 ล้าน/ปี AUM เฉลี่ย 10,000 ล้าน fee rate กี่ bps?",a:"60/10,000 = 0.6% = <b>60 bps</b>"}
+],
+checklist:["อธิบาย AUM = ต้น + net flow + market effect ได้","คำนวณ organic growth และ fee rate ได้","รู้ว่าทำไม AUM เป็น semi-additive","ร่างแดชบอร์ดผู้บริหาร wealth 1 หน้า"],
+tip:"<b>สมการเดียวที่ต้องจำ: ปลาย = ต้น + เงินสุทธิ + ตลาด</b> ใช้ได้ทั้ง AUM ของบริษัทและพอร์ตของคุณเอง (มูลค่าพอร์ตเปลี่ยนเพราะเงินเติม + ราคาหุ้น)",
+resources:["รายงานประจำปี (One Report) ของ บลจ./ธนาคารในไทย","Investor presentations ของบริษัทจัดการสินทรัพย์ระดับโลก (หัวข้อ net flows)"]
+},
+{
+id:"P3-05", part:3, hours:20,
+title:"โปรเจกต์: Portfolio Analytics Dashboard ใน Power BI",
+cv:"Project: portfolio analytics dashboard",
+hook:"โปรเจกต์ที่รวมทุกอย่าง: Power Query + โมเดล + DAX + การออกแบบ + ความรู้การเงิน ใช้ข้อมูลพอร์ตจริงของคุณ (ไม่มีปัญหาข้อมูลลับ เปิดเผยได้ถ้าปรับมูลค่าเป็นดัชนี) และเป็นผลงานที่ตรงกับงานเป้าหมายที่สุด — ถ้าสมัครงาน BI ใน บลจ. นี่คือชิ้นที่ต้องโชว์",
+goals:["สร้างโมเดลข้อมูลพอร์ต: holdings, transactions, prices, dates","คำนวณ KPI ลงทุนด้วย DAX: return, allocation, P/L, drawdown, vs benchmark","ออกแบบแดชบอร์ด 3 หน้าแบบมืออาชีพ","เผยแพร่และเขียน case study"],
+analogy:"<b>โปรเจกต์นี้ = อัลบั้มเดี่ยวชุดแรก</b> คุณแต่ง เรียบเรียง เล่น และอัดเองทั้งหมด แล้วใช้เป็น demo ยื่นค่ายเพลง (บริษัทที่อยากทำงานด้วย)",
+concepts:[
+{h:"ขั้น 1: ข้อมูล (4 ชม.)",
+p:"• <b>Transactions</b>: วันที่, ticker, ซื้อ/ขาย, จำนวน, ราคา, ค่าธรรมเนียม, ปันผล<br>• <b>Prices</b>: ราคาปิดรายวัน/รายเดือนของแต่ละ ticker + VT เป็น benchmark (จาก GOOGLEFINANCE ในชีต หรือ Python ใน P4-02)<br>• <b>Securities</b> (dim): ticker, ชื่อ, layer (Core/Satellite/Stability/Defense/Optionality), เป้าหมาย % — ใช้ข้อมูลจากชีต Stock Monitoring<br>• <b>Date</b> table<br>ความเป็นส่วนตัว: แปลงมูลค่าเป็นดัชนี (เริ่ม 100) ก่อนเผยแพร่"},
+{h:"ขั้น 2: โมเดลและ DAX (6 ชม.)",
+code:"Shares Held =\nCALCULATE(SUM(Transactions[SignedQty]),\n    FILTER(ALL('Date'), 'Date'[Date] <= MAX('Date'[Date])))\n\nMarket Value =\nSUMX(VALUES(Securities[Ticker]),\n    [Shares Held] * LASTNONBLANKVALUE('Date'[Date], MAX(Prices[Close])))   -- ราคาวันทำการล่าสุดในช่วง (ข้ามวันหยุด)\n\nWeight % = DIVIDE([Market Value], CALCULATE([Market Value], ALL(Securities)))\nWeight vs Target = [Weight %] - MAX(Securities[Target])",
+p:"เพิ่ม: Cost basis, Unrealized P/L, Return % (TWR รายเดือนจากตารางมูลค่า), Drawdown, Benchmark return, Excess return, Dividend income รายเดือน"},
+{h:"ขั้น 3: ออกแบบ 3 หน้า (6 ชม.)",
+p:"<b>1) Overview</b>: มูลค่า/ดัชนี, return YTD vs VT, Max drawdown, เส้นพอร์ต vs benchmark<br><b>2) Allocation</b>: weight จริง vs เป้าหมายแต่ละ layer (bar คู่) + ตาราง Gap/Buy (จาก P3-03)<br><b>3) Holdings & Income</b>: ตารางหุ้นพร้อม P/L, contribution to return, ปันผลรายเดือน"},
+{h:"ขั้น 4: เผยแพร่และ case study (4 ชม.)",
+p:"Publish to web (เฉพาะเวอร์ชันดัชนี/ข้อมูลจำลอง) หรือแคปภาพ · เขียน case study: เป้าหมาย, ข้อมูล, โมเดล (ภาพ Model view), measure สำคัญ, insight 3 ข้อ · ใส่ลิงก์ใน CV/LinkedIn"}
+],
+example:{title:"CV bullet ตัวอย่าง",
+steps:["Built a portfolio analytics dashboard in Power BI (transactions, prices, benchmark) with 30+ DAX measures: time-weighted return, drawdown, allocation vs target and dividend income","Designed allocation-gap logic that converts monthly contributions into rebalancing buy orders"],
+code:"",note:"เป็นหัวข้อที่เล่าได้ทั้งเรื่องเทคนิคและความเข้าใจการลงทุน — จุดขายของคุณที่ต่างจากผู้สมัครทั่วไป"},
+mistakes:["รวมมูลค่า/จำนวนหุ้นข้ามวัน (เป็นยอดคงเหลือ ต้องใช้วันล่าสุด)","ไม่แยกเงินเติมออกจากผลตอบแทน","เผยแพร่มูลค่าเงินจริงต่อสาธารณะ","ทำหน้าเยอะแต่ไม่มี insight"],
+practice:[
+{q:"ทำไม Market Value ต้องใช้ราคาวันล่าสุด (LASTNONBLANKVALUE) แทน SUM ของราคา?",a:"เพราะราคาและมูลค่าเป็นค่า ณ จุดเวลา (snapshot) การรวมราคาหลายวันไม่มีความหมาย ต้องใช้ราคาของวันทำการสุดท้ายในช่วงที่เลือก (LASTNONBLANKVALUE ข้ามวันเสาร์-อาทิตย์ที่ไม่มีราคาให้)"}
+],
+checklist:["ตาราง Transactions + Prices + Securities + Date","measure ลงทุนครบ: MV, weight, P/L, return, drawdown, vs VT","3 หน้าตามหลักออกแบบ","เวอร์ชันเผยแพร่ที่ไม่เปิดเผยเงินจริง","case study + CV bullet"],
+tip:"<b>เริ่มจากคำถามที่คุณอยากรู้จริงเกี่ยวกับพอร์ตตัวเอง</b> เช่น \"หุ้นตัวไหนดึงผลตอบแทนลงมากที่สุด?\" แดชบอร์ดที่ตอบความสงสัยจริงจะออกมาดีกว่าเสมอ",
+resources:["ชีต Stock Monitoring ของคุณ","SQLBI: Semi-additive measures in DAX"]
+}
+);
+
+// ===== PART 4 : Python + ภาษาอังกฤษ + CV =====
+LESSONS.push(
+{
+id:"P4-01", part:4, hours:12,
+title:"Python พื้นฐาน: pandas อ่าน ล้าง และสรุปข้อมูล",
+cv:"Python (pandas)",
+hook:"Python อยู่ท้ายหลักสูตรโดยตั้งใจ เพราะถึงตอนนี้คุณรู้ \"แนวคิด\" ทั้งหมดแล้ว (กรอง จัดกลุ่ม join pivot) จาก Excel, Power Query และ SQL — pandas คือภาษาที่สามสำหรับแนวคิดเดิม และคุณจะเขียนคู่กับ AI จึงเน้นที่ <b>อ่านโค้ดเข้าใจและตรวจผลเป็น</b> มากกว่าท่องจำ",
+goals:["ตั้งค่าสภาพแวดล้อม (Jupyter / VS Code / Google Colab)","อ่าน Excel/CSV เข้า DataFrame และสำรวจข้อมูล","ล้างข้อมูล: ชนิด, ค่าว่าง, ซ้ำ, ข้อความ, วันที่","สรุปด้วย groupby, pivot_table, merge แล้วส่งออก Excel"],
+analogy:"<b>เรียน Python หลังรู้ Excel = เรียนเปียโนหลังเล่นกีตาร์เป็น</b> ทฤษฎีดนตรี (คอร์ด สเกล จังหวะ) เหมือนเดิมทั้งหมด แค่ตำแหน่งนิ้วต่างไป — <code>df[df.qty>100]</code> ก็คือ FILTER, <code>groupby</code> ก็คือ Pivot",
+concepts:[
+{h:"1) เริ่มต้นเร็วที่สุด",
+p:"<b>Google Colab</b> (colab.research.google.com) — เปิดเบราว์เซอร์แล้วเขียนได้เลย ไม่ต้องติดตั้ง มี pandas พร้อม · ในเครื่อง: ติดตั้ง Python + VS Code + ส่วนขยาย Jupyter · DataCamp มีห้องเขียนโค้ดในตัว"},
+{h:"2) อ่านและสำรวจ",
+code:"import pandas as pd\n\ndf = pd.read_excel(\"shipments.xlsx\", sheet_name=\"Data\")   # หรือ pd.read_csv(\"file.csv\")\ndf.head()          # 5 แถวแรก\ndf.info()          # ชนิดข้อมูล + จำนวนค่าว่างต่อคอลัมน์\ndf.describe()      # สถิติตัวเลข\ndf[\"Customer\"].value_counts()   # นับตามกลุ่ม"},
+{h:"3) เลือกและกรอง (= SELECT / WHERE / FILTER)",
+code:"df[[\"Date\", \"Customer\", \"Qty\"]]                 # เลือกคอลัมน์\ndf[df[\"Qty\"] > 100]                              # กรอง\ndf[(df[\"Customer\"] == \"A\") & (df[\"Qty\"] > 100)] # AND ใช้ & ต้องมีวงเล็บ\ndf[df[\"Customer\"].isin([\"A\", \"B\"])]            # OR หลายค่า\ndf.query(\"Qty > 100 and Customer == 'A'\")        # เขียนแบบประโยค"},
+{h:"4) ล้างข้อมูล (= Power Query)",
+code:"df[\"Date\"] = pd.to_datetime(df[\"Date\"], dayfirst=True)   # วันที่แบบ วัน/เดือน\ndf[\"Customer\"] = df[\"Customer\"].str.strip().str.upper()\ndf[\"Qty\"] = pd.to_numeric(df[\"Qty\"], errors=\"coerce\")    # แปลงไม่ได้ → NaN\ndf = df.dropna(subset=[\"Qty\"]).drop_duplicates()\ndf[\"Customer\"] = df[\"Customer\"].ffill()                  # = Fill Down\ndf[\"Month\"] = df[\"Date\"].dt.to_period(\"M\")"},
+{h:"5) สรุปและรวมตาราง (= GROUP BY / Pivot / JOIN)",
+code:"summary = (df.groupby(\"Customer\", as_index=False)\n             .agg(total_qty=(\"Qty\", \"sum\"), orders=(\"Qty\", \"count\"))\n             .sort_values(\"total_qty\", ascending=False))\n\npivot = df.pivot_table(index=\"Customer\", columns=\"Month\",\n                       values=\"Qty\", aggfunc=\"sum\", fill_value=0)\n\nmerged = df.merge(customers, on=\"CustomerID\", how=\"left\")   # = LEFT JOIN\nlong = pivot.reset_index().melt(id_vars=\"Customer\")          # = Unpivot\n\nwith pd.ExcelWriter(\"report.xlsx\") as w:\n    summary.to_excel(w, sheet_name=\"Summary\", index=False)\n    pivot.to_excel(w, sheet_name=\"Pivot\")"}
+],
+example:{title:"แปลงรายงานรายสัปดาห์ของคุณเป็นสคริปต์ (เขียนคู่กับ AI)",
+steps:["เลือกรายงานที่ทำด้วยมือทุกสัปดาห์","อธิบายให้ AI: ไฟล์ input (คอลัมน์ + ตัวอย่างปลอม 3 แถว), ขั้นตอนที่ทำด้วยมือ, output ที่ต้องการ","ให้ AI เขียนโค้ดพร้อมคอมเมนต์ทีละบรรทัด","รันกับไฟล์จริงใน Colab/VS Code → เทียบผลกับรายงานที่ทำมือ ต้องตรงกันทุกตัวเลข","ปรับจนตรง แล้วจับเวลาก่อน/หลัง"],
+code:"# ตรวจว่าผลตรงกับรายงานเดิม\nassert summary[\"total_qty\"].sum() == df[\"Qty\"].sum(), \"ยอดรวมไม่ตรง!\"\nprint(len(df), \"rows,\", df[\"Customer\"].nunique(), \"customers\")",
+note:"ถ้าเครื่องบริษัทติดตั้ง Python ไม่ได้ ใช้ Colab กับข้อมูลที่ปิดชื่อแล้ว หรือใช้ Power Query แทนในงานจริง"},
+mistakes:["ใช้ and/or แทน &/| ใน pandas และลืมวงเล็บ","ลืมว่า groupby ทำให้คอลัมน์กลุ่มกลายเป็น index (ใช้ as_index=False หรือ reset_index)","วันที่สลับ วัน/เดือน (ใช้ dayfirst=True หรือระบุ format)","merge แล้วแถวเพิ่ม = ตารางขวามีคีย์ซ้ำ (เช็ก len ก่อน/หลัง)","SettingWithCopyWarning — ใช้ .loc หรือ .copy()"],
+practice:[
+{q:"แปลงเป็น pandas: Excel FILTER(Sales, Sales[Qty]>100) แล้ว Pivot รวม Qty ตาม Customer",a:"<code>df[df[\"Qty\"] > 100].groupby(\"Customer\")[\"Qty\"].sum()</code>"},
+{q:"ตาราง wide มีคอลัมน์ Part, Jan, Feb, Mar ทำให้เป็นแนวยาวอย่างไร?",a:"<code>df.melt(id_vars=\"Part\", var_name=\"Month\", value_name=\"Qty\")</code>"},
+{q:"df.info() แสดงว่า Qty เป็น object แทนตัวเลข แปลว่าอะไรและแก้อย่างไร?",a:"มีค่าที่ไม่ใช่ตัวเลขปนอยู่ (เช่น \"-\" หรือ comma) แก้ด้วย <code>pd.to_numeric(df[\"Qty\"].astype(str).str.replace(\",\", \"\"), errors=\"coerce\")</code> แล้วตรวจแถวที่กลายเป็น NaN"}
+],
+checklist:["รัน pandas ได้ใน Colab หรือ VS Code","อ่าน/สำรวจ/ล้าง/สรุป/ส่งออกได้ครบวงจร","แปลงรายงานงานจริง 1 ชิ้นเป็นสคริปต์","ตรวจผลด้วย assert / เทียบกับรายงานเดิม"],
+tip:"<b>ตารางแปลภาษา</b>: ทำตาราง 3 คอลัมน์ Excel | SQL | pandas สำหรับ 10 งานที่ใช้บ่อย (กรอง, กลุ่ม, join, unpivot...) แปะไว้ข้างจอ จะเห็นว่าเรียนไปแล้ว 80%",
+resources:["DataCamp: Data Manipulation with pandas","pandas documentation: 10 minutes to pandas / Comparison with spreadsheets"]
+},
+{
+id:"P4-02", part:4, hours:8,
+title:"Python: ดึงราคาหุ้นและคำนวณผลตอบแทนพอร์ต",
+cv:"Python for financial data",
+hook:"รวม P3 (การเงิน) กับ P4-01 (Python) — ดึงราคาหุ้นในพอร์ตจริงย้อนหลังหลายปี คำนวณ return, volatility, Sharpe, drawdown เทียบ VT ได้ในไม่กี่สิบบรรทัด ทำสิ่งที่ Google Sheets ทำยากหรือช้า และเป็นทักษะที่ทีม quant/data ในบริษัทลงทุนใช้ทุกวัน",
+goals:["ดึงราคาย้อนหลังด้วยไลบรารี yfinance","คำนวณผลตอบแทนรายวัน/รายเดือน และผลตอบแทนพอร์ตตามน้ำหนัก","คำนวณ volatility, Sharpe, max drawdown, correlation","สร้างกราฟพอร์ต vs benchmark และส่งออกให้ Power BI"],
+analogy:"<b>สคริปต์นี้ = metronome + เครื่องอัด</b> ทำงานแม่นยำทุกครั้งเหมือนกัน ไม่เหนื่อย ไม่พลาด คุณเปลี่ยนแค่ \"เพลง\" (รายชื่อหุ้นและน้ำหนัก) แล้วได้ผลวิเคราะห์ใหม่ทันที",
+concepts:[
+{h:"1) ดึงราคา",
+code:"# ใน Colab: !pip install yfinance  (ในเครื่อง: pip install yfinance)\nimport yfinance as yf\nimport pandas as pd\n\ntickers = [\"VT\", \"BRK-B\", \"NVDA\", \"GOOGL\", \"JEPQ\", \"PTT.BK\"]\nprices = yf.download(tickers, start=\"2022-01-01\", auto_adjust=True)[\"Close\"]\nprices = prices.ffill().dropna()\nprices.tail()",
+p:"ชื่อ ticker ใน Yahoo: BRK.B → <code>BRK-B</code>, หุ้นไทยเติม <code>.BK</code> (PTT.BK) · auto_adjust=True ปรับราคาตามปันผลและแตกพาร์ (ใกล้เคียง total return) · yfinance เป็นไลบรารีชุมชนที่ดึงข้อมูล Yahoo Finance ใช้เพื่อการเรียน/ส่วนตัว อาจล่มหรือเปลี่ยนรูปแบบได้"},
+{h:"2) ผลตอบแทน",
+code:"daily = prices.pct_change().dropna()                          # รายวัน\nmonthly = prices.resample(\"ME\").last().pct_change().dropna() # รายเดือน (pandas เก่าใช้ \"M\")\ncum = (1 + daily).cumprod() - 1                               # สะสม\nyears = (prices.index[-1] - prices.index[0]).days / 365.25\ncagr = (prices.iloc[-1] / prices.iloc[0]) ** (1 / years) - 1"},
+{h:"3) ผลตอบแทนพอร์ตตามน้ำหนัก",
+code:"weights = pd.Series({\"VT\": .30, \"BRK-B\": .15, \"NVDA\": .10,\n                     \"GOOGL\": .10, \"JEPQ\": .25, \"PTT.BK\": .10})\nport = (daily[weights.index] * weights).sum(axis=1)    # rebalance รายวัน (สมมติฐาน)\nbench = daily[\"VT\"]",
+p:"สมมติฐานนี้ = ปรับน้ำหนักกลับทุกวัน ใช้เปรียบเทียบเชิงกลยุทธ์ได้ดี ถ้าต้องการพอร์ตจริงให้ใช้จำนวนหุ้นจริง × ราคา"},
+{h:"4) ตัวชี้วัดความเสี่ยง",
+code:"rf = 0.04                                  # ดอกเบี้ยไร้ความเสี่ยงต่อปี (ปรับตามจริง)\nann_ret = port.mean() * 252\nann_vol = port.std() * 252 ** 0.5\nsharpe  = (ann_ret - rf) / ann_vol\n\nwealth = (1 + port).cumprod()\ndrawdown = wealth / wealth.cummax() - 1\nmax_dd = drawdown.min()\n\nbeta = port.cov(bench) / bench.var()\ncorr = daily.corr()                          # หุ้นตัวไหนเคลื่อนไหวคล้ายกัน\nprint(f\"Return {ann_ret:.1%} | Vol {ann_vol:.1%} | Sharpe {sharpe:.2f} | MaxDD {max_dd:.1%} | Beta {beta:.2f}\")",
+p:"ann_ret แบบ mean × 252 เป็นค่าประมาณเลขคณิต CAGR (จากข้อ 2) คือผลตอบแทนทบต้นจริง — รายงานทั้งคู่และบอกว่าใช้อะไร"},
+{h:"5) กราฟและส่งออก",
+code:"import matplotlib.pyplot as plt\nout = pd.DataFrame({\"Portfolio\": (1+port).cumprod()*100,\n                    \"VT\": (1+bench).cumprod()*100})\nout.plot(title=\"Portfolio vs VT (เริ่ม = 100)\", figsize=(10,4)); plt.show()\nout.to_csv(\"portfolio_vs_vt.csv\")           # นำเข้า Power BI (P3-05) ได้เลย"}
+],
+example:{title:"Mini project: รายงานความเสี่ยงพอร์ตของคุณ",
+steps:["ใส่ ticker และน้ำหนักเป้าหมายจากชีต Stock Monitoring","รันโค้ดข้อ 1–5 ใน Colab","สร้างตารางสรุป: Return, Vol, Sharpe, MaxDD, Beta ของพอร์ตเทียบ VT","ดู correlation matrix: หุ้นไหนซ้ำกันมาก (เช่น NVDA กับ TSM) = กระจายความเสี่ยงไม่จริง","เขียนข้อสังเกต 3 ข้อ (ข้อมูลเพื่อการเรียนรู้ ไม่ใช่คำแนะนำการลงทุน)"],
+code:"",note:"ตรวจผล: เทียบ CAGR ของ VT ที่ได้กับตัวเลขผลตอบแทนบนเว็บ Vanguard ช่วงเดียวกัน ควรใกล้เคียง (ต่างกันเล็กน้อยจากวิธีปรับปันผล)"},
+mistakes:["ใช้ ticker ผิดรูปแบบ (BRK.B ใน Yahoo ต้องเป็น BRK-B)","วันหยุดตลาดไทยและ US ไม่ตรงกัน → มีค่าว่าง (ใช้ ffill)","ลืมว่าหุ้นไทยเป็นเงินบาท หุ้น US เป็นดอลลาร์ (แปลงสกุลก่อนรวมพอร์ตจริง)","ใช้ผลในอดีตทำนายอนาคตอย่างมั่นใจเกินไป"],
+practice:[
+{q:"ทำไม volatility รายวันต้องคูณ √252 ไม่ใช่ 252?",a:"เพราะความแปรปรวน (variance) โตตามเวลาเป็นเส้นตรง ส่วนส่วนเบี่ยงเบนมาตรฐานคือรากที่สองของความแปรปรวน จึงโตตาม <b>√เวลา</b> (252 ≈ จำนวนวันทำการต่อปี)"},
+{q:"wealth = 1.00, 1.20, 0.90, 1.10 — max drawdown เท่าไร (คิดด้วยโค้ดข้อ 4)?",a:"cummax = 1.00, 1.20, 1.20, 1.20 → drawdown ต่ำสุด = 0.90/1.20 − 1 = <b>−25%</b>"}
+],
+checklist:["ดึงราคาหุ้นในพอร์ต + VT ได้","คำนวณ return, CAGR, vol, Sharpe, MDD, beta","ทำกราฟพอร์ต vs VT","ส่งออก CSV ไปใช้ใน Power BI","ตรวจผลกับแหล่งอ้างอิงภายนอก"],
+tip:"<b>ทำทีละบรรทัด แล้ว print ดูทุกครั้ง</b> เหมือนซ้อมเพลงช้า ๆ ทีละห้อง — ถ้า print แล้วตัวเลขดูแปลก (return 5000%) แปลว่ามีข้อผิดพลาดก่อนหน้า",
+resources:["yfinance (PyPI / GitHub) — เอกสารการใช้งาน","DataCamp: Introduction to Portfolio Analysis in Python"]
+},
+{
+id:"P4-03", part:4, hours:40,
+title:"ภาษาอังกฤษเพื่องาน: นำเสนอแดชบอร์ดสัปดาห์ละครั้ง",
+cv:"Business English presentation",
+hook:"บริษัทลงทุน/การเงินที่จ่ายสูงมักใช้ภาษาอังกฤษในการประชุมและรายงาน ทักษะที่ต้องการไม่ใช่ไวยากรณ์สมบูรณ์แบบ แต่คือ <b>อธิบายตัวเลขให้ชัดใน 2 นาที</b> บทนี้ยาวทั้งปี (40 ชม. ≈ สัปดาห์ละ 45 นาที) เพราะภาษาเหมือนเครื่องดนตรี — ซ้อมน้อยแต่สม่ำเสมอดีกว่าซ้อมหนักแล้วหยุด",
+goals:["มีโครงการนำเสนอตัวเลขที่ใช้ได้ทุกครั้ง","มีคลังวลีสำหรับแนวโน้ม การเปรียบเทียบ สาเหตุ ข้อเสนอแนะ","อัดวิดีโอนำเสนอแดชบอร์ดตัวเองสัปดาห์ละ 1 ครั้ง","ตอบคำถามแบบ STAR ในการสัมภาษณ์เป็นภาษาอังกฤษได้"],
+analogy:"<b>ภาษาอังกฤษ = เครื่องดนตรีที่ต้องซ้อมทุกวัน</b> ไม่มีใครเล่นเก่งจากการอ่านตำราอย่างเดียว ต้องซ้อม scale (วลีมาตรฐาน) ซ้อมเพลง (นำเสนอจริง) และอัดเสียงตัวเองฟัง (อัดวิดีโอ) — คุณรู้วิธีซ้อมแบบนี้ดีกว่าใครเพราะเคยเรียนดนตรีมา",
+concepts:[
+{h:"1) โครงการนำเสนอ 4 ขั้น: Headline → Evidence → Why → Action",
+p:"<b>Headline</b>: บอกข้อสรุปก่อน · <b>Evidence</b>: ตัวเลข 1–2 ตัวที่สนับสนุน · <b>Why</b>: สาเหตุ · <b>Action</b>: ข้อเสนอแนะ/สิ่งที่ต้องตัดสินใจ",
+code:"\"Shipments dropped 12% month-on-month in March.\n The main driver was Customer A, which cut orders by 30% due to a model changeover.\n Excluding Customer A, volume was flat.\n I recommend we reduce April safety stock for their parts by two weeks.\""},
+{h:"2) วลีแนวโน้ม (Trends)",
+p:"<b>ขึ้น</b>: increased / rose / grew <i>by</i> 12% (เพิ่มขึ้น 12%) · rose <i>to</i> 1,200 (ขึ้นมาอยู่ที่ 1,200) · <b>ลง</b>: decreased / fell / declined / dropped · <b>ทรงตัว</b>: remained stable / stayed flat · <b>ระดับ</b>: sharply / significantly (มาก) – slightly / marginally (เล็กน้อย) · peaked at (สูงสุดที่) · hit a low of (ต่ำสุดที่)"},
+{h:"3) วลีเปรียบเทียบ สาเหตุ และข้อเสนอแนะ",
+p:"<b>เปรียบเทียบ</b>: compared with last year · year-on-year (YoY) · above / below target by 5% · accounted for 40% of total<br><b>สาเหตุ</b>: mainly due to · driven by · as a result of · this was partly offset by (ถูกหักล้างบางส่วนด้วย)<br><b>ข้อเสนอแนะ</b>: I recommend that we... · One option is to... · The key risk is... · We need a decision on... by Friday"},
+{h:"4) อ่านตัวเลขให้ถูก",
+p:"1,250,000 = one point two five million (1.25M) · 3.5% = three point five percent · 0.5 percentage points (ใช้เมื่อเทียบ % กับ %: margin ขึ้นจาก 10% เป็น 10.5%) · bps = basis points · Q1 FY2027 = Q-one fiscal twenty twenty-seven"},
+{h:"5) ระบบซ้อมรายสัปดาห์ (45 นาที)",
+p:"<b>10 นาที</b>: เลือกแดชบอร์ด/หุ้นในพอร์ต เขียน 4 ประโยค (Headline-Evidence-Why-Action) · <b>10 นาที</b>: ให้ AI ตรวจไวยากรณ์และเสนอวลีที่เป็นธรรมชาติกว่า · <b>15 นาที</b>: อัดวิดีโอ 2 นาที (ไม่ต้องสมบูรณ์) · <b>10 นาที</b>: ดูซ้ำ จด 1 เรื่องที่จะปรับครั้งหน้า · ถ้ามีครูออนไลน์ ใช้ชั่วโมงนั้นซ้อมรับคำถาม"}
+],
+example:{title:"เตรียมสัมภาษณ์: คำตอบแบบ STAR",
+steps:["<b>S</b>ituation: \"Our planning team spent 3 hours every week consolidating 12 shipment files manually.\"","<b>T</b>ask: \"I wanted to automate it and give managers real-time visibility.\"","<b>A</b>ction: \"I built a Power Query pipeline and a Power BI dashboard with a star-schema model and DAX measures.\"","<b>R</b>esult: \"Reporting time dropped to 15 minutes, and we now flag late deliveries two weeks earlier.\""],
+code:"",note:"เตรียม STAR 4 เรื่อง: P1-10 (แดชบอร์ด), P2-08 (automation), P3-05 (portfolio), และ \"ทำไมเปลี่ยนจาก supply chain มาสาย data\""},
+mistakes:["เล่าวิธีทำยาวก่อนบอกข้อสรุป (ผู้บริหารอยากได้ headline ก่อน)","อ่านสไลด์/ตัวเลขทุกตัว แทนการเลือกตัวที่สำคัญ","สับสน increase by (เพิ่ม...) กับ increase to (เพิ่มเป็น...)","รอให้เก่งก่อนค่อยพูด — ต้องพูดก่อนถึงจะเก่ง"],
+practice:[
+{q:"แปลเป็นภาษาอังกฤษแบบนำเสนอ: \"ยอดส่งไตรมาสนี้เพิ่มขึ้น 8% จากปีก่อน ส่วนใหญ่มาจากลูกค้า B แต่ถูกหักล้างบางส่วนด้วยยอดลูกค้า C ที่ลดลง\"",a:"\"This quarter, shipments increased by 8% year-on-year, mainly driven by Customer B, partly offset by lower volume from Customer C.\""},
+{q:"Margin ขึ้นจาก 12% เป็น 13% ควรพูดว่า \"up 1%\" หรือ \"up 1 percentage point\"?",a:"<b>up 1 percentage point</b> (ถ้าพูด up 1% จะหมายถึง 12% × 1.01 = 12.12%)"}
+],
+checklist:["มีเอกสารคลังวลีส่วนตัว","อัดวิดีโอนำเสนอสัปดาห์ละ 1 ครั้ง (นับในชีตเป็นชั่วโมงจริง)","คำตอบ STAR 4 เรื่องเป็นภาษาอังกฤษ","ซ้อมกับคนจริง (ครู/เพื่อน) อย่างน้อยเดือนละครั้ง"],
+tip:"<b>Shadowing แบบนักดนตรี</b>: เลือกคลิปผู้บริหารนำเสนอผลประกอบการ (earnings call) 1 นาที ฟังแล้วพูดตามทันทีเหมือนเล่นตามเทป — ได้ทั้งสำเนียง จังหวะ และวลีของคนในวงการ",
+resources:["Earnings call / Investor day ของบริษัทในพอร์ต (ฝึกฟังวลีการเงิน)","Claude/ChatGPT สำหรับตรวจประโยคและซ้อมสัมภาษณ์"]
+},
+{
+id:"P4-04", part:4, hours:3,
+title:"อัปเดต CV ด้วยทักษะและโปรเจกต์ทั้งหมด",
+cv:"—",
+hook:"บทสุดท้าย: รวบรวมทุกอย่างที่เรียนมา 9 เดือนเป็น CV และโปรไฟล์ที่บอกเรื่องราวชัดเจน — <b>\"Supply chain analyst ที่เปลี่ยนเป็น Data/BI analyst ที่เข้าใจทั้งธุรกิจและการลงทุน\"</b> คอลัมน์ \"ทักษะที่ใส่ CV ได้\" ในชีตคือวัตถุดิบที่เก็บไว้ตลอดทาง",
+goals:["เขียน headline และ summary ที่ชี้ไปงานเป้าหมาย","เขียน bullet ประสบการณ์แบบมีผลลัพธ์เป็นตัวเลข","จัดหมวดทักษะให้ผ่านระบบคัดกรอง (ATS)","สร้าง portfolio ออนไลน์ 1 หน้า"],
+analogy:"<b>CV = ปกอัลบั้ม + track list</b> คนตัดสินใจฟังจากปกใน 6–10 วินาที (headline + summary) แล้วดู track list (โปรเจกต์) ใส่เพลงฮิต (ผลงานที่มีตัวเลข) ไว้ต้นอัลบั้ม",
+concepts:[
+{h:"1) Headline และ Summary",
+code:"Data & BI Analyst | Power BI (PL-300) · SQL · Python · Power Automate\nSupply-chain background with hands-on portfolio analytics\n\nSummary (3 บรรทัด):\nAnalyst with 4+ years at Toyota Tsusho turning operational data into decisions.\nMicrosoft-certified Power BI Data Analyst who builds star-schema models, DAX measures\nand automated workflows. Passionate about investment analytics; built a personal\nportfolio dashboard tracking return, risk and allocation vs benchmark."},
+{h:"2) Bullet แบบ \"ทำอะไร + ด้วยอะไร + ได้ผลอะไร\"",
+p:"รูปแบบ: <b>Action verb + สิ่งที่ทำ + เครื่องมือ + ผลลัพธ์ที่วัดได้</b><br>Action verbs: Built, Automated, Designed, Reduced, Delivered, Consolidated, Analyzed<br>ดึงจากโปรเจกต์ P1-10, P2-04, P2-08, P3-05 และงานประจำที่ใช้ทักษะใหม่"},
+{h:"3) หมวด Skills (เรียงตามความสำคัญต่องานเป้าหมาย)",
+code:"BI & Analytics: Power BI (DAX, data modeling, Power Query, RLS), Advanced Excel\nData: SQL (joins, window functions, CTE), Python (pandas)\nAutomation & AI: Power Automate, AI-assisted analytics\nFinance: financial statements, return & risk metrics, asset allocation, AUM/net flow KPIs\nCertifications: Microsoft Certified: Power BI Data Analyst Associate (PL-300)\nLanguages: Thai (native), English (business)",
+p:"ใช้คำตรงกับประกาศงาน (ATS ค้นจากคำ) เช่นถ้าประกาศเขียน \"Power BI\" ห้ามเขียนแค่ \"BI tools\""},
+{h:"4) จัดวางประสบการณ์เดิมให้ชี้ไปทางใหม่",
+p:"งาน Marketing & Supply Chain Analyst เขียนเน้นส่วนที่เป็น data: การทำรายงาน, แดชบอร์ด, การวิเคราะห์ demand, automation — ลดรายละเอียดงานประสานงาน/โทรติดตาม · พื้นฐาน Western Music เขียนสั้น ๆ (เป็นจุดเด่นด้านความมีวินัยและความคิดสร้างสรรค์ ใช้เล่าตอนสัมภาษณ์ได้)"},
+{h:"5) Portfolio 1 หน้า + LinkedIn",
+p:"หน้าเว็บ (GitHub Pages แบบเดียวกับสวน Nitisu!) หรือ PDF 1 หน้า: 3 โปรเจกต์ × (ภาพ + ปัญหา + วิธี + ผล) · LinkedIn: headline เดียวกับ CV, Featured = ลิงก์ portfolio, เพิ่ม badge PL-300 · ใส่ลิงก์ portfolio ในส่วนหัวของ CV"}
+],
+example:{title:"ตัวอย่าง bullet ประสบการณ์ (ปรับตัวเลขจริง)",
+steps:["Automated weekly shipment reporting with Power Query and Power BI, cutting preparation time from 3 hours to 15 minutes","Designed a delivery-change approval workflow in Power Automate, reducing follow-up calls by ~40%","Built forecast-accuracy and on-time-delivery dashboards used by management in monthly S&OP meetings","Analyzed demand trends for 50+ steel parts, improving inventory planning accuracy"],
+code:"",note:"ทุกตัวเลขต้องจริงและอธิบายได้ในการสัมภาษณ์ — ถ้ายังไม่ได้วัด ให้เริ่มวัดตั้งแต่วันนี้ใน P1-10 และ P2-08"},
+mistakes:["เขียนหน้าที่ (responsible for...) แทนผลลัพธ์","CV เกิน 2 หน้า","ใช้คำทักษะไม่ตรงกับประกาศงาน","ไม่มีลิงก์ผลงานให้ดู","ใช้ CV เดียวส่งทุกที่ (ควรปรับ summary + ลำดับ skills ตามแต่ละงาน)"],
+practice:[
+{q:"ปรับประโยคนี้ให้เป็น bullet ที่ดี: \"Responsible for making monthly reports\"",a:"เช่น \"Automated 6 monthly management reports in Power BI, reducing preparation time by 70% and enabling same-day insights\" — มี action verb, เครื่องมือ, ผลลัพธ์เป็นตัวเลข"}
+],
+checklist:["Headline + summary ชี้ไปงาน Data/BI สายลงทุน","Bullet ทุกข้อมีผลลัพธ์","Skills ตรงกับคำในประกาศงานเป้าหมาย","Portfolio 1 หน้า + ลิงก์ใน CV","LinkedIn อัปเดต + badge PL-300","ให้คนในวงการ/AI รีวิว CV"],
+tip:"<b>ทดสอบ 6 วินาที</b>: ให้คนอื่นดู CV 6 วินาทีแล้วถามว่า \"คนนี้สมัครงานอะไร เก่งอะไร\" ถ้าตอบว่า Data/BI analyst ที่เข้าใจการลงทุน = ผ่าน",
+resources:["เอกสาร \"แผนอาชีพฉบับปรับใหม่\" และ \"วิเคราะห์เส้นทางอาชีพใหม่\"","คอลัมน์ \"ทักษะที่ใส่ CV ได้\" ในชีต Career Learning Tracker"]
+}
+);
+
+// ===== ลิงก์เรียนและใบรับรอง =====
+// tag: cert = เรียน/สอบเพื่อได้ใบรับรอง · free = เรียนฟรี · course = คอร์ส (มีค่าใช้จ่าย/สมาชิก) · doc = คู่มือ/บทความ
+const U={
+ pl300:"https://learn.microsoft.com/en-us/credentials/certifications/power-bi-data-analyst-associate/",
+ pl300guide:"https://learn.microsoft.com/certifications/resources/study-guides/pl-300",
+ pl300practice:"https://learn.microsoft.com/certifications/exams/pl-300/practice/assessment?assessment-type=practice&assessmentId=48",
+ sandbox:"https://aka.ms/examdemo",
+ pbihub:"https://learn.microsoft.com/en-us/training/powerplatform/power-bi",
+ pbistart:"https://learn.microsoft.com/training/paths/get-started-power-bi",
+ pbicatalog:"https://learn.microsoft.com/power-bi/learning-catalog/learning-catalog-data-analyst",
+ dcpbi:"https://www.datacamp.com/tracks/data-analyst-in-power-bi",
+ dcpbicert:"https://www.datacamp.com/certification/data-analyst-in-power-bi",
+ dcintropbi:"https://www.datacamp.com/courses/introduction-to-power-bi",
+ dcdax:"https://www.datacamp.com/courses/introduction-to-dax-in-power-bi",
+ star:"https://learn.microsoft.com/en-us/power-bi/guidance/star-schema",
+ folding:"https://learn.microsoft.com/en-us/power-bi/guidance/power-query-folding",
+ rls:"https://learn.microsoft.com/en-us/power-bi/guidance/rls-guidance",
+ daxguide:"https://dax.guide/",
+ sqlbi:"https://www.sqlbi.com/articles/",
+ xlookup:"https://exceljet.net/functions/xlookup-function",
+ dynarr:"https://exceljet.net/dynamic-array-formulas-in-excel",
+ swd:"https://www.storytellingwithdata.com/",
+ pahub:"https://learn.microsoft.com/en-us/training/powerplatform/power-automate",
+ pastart:"https://learn.microsoft.com/training/modules/get-started-flows",
+ paprocess:"https://learn.microsoft.com/en-us/training/paths/create-manage-automated-processes-by-using-power-automate/",
+ paoptimize:"https://learn.microsoft.com/en-us/training/paths/build-optimize-cloud-flows-power-automate",
+ sqlbolt:"https://sqlbolt.com/",
+ dcsqltrack:"https://www.datacamp.com/tracks/associate-data-analyst-in-sql",
+ dcsqlcert:"https://www.datacamp.com/certification/sql-associate",
+ dcwindow:"https://www.datacamp.com/courses/postgresql-summary-stats-and-window-functions",
+ dcdacert:"https://www.datacamp.com/certification/data-analyst",
+ dcpandas:"https://www.datacamp.com/courses/data-manipulation-with-pandas",
+ dcportfolio:"https://www.datacamp.com/courses/introduction-to-portfolio-analysis-in-python",
+ pandas10:"https://pandas.pydata.org/docs/user_guide/10min.html",
+ pandasxl:"https://pandas.pydata.org/docs/getting_started/comparison/comparison_with_spreadsheets.html",
+ colab:"https://colab.research.google.com/",
+ yf:"https://pypi.org/project/yfinance/",
+ setel:"https://elearning.set.or.th/SETGroup/landing-page",
+ setedu:"https://www.set.or.th/education",
+ edgar:"https://www.sec.gov/edgar/search/",
+ sharpe:"https://www.investopedia.com/terms/s/sharperatio.asp",
+ cfaifc:"https://www.cfainstitute.org/programs/investment-foundations-certificate"
+};
+const LINKS={
+"P1-01":[["doc","ExcelJet: XLOOKUP พร้อมตัวอย่าง",U.xlookup],["doc","ExcelJet: Dynamic array formulas",U.dynarr],["cert","เป้าหมายใบรับรอง: Microsoft PL-300 (เริ่มสะสมตั้งแต่บทนี้)",U.pl300]],
+"P1-02":[["doc","ExcelJet: Dynamic array formulas (ใช้คู่กับ LAMBDA)",U.dynarr],["cert","Microsoft PL-300",U.pl300]],
+"P1-03":[["cert","DataCamp: Data Analyst in Power BI (track เตรียมสอบ PL-300)",U.dcpbi],["free","Microsoft Learn: Get started with Microsoft data analytics",U.pbistart],["doc","Microsoft: Query folding guidance",U.folding]],
+"P1-04":[["cert","DataCamp: Data Analyst in Power BI",U.dcpbi],["course","DataCamp: Introduction to Power BI",U.dcintropbi],["free","Microsoft Learn for Power BI (รวม learning path ฟรี)",U.pbihub]],
+"P1-05":[["doc","Microsoft: Understand star schema for Power BI",U.star],["free","Microsoft Learn: Data Analyst learning catalog",U.pbicatalog],["cert","DataCamp: Data Analyst in Power BI",U.dcpbi]],
+"P1-06":[["doc","dax.guide — คู่มือฟังก์ชัน DAX",U.daxguide],["doc","SQLBI: บทความ DAX/CALCULATE",U.sqlbi],["course","DataCamp: Introduction to DAX in Power BI",U.dcdax],["cert","DataCamp: Data Analyst in Power BI",U.dcpbi]],
+"P1-07":[["doc","dax.guide — Time intelligence functions",U.daxguide],["doc","SQLBI: บทความ time intelligence",U.sqlbi],["cert","DataCamp: Data Analyst in Power BI",U.dcpbi]],
+"P1-08":[["doc","Storytelling with Data (บล็อก + แบบฝึก)",U.swd],["free","Microsoft Learn for Power BI: Design effective reports",U.pbihub],["cert","DataCamp: Data Analyst in Power BI",U.dcpbi]],
+"P1-09":[["doc","Microsoft: Row-level security guidance",U.rls],["free","Microsoft Learn: Data Analyst learning catalog (ส่วน deploy/manage)",U.pbicatalog],["cert","Microsoft PL-300: หน้าใบรับรอง",U.pl300]],
+"P1-10":[["free","Microsoft Learn: Data Analyst learning catalog",U.pbicatalog],["doc","Storytelling with Data",U.swd]],
+"P1-11":[["cert","หน้าใบรับรอง PL-300 (สมัครสอบ ราคา ภาษา)",U.pl300],["cert","Study guide PL-300 (หัวข้อสอบล่าสุด)",U.pl300guide],["free","Practice Assessment ฟรีของ Microsoft",U.pl300practice],["free","Exam sandbox: ลองหน้าจอสอบจริง",U.sandbox],["cert","DataCamp: เรียนครบ track ได้โค้ดลดค่าสอบ PL-300 50%",U.dcpbicert]],
+"P2-01":[["free","SQLBolt — ฝึก SQL ฟรีในเบราว์เซอร์",U.sqlbolt],["cert","DataCamp: Associate Data Analyst in SQL (track)",U.dcsqltrack],["cert","(ทางเลือก) DataCamp SQL Associate Certification",U.dcsqlcert]],
+"P2-02":[["course","DataCamp: PostgreSQL Summary Stats and Window Functions",U.dcwindow],["cert","DataCamp: Associate Data Analyst in SQL",U.dcsqltrack],["cert","(ทางเลือก) DataCamp SQL Associate",U.dcsqlcert]],
+"P2-03":[["doc","Microsoft: Query folding guidance",U.folding],["free","Microsoft Learn: Data Analyst learning catalog (ส่วน get data)",U.pbicatalog]],
+"P2-04":[["doc","pandas: 10 minutes to pandas",U.pandas10],["free","Google Colab (เขียน Python ฟรีในเบราว์เซอร์)",U.colab]],
+"P2-05":[["free","Microsoft Learn for Power Automate (ศูนย์รวม)",U.pahub],["free","Get started with Power Automate (module ฟรี)",U.pastart],["free","Create and manage automated processes (learning path)",U.paprocess]],
+"P2-06":[["free","Create and manage automated processes — รวม approvals",U.paprocess],["free","Build and optimize cloud flows — expressions, error handling",U.paoptimize]],
+"P2-07":[["doc","dax.guide (ตรวจว่าฟังก์ชันที่ AI ให้มีจริง)",U.daxguide],["free","Microsoft Learn: Get started with data analytics (มีบท Copilot ใน Power BI)",U.pbistart]],
+"P2-08":[["free","Build and optimize cloud flows in Power Automate",U.paoptimize],["free","Microsoft Learn for Power Automate",U.pahub]],
+"P3-01":[["cert","SET e-Learning: เรียนฟรี สอบผ่าน ≥70% รับวุฒิบัตร",U.setel],["free","SET Education (ศูนย์รวมความรู้การลงทุน)",U.setedu],["doc","SEC EDGAR: ค้นงบ 10-K หุ้น US",U.edgar],["cert","(ทางเลือก) CFA Investment Foundations Certificate",U.cfaifc]],
+"P3-02":[["doc","Investopedia: Sharpe Ratio",U.sharpe],["cert","SET e-Learning (หมวดหลักการลงทุน)",U.setel]],
+"P3-03":[["cert","SET e-Learning (หมวดกองทุนรวม/ตราสารหนี้)",U.setel],["cert","(ทางเลือก) CFA Investment Foundations Certificate",U.cfaifc]],
+"P3-04":[["cert","(ทางเลือก) CFA Investment Foundations — ภาพรวมอุตสาหกรรมลงทุน",U.cfaifc],["free","SET Education",U.setedu]],
+"P3-05":[["doc","SQLBI: บทความ DAX (semi-additive measures)",U.sqlbi],["doc","dax.guide: LASTNONBLANKVALUE",U.daxguide]],
+"P4-01":[["course","DataCamp: Data Manipulation with pandas",U.dcpandas],["doc","pandas: Comparison with spreadsheets (Excel → pandas)",U.pandasxl],["free","Google Colab",U.colab],["cert","(ทางเลือก) DataCamp Data Analyst Associate",U.dcdacert]],
+"P4-02":[["course","DataCamp: Introduction to Portfolio Analysis in Python",U.dcportfolio],["doc","yfinance บน PyPI",U.yf],["free","Google Colab",U.colab]],
+"P4-03":[],
+"P4-04":[["cert","ใส่ badge PL-300 ใน CV/LinkedIn",U.pl300]]
+};
+const CERTS=[
+ {main:true,name:"Microsoft Certified: Power BI Data Analyst Associate (PL-300)",part:"Part 1",why:"ใบหลักใบเดียวของหลักสูตร — ประกาศงาน BI ในไทยระบุชื่อบ่อยที่สุด ต่ออายุฟรีทุกปีด้วยแบบทดสอบออนไลน์",how:"เรียน P1-01 ถึง P1-10 → ทำ Practice Assessment ฟรี → สอบ (บท P1-11)",links:[["หน้าใบรับรอง",U.pl300],["Study guide",U.pl300guide],["Practice ฟรี",U.pl300practice],["DataCamp track + โค้ดลด 50%",U.dcpbicert]]},
+ {name:"วุฒิบัตร SET e-Learning",part:"Part 3",why:"เรียนฟรีภาษาไทย สอบท้ายบทผ่าน 70% ได้วุฒิบัตร ใส่ CV ได้ทันที",how:"เลือกหลักสูตรการอ่านงบการเงิน หลักการลงทุน กองทุนรวม",links:[["SET e-Learning",U.setel]]},
+ {name:"DataCamp SQL Associate",part:"Part 2 · ทางเลือก",why:"พิสูจน์ทักษะ SQL รวมอยู่ในสมาชิก DataCamp Premium ที่คุณใช้อยู่",how:"สอบจับเวลา SQ101 + สอบปฏิบัติ SQ501P",links:[["รายละเอียด",U.dcsqlcert],["Track เตรียมตัว",U.dcsqltrack]]},
+ {name:"CFA Investment Foundations Certificate",part:"Part 3 · ทางเลือก",why:"ใบของ CFA Institute สำหรับคนที่ทำงานร่วมกับทีมลงทุน ครอบคลุมงบการเงิน กองทุน ETF (มีค่าใช้จ่าย)",how:"เรียนออนไลน์ด้วยตัวเอง แล้วสอบปลายทาง",links:[["รายละเอียด",U.cfaifc]]},
+ {name:"DataCamp Data Analyst Associate",part:"Part 4 · ทางเลือก",why:"ใบสายนักวิเคราะห์ข้อมูลที่สอบด้วย Python ได้",how:"สอบจับเวลา + สอบปฏิบัติ หลังเรียน P4-01",links:[["รายละเอียด",U.dcdacert]]}
+];
+
+
+</script>
+<script>
+"use strict";
+const CSV_URL="https://docs.google.com/spreadsheets/d/e/2PACX-1vRDW7dH_RFH5zPJMjboXrHnV9rhs709ODJLI6CcfkDx-lzIaNqKEBSE3Akzf_h7cRvuFscSexbX85Z6/pub?gid=3010&single=true&output=csv";
+const PARTS={
+ 1:{name:"Excel ขั้นสูง + Power BI",short:"Part 1",color:"var(--p1)",hex:"#ffc23d",flower:"sunflower",desc:"สร้างฐานที่ใช้ได้ทันทีในงาน และได้ใบรับรองเดียวของหลักสูตร (PL-300)"},
+ 2:{name:"SQL + ระบบอัตโนมัติ + AI",short:"Part 2",color:"var(--p2)",hex:"#ff8f7a",flower:"tulip",desc:"ดึงข้อมูลเอง ให้ระบบทำงานซ้ำแทน และใช้ AI อย่างมืออาชีพ"},
+ 3:{name:"การเงินการลงทุนสำหรับงานข้อมูล",short:"Part 3",color:"var(--p3)",hex:"#ff7fb6",flower:"rose",desc:"พูดภาษาธุรกิจลงทุนและ wealth ให้เป็น — จุดขายที่ทำให้คุณต่างจากคนอื่น"},
+ 4:{name:"Python + ภาษาอังกฤษ + CV",short:"Part 4",color:"var(--p4)",hex:"#7fa8ff",flower:"bluebell",desc:"ปิดหลักสูตรด้วยเครื่องมือเสริม การสื่อสาร และ CV ที่เล่าเรื่องชัด"}};
+const ORDER=LESSONS.slice();
+const byId=Object.fromEntries(ORDER.map(l=>[l.id,l]));
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ---------- เก็บความคืบหน้า (ในเบราว์เซอร์นี้) ---------- */
+const store={get(k,d){try{const v=localStorage.getItem("nitisu-learn-"+k);return v?JSON.parse(v):d}catch(e){return d}},
+ set(k,v){try{localStorage.setItem("nitisu-learn-"+k,JSON.stringify(v))}catch(e){}}};
+let DONE=store.get("done",{}), CHECKS=store.get("checks",{}), SHEET={}, SHEET_AT=null;
+const isDone=id=>!!DONE[id]||!!byId[id]?.done||SHEET[id]?.status==="เสร็จแล้ว";
+const checkPct=id=>{const l=byId[id],c=CHECKS[id]||{};const n=l.checklist.length;return n?Object.values(c).filter(Boolean).length/n:0};
+const stateOf=id=>isDone(id)?"done":(checkPct(id)>0||SHEET[id]?.status==="กำลังเรียน"?"doing":"todo");
+
+/* ---------- ภาพประกอบ ---------- */
+function nitisu(book=true){return `<ellipse cx="0" cy="20" rx="12" ry="3" fill="#000" opacity=".12"/><rect x="-6" y="8" width="4" height="10" rx="2" fill="#4a3f6b"/><rect x="2" y="8" width="4" height="10" rx="2" fill="#4a3f6b"/>
+<rect x="-10" y="-8" width="20" height="20" rx="9" fill="#3fa34d"/><circle cx="0" cy="-18" r="10" fill="#ffd9b8"/>
+<circle cx="-3.5" cy="-18" r="1.5" fill="#22301f"/><circle cx="3.5" cy="-18" r="1.5" fill="#22301f"/><path d="M-3 -13 q3 2.5 6 0" stroke="#22301f" stroke-width="1.3" fill="none"/>
+<circle cx="-6.5" cy="-14" r="2" fill="#ff9f9f" opacity=".7"/><circle cx="6.5" cy="-14" r="2" fill="#ff9f9f" opacity=".7"/>
+<ellipse cx="0" cy="-25" rx="16" ry="4" fill="#e8c66a"/><path d="M-9 -25 a9 8 0 0 1 18 0z" fill="#e8c66a"/>
+${book?`<g transform="translate(0 2)"><path d="M-14 -2 L0 2 L14 -2 L14 9 L0 13 L-14 9Z" fill="#fff" stroke="#7a5b3a" stroke-width="1.2"/><path d="M0 2V13" stroke="#7a5b3a" stroke-width="1.2"/><path d="M-11 1.5l8 2.3M-11 4.5l8 2.3M3 3.8l8-2.3M3 6.8l8-2.3" stroke="#c9b89a" stroke-width=".9"/></g>`:""}`}
+function flower(kind,c,s=1){
+ const st=`<path d="M0 0V-34" stroke="#4f9a3c" stroke-width="3"/><ellipse cx="-8" cy="-14" rx="8" ry="3.5" fill="#6cc56f" transform="rotate(-25 -8 -14)"/><ellipse cx="8" cy="-22" rx="8" ry="3.5" fill="#3fa34d" transform="rotate(25 8 -22)"/>`;
+ let h="";
+ if(kind==="sunflower"){for(let i=0;i<12;i++)h+=`<ellipse cx="0" cy="-10" rx="3.2" ry="7" fill="${c}" transform="rotate(${i*30})"/>`;h=`<g transform="translate(0 -40)">${h}<circle r="6" fill="#7a4b20"/></g>`}
+ else if(kind==="tulip")h=`<g transform="translate(0 -40)"><path d="M-9 -4 Q-10 -18 -4 -16 L0 -22 L4 -16 Q10 -18 9 -4 Q0 6 -9 -4Z" fill="${c}"/><path d="M0 -22 L0 -2" stroke="#0002"/></g>`;
+ else if(kind==="rose")h=`<g transform="translate(0 -40)"><circle r="10" fill="${c}"/><path d="M-5 -2 a5 5 0 1 1 7 4 a3 3 0 1 1 -3 -5" stroke="#0003" stroke-width="1.6" fill="none"/></g>`;
+ else h=`<g transform="translate(0 -36)"><path d="M0 -14 q-9 2 -7 12 q4 3 7 -1 q3 4 7 1 q2 -10 -7 -12Z" fill="${c}"/><path d="M6 -26 q-7 2 -5 9 q3 2 5 -1 q2 3 5 1 q1 -7 -5 -9Z" fill="${c}" opacity=".8"/></g>`;
+ return `<g transform="scale(${s})">${st}${h}</g>`}
+function partIcon(n){const p=PARTS[n];return `<svg viewBox="-28 -64 56 70" aria-hidden="true"><circle cx="0" cy="-30" r="30" fill="${p.hex}" opacity=".18"/><g class="sway">${flower(p.flower,p.hex,1)}</g></svg>`}
+function heroArt(){
+ let f="";const xs=[60,105,150,195];[1,2,3,4].forEach((n,i)=>{const done=ORDER.filter(l=>l.part===n&&isDone(l.id)).length,tot=ORDER.filter(l=>l.part===n).length;
+  for(let k=0;k<4;k++){const g=k<Math.ceil(done/tot*4)||k===0;f+=`<g transform="translate(${xs[i]+k*9-14} ${236+k%2*5})" opacity="${g?1:.35}"><g class="sway" style="animation-delay:${(i*4+k)*.25}s">${flower(PARTS[n].flower,PARTS[n].hex,.55+(g?.1:0))}</g></g>`}});
+ return `<svg viewBox="0 0 420 270" role="img" aria-label="Nitisu นั่งอ่านหนังสือใต้ต้นไม้ ข้างแปลงดอกไม้ 4 แปลงของหลักสูตร">
+ <circle cx="360" cy="52" r="26" fill="#ffcf4a" opacity=".9"/>
+ <g fill="#fff" opacity=".85"><ellipse cx="90" cy="46" rx="30" ry="11"/><ellipse cx="112" cy="40" rx="20" ry="11"/><ellipse cx="250" cy="70" rx="24" ry="8"/></g>
+ <path d="M0 230 Q110 196 220 222 T420 214 V270 H0Z" fill="var(--grass)"/>
+ <rect x="296" y="120" width="16" height="110" rx="6" fill="#8a6a4a"/>
+ <g class="sway" style="transform-origin:304px 140px"><circle cx="304" cy="104" r="56" fill="#3fa34d"/><circle cx="270" cy="120" r="34" fill="#6cc56f"/><circle cx="340" cy="122" r="32" fill="#5bb35a"/><circle cx="318" cy="80" r="8" fill="#ff5a4e"/><circle cx="282" cy="96" r="7" fill="#ff5a4e"/><circle cx="336" cy="104" r="7" fill="#ffd84d"/></g>
+ <g transform="translate(262 214) scale(1.5)" class="float">${nitisu(true)}</g>
+ <path d="M30 252 Q120 240 210 252" stroke="#e9d2a6" stroke-width="10" fill="none" stroke-linecap="round" opacity=".8"/>
+ ${f}
+ <g class="float" style="animation-delay:1s"><path d="M200 120 q6 -8 12 0 q6 -8 12 0" stroke="#22301f" stroke-width="1.6" fill="none"/></g>
+ </svg>`}
+const ICON={note:`<svg viewBox="0 0 50 50" aria-hidden="true"><circle cx="25" cy="25" r="24" fill="#fff" opacity=".7"/><path d="M20 34V13l16-4v21" stroke="#3b2a1a" stroke-width="3" fill="none"/><ellipse cx="16" cy="34" rx="5" ry="4" fill="#3b2a1a"/><ellipse cx="32" cy="30" rx="5" ry="4" fill="#3b2a1a"/></svg>`};
+
+/* ไดอะแกรมประกอบบทเรียน */
+const DIAG={
+star:{cap:"Star schema: Fact อยู่กลาง Dimension ล้อมรอบ ลูกศรกรองไหลจากฝั่ง 1 → many",svg:`<svg viewBox="0 0 520 300" font-family="Sarabun,sans-serif" font-size="14">
+ <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e0445a"/></marker></defs>
+ ${[["Customer","CustomerID · Name · Group",40,30],["Part","PartNo · Grade · Thickness",320,30],["Date","Date · Month · Year",40,220],["Warehouse","WhCode · Location",320,220]].map(([t,s,x,y])=>`<rect x="${x}" y="${y}" width="160" height="54" rx="14" fill="#e6f0ff" stroke="#7fa8ff" stroke-width="2"/><text x="${x+80}" y="${y+22}" text-anchor="middle" font-weight="700" fill="#22301f">${t}</text><text x="${x+80}" y="${y+41}" text-anchor="middle" font-size="11.5" fill="#4b5b48">${s}</text>`).join("")}
+ <rect x="170" y="118" width="180" height="64" rx="16" fill="#fff3d0" stroke="#f2b705" stroke-width="3"/><text x="260" y="143" text-anchor="middle" font-weight="700" fill="#22301f">Shipments (Fact)</text><text x="260" y="163" text-anchor="middle" font-size="11.5" fill="#4b5b48">Date · CustomerID · PartNo · Qty</text>
+ ${[[120,84,200,118],[400,84,320,118],[120,220,200,182],[400,220,330,182]].map(([a,b,c,d])=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="#e0445a" stroke-width="2.5" marker-end="url(#ar)"/>`).join("")}
+ <text x="140" y="108" fill="#e0445a" font-weight="700">1</text><text x="190" y="114" fill="#e0445a" font-weight="700">*</text></svg>`},
+filter:{cap:"measure เดียวกัน แต่ละช่องได้ตัวกรองต่างกัน — CALCULATE คือการเปลี่ยนตัวกรองนั้น",svg:`<svg viewBox="0 0 520 230" font-family="Sarabun,sans-serif" font-size="14">
+ <rect x="10" y="10" width="500" height="210" rx="16" fill="#fff"/>
+ <text x="30" y="40" font-weight="700" fill="#22301f">ลูกค้า</text><text x="200" y="40" font-weight="700" fill="#22301f">ม.ค.</text><text x="300" y="40" font-weight="700" fill="#22301f">ก.พ.</text><text x="400" y="40" font-weight="700" fill="#22301f">รวม</text>
+ ${["TMT","HMT","รวม"].map((c,i)=>`<text x="30" y="${80+i*50}" fill="#22301f">${c}</text>`).join("")}
+ ${[[1200,900,2100],[800,1000,1800],[2000,1900,3900]].map((r,i)=>r.map((v,j)=>`<rect x="${185+j*100}" y="${58+i*50}" width="84" height="34" rx="9" fill="${i===0&&j===1?"#ffd84d":"#f2f6ee"}" ${i===0&&j===1?'stroke="#f2b705" stroke-width="2.5"':""}/><text x="${227+j*100}" y="${80+i*50}" text-anchor="middle" fill="#22301f">${v.toLocaleString()}</text>`).join("")).join("")}
+ 
+ <text x="300" y="214" text-anchor="middle" font-size="12.5" fill="#e0445a">ช่องนี้: Customer = TMT  และ  Month = ก.พ.  → [Total Qty] = 900</text></svg>`},
+sqlorder:{cap:"เขียนจากบนลงล่าง แต่ฐานข้อมูลทำงานตามลำดับตัวเลข",svg:`<svg viewBox="0 0 520 210" font-family="Sarabun,sans-serif" font-size="14">
+ ${[["FROM / JOIN","หยิบตาราง"],["WHERE","คัดแถว"],["GROUP BY","จับกลุ่ม"],["HAVING","คัดกลุ่ม"],["SELECT","เลือกคอลัมน์"],["ORDER BY","เรียง"],["LIMIT","ตัดจำนวน"]].map(([k,t],i)=>{const x=12+i*72;return `<rect x="${x}" y="40" width="66" height="96" rx="14" fill="${["#ffc23d","#ff8f7a","#ff7fb6","#c8a2ff","#7fa8ff","#6cc56f","#9ad0ff"][i]}"/><circle cx="${x+33}" cy="64" r="13" fill="#fff"/><text x="${x+33}" y="69" text-anchor="middle" font-weight="700" fill="#22301f">${i+1}</text><text x="${x+33}" y="100" text-anchor="middle" font-size="${k.length>8?10:11.5}" font-weight="700" fill="#22301f">${k}</text><text x="${x+33}" y="120" text-anchor="middle" font-size="11" fill="#22301f">${t}</text>${i<6?`<path d="M${x+66} 88 h6" stroke="#22301f" stroke-width="2"/>`:""}`}).join("")}
+ <text x="260" y="170" text-anchor="middle" font-size="13" fill="#5f6f5a">SELECT ทำงานลำดับที่ 5 → จึงใช้ alias ใน WHERE (ลำดับ 2) ไม่ได้</text></svg>`},
+flow:{cap:"Trigger → Actions → Condition: โครงของทุก flow",svg:`<svg viewBox="0 0 520 220" font-family="Sarabun,sans-serif" font-size="13">
+ <circle cx="60" cy="100" r="44" fill="#ffc23d"/><text x="60" y="96" text-anchor="middle" font-weight="700" fill="#22301f">Trigger</text><text x="60" y="114" text-anchor="middle" font-size="11" fill="#22301f">ทุกวัน 07:30</text>
+ <rect x="130" y="72" width="110" height="56" rx="12" fill="#e6f0ff" stroke="#7fa8ff" stroke-width="2"/><text x="185" y="96" text-anchor="middle" font-weight="700" fill="#22301f">List rows</text><text x="185" y="113" text-anchor="middle" font-size="11" fill="#22301f">Excel Online</text>
+ <path d="M300 60 L350 100 L300 140 L250 100Z" fill="#ffe0e6" stroke="#ff7fb6" stroke-width="2"/><text x="300" y="104" text-anchor="middle" font-weight="700" fill="#22301f">มีรายการ?</text>
+ <rect x="380" y="30" width="126" height="50" rx="12" fill="#dff5e1" stroke="#3fa34d" stroke-width="2"/><text x="443" y="60" text-anchor="middle" font-weight="700" fill="#22301f">ส่งอีเมล/Teams</text>
+ <rect x="380" y="122" width="126" height="50" rx="12" fill="#f2f2f2" stroke="#aaa" stroke-width="2"/><text x="443" y="152" text-anchor="middle" fill="#22301f">ไม่ทำอะไร</text>
+ <path d="M104 100H130M240 100h10M340 92 L380 60M340 108 L380 145" stroke="#22301f" stroke-width="2" fill="none"/>
+ <text x="352" y="66" font-size="11" fill="#3fa34d" font-weight="700">ใช่</text><text x="350" y="146" font-size="11" fill="#999" font-weight="700">ไม่</text></svg>`},
+fin3:{cap:"3 งบเชื่อมกัน: กำไรสุทธิ → เงินสดจากการดำเนินงาน และกำไรสะสม · เงินสดปลายงวด = เงินสดในงบดุล",svg:`<svg viewBox="0 0 520 240" font-family="Sarabun,sans-serif" font-size="13">
+ <rect x="14" y="20" width="150" height="190" rx="16" fill="#fff3d0" stroke="#f2b705" stroke-width="2"/><text x="89" y="46" text-anchor="middle" font-weight="700" fill="#22301f">งบกำไรขาดทุน</text>
+ ${["รายได้","− ต้นทุนขาย","= กำไรขั้นต้น","− ค่าใช้จ่าย","− ดอกเบี้ย ภาษี"].map((t,i)=>`<text x="30" y="${74+i*22}" fill="#22301f">${t}</text>`).join("")}<rect x="24" y="178" width="130" height="24" rx="8" fill="#ffd84d"/><text x="89" y="195" text-anchor="middle" font-weight="700" fill="#22301f">กำไรสุทธิ</text>
+ <rect x="185" y="20" width="150" height="190" rx="16" fill="#e6f0ff" stroke="#7fa8ff" stroke-width="2"/><text x="260" y="46" text-anchor="middle" font-weight="700" fill="#22301f">งบกระแสเงินสด</text>
+ ${["CFO ดำเนินงาน","CFI ลงทุน","CFF จัดหาเงิน"].map((t,i)=>`<text x="200" y="${80+i*28}" fill="#22301f">${t}</text>`).join("")}<rect x="195" y="178" width="130" height="24" rx="8" fill="#9ad0ff"/><text x="260" y="195" text-anchor="middle" font-weight="700" fill="#22301f">เงินสดปลายงวด</text>
+ <rect x="356" y="20" width="150" height="190" rx="16" fill="#dff5e1" stroke="#3fa34d" stroke-width="2"/><text x="431" y="46" text-anchor="middle" font-weight="700" fill="#22301f">งบดุล</text>
+ <text x="370" y="78" fill="#22301f">สินทรัพย์ (เงินสด,</text><text x="370" y="96" fill="#22301f">สต็อก, เครื่องจักร)</text><text x="431" y="124" text-anchor="middle" font-weight="700" fill="#22301f">=</text><text x="370" y="150" fill="#22301f">หนี้สิน</text><text x="370" y="172" fill="#22301f">+ ส่วนผู้ถือหุ้น</text><text x="370" y="190" font-size="11" fill="#3f6b45">(รวมกำไรสะสม)</text>
+ <path d="M154 190 C170 190 170 80 195 80" stroke="#e0445a" stroke-width="2.4" fill="none"/><path d="M325 190 C345 190 345 72 360 72" stroke="#e0445a" stroke-width="2.4" fill="none"/>
+ <path d="M89 210 C89 236 431 236 431 192" stroke="#e0445a" stroke-width="2" fill="none" stroke-dasharray="5 4"/></svg>`},
+drawdown:{cap:"Drawdown = ระยะตกจากจุดสูงสุดเดิม · Max drawdown = จุดที่ตกลึกที่สุด",svg:(()=>{const v=[100,108,104,118,130,121,104,91,99,112,124,134];const X=i=>40+i*40,Y=x=>200-(x-80)*2.4;let p=v.map((x,i)=>`${i?"L":"M"}${X(i)} ${Y(x).toFixed(1)}`).join(" ");
+ return `<svg viewBox="0 0 520 240" font-family="Sarabun,sans-serif" font-size="13"><rect x="20" y="14" width="490" height="206" rx="16" fill="#fff"/>
+ <path d="M${X(4)} ${Y(130)} H${X(10)+20}" stroke="#3fa34d" stroke-dasharray="5 4" stroke-width="2"/><text x="${X(4)}" y="${Y(130)-8}" fill="#3fa34d" font-weight="700">จุดสูงสุด 130</text>
+ <path d="M${X(7)} ${Y(130)} V${Y(91)}" stroke="#e0445a" stroke-width="3"/><text x="${X(7)+8}" y="${(Y(130)+Y(91))/2}" fill="#e0445a" font-weight="700">−30%</text>
+ <path d="${p} L${X(11)} 210 L${X(0)} 210Z" fill="#7fa8ff" opacity=".18"/><path d="${p}" stroke="#2f6fd6" stroke-width="3" fill="none"/>
+ <circle cx="${X(7)}" cy="${Y(91)}" r="5" fill="#e0445a"/><text x="${X(7)-10}" y="${Y(91)+20}" fill="#e0445a">จุดต่ำสุด 91</text></svg>`})()}
+};
+
+/* ---------- ไฮไลต์โค้ดแบบเบา ---------- */
+function hl(code){
+ let s=esc(code);
+ s=s.replace(/(&quot;[^&\n]*?&quot;|'[^'\n]*')/g,'<span class="st">$1</span>');
+ s=s.replace(/(^|\n)(\s*)(--|\/\/|#)([^\n]*)/g,(m,a,b,c,d)=>`${a}${b}<span class="cm">${c}${d}</span>`);
+ s=s.replace(/(←[^\n]*)/g,'<span class="cm">$1</span>');
+ s=s.replace(/\b(SELECT|FROM|WHERE|GROUP BY|HAVING|ORDER BY|LIMIT|JOIN|LEFT JOIN|INNER JOIN|ON|AS|WITH|OVER|PARTITION BY|CASE|WHEN|THEN|ELSE|END|VAR|RETURN|CALCULATE|FILTER|ALL|ALLSELECTED|REMOVEFILTERS|DIVIDE|SUMX|LET|LAMBDA|XLOOKUP|import|from|def|for|in|let|DESC|ASC)\b(?![^<]*>)/g,'<span class="kw">$1</span>');
+ return s}
+const pre=c=>`<pre><button class="copy" type="button">คัดลอก</button><code class="blk">${hl(c)}</code></pre>`;
+
+/* ---------- แถบข้าง ---------- */
+function renderSide(filter=""){
+ const f=filter.trim().toLowerCase();let h="";
+ [1,2,3,4].forEach(n=>{const ls=ORDER.filter(l=>l.part===n&&(!f||JSON.stringify(l).toLowerCase().includes(f)));if(!ls.length)return;
+  const all=ORDER.filter(l=>l.part===n),d=all.filter(l=>isDone(l.id)).length;
+  h+=`<div class="sgrp"><i style="background:${PARTS[n].hex}"></i>${PARTS[n].short} · ${PARTS[n].name}<small>${d}/${all.length}</small></div>`;
+  ls.forEach(l=>{const st=stateOf(l.id);h+=`<a class="sl" href="#${l.id}" style="--pc:${PARTS[n].hex}" ${location.hash.slice(1)===l.id?'aria-current="page"':""}><span class="dot ${st}" style="--pp:${Math.round(checkPct(l.id)*100)}%">${st==="done"?"✓":""}</span><b>${l.id}</b><span>${esc(l.title)}</span></a>`})});
+ $("#sideList").innerHTML=h||`<p style="color:var(--muted)">ไม่พบบทเรียนที่ตรงกับ “${esc(filter)}”</p>`}
+
+/* ---------- หน้าแรก ---------- */
+const TECH=[
+ ["🎹","ซ้อมเหมือนซ้อมสเกล","ทุกบทมีแบบฝึกหัด ลงมือทำในไฟล์จริงทันที 20 นาทีหลังอ่าน ดีกว่าอ่าน 2 ชั่วโมงแล้วไม่ได้ทำ","#ffc23d"],
+ ["🙈","Active recall: ปิดแล้วนึก","ก่อนเปิดเฉลย ให้ตอบเองก่อนเสมอ สมองจำได้ดีที่สุดตอน \"พยายามดึง\" ความรู้ออกมา","#ff8f7a"],
+ ["📅","ทบทวนแบบเว้นระยะ","ทบทวนบทเดิมหลังเรียน 1 วัน, 3 วัน, 7 วัน แค่ทำแบบฝึกหัดซ้ำ 10 นาที ความจำจะติดยาว","#ff7fb6"],
+ ["🗣️","Feynman: สอนให้คนอื่นเข้าใจ","อธิบายแนวคิดด้วยภาษาง่ายเหมือนสอนเด็ก ส่วนที่อธิบายไม่ได้ = ส่วนที่ยังไม่เข้าใจจริง","#7fa8ff"],
+ ["🍅","Pomodoro 25 + 5","เรียน 25 นาที พัก 5 นาที 2–3 รอบต่อวัน = 6 ชม./สัปดาห์ตามแผน โดยไม่รู้สึกหนัก","#6cc56f"],
+ ["🔗","ผูกกับงานจริงทุกครั้ง","ทุกบทถามตัวเองว่า \"ใช้กับงานหรือพอร์ตของฉันได้ตรงไหน\" ความรู้ที่มีที่ใช้จะไม่หายไป","#c8a2ff"]];
+function renderHome(){
+ const done=ORDER.filter(l=>isDone(l.id)).length,hrs=ORDER.reduce((a,l)=>a+l.hours,0),hrsDone=ORDER.filter(l=>isDone(l.id)).reduce((a,l)=>a+l.hours,0);
+ const next=ORDER.find(l=>!isDone(l.id)&&l.id!=="P4-03")||ORDER[0];
+ let h=`<section class="hero"><div><p class="mitr" style="margin:0;color:var(--muted)">หลักสูตรสู่ Data/BI Analyst สายลงทุนและ wealth</p>
+ <h1>ห้องเรียนของ Nitisu 📚</h1>
+ <p class="sub">ติวเตอร์ส่วนตัว 28 บทเรียน เรียงตามแผนในชีต อ่านง่าย มีเทคนิคจำ ตัวอย่างจากงานจริงของคุณ แบบฝึกหัดพร้อมเฉลย และประโยคที่ใส่ CV ได้ทุกบท</p>
+ <div class="cta"><a href="#${next.id}"><button class="btn-main">▶ เรียนต่อ: ${next.id} ${esc(next.title.split(":")[0])}</button></a><a href="#map"><button>ดูแผนที่หลักสูตร</button></a><a href="#certs"><button>🏅 เส้นทาง Cert</button></a></div></div>
+ <div>${heroArt()}</div></section>
+ <div class="stats"><div class="stat"><b>${done}/28</b><span>บทที่เรียนจบ</span></div><div class="stat"><b>${hrsDone}/${hrs}</b><span>ชั่วโมงตามแผน</span></div><div class="stat"><b>4</b><span>Part · สอบแค่ PL-300</span></div><div class="stat"><b>${Math.round(done/28*100)}%</b><span>ความคืบหน้า</span></div></div>
+ <div class="src" id="srcLine">${srcText()}</div>
+ <div class="sec-h"><h2>🧠 วิธีเรียนให้จำได้จริง</h2><span>ใช้กับทุกบท</span></div>
+ <div class="tech">${TECH.map(([i,t,p,c])=>`<div class="tc" style="--c:${c}"><div class="ic">${i}</div><h3>${t}</h3><p>${p}</p></div>`).join("")}</div>
+ <div class="sec-h" id="certs"><h2>🏅 เรียนเพื่อเอา Cert</h2><span>ใบหลัก 1 ใบ + ใบเสริมที่ทำได้ระหว่างทาง (ไม่บังคับ)</span></div>${certsHTML()}
+ <div class="sec-h" id="map"><h2>🗺️ แผนที่หลักสูตร</h2><span>เปิดเรียนตามลำดับ หรือกดบทที่สนใจ</span></div>`;
+ [1,2,3,4].forEach(n=>{const p=PARTS[n],ls=ORDER.filter(l=>l.part===n),d=ls.filter(l=>isDone(l.id)).length,hr=ls.reduce((a,l)=>a+l.hours,0);
+  h+=`<section class="partcard" style="--pc:${p.hex}"><header>${partIcon(n)}<div><h3>${p.short} · ${p.name}</h3><p>${p.desc} · ${ls.length} บท · ${hr} ชม.</p></div><div class="bar"><i style="width:${d/ls.length*100}%"></i></div></header>
+  <div class="tiles">${ls.map(l=>{const st=stateOf(l.id);return `<a class="tile" href="#${l.id}"><span class="t1">${l.id}<span class="dot ${st}" style="--pp:${Math.round(checkPct(l.id)*100)}%">${st==="done"?"✓":""}</span></span><span class="t2">${esc(l.title)}</span><span class="t3">⏱ ${l.hours} ชม. · 💼 ${esc(l.cv)}</span></a>`}).join("")}</div></section>`});
+ h+=`<footer>ความคืบหน้าในหน้านี้บันทึกในเบราว์เซอร์ของคุณ · สถานะ \"เสร็จแล้ว\" จากชีต Career Learning Tracker จะขึ้นที่นี่อัตโนมัติ</footer>`;
+ $("#main").innerHTML=h;document.title="ห้องเรียนของ Nitisu · หลักสูตร Data/BI สายลงทุน"}
+
+const TAG={cert:["🏅 Cert","#ffd84d"],free:["🆓 ฟรี","#9be3a6"],course:["🎓 คอร์ส","#9ad0ff"],doc:["📖 คู่มือ","#e6dcff"]};
+function linksHTML(id){const ls=(typeof LINKS!=="undefined"&&LINKS[id])||[];if(!ls.length)return "";
+ return `<div class="links">${ls.map(([t,n,u])=>`<a class="lk ${t}" href="${esc(u)}" target="_blank" rel="noopener"><b style="background:${TAG[t][1]}">${TAG[t][0]}</b><span>${esc(n)}</span><i>${esc(new URL(u).hostname.replace(/^www\./,""))} ↗</i></a>`).join("")}</div>`}
+function certBar(l){const c=l.part===1?["Microsoft PL-300","เส้นทางสอบใบหลัก",U.pl300]:l.id.startsWith("P2-0")&&+l.id.slice(3)<=3?["DataCamp SQL Associate","ใบทางเลือก",U.dcsqlcert]:l.part===3?["วุฒิบัตร SET e-Learning","ฟรี",U.setel]:(l.id==="P4-01"||l.id==="P4-02")?["DataCamp Data Analyst Associate","ใบทางเลือก",U.dcdacert]:null;
+ return c?`<div class="certbar">🏅 บทนี้ช่วยเตรียม <a href="${esc(c[2])}" target="_blank" rel="noopener">${esc(c[0])} ↗</a> <span style="opacity:.7">(${c[1]})</span> <a href="#s-res" style="margin-left:auto">ดูลิงก์ทั้งหมด ↓</a></div>`:""}
+function certsHTML(){return `<div class="certs">${CERTS.map(c=>`<div class="cc ${c.main?"main":""}"><span class="pt">${esc(c.part)}${c.main?" · ใบหลักของหลักสูตร":""}</span><h3>🏅 ${esc(c.name)}</h3><p>${esc(c.why)}</p><p><b>วิธีได้:</b> ${esc(c.how)}</p><div class="bt">${c.links.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join("")}</div></div>`).join("")}</div>`}
+/* ---------- หน้าบทเรียน ---------- */
+function renderLesson(l){
+ const p=PARTS[l.part],i=ORDER.indexOf(l),prev=ORDER[i-1],next=ORDER[i+1];
+ document.documentElement.style.setProperty("--pc",p.hex);
+ const sh=SHEET[l.id];
+ const sec=(id,ic,t,body)=>`<section class="card" id="${id}"><h2><span class="ic">${ic}</span>${t}</h2>${body}</section>`;
+ const d=l.svg&&DIAG[l.svg]?`<figure class="diagram">${DIAG[l.svg].svg}<figcaption>${DIAG[l.svg].cap}</figcaption></figure>`:"";
+ let h=`<section class="lhero"><div class="crumb">${p.short} · ${p.name} · บทที่ ${i+1} จาก 28</div><h1>${l.id} · ${esc(l.title)}</h1>
+ <div class="chips"><span class="chip">⏱ ${l.hours} ชั่วโมง</span><span class="chip">💼 ${esc(l.cv)}</span>${sh?`<span class="chip">📋 ในชีต: ${esc(sh.status||"-")}${sh.due?` · กำหนด ${esc(sh.due)}`:""}</span>`:""}</div>
+ ${certBar(l)}<svg class="deco" viewBox="-40 -70 80 80" aria-hidden="true"><g class="sway">${flower(p.flower,p.hex,1.2)}</g></svg>
+ <div class="toc" role="navigation" aria-label="ในบทนี้"><a href="#s-goal">🎯 เป้าหมาย</a><a href="#s-learn">📘 เนื้อหา</a><a href="#s-ex">🧪 ลงมือทำ</a><a href="#s-mis">⚠️ ข้อผิดพลาด</a><a href="#s-q">✍️ แบบฝึกหัด</a><a href="#s-chk">✅ เช็กลิสต์</a><a href="#s-res">🔗 ลิงก์เรียน/Cert</a></div></section>
+ <p class="hook">${l.hook}</p>
+ ${sec("s-goal","🎯","เรียนจบบทนี้แล้วคุณจะ…",`<ul class="goals">${l.goals.map(g=>`<li>${g}</li>`).join("")}</ul>`)}
+ <div class="analogy">${ICON.note}<span class="lab">🎵 เข้าใจด้วยภาษาดนตรี</span>${l.analogy}</div>
+ ${sec("s-learn","📘","เนื้อหาหลัก",d+l.concepts.map(c=>`<div class="concept"><h3>${c.h}</h3>${c.p?`<p>${c.p}</p>`:""}${c.code?pre(c.code):""}</div>`).join(""))}
+ ${sec("s-ex","🧪",esc(l.example.title),`<ol class="steps">${l.example.steps.map(s=>`<li>${s}</li>`).join("")}</ol>${l.example.code?pre(l.example.code):""}${l.example.note?`<div class="note">💡 ${l.example.note}</div>`:""}`)}
+ ${sec("s-mis","⚠️","ข้อผิดพลาดที่พบบ่อย",`<ul class="mist">${l.mistakes.map(m=>`<li>${m}</li>`).join("")}</ul>`)}
+ ${sec("s-q","✍️","แบบฝึกหัด — ลองตอบเองก่อนเปิดเฉลย",l.practice.map((q,k)=>`<details class="q"><summary>${q.q}</summary><div class="a">${q.a}</div></details>`).join(""))}
+ <div class="tip"><span class="em">🧠</span>${l.tip}</div>
+ ${sec("s-chk","✅","เช็กลิสต์ก่อนไปบทถัดไป",`<div class="check">${l.checklist.map((c,k)=>`<label><input type="checkbox" data-k="${k}" ${CHECKS[l.id]?.[k]?"checked":""}><span>${c}</span></label>`).join("")}</div>`)}
+ ${l.cv!=="—"?sec("s-cv","💼","ใส่ CV ได้ว่า",`<div class="cvbox"><span class="cv">${esc(l.cv)}</span><span style="color:var(--muted)">ทำเช็กลิสต์ครบแล้วเพิ่มลงคอลัมน์ “ทักษะที่ใส่ CV ได้” ในชีตได้เลย</span></div>`):""}
+ ${sec("s-res","📚","ลิงก์เรียน + ใบรับรอง",`${linksHTML(l.id)}<p style="margin:8px 0 4px;font-weight:600">อ่านเพิ่ม</p><ul class="res">${l.resources.map(r=>`<li>${esc(r)}</li>`).join("")}</ul>`)}
+ <div class="donebar"><div class="prog">เช็กลิสต์ <span id="chkTxt"></span><i><u id="chkBar"></u></i></div><button id="doneBtn" aria-pressed="${!!DONE[l.id]}">${DONE[l.id]?"✓ เรียนจบแล้ว":"ทำบทนี้เสร็จแล้ว"}</button>${next?`<a class="nextb" href="#${next.id}"><button>บทถัดไป →</button></a>`:""}</div>
+ <div class="pn">${prev?`<a href="#${prev.id}"><small>← บทก่อนหน้า</small>${prev.id} ${esc(prev.title)}</a>`:"<span></span>"}${next?`<a class="nx" href="#${next.id}"><small>บทถัดไป →</small>${next.id} ${esc(next.title)}</a>`:`<a class="nx" href="#home"><small>จบหลักสูตร 🎓</small>กลับหน้าภาพรวม</a>`}</div>`;
+ $("#main").innerHTML=h;document.title=`${l.id} ${l.title} · ห้องเรียน Nitisu`;
+ updChk(l);
+ $("#main").querySelectorAll(".check input").forEach(cb=>cb.addEventListener("change",()=>{CHECKS[l.id]=CHECKS[l.id]||{};CHECKS[l.id][cb.dataset.k]=cb.checked;store.set("checks",CHECKS);updChk(l);renderSide($("#q").value);
+  if(checkPct(l.id)===1&&!DONE[l.id])toast("เช็กลิสต์ครบแล้ว 🎉 กด “ทำบทนี้เสร็จแล้ว” ได้เลย")}));
+ $("#doneBtn").addEventListener("click",()=>{DONE[l.id]=!DONE[l.id];if(!DONE[l.id])delete DONE[l.id];store.set("done",DONE);
+  $("#doneBtn").setAttribute("aria-pressed",!!DONE[l.id]);$("#doneBtn").textContent=DONE[l.id]?"✓ เรียนจบแล้ว":"ทำบทนี้เสร็จแล้ว";
+  if(DONE[l.id]){confetti();toast(`เก่งมาก! ${l.id} เสร็จแล้ว — อย่าลืมอัปเดตสถานะในชีตด้วยนะ`)}renderSide($("#q").value);topProg()})}
+function updChk(l){const c=CHECKS[l.id]||{},n=l.checklist.length,k=Object.values(c).filter(Boolean).length;$("#chkTxt").textContent=`${k}/${n}`;$("#chkBar").style.width=(k/n*100)+"%"}
+
+/* ---------- ตัวช่วย ---------- */
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),3200)}
+function topProg(){$("#topProg").style.width=(ORDER.filter(l=>isDone(l.id)).length/ORDER.length*100)+"%"}
+function confetti(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const c=$("#conf"),x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;
+ const ps=Array.from({length:120},()=>({x:innerWidth/2,y:innerHeight-80,vx:(Math.random()-.5)*14,vy:-Math.random()*16-6,c:["#ffc23d","#ff8f7a","#ff7fb6","#7fa8ff","#6cc56f"][Math.random()*5|0],r:Math.random()*6+3}));let f=0;
+ (function t(){x.clearRect(0,0,c.width,c.height);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.45;x.fillStyle=p.c;x.fillRect(p.x,p.y,p.r,p.r*.6)});if(++f<110)requestAnimationFrame(t);else x.clearRect(0,0,c.width,c.height)})()}
+function srcText(){return SHEET_AT?`📋 สถานะจากชีต Career Learning Tracker · โหลดเมื่อ ${SHEET_AT}`:"📋 กำลังโหลดสถานะจากชีต… (ถ้าโหลดไม่ได้ หน้านี้ยังใช้งานได้ปกติ)"}
+
+/* ---------- อ่านสถานะจากชีต ---------- */
+function parseCSV(t){const rows=[];let r=[],v="",q=false;for(let i=0;i<t.length;i++){const ch=t[i];
+ if(q){if(ch=='"'){if(t[i+1]=='"'){v+='"';i++}else q=false}else v+=ch}
+ else if(ch=='"')q=true;else if(ch==","){r.push(v);v=""}else if(ch=="\n"){r.push(v);rows.push(r);r=[];v=""}else if(ch!="\r")v+=ch}
+ if(v||r.length){r.push(v);rows.push(r)}return rows}
+async function loadSheet(){try{const res=await fetch(CSV_URL,{cache:"no-store"});if(!res.ok)throw 0;const t=await res.text();if(/^\s*</.test(t))throw 0;
+ const rows=parseCSV(t),hd=rows[0]||[],iI=hd.indexOf("ID"),iS=hd.indexOf("สถานะ"),iD=hd.indexOf("กำหนดเสร็จ");
+ rows.slice(1).forEach(r=>{if(byId[r[iI]])SHEET[r[iI]]={status:r[iS],due:r[iD]}});
+ SHEET_AT=new Date().toLocaleTimeString("th-TH",{hour:"2-digit",minute:"2-digit"});route(true)}catch(e){const s=$("#srcLine");if(s)s.textContent="📋 ความคืบหน้าในหน้านี้มาจากที่คุณติ๊กเช็กลิสต์และกด “ทำบทนี้เสร็จแล้ว” · อย่าลืมอัปเดตสถานะในชีตด้วย"}}
+
+/* ---------- เส้นทาง ---------- */
+function route(keep){const id=decodeURIComponent(location.hash.slice(1));
+ if(byId[id])renderLesson(byId[id]);else{document.documentElement.style.setProperty("--pc","var(--p1)");renderHome();if((id==="map"||id==="certs")&&!keep)setTimeout(()=>$("#"+id)?.scrollIntoView(),0)}
+ renderSide($("#q").value);topProg();$("#side").classList.remove("open");
+ if(!keep&&byId[id])window.scrollTo({top:0})}
+addEventListener("hashchange",()=>{const id=location.hash.slice(1);if(id.startsWith("s-"))return;route()});
+$("#q").addEventListener("input",e=>renderSide(e.target.value));
+$("#menuBtn").addEventListener("click",()=>$("#side").classList.toggle("open"));
+document.addEventListener("click",e=>{const b=e.target.closest("pre .copy");if(!b)return;const t=b.parentElement.querySelector("code").innerText;navigator.clipboard?.writeText(t).then(()=>{b.textContent="คัดลอกแล้ว ✓";setTimeout(()=>b.textContent="คัดลอก",1500)})});
+document.addEventListener("keydown",e=>{if(e.target.matches("input,textarea"))return;const id=location.hash.slice(1),i=ORDER.findIndex(l=>l.id===id);if(i<0)return;
+ if(e.key==="ArrowRight"&&ORDER[i+1])location.hash=ORDER[i+1].id;if(e.key==="ArrowLeft"&&ORDER[i-1])location.hash=ORDER[i-1].id});
+$("#nitisuMini").innerHTML=nitisu(true);
+/* แถบข้างใช้ลิงก์ในหน้า (#s-…) โดยไม่เปลี่ยนบทเรียน */
+document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#s-"]');if(!a)return;e.preventDefault();document.querySelector(a.getAttribute("href"))?.scrollIntoView({behavior:"smooth"})});
+route();loadSheet();
+</script>
+</body>
+</html>
