@@ -101,7 +101,7 @@ h1{font-size:clamp(30px,3.8vw,46px);color:light-dark(#1d2a1a,#fff)}
   <div class="intro">
     <div class="tagrow"><span class="tag">Wealth Garden</span><button id="privBtn" class="priv" type="button" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6C3.8 8.4 2 12 2 12s3.6 7 10 7a9.6 9.6 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg><span>ซ่อนตัวเลข</span></button></div>
     <h1 id="title">สวนของคุณกำลังโต</h1>
-    <div class="goal"><small>ของสะสมชิ้นต่อไป</small><div class="row"><span id="gName">…</span><span id="gLeft"></span></div><div class="jar"><div id="gBar"></div></div></div>
+    <div class="goal"><small>สิ่งปลูกสร้างชิ้นต่อไป</small><div class="row"><span id="gName">…</span><span id="gLeft"></span></div><div class="jar"><div id="gBar"></div></div></div>
     <div class="stats">
       <div class="stat"><b id="kTotal">–</b><span>มูลค่าสวนทั้งหมด (USD)</span></div>
       <div class="stat"><b id="kPL">–</b><span>กำไร/ขาดทุนที่ยังไม่ขาย</span></div>
@@ -117,7 +117,7 @@ h1{font-size:clamp(30px,3.8vw,46px);color:light-dark(#1d2a1a,#fff)}
     </div>
     <span id="src">กำลังโหลดข้อมูล…</span>
   </div>
-  <div><div class="stage"><div class="scene"><svg id="svg" viewBox="0 150 1000 390" role="img" aria-label="สวนความมั่งคั่ง หุ้นแต่ละตัวเป็นต้นไม้ แตะที่ต้นไม้เพื่อดูรายละเอียด"></svg></div><div class="tip" id="tip" role="dialog" aria-label="รายละเอียด" hidden></div></div><div class="key"><span><b>แตะต้นไม้ ป้าย ตู้จดหมาย หรือ Nitisu เพื่อดูรายละเอียด</b></span><span><i style="background:var(--water)"></i>หยดน้ำ: ควรซื้อเพิ่ม</span><span><i style="background:var(--trim)"></i>กรรไกร: ตัดแต่ง</span><span><i style="background:var(--exit)"></i>ลูกศร: ย้ายออก</span><span>เส้นประ: ขนาดเป้าหมาย · ผลสีแดง: กำไร · ใบเหลือง: ขาดทุน · เมฆฝน: ขาดทุนเกิน 20% · ประกาย: กำไรเกิน 50%</span></div></div>
+  <div><div class="stage"><div class="scene"><svg id="svg" viewBox="0 150 1000 390" role="img" aria-label="สวนความมั่งคั่งแบบเกาะลอยฟ้า หุ้นแต่ละตัวเป็นต้นไม้หรือหอคอย แตะที่ต้นไม้เพื่อดูรายละเอียด"></svg></div><div class="tip" id="tip" role="dialog" aria-label="รายละเอียด" hidden></div></div><div class="key"><span><b>แตะต้นไม้ อาคาร ตู้จดหมาย น้ำตก หรือ Nitisu เพื่อดูรายละเอียด</b></span><span><i style="background:var(--water)"></i>หยดน้ำ: ควรซื้อเพิ่ม</span><span><i style="background:var(--trim)"></i>กรรไกร: ตัดแต่ง</span><span><i style="background:var(--exit)"></i>ลูกศร: ย้ายออก</span><span>เส้นประ: ขนาดเป้าหมาย · ผลไม้บนต้น: กำไร · ต้นสีส้มอิฐ: ขาดทุน · เมฆฝน: ขาดทุนเกิน 20% · อาคารเส้นประ: พิมพ์เขียวรอสร้าง · น้ำตกกว้างขึ้นตามปันผล</span></div></div>
 </div></section>
 
 <style>
@@ -133,8 +133,8 @@ h1{font-size:clamp(30px,3.8vw,46px);color:light-dark(#1d2a1a,#fff)}
 .item.next{background:var(--card);color:var(--ink);box-shadow:0 0 0 3px var(--gold)}
 </style>
 <section id="collect" class="band"><div class="wrap">
-  <span class="eyebrow">The Collection</span><h2>คอลเลกชันของสวน</h2>
-  <p class="sub">เหรียญตราแต่ละชิ้นได้มาจากวินัยการออม เมื่อพอร์ตถึงหลัก ของชิ้นนั้นจะไปตั้งอยู่ในสวนให้เห็นทุกวัน</p>
+  <span class="eyebrow">The Estate</span><h2>อาณาจักรที่สร้างจากการออม</h2>
+  <p class="sub">ทุกหลักที่พอร์ตไปถึง จะมีสิ่งปลูกสร้างใหม่ขึ้นบนเกาะ ชิ้นถัดไปจะค่อย ๆ ก่อสร้างสูงขึ้นตามเงินที่สะสมจริง ส่วนที่เหลือรออยู่เป็นพิมพ์เขียว</p>
   <div class="shelf" id="shelf"></div>
 </div></section>
 
@@ -340,12 +340,12 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 /* ===== Nitisu Design System · ใช้เหมือนกันทุกหน้า (สวน + ห้องเรียน) =====
    สี: เขียวป่าลึก · ทองแชมเปญ · งาช้าง | ฟอนต์: Anuphan (หัวข้อ/ตัวเลข) + IBM Plex Sans Thai (เนื้อหา) */
 :root,:root[data-theme]{color-scheme:dark;
---bg:#0b120f;--bg2:#0f1814;--ink:#eee8da;--muted:#9fa597;--faint:#6d7468;
---card:#131d18;--card2:#18241e;--line:rgba(214,190,140,.14);--line2:rgba(214,190,140,.28);
---gold:#c8a96b;--gold2:#e6d2a2;--gold3:#8c6d3c;--sage:#93a98a;--up:#9fc493;--dn:#d79a86;
---sky1:#101a24;--sky2:#2a3340;--hill2:#2c3d3c;--hill:#28392f;--grass:#2f4532;--grass2:#26392a;--soil:#4a3527;
---leaf:#466f43;--leaf2:#87a866;--wilt:#94793a;--fruit:#b8573f;--honey:#b98a3e;
---water:#6f97ae;--trim:#b9875a;--exit:#a9545b;--ghost:#d9c493;
+--bg:#15112a;--bg2:#1b1634;--ink:#f6eee6;--muted:#b6aac8;--faint:#877c9c;
+--card:#1f1938;--card2:#271f46;--line:rgba(246,210,180,.14);--line2:rgba(246,210,180,.3);
+--gold:#f4bb5e;--gold2:#ffe2a8;--gold3:#c4813f;--sage:#7fd1c9;--up:#8fe0c0;--dn:#ff9f8a;
+--sky1:#2b2350;--sky2:#6b4a8a;--hill2:#4a3a72;--hill:#5a4683;--grass:#3f6f6a;--grass2:#355f5b;--soil:#4a3527;
+--leaf:#466f43;--leaf2:#87a866;--wilt:#94793a;--fruit:#b8573f;--honey:#f3b28c;
+--water:#7fd1c9;--trim:#f4bb5e;--exit:#ff8f7a;--ghost:#fff6ea;
 --f-display:Anuphan,"IBM Plex Sans Thai",system-ui,sans-serif;--f-text:"IBM Plex Sans Thai",Anuphan,system-ui,sans-serif;
 --r:16px;--sh:0 1px 0 rgba(255,255,255,.03) inset,0 24px 48px -28px rgba(0,0,0,.7)}
 body{background:var(--bg);position:relative;font:15.5px/1.7 var(--f-text);color:var(--ink);-webkit-font-smoothing:antialiased}
@@ -358,13 +358,13 @@ h1,h2,h3,h4,.logo{font-family:var(--f-display)!important;font-weight:500!importa
 .eyebrow::before{content:"";display:inline-block;width:22px;height:1px;background:var(--gold);vertical-align:middle;margin-right:10px}
 
 /* พื้นหลัง */
-#aurora{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(1000px 560px at 82% -6%,rgba(200,169,107,.11),transparent 62%),radial-gradient(900px 640px at -6% 36%,rgba(70,111,67,.13),transparent 60%),var(--bg)}
+#aurora{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(1000px 560px at 82% -6%,rgba(244,187,94,.11),transparent 62%),radial-gradient(900px 640px at -6% 36%,rgba(127,209,201,.07),transparent 60%),var(--bg)}
 #aurora i{display:none}
-#aurora::after{content:"";position:absolute;inset:0;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='none' stroke='%23e6d2a2' stroke-width='1'%3E%3Cpath d='M20 160 C44 112 66 100 100 66 M48 124 c-12 -4 -20 -14 -22 -26 c12 2 20 10 22 26z M68 104 c2 -14 10 -24 22 -28 c-2 12 -10 22 -22 28z M86 84 c-12 -6 -18 -16 -18 -28 c12 4 18 14 18 28z'/%3E%3C/g%3E%3C/svg%3E")}
+#aurora::after{content:"";position:absolute;inset:0;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='none' stroke='%23ffe2a8' stroke-width='1'%3E%3Cpath d='M20 160 C44 112 66 100 100 66 M48 124 c-12 -4 -20 -14 -22 -26 c12 2 20 10 22 26z M68 104 c2 -14 10 -24 22 -28 c-2 12 -10 22 -22 28z M86 84 c-12 -6 -18 -16 -18 -28 c12 4 18 14 18 28z'/%3E%3C/g%3E%3C/svg%3E")}
 #fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 
 /* หน้าเปิด */
-#splash{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:radial-gradient(circle at 50% 48%,#16231c,#070b09 72%);transition:opacity .8s,visibility .8s;cursor:pointer}
+#splash{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:radial-gradient(circle at 50% 48%,#2a2049,#0e0b1c 72%);transition:opacity .8s,visibility .8s;cursor:pointer}
 #splash.out{opacity:0;visibility:hidden}
 #splash .c{text-align:center}
 #splash svg{width:min(110px,30vw);height:auto;overflow:visible}
@@ -376,25 +376,25 @@ h1,h2,h3,h4,.logo{font-family:var(--f-display)!important;font-weight:500!importa
 @keyframes draw{to{stroke-dashoffset:0}}@keyframes fadeup{from{opacity:0;transform:translateY(10px)}}@keyframes grow2{from{transform:scaleX(0)}}
 
 /* เมนู + คำคม */
-nav{background:rgba(11,18,15,.86)!important;backdrop-filter:blur(14px)!important;border-bottom:1px solid var(--line)!important}
+nav{background:rgba(21,17,42,.86)!important;backdrop-filter:blur(14px)!important;border-bottom:1px solid var(--line)!important}
 nav .wrap{padding-block:14px!important}
 .logo{font-size:18px!important;letter-spacing:.01em}
 nav a.l{color:var(--muted)!important;font:500 14.5px var(--f-text)!important}
 nav a.l:hover{color:var(--ink)!important}
 nav a.tab[aria-current=page]{box-shadow:inset 0 -1px 0 var(--gold)!important;color:var(--gold2)!important}
-.quote{background:linear-gradient(90deg,rgba(200,169,107,.06),rgba(200,169,107,.02))!important;color:var(--ink)!important;border-bottom:1px solid var(--line)}
+.quote{background:linear-gradient(90deg,rgba(244,187,94,.06),rgba(244,187,94,.02))!important;color:var(--ink)!important;border-bottom:1px solid var(--line)}
 .quote .wrap{padding-block:12px!important}
-.quote p{font-size:14.5px!important;color:#d8d1c1}
+.quote p{font-size:14.5px!important;color:#e8dcd6}
 .quote p b{color:var(--gold)!important;font-weight:500!important;margin-right:6px}
 .quote svg{opacity:.9}
 
 /* ปุ่ม */
 button{display:inline-flex;align-items:center;justify-content:center;font:500 14px var(--f-text)!important;min-height:40px;padding:0 18px;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.02);color:var(--ink);transition:background .25s,border-color .25s,color .25s}
-button:hover{background:rgba(200,169,107,.1);border-color:var(--gold)}
-button[aria-pressed=true]{background:var(--gold)!important;color:#17120a!important;border-color:var(--gold)!important}
+button:hover{background:rgba(244,187,94,.1);border-color:var(--gold)}
+button[aria-pressed=true]{background:var(--gold)!important;color:#3a220e!important;border-color:var(--gold)!important}
 .priv{min-height:34px!important;padding:0 14px!important;font-size:13px!important;background:transparent!important;border:1px solid var(--line2)!important;color:var(--muted)!important;display:inline-flex;align-items:center}
 .priv:hover{color:var(--ink)!important;border-color:var(--gold)!important}
-.priv[aria-pressed=true]{background:var(--gold)!important;color:#17120a!important;border-color:var(--gold)!important}
+.priv[aria-pressed=true]{background:var(--gold)!important;color:#3a220e!important;border-color:var(--gold)!important}
 .ctrl a{text-decoration:none}
 
 /* ส่วนบน */
@@ -428,19 +428,19 @@ h1{color:var(--ink)!important;font-size:clamp(30px,3.4vw,44px)!important;line-he
 .pc .w{height:5px!important}.pc .w i,.tip .w i{background:var(--sage)!important}
 
 /* การ์ดปันผล */
-.inc{background:linear-gradient(160deg,#17251e,#121a16)!important;border-color:rgba(200,169,107,.3)!important;margin-top:12px!important}
+.inc{background:linear-gradient(160deg,#2a2049,#1d1735)!important;border-color:rgba(244,187,94,.3)!important;margin-top:12px!important}
 .inc small{display:flex!important;align-items:center;color:var(--gold)!important;font-weight:500!important;font-size:12.5px}
 .inc .big{margin-top:6px}
 .inc .big b{font-size:clamp(32px,3vw,40px)!important;font-weight:500!important;color:var(--gold2);letter-spacing:-.01em}
 .inc .big span{color:var(--muted);font-weight:400!important;font-size:14px}
 .inc p{color:var(--muted)!important;font-size:13px!important}
-.inc .jar div{background:linear-gradient(90deg,#55747a,#a5c0bd)!important}
+.inc .jar div{background:linear-gradient(90deg,#3c8f9a,#8fe0d6)!important}
 #src,#csrc{color:var(--faint)!important;font-size:12px!important;margin-top:14px!important}
 #src::before,#csrc::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--sage);margin-right:8px;vertical-align:1px;animation:pulse 2.4s ease-in-out infinite}
 
 /* ฉากสวน */
-.scene{position:relative;border-radius:18px;border:1px solid var(--line2);box-shadow:0 40px 80px -36px rgba(0,0,0,.8);background:#0f1823}
-.scene::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 0 5px rgba(11,18,15,.6),inset 0 0 0 6px rgba(200,169,107,.2),inset 0 0 60px rgba(5,9,7,.5)}
+.scene{position:relative;border-radius:18px;border:1px solid var(--line2);box-shadow:0 40px 80px -36px rgba(0,0,0,.8);background:#2b2350}
+.scene::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 0 5px rgba(21,17,42,.6),inset 0 0 0 6px rgba(244,187,94,.2),inset 0 0 60px rgba(10,7,20,.5)}
 .scene svg{filter:saturate(.92)}
 .scene svg text{font-family:var(--f-text)}
 .key{color:var(--faint)!important;font-size:12px!important;gap:10px 18px!important;padding-top:14px!important}
@@ -454,22 +454,22 @@ h1{color:var(--ink)!important;font-size:clamp(30px,3.4vw,44px)!important;line-he
 .pc{padding:18px 20px!important;gap:8px!important}
 .pc h3{font-size:19px!important;font-weight:600!important;letter-spacing:.02em}
 .pc .n{font-size:13px!important}
-.pc p{color:#cfc8b8;font-size:14px!important;line-height:1.65}
+.pc p{color:#d9cfe0;font-size:14px!important;line-height:1.65}
 .badge{font:500 12px var(--f-text)!important;padding:3px 10px!important;border-radius:999px;background:color-mix(in srgb,var(--bc,#7a8a76) 16%,transparent)!important;border:1px solid color-mix(in srgb,var(--bc,#7a8a76) 55%,transparent);color:color-mix(in srgb,var(--bc,#7a8a76) 55%,#f3ecdc)!important}
 .cards{gap:16px!important}
 .z b{font-weight:500!important}
-.daily{background:linear-gradient(160deg,#17251e,#121a16)!important;color:var(--ink)!important}
+.daily{background:linear-gradient(160deg,#2a2049,#1d1735)!important;color:var(--ink)!important}
 .rt h3,.daily h3,.bd h3{font-size:18px!important}
-pre{background:#070b09!important;border:1px solid var(--line)}
-footer{background:#080d0b!important;color:var(--faint)!important;border-top:1px solid var(--line);font-size:12.5px!important}
-.tip{border-color:var(--line2)!important;background:rgba(15,23,19,.96)!important;backdrop-filter:blur(10px)}
+pre{background:#0e0b1c!important;border:1px solid var(--line)}
+footer{background:#100c20!important;color:var(--faint)!important;border-top:1px solid var(--line);font-size:12.5px!important}
+.tip{border-color:var(--line2)!important;background:rgba(28,22,52,.96)!important;backdrop-filter:blur(10px)}
 .tip h4{font-weight:500!important}
 .pc.flash{animation:flash2 1.8s}
-@keyframes flash2{0%,60%{box-shadow:0 0 0 1px var(--gold2),0 0 30px rgba(200,169,107,.3)}}
+@keyframes flash2{0%,60%{box-shadow:0 0 0 1px var(--gold2),0 0 30px rgba(244,187,94,.3)}}
 
 /* คอลเลกชันเหรียญตรา */
 .shelf{grid-template-columns:repeat(auto-fill,minmax(168px,1fr))!important;gap:16px!important}
-.item{padding:22px 16px 20px!important;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--ink)!important;background:linear-gradient(180deg,#141f19,#101814)!important}
+.item{padding:22px 16px 20px!important;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--ink)!important;background:linear-gradient(180deg,#231c40,#1a1530)!important}
 .item .mw{width:min(132px,100%);margin-bottom:12px;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .item:hover .mw{transform:translateY(-3px) rotate(-3deg)}
 .item .medal{display:block;width:100%;height:auto;max-width:none!important;filter:none!important;opacity:1!important}
@@ -479,8 +479,8 @@ footer{background:#080d0b!important;color:var(--faint)!important;border-top:1px 
 .item span{font:500 13px var(--f-display);color:var(--muted);font-variant-numeric:tabular-nums}
 .item em{font-style:normal;font-size:12px;color:var(--gold2);margin-top:6px;padding:3px 10px;border:1px solid var(--line2);border-radius:999px}
 .item.lock b{color:var(--muted)}
-.item.got{border-color:rgba(200,169,107,.32)}
-.item.next{border-color:var(--gold)!important;box-shadow:0 0 0 1px rgba(200,169,107,.25),0 24px 48px -26px rgba(200,169,107,.35)!important}
+.item.got{border-color:rgba(244,187,94,.32)}
+.item.next{border-color:var(--gold)!important;box-shadow:0 0 0 1px rgba(244,187,94,.25),0 24px 48px -26px rgba(244,187,94,.35)!important}
 .medal .shine{animation:mshine 7s ease-in-out infinite}
 @keyframes mshine{0%,72%{transform:skewX(-20deg) translateX(0)}100%{transform:skewX(-20deg) translateX(260px)}}
 .medal .arc{transition:stroke-dasharray 1.4s ease}
@@ -492,6 +492,35 @@ footer{background:#080d0b!important;color:var(--faint)!important;border-top:1px 
 .band.in .cards>*,.band.in .shelf>*,.band.in .zones>*,.band.in .beds>*{animation:rise .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*50ms)}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
 @media (prefers-reduced-motion:reduce){#splash{display:none}.rv{opacity:1;transform:none}}
+
+
+#garden .hero{grid-template-columns:minmax(0,1fr)!important;gap:28px!important}
+#garden .intro{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:0 32px;align-items:start;padding-bottom:0!important}
+#garden .intro>*{grid-column:1}
+#garden .intro .stats,#garden .intro .inc{grid-column:2}
+#garden .intro .stats{grid-row:1/span 2;margin-top:0!important;align-self:start}
+#garden .intro .inc{grid-row:3/span 2;margin-top:12px!important;align-self:start}
+@media(max-width:860px){#garden .intro{grid-template-columns:minmax(0,1fr)}#garden .intro .stats,#garden .intro .inc{grid-column:1;grid-row:auto}#garden .intro .stats{margin-top:12px!important}}
+.scene svg{min-width:760px!important}
+/* ฉาก Monument Valley */
+.scene{background:#2b2350!important}
+.flow{animation:flow 1.1s linear infinite}@keyframes flow{to{stroke-dashoffset:-26}}
+.coinfall{animation:coinfall 4s linear infinite}@keyframes coinfall{0%{transform:translateY(0);opacity:0}10%{opacity:1}85%{opacity:1}100%{transform:translateY(230px);opacity:0}}
+.bobS{animation:bobS 6s ease-in-out infinite alternate}@keyframes bobS{to{transform:translateY(-10px)}}
+.koi{transform-box:fill-box;transform-origin:center;animation:spin 16s linear infinite}
+.bp *{fill:none!important;stroke:#fff6ea!important;stroke-opacity:.6;stroke-width:1!important;stroke-dasharray:3 3}
+.bp text{display:none}
+.buildline{animation:pulse 1.4s ease-in-out infinite}
+.bld{animation:none}
+/* คอลเลกชันสิ่งปลูกสร้าง */
+.item .mw{width:100%!important;border-radius:12px;padding:10px 6px 0;margin-bottom:14px!important;background:linear-gradient(#4a3a7e,#a8679a 55%,#f0a58c 85%,#fbd2a2);overflow:hidden}
+.item.lock .mw{background:linear-gradient(#2a2350,#3d3168 70%,#4d3d72)}
+.item:hover .mw{transform:none!important}
+.item .bthumb{display:block;width:100%!important;height:100%!important;max-width:none!important;filter:none!important;opacity:1!important}
+.item .mw{height:176px}
+.bthumb .bp *{stroke:#ffe2a8!important;stroke-opacity:.9}
+.bbar{width:80%;height:4px;border-radius:4px;background:rgba(255,255,255,.1);margin:8px auto 2px;overflow:hidden}.bbar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold3),var(--gold2))}
+.item small{font-variant-numeric:tabular-nums}
 </style>
 
 <script>
@@ -526,10 +555,10 @@ const CONFIG = {
     /* ลิงก์ CSV ของแท็บ career_feed ในชีต Stock Monitoring (ดึงข้อมูลมาจากชีตอาชีพด้วย IMPORTRANGE) */
     sheetCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRDW7dH_RFH5zPJMjboXrHnV9rhs709ODJLI6CcfkDx-lzIaNqKEBSE3Akzf_h7cRvuFscSexbX85Z6/pub?gid=3010&single=true&output=csv",
     beds: {
-      "Part 1": { name: "Excel ขั้นสูง + Power BI", color: "#d9b26a" },
-      "Part 2": { name: "SQL + ระบบอัตโนมัติ + AI", color: "#c98a78" },
-      "Part 3": { name: "การเงินการลงทุนสำหรับงานข้อมูล", color: "#c39bb0" },
-      "Part 4": { name: "Python + ภาษาอังกฤษ + CV", color: "#8fa9b8" }
+      "Part 1": { name: "Excel ขั้นสูง + Power BI", color: "#f4bb5e" },
+      "Part 2": { name: "SQL + ระบบอัตโนมัติ + AI", color: "#ff9f8a" },
+      "Part 3": { name: "การเงินการลงทุนสำหรับงานข้อมูล", color: "#e6a3c6" },
+      "Part 4": { name: "Python + ภาษาอังกฤษ + CV", color: "#8fc8e0" }
     }
   },
   /* ===== คำคมของ Nitisu (เพิ่ม ลบ แก้ได้ตามใจ) ===== */
@@ -548,10 +577,10 @@ const CONFIG = {
   /* ชื่อโซนภาษาไทย (key คือเลขหน้าชื่อ Layer ในชีต) */
   zones: {
     1: { name: "กองทองป้องกัน", color: "var(--gold)" },
-    2: { name: "ต้นไม้แกนหลัก", color: "#5f8a72" },
-    3: { name: "สวนผลไม้คัดเลือก", color: "#8aa36a" },
+    2: { name: "ต้นไม้แกนหลัก", color: "#62b09a" },
+    3: { name: "สวนผลไม้คัดเลือก", color: "#a9dcbc" },
     4: { name: "รังผึ้งปันผล", color: "var(--honey)" },
-    5: { name: "กระถางต้นกล้า", color: "#a99bc0" }
+    5: { name: "กระถางต้นกล้า", color: "#c9a3c8" }
   }
 };
 
@@ -740,7 +769,277 @@ function medal(art, state, pct, tier) {
   return s + `</svg>`;
 }
 
-document.getElementById("mdefs").innerHTML = MEDAL_DEFS;
+/* ===== ฉากสวนแบบ Monument Valley: ไอโซเมตริก มินิมอล แสงพาสเทลยามเย็น =====
+   สวนเป็นเกาะลอยหลายชั้น (1 ชั้น = 1 โซน) · ของสะสม = สิ่งปลูกสร้างบนเสาหินรอบเกาะ
+   สร้างเสร็จ = สีเต็ม · ชิ้นถัดไป = กำลังก่อสร้าง (สูงขึ้นตาม %) · ที่เหลือ = พิมพ์เขียว */
+const MV = {
+  top: "#f7e6d4", left: "#eaa592", right: "#b46f8a", edge: "#fff6ea",
+  zTop: { 1: "#fbe7c2", 2: "#e6efdc", 3: "#f7e6d4", 4: "#fbdccb", 5: "#ece4f3" },
+  pil: ["#efe2ee", "#c9a3c8", "#8f6a9a"], pilLock: ["#d9cde0", "#a58fb4", "#715a86"],
+  leaf: ["#a9dcbc", "#62b09a", "#3b7f7a"], core: ["#b5e0c8", "#5aa894", "#2f6f6c"], wilt: ["#ffd2a0", "#ec9f72", "#b86a5c"],
+  gold: ["#ffe7a8", "#f4bb5e", "#c4813f"], tower: ["#ffeedd", "#f3b28c", "#c47b7f"], stone: ["#f4ebe6", "#d8b8b8", "#a17e95"],
+  water: ["#a8ece2", "#63c2bd", "#3c8f9a"], plum: "#3a2a4e", trunk: "#7a4f5e"
+};
+const IA = 26, IB = 13;
+let BB = null;
+const P = (i, j, z = 0) => { const x = (i - j) * IA, y = (i + j) * IB - z; if (BB) { if (x < BB[0]) BB[0] = x; if (y < BB[1]) BB[1] = y; if (x > BB[2]) BB[2] = x; if (y > BB[3]) BB[3] = y; } return [x, y]; };
+const L = (i, j, z = 0) => [(i - j) * IA, (i + j) * IB - z];
+const pts = a => a.map(p => f1(p[0]) + "," + f1(p[1])).join(" ");
+function box(pf, i, j, w, d, z0, h, c, o = {}) {
+  const t = [pf(i, j, z0 + h), pf(i + w, j, z0 + h), pf(i + w, j + d, z0 + h), pf(i, j + d, z0 + h)];
+  const lf = [pf(i, j + d, z0 + h), pf(i + w, j + d, z0 + h), pf(i + w, j + d, z0), pf(i, j + d, z0)];
+  const rt = [pf(i + w, j, z0 + h), pf(i + w, j + d, z0 + h), pf(i + w, j + d, z0), pf(i + w, j, z0)];
+  let s = `<polygon points="${pts(lf)}" fill="${c[1]}"/><polygon points="${pts(rt)}" fill="${c[2]}"/><polygon points="${pts(t)}" fill="${c[0]}"/>`;
+  if (o.edge !== false) s += `<polyline points="${pts([t[3], t[2], t[1]])}" fill="none" stroke="${o.edge || MV.edge}" stroke-width="1" stroke-opacity=".7"/>`;
+  return s;
+}
+function pyramid(pf, i, j, w, d, z0, h, c) {
+  const a = pf(i + w / 2, j + d / 2, z0 + h), b1 = pf(i, j + d, z0), b2 = pf(i + w, j + d, z0), b3 = pf(i + w, j, z0);
+  return `<polygon points="${pts([a, b1, b2])}" fill="${c[1]}"/><polygon points="${pts([a, b2, b3])}" fill="${c[2]}"/>`;
+}
+function cyl(cx, cy, r, h, c) {
+  return `<path d="M${f1(cx - r)} ${f1(cy)} v${f1(-h)} a${f1(r)} ${f1(r / 2)} 0 0 0 ${f1(2 * r)} 0 v${f1(h)} a${f1(r)} ${f1(r / 2)} 0 0 1 ${f1(-2 * r)} 0z" fill="${c[1]}"/><path d="M${f1(cx)} ${f1(cy + r / 2)} a${f1(r)} ${f1(r / 2)} 0 0 0 ${f1(r)} ${f1(-r / 2)} v${f1(-h)} a${f1(r)} ${f1(r / 2)} 0 0 1 ${f1(-r)} ${f1(r / 2)}z" fill="${c[2]}"/><ellipse cx="${f1(cx)}" cy="${f1(cy - h)}" rx="${f1(r)}" ry="${f1(r / 2)}" fill="${c[0]}"/>`;
+}
+function cone(cx, cy, r, h, c) {
+  return `<path d="M${f1(cx - r)} ${f1(cy)} L${f1(cx)} ${f1(cy - h)} L${f1(cx)} ${f1(cy + r / 2)} A${f1(r)} ${f1(r / 2)} 0 0 1 ${f1(cx - r)} ${f1(cy)}z" fill="${c[1]}"/><path d="M${f1(cx + r)} ${f1(cy)} L${f1(cx)} ${f1(cy - h)} L${f1(cx)} ${f1(cy + r / 2)} A${f1(r)} ${f1(r / 2)} 0 0 0 ${f1(cx + r)} ${f1(cy)}z" fill="${c[2]}"/>`;
+}
+function ball(cx, cy, r, c) {
+  return `<circle cx="${f1(cx)}" cy="${f1(cy)}" r="${f1(r)}" fill="${c[2]}"/><path d="M${f1(cx - r * .2)} ${f1(cy - r * .98)} A${f1(r)} ${f1(r)} 0 0 0 ${f1(cx - r * .2)} ${f1(cy + r * .98)} A${f1(r * .9)} ${f1(r)} 0 0 1 ${f1(cx - r * .2)} ${f1(cy - r * .98)}z" fill="${c[1]}"/><circle cx="${f1(cx - r * .5)}" cy="${f1(cy - r * .2)}" r="${f1(r * .32)}" fill="${c[0]}" opacity=".9"/><circle cx="${f1(cx)}" cy="${f1(cy)}" r="${f1(r)}" fill="none" stroke="${MV.edge}" stroke-width=".8" stroke-opacity=".35"/>`;
+}
+
+/* ---------- สิ่งปลูกสร้าง (วาดรอบจุดกึ่งกลางฐาน 0,0) ---------- */
+const BUILD = {
+  sign: { h: 62, d: () => {
+    const c = MV.stone; let s = box(L, -1.3, -.25, .45, .5, 0, 48, c) + box(L, .85, -.25, .45, .5, 0, 48, c);
+    s += box(L, -1.5, -.4, 3, .8, 48, 8, MV.tower) + box(L, -1.7, -.5, 3.4, 1, 56, 4, c);
+    const p = L(-.2, .41, 38); s += `<g transform="translate(${f1(p[0])} ${f1(p[1])}) skewY(26.57)"><rect x="-16" y="-8" width="32" height="14" rx="1.5" fill="#f4bb5e"/><text y="2.5" text-anchor="middle" font-family="Anuphan,sans-serif" font-size="8" font-weight="600" fill="#5a3a2e">NITISU</text></g>`;
+    return s; } },
+  well: { h: 70, d: () => {
+    let s = cyl(0, 0, 24, 18, MV.stone) + `<ellipse cx="0" cy="-18" rx="18" ry="9" fill="${MV.water[1]}"/><ellipse cx="-4" cy="-20" rx="7" ry="2.4" fill="${MV.water[0]}"/>`;
+    s += `<rect x="-20" y="-52" width="4" height="36" fill="${MV.trunk}"/><rect x="16" y="-52" width="4" height="36" fill="#5e3c4c"/><path d="M-20 -36 H20" stroke="#5e3c4c" stroke-width="2.4"/><path d="M0 -36 v10" stroke="#8a6a7a"/><rect x="-3.5" y="-27" width="7" height="6" fill="#c47b7f"/>`;
+    return s + cone(0, -50, 30, 22, ["", "#eaa592", "#b46f8a"]); } },
+  greenhouse: { h: 64, d: () => {
+    const g = ["rgba(200,240,236,.55)", "rgba(150,215,210,.55)", "rgba(110,170,180,.6)"];
+    let s = box(L, -1.3, -.9, 2.6, 1.8, 0, 4, MV.stone);
+    s += `<circle cx="-14" cy="-8" r="7" fill="${MV.leaf[2]}"/><circle cx="6" cy="-2" r="8" fill="${MV.leaf[1]}"/><circle cx="20" cy="-12" r="6" fill="#ec9f72"/>`;
+    s += box(L, -1.2, -.8, 2.4, 1.6, 4, 30, g, { edge: "#fff" }) + pyramid(L, -1.2, -.8, 2.4, 1.6, 34, 26, ["", "rgba(220,250,245,.6)", "rgba(140,200,205,.65)"]);
+    const f = [L(-1.2, .8, 4), L(-1.2, .8, 34), L(1.2, .8, 34), L(1.2, .8, 4)];
+    s += `<path d="M${pts([L(0, .8, 4), L(0, .8, 34)])} M${pts([L(1.2, 0, 4), L(1.2, 0, 34)])} M${pts([L(-1.2, .8, 19), L(1.2, .8, 19)])} M${pts([L(1.2, .8, 19), L(1.2, -.8, 19)])}" stroke="#fff" stroke-width=".9" opacity=".75" fill="none"/>`;
+    return s + `<circle cx="${f1(L(0, 0, 60)[0])}" cy="${f1(L(0, 0, 60)[1])}" r="2.4" fill="#f4bb5e"/>`; } },
+  pond: { h: 34, d: () => {
+    let s = box(L, -1.6, -1.6, 3.2, 3.2, 0, 7, MV.stone) + `<polygon points="${pts([L(-1.3, -1.3, 7), L(1.3, -1.3, 7), L(1.3, 1.3, 7), L(-1.3, 1.3, 7)])}" fill="${MV.water[1]}"/><polygon points="${pts([L(-1.1, -1.1, 7), L(1.1, -1.1, 7), L(1.1, 1.1, 7), L(-1.1, 1.1, 7)])}" fill="${MV.water[0]}" opacity=".5"/>`;
+    s += `<g class="koi"><ellipse cx="-12" cy="-6" rx="7" ry="3" fill="#ff9b6a"/><path d="M-19 -6 l-5 -3 v6z" fill="#ff9b6a"/><ellipse cx="12" cy="0" rx="6" ry="2.6" fill="#fff6ea"/><path d="M18 0 l5 -3 v6z" fill="#fff6ea"/></g>`;
+    s += `<ellipse cx="18" cy="-14" rx="7" ry="3.4" fill="${MV.leaf[1]}"/><circle cx="18" cy="-17" r="3" fill="#ffc2c8"/><ellipse cx="-20" cy="6" rx="6" ry="3" fill="${MV.leaf[1]}"/>`;
+    return s + `<path d="M${f1(L(-1.6, .3, 7)[0])} ${f1(L(-1.6, .3, 7)[1])} Q${f1(L(0, .3, 26)[0])} ${f1(L(0, .3, 26)[1])} ${f1(L(1.6, .3, 7)[0])} ${f1(L(1.6, .3, 7)[1])}" stroke="#c47b7f" stroke-width="4" fill="none"/>`; } },
+  windmill: { h: 132, d: () => {
+    const b = .8, t = .42, H = 74, q = (i, j, z) => L(i, j, z);
+    const lf = [q(-t, t, H), q(t, t, H), q(b, b, 0), q(-b, b, 0)], rt = [q(t, -t, H), q(t, t, H), q(b, b, 0), q(b, -b, 0)];
+    let s = `<polygon points="${pts(lf)}" fill="#f6e1cf"/><polygon points="${pts(rt)}" fill="#cf9aa4"/>`;
+    s += `<path d="M${pts([q(-.05, .62, 8)])} v-14" stroke="#7a4f5e" stroke-width="7" stroke-linecap="round"/>`;
+    const w1 = q(.1, .48, 44); s += `<rect x="${f1(w1[0] - 3)}" y="${f1(w1[1] - 6)}" width="6" height="8" rx="3" fill="#7a4f5e"/>`;
+    s += pyramid(q, -t - .08, -t - .08, 2 * t + .16, 2 * t + .16, H, 22, ["", "#eaa592", "#b46f8a"]);
+    const hub = q(0, t + .05, H - 6);
+    s += `<g transform="translate(${f1(hub[0])} ${f1(hub[1])})"><g class="spin" style="animation-duration:9s">${[0, 90, 180, 270].map(a => `<g transform="rotate(${a})"><rect x="-1.4" y="-46" width="2.8" height="44" fill="#fff6ea"/><rect x="1.4" y="-44" width="9" height="32" fill="#fff6ea" opacity=".85"/><path d="M1.4 -44 h9 M1.4 -34 h9 M1.4 -24 h9" stroke="#cf9aa4" stroke-width=".7"/></g>`).join("")}</g><circle r="4" fill="#7a4f5e"/></g>`;
+    return s; } },
+  treehouse: { h: 120, d: () => {
+    let s = box(L, -.22, -.22, .44, .44, 0, 50, ["#9a6a78", MV.trunk, "#5e3c4c"]);
+    s += ball(0, -78, 38, MV.core);
+    s += box(L, -.7, -.7, 1.4, 1.4, 48, 18, MV.tower) + pyramid(L, -.8, -.8, 1.6, 1.6, 66, 16, ["", "#eaa592", "#b46f8a"]);
+    const dr = L(.2, .7, 50); s += `<rect x="${f1(dr[0] - 3)}" y="${f1(dr[1] - 12)}" width="6" height="10" rx="3" fill="#7a4f5e"/>`;
+    const a = L(.5, 1.6, 0), b2 = L(.5, .7, 48); s += `<path d="M${f1(a[0] - 4)} ${f1(a[1])} L${f1(b2[0] - 4)} ${f1(b2[1])} M${f1(a[0] + 4)} ${f1(a[1])} L${f1(b2[0] + 4)} ${f1(b2[1])}" stroke="#7a4f5e" stroke-width="1.6"/>`;
+    for (let k = 1; k < 6; k++) { const y = a[1] + (b2[1] - a[1]) * k / 6, x = a[0] + (b2[0] - a[0]) * k / 6; s += `<path d="M${f1(x - 4)} ${f1(y)} h8" stroke="#7a4f5e" stroke-width="1.2"/>`; }
+    return s; } },
+  goldtree: { h: 116, d: () => {
+    let s = `<circle cx="0" cy="-70" r="58" fill="url(#mvGlow)"/>` + box(L, -.2, -.2, .4, .4, 0, 44, MV.gold);
+    s += ball(0, -76, 34, MV.gold);
+    [[-14, -84], [10, -94], [16, -70], [-6, -62], [-20, -66]].forEach(([x, y]) => s += `<circle cx="${x}" cy="${y}" r="3.4" fill="#fff6d0"/>`);
+    return s + `<path class="tw" d="M28 -108 l2 -6 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2z" fill="#fff6d0"/>`; } },
+  castle: { h: 140, d: () => {
+    const c = MV.stone; let s = box(L, -1.4, -1.4, 2.8, 2.8, 0, 32, c);
+    s += `<polygon points="${pts([L(-.3, 1.4, 0), L(.3, 1.4, 0), L(.3, 1.4, 16), L(0, 1.4, 21), L(-.3, 1.4, 16)])}" fill="#7a4f5e"/>`;
+    s += box(L, -.8, -.8, 1.6, 1.6, 32, 40, MV.tower) + pyramid(L, -.9, -.9, 1.8, 1.8, 72, 30, ["", "#eaa592", "#b46f8a"]);
+    [[-1.5, 1, 1], [1, -1.5, 1], [1, 1, 1]].forEach(([i, j]) => { s += box(L, i, j, .55, .55, 32, 34, c) + pyramid(L, i - .05, j - .05, .65, .65, 66, 22, ["", "#eaa592", "#b46f8a"]); });
+    const f = L(0, 0, 102); s += `<path d="M${f1(f[0])} ${f1(f[1])} v-18" stroke="#7a4f5e" stroke-width="1.4"/><path d="M${f1(f[0])} ${f1(f[1] - 18)} l12 3 l-12 4z" fill="#f4bb5e"/>`;
+    const w = L(0, .8, 52); s += `<rect x="${f1(w[0] - 3)}" y="${f1(w[1] - 9)}" width="6" height="9" rx="3" fill="#7a4f5e"/>`;
+    return s; } },
+  island: { h: 120, d: () => {
+    let s = `<g class="bobS"><path d="M-46 0 Q0 26 46 0 L22 30 L6 58 L-4 74 L-16 44 L-34 22z" fill="${MV.right}"/><path d="M-46 0 Q-20 14 0 16 L-4 74 L-16 44 L-34 22z" fill="${MV.left}"/>`;
+    s += `<ellipse cx="0" cy="0" rx="46" ry="16" fill="#cfe7c9"/><ellipse cx="0" cy="-2" rx="42" ry="13" fill="#e6f2da"/>`;
+    s += `<path d="M30 6 v70" stroke="${MV.water[0]}" stroke-width="5" stroke-dasharray="4 4" class="flow" opacity=".9"/>`;
+    s += box(L, -.25, -.25, .5, .5, 0, 26, ["#9a6a78", MV.trunk, "#5e3c4c"]) + ball(4, -44, 22, MV.leaf) + box(L, .5, -1.2, .7, .7, 0, 14, MV.tower) + pyramid(L, .45, -1.25, .8, .8, 14, 10, ["", "#eaa592", "#b46f8a"]);
+    return s + `</g>`; } }
+};
+let CLIPN = 0;
+function building(art, state, pct, pre = "bc") {
+  const B = BUILD[art]; if (!B) return "";
+  if (state === "got") return `<g class="bld">${B.d()}</g>`;
+  let s = `<g class="bp">${B.d()}</g>`;
+  if (state === "next") {
+    const id = pre + (++CLIPN), y = -B.h * Math.max(.04, pct);
+    s += `<clipPath id="${id}"><rect x="-120" y="${f1(y)}" width="240" height="${f1(-y + 80)}"/></clipPath><g clip-path="url(#${id})">${B.d()}</g>`;
+    s += `<g class="buildline"><path d="M-46 ${f1(y)} H46" stroke="#fff6d0" stroke-width="1.6" stroke-dasharray="2 3"/><circle cx="-46" cy="${f1(y)}" r="2" fill="#fff6d0"/><circle cx="46" cy="${f1(y)}" r="2" fill="#fff6d0"/></g>`;
+  }
+  return s;
+}
+function plot(pf, i, j, top, st) {
+  const c = st === "lock" ? MV.pilLock : MV.pil;
+  return box(pf, i - 1.6, j - 1.6, 3.2, 3.2, top - 150, 150, c) + `<polygon points="${pts([pf(i - 1.6, j - 1.6, top), pf(i + 1.6, j - 1.6, top), pf(i + 1.6, j + 1.6, top), pf(i - 1.6, j + 1.6, top)])}" fill="none" stroke="#fff" stroke-opacity="${st === "lock" ? .5 : .25}" stroke-dasharray="${st === "lock" ? "3 4" : "0"}" transform="translate(0 0)"/>`;
+}
+function buildingThumb(art, state, pct) {
+  const B = BUILD[art], vh = Math.max(110, B.h + 70);
+  return `<svg class="bthumb" viewBox="-104 ${-B.h - 44} 208 ${B.h + 124}" aria-hidden="true">${box(L, -1.7, -1.7, 3.4, 3.4, -40, 40, state === "lock" ? MV.pilLock : MV.pil)}${building(art, state, pct, "bt")}</svg>`;
+}
+
+/* ---------- ของในสวน ---------- */
+function isoItem(h, gx, gy, val, tgt, maxV) {
+  const k = Math.sqrt(Math.max(0, val) / maxV), kg = Math.sqrt(Math.max(0, tgt) / maxV), wilt = h.gain !== null && h.gain < 0;
+  let s = "", top = gy;
+  if (h.n === 1) {
+    const n = h.value > 0 ? Math.max(1, Math.round(1 + k * 9)) : 0;
+    s += `<ellipse cx="${f1(gx)}" cy="${f1(gy + 2)}" rx="26" ry="10" fill="${MV.plum}" opacity=".12"/>`;
+    const rows = [[-.55, -.1], [.0, -.1], [-.28, .35], [.28, .35], [-.55, .35], [-.28, -.1], [0, .1], [-.14, .2], [.14, .0], [-.42, .05]];
+    for (let q = 0; q < n; q++) { const [di, dj] = rows[q % rows.length], z = Math.floor(q / 4) * 6; const o = L(di, dj, z); s += `<g transform="translate(${f1(gx + o[0])} ${f1(gy + o[1])})">${box(L, 0, 0, .55, .3, 0, 6, MV.gold, { edge: "#fff6d0" })}</g>`; }
+    if (!n) s += `<polygon points="${pts([L(-.8, -.8), L(.8, -.8), L(.8, .8), L(-.8, .8)].map(p => [p[0] + gx, p[1] + gy]))}" fill="none" stroke="${MV.plum}" stroke-opacity=".35" stroke-dasharray="3 3"/>`;
+    const gh = 6 + Math.round(kg * 9) * 2; s += `<rect x="${f1(gx - 18)}" y="${f1(gy - 8 - gh)}" width="36" height="${gh}" rx="3" fill="none" stroke="${MV.plum}" stroke-opacity=".3" stroke-dasharray="2 4"/>`;
+    top = gy - 16 - Math.max(gh, Math.ceil(n / 4) * 6);
+  } else if (h.n === 4) {
+    const fl = h.value > 0 ? Math.max(1, Math.round(1 + k * 8)) : 0, flG = Math.max(1, Math.round(1 + kg * 8)), FH = 13, c = MV.tower;
+    s += `<ellipse cx="${f1(gx + 4)}" cy="${f1(gy + 3)}" rx="24" ry="10" fill="${MV.plum}" opacity=".14"/>`;
+    s += `<g transform="translate(${f1(gx)} ${f1(gy)})">`;
+    s += `<polygon points="${pts([L(-.62, -.62, flG * FH), L(.62, -.62, flG * FH), L(.62, .62, flG * FH), L(-.62, .62, flG * FH)])}" fill="none" stroke="${MV.plum}" stroke-opacity=".35" stroke-dasharray="2 4"/><path d="M${pts([L(-.62, .62, flG * FH), L(-.62, .62, 0)])}M${pts([L(.62, -.62, flG * FH), L(.62, -.62, 0)])}" fill="none" stroke="${MV.plum}" stroke-opacity=".25" stroke-dasharray="2 4"/>`;
+    for (let q = 0; q < fl; q++) {
+      s += `<g class="grow" style="animation-delay:${q * .05}s">${box(L, -.55, -.55, 1.1, 1.1, q * FH, FH, q % 2 ? ["#ffe3c8", "#f0a988", "#bd7480"] : c)}`;
+      s += `<polygon points="${pts([L(-.14, .55, q * FH + 3), L(.14, .55, q * FH + 3), L(.14, .55, q * FH + 9), L(0, .55, q * FH + 11), L(-.14, .55, q * FH + 9)])}" fill="#7a4f5e" opacity=".75"/><polygon points="${pts([L(.55, .14, q * FH + 3), L(.55, -.14, q * FH + 3), L(.55, -.14, q * FH + 9), L(.55, 0, q * FH + 11), L(.55, .14, q * FH + 9)])}" fill="#5e3c4c" opacity=".7"/></g>`;
+    }
+    if (fl) { const dz = fl * FH; s += `<path d="M${pts([L(-.55, .55, dz), L(0, 0, dz + 16), L(.55, .55, dz)])}z" fill="#eaa592"/><path d="M${pts([L(.55, .55, dz), L(0, 0, dz + 16), L(.55, -.55, dz)])}z" fill="#b46f8a"/>`; }
+    s += `</g>`;
+    if (fl) for (let b = 0; b < 2; b++) s += `<circle class="ff" style="animation-delay:-${b * 2}s" cx="${f1(gx + (b ? -18 : 20))}" cy="${f1(gy - fl * FH * .7)}" r="2.2" fill="#ffe29a"/>`;
+    top = gy - Math.max(fl, flG) * FH - 26;
+  } else if (h.n === 5) {
+    const sh = h.value > 0 ? 10 + k * 40 : 0;
+    s += `<ellipse cx="${f1(gx)}" cy="${f1(gy + 2)}" rx="16" ry="7" fill="${MV.plum}" opacity=".14"/><g transform="translate(${f1(gx)} ${f1(gy)})">${box(L, -.4, -.4, .8, .8, 0, 10, MV.tower)}</g>`;
+    s += `<path d="M${f1(gx)} ${f1(gy - 10)} v${f1(-(10 + kg * 40))}" stroke="${MV.plum}" stroke-opacity=".3" stroke-dasharray="2 3"/>`;
+    if (sh) { const t = gy - 10 - sh, c = wilt ? MV.wilt : MV.leaf;
+      s += `<g class="sway"><path d="M${f1(gx)} ${f1(gy - 10)} V${f1(t)}" stroke="${c[2]}" stroke-width="2"/><path d="M${f1(gx)} ${f1(gy - 10 - sh * .45)} q-10 -6 -14 2 q8 4 14 -2z" fill="${c[1]}"/><path d="M${f1(gx)} ${f1(gy - 10 - sh * .7)} q10 -6 14 2 q-8 4 -14 -2z" fill="${c[0]}"/><circle cx="${f1(gx)}" cy="${f1(t - 3)}" r="5" fill="${wilt ? "#ffd2a0" : "#ffc2c8"}"/><circle cx="${f1(gx)}" cy="${f1(t - 3)}" r="2" fill="#f4bb5e"/></g>`; }
+    top = gy - 10 - Math.max(sh, 10 + kg * 40) - 12;
+  } else {
+    const big = h.n === 2, c = wilt ? MV.wilt : big ? MV.core : MV.leaf;
+    const R = h.value > 0 ? (big ? 18 : 15) + k * (big ? 30 : 26) : 0, RG = (big ? 18 : 15) + kg * (big ? 30 : 26), th = big ? 18 + k * 14 : 10 + k * 10;
+    s += `<ellipse cx="${f1(gx + R * .3)}" cy="${f1(gy + 3)}" rx="${f1(Math.max(12, R * .9))}" ry="${f1(Math.max(5, R * .4))}" fill="${MV.plum}" opacity=".14"/>`;
+    if (big) s += `<path d="M${f1(gx - RG)} ${f1(gy - th - RG * .3)} L${f1(gx)} ${f1(gy - th - RG * 2.3)} L${f1(gx + RG)} ${f1(gy - th - RG * .3)}" fill="none" stroke="${MV.plum}" stroke-opacity=".35" stroke-dasharray="2 4"/>`;
+    else s += `<circle cx="${f1(gx)}" cy="${f1(gy - th - RG)}" r="${f1(RG)}" fill="none" stroke="${MV.plum}" stroke-opacity=".35" stroke-dasharray="2 4"/>`;
+    if (R) {
+      s += `<g class="sway grow"><g transform="translate(${f1(gx)} ${f1(gy)})">${box(L, -.13, -.13, .26, .26, 0, th + 4, ["#9a6a78", MV.trunk, "#5e3c4c"], { edge: false })}</g>`;
+      if (big) { for (let t = 0; t < 3; t++) { const rr = R * (1 - t * .22), yy = gy - th - R * .2 - t * R * .62; s += cone(gx, yy, rr, rr * 1.05, c); } }
+      else s += ball(gx, gy - th - R * .9, R, c);
+      const cy = gy - th - R * .9;
+      if (h.gain > 0) { const rf = rnd(seedOf(h.ticker)), n = Math.min(8, Math.max(1, Math.ceil(h.gain * 14))); for (let q = 0; q < n; q++) { const a = rf() * 6.28, dd = Math.sqrt(rf()) * R * .7; s += `<circle cx="${f1(gx + Math.cos(a) * dd)}" cy="${f1((big ? cy - R * .4 : cy) + Math.sin(a) * dd * .8)}" r="${f1(Math.max(2.2, R * .09))}" fill="${big ? "#f4bb5e" : "#ff8f7a"}" stroke="#fff6ea" stroke-width=".6"/>`; } }
+      s += `</g>`;
+      if (h.gain > .5) for (let q = 0; q < 2; q++) s += `<path class="tw" style="animation-delay:-${q * 1.3}s" d="M${f1(gx + (q ? -R : R))} ${f1(cy - R * .6)} l1.6 -4.5 l1.6 4.5 l4.5 1.6 l-4.5 1.6 l-1.6 4.5 l-1.6 -4.5 l-4.5 -1.6z" fill="#fff6d0"/>`;
+      if (h.gain !== null && h.gain < -.2) s += `<g transform="translate(${f1(gx)} ${f1(cy - R * (big ? 2.2 : 1.3) - 6)})"><rect x="-16" y="-6" width="32" height="12" rx="6" fill="#d9cde0"/><rect x="-8" y="-11" width="18" height="10" rx="5" fill="#d9cde0"/>${[-8, 0, 8].map((x, q) => `<line class="rain" style="animation-delay:-${q * .3}s" x1="${x}" y1="8" x2="${x - 2}" y2="14" stroke="#a58fb4" stroke-width="1.4" stroke-linecap="round"/>`).join("")}</g>`;
+    }
+    top = gy - th - Math.max(R, RG) * (big ? 2.4 : 1.9) - 8;
+  }
+  return { s, top };
+}
+
+/* ---------- ฉากทั้งหมด ---------- */
+function isoScene(d, hs, ms, unlocked, next, prev) {
+  BB = [1e9, 1e9, -1e9, -1e9]; CLIPN = 0;
+  const maxV = Math.max(1, ...hs.map(h => Math.max(h.value, h.target * d.total)));
+  const draws = [], LBL = []; const add = (k, s) => draws.push([k, s]);
+  /* แบ่งชั้นตามโซน: โซนที่มีของน้อยรวมกับโซนถัดไป */
+  const zones = [...new Set(hs.map(h => h.n))].sort((a, b) => a - b), groups = [];
+  zones.forEach(z => { const items = hs.filter(h => h.n === z), g = groups[groups.length - 1]; if (g && (g.items.length + items.length <= 3 || items.length <= 1)) { g.items.push(...items); g.zs.push(z); } else groups.push({ zs: [z], items: [...items] }); });
+  const PER = 5, SP = 3.5, RD = 4.3;
+  let j0 = 0, i0 = 0; const T = [];
+  groups.forEach((g, k) => {
+    const rows = Math.ceil(g.items.length / PER), per = Math.ceil(g.items.length / rows), w = per * SP + 1.4, dd = rows * RD + .9, zt = 96 - k * 30;
+    T.push({ ...g, k, i0, j0, w, d: dd, zt, rows, per }); j0 += dd; i0 += dd * .55;
+  });
+  const I1 = Math.max(...T.map(t => t.i0 + t.w)), J1 = Math.max(...T.map(t => t.j0 + t.d));
+  /* เกาะแต่ละชั้น + ของในชั้น */
+  T.forEach(t => {
+    const tk = t.k * 10, ztop = MV.zTop[t.zs[t.zs.length - 1]] || MV.top;
+    let s = box(P, t.i0, t.j0, t.w, t.d, t.zt - 260, 260, [ztop, MV.left, MV.right]);
+    for (let q = 1; q < 5; q++) { const zz = t.zt - q * 46; s += `<polyline points="${pts([P(t.i0, t.j0 + t.d, zz), P(t.i0 + t.w, t.j0 + t.d, zz), P(t.i0 + t.w, t.j0, zz)])}" fill="none" stroke="#fff" stroke-opacity=".12"/>`; }
+    const lp = P(t.i0 + .5, t.j0 + t.d, t.zt - 20), nm = t.zs.map(z => (CONFIG.zones[z] || { name: "โซน " + z }).name).join(" · ");
+    s += `<text transform="translate(${f1(lp[0])} ${f1(lp[1])}) skewY(26.57)" font-family="Anuphan,sans-serif" font-size="12" font-weight="500" letter-spacing=".5" fill="#fff6ea" opacity=".95">${esc(nm)}</text>`;
+    add(tk, s);
+    t.items.forEach((h, q) => {
+      const row = Math.floor(q / t.per), col = q % t.per, ci = t.i0 + 1.6 + col * SP, cj = t.j0 + 1.5 + row * RD, g = P(ci, cj, t.zt);
+      const it = isoItem(h, g[0], g[1], h.value, h.target * d.total, maxV), idx = TIPW.indexOf(h), a = actionInfo(h.action);
+      P(ci, cj, t.zt + (g[1] - it.top));
+      const lb = P(ci, cj + 1.05, t.zt);
+      const sx = `<g class="pl" data-k="w" data-i="${idx}" tabindex="0" role="button" aria-label="${esc(h.ticker)} มูลค่า ${usd(h.value)}${a ? " ควร" + a.t : ""}">${it.s}${badge(f1(g[0]), f1(it.top), h)}
+${hit(g[0] - 36, it.top - 14, 72, g[1] - it.top + 44)}</g>`;
+      add(tk + .001 * (q + 1), sx);
+      LBL.push(`<g class="pl lbl" data-k="w" data-i="${idx}"><rect x="${f1(lb[0] - 30)}" y="${f1(lb[1] - 8)}" width="60" height="29" rx="9" fill="#fff6ea" opacity=".82"/>`+`<text x="${f1(lb[0])}" y="${f1(lb[1] + 4)}" text-anchor="middle" font-family="Anuphan,sans-serif" font-size="12" font-weight="600" fill="${MV.plum}">${esc(h.ticker)}</text>
+        <text x="${f1(lb[0])}" y="${f1(lb[1] + 16)}" text-anchor="middle" font-family="Anuphan,sans-serif" font-size="10" fill="${MV.plum}" opacity=".7">${h.value > 0 ? usd(h.value) : "รอปลูก"}</text>`+`</g>`);
+    });
+  });
+  /* ลำธารปันผล: สระบนชั้นล่างสุด + น้ำตกตกจากขอบเกาะ */
+  const lt = T[T.length - 1], mo = d.incMo || 0, kk = Math.min(1, Math.sqrt(mo / 500)), ww = .5 + kk * 1.6, wj = lt.j0 + .5;
+  { const pool = [P(lt.i0 + lt.w - 1.2, wj, lt.zt), P(lt.i0 + lt.w, wj, lt.zt), P(lt.i0 + lt.w, wj + ww, lt.zt), P(lt.i0 + lt.w - 1.2, wj + ww, lt.zt)];
+    const fall = [P(lt.i0 + lt.w, wj, lt.zt), P(lt.i0 + lt.w, wj + ww, lt.zt), P(lt.i0 + lt.w, wj + ww, lt.zt - 300), P(lt.i0 + lt.w, wj, lt.zt - 300)];
+    let s = `<g class="pl" data-k="inc" tabindex="0" role="button" aria-label="ลำธารปันผล ${usd2(mo)} ต่อเดือน"><polygon points="${pts(pool)}" fill="${MV.water[1]}"/><polygon points="${pts(fall)}" fill="url(#mvFall)"/>`;
+    for (let q = 0; q < 4; q++) { const a = P(lt.i0 + lt.w, wj + ww * (q + .5) / 4, lt.zt), b = P(lt.i0 + lt.w, wj + ww * (q + .5) / 4, lt.zt - 280); s += `<line class="flow" style="animation-delay:-${q * .3}s" x1="${f1(a[0])}" y1="${f1(a[1])}" x2="${f1(b[0])}" y2="${f1(b[1])}" stroke="#ffffff" stroke-opacity=".55" stroke-width="1.4" stroke-dasharray="10 16"/>`; }
+    const n = mo > 0 ? Math.max(2, Math.min(14, Math.round(mo / 8))) : 0, c0 = P(lt.i0 + lt.w, wj + ww / 2, lt.zt);
+    for (let q = 0; q < n; q++) s += `<g class="coinfall" style="animation-delay:-${f1(q * 4 / n)}s"><g transform="translate(${f1(c0[0] + ((q * 7) % 9 - 4))} ${f1(c0[1])})"><circle r="5" fill="#f4bb5e" stroke="#fff6d0" stroke-width="1"/><text y="2.6" text-anchor="middle" font-size="6.5" font-weight="700" fill="#7a4f2e" font-family="Anuphan,sans-serif">$</text></g></g>`;
+    const lbp = P(lt.i0 + lt.w + .4, wj + ww + .6, lt.zt - 70);
+    s += `<g transform="translate(${f1(lbp[0])} ${f1(lbp[1])})"><rect x="0" y="-12" width="132" height="24" rx="12" fill="rgba(58,42,78,.72)"/><text x="66" y="4" text-anchor="middle" font-family="Anuphan,sans-serif" font-size="11.5" font-weight="500" fill="#fff6ea">ปันผล ${usd2(mo)}/เดือน</text></g>`;
+    s += hit(Math.min(fall[0][0], fall[1][0]) - 8, pool[0][1] - 10, Math.abs(fall[1][0] - fall[0][0]) + 150, 320) + `</g>`;
+    add(lt.k * 10 + 5, s); }
+  /* สิ่งปลูกสร้าง (ของสะสม) บนเสาหินรอบเกาะ */
+  const t0 = T[0], SL = {};
+  const back = ["well", "greenhouse", "pond", "windmill", "treehouse"], side = ["goldtree", "castle"];
+  back.forEach((a, q) => SL[a] = [t0.i0 - 1 + q * 4.1, t0.j0 - 4.6, 150 + [10, 30, 0, 40, 20][q]]);
+  side.forEach((a, q) => SL[a] = [I1 + 3.2, t0.j0 + 1 + q * 4.6, 120 + q * 34]);
+  SL.sign = [T[T.length - 1].i0 - 3.4, J1 - 1.6, T[T.length - 1].zt - 10];
+  ms.forEach((m, q) => {
+    const st = d.total >= m.at ? "got" : m === next ? "next" : "lock", pc = m === next ? Math.max(0, Math.min(1, (d.total - prev) / (m.at - prev))) : 0;
+    if (m.art === "island") {
+      const c = P(t0.i0 + t0.w * .5 + 3, t0.j0 - 9, 330);
+      LBL.push(`<g transform="translate(${f1(c[0])} ${f1(c[1])})">${tag(m, st, pc, 0, 92)}</g>`); add(-200, `<g class="pl" data-k="b" data-a="${m.art}" tabindex="0" role="button" aria-label="${esc(m.name)}"><g transform="translate(${f1(c[0])} ${f1(c[1])})">${building(m.art, st, pc)}</g>${hit(c[0] - 50, c[1] - 120, 100, 200)}</g>`);
+      return;
+    }
+    const [i, j, z] = SL[m.art] || [0, 0, 0], c = P(i, j, z); P(i, j, z + BUILD[m.art].h);
+    LBL.push(`<g transform="translate(${f1(c[0])} ${f1(c[1])})" pointer-events="none">${tag(m, st, pc, 0, 50)}</g>`);
+    add(back.includes(m.art) ? -100 + i * .01 : m.art === "sign" ? 2000 : 1000 + j, `<g class="pl" data-k="b" data-a="${m.art}" tabindex="0" role="button" aria-label="${esc(m.name)}">${plot(P, i, j, z, st)}<g transform="translate(${f1(c[0])} ${f1(c[1])})">${building(m.art, st, pc)}</g>${hit(c[0] - 46, c[1] - BUILD[m.art].h - 10, 92, BUILD[m.art].h + 70)}</g>`);
+  });
+  function tag(m, st, pc, x, y) {
+    const t = st === "got" ? m.name : st === "next" ? `กำลังสร้าง ${HIDE ? MASK : Math.round(pc * 100) + "%"}` : usdRaw(m.at);
+    const w = Math.max(56, t.length * 6.4 + 18);
+    return `<g transform="translate(${x} ${y})" class="btag ${st}"><rect x="${f1(-w / 2)}" y="-10" width="${f1(w)}" height="20" rx="10" fill="${st === "got" ? "rgba(58,42,78,.78)" : st === "next" ? "#f4bb5e" : "rgba(58,42,78,.45)"}"/><text y="4" text-anchor="middle" font-family="Anuphan,sans-serif" font-size="10.5" font-weight="500" fill="${st === "next" ? "#4a2e1e" : "#fff6ea"}">${esc(t)}</text></g>`;
+  }
+  /* ป้ายมูลค่า (เสาโอเบลิสก์) ตู้จดหมาย และ Nitisu */
+  { const ob = [t0.i0 + t0.w - .8, t0.j0 + .5, t0.zt], c = P(...ob); P(ob[0], ob[1], ob[2] + 90);
+    add(2, `<g class="pl" data-k="s" tabindex="0" role="button" aria-label="มูลค่าสวน ${usd(d.total)}"><g transform="translate(${f1(c[0])} ${f1(c[1])})">${box(L, -.25, -.25, .5, .5, 0, 64, MV.stone)}${pyramid(L, -.25, -.25, .5, .5, 64, 14, ["", "#f4bb5e", "#c4813f"])}</g><g transform="translate(${f1(c[0])} ${f1(c[1] - 96)})"><rect x="-38" y="-12" width="76" height="24" rx="12" fill="rgba(58,42,78,.78)"/><text y="4" text-anchor="middle" font-family="Anuphan,sans-serif" font-size="11.5" font-weight="600" fill="#ffe7a8">${usd(d.total)}</text></g>${hit(c[0] - 40, c[1] - 110, 80, 120)}</g>`); }
+  { const dd = parseInt(d.days) || 0, up = dd > 0 && dd <= 30, c = P(lt.i0 + .7, lt.j0 + lt.d - .6, lt.zt);
+    add(lt.k * 10 + 4, `<g class="pl" data-k="m" tabindex="0" role="button" aria-label="ตู้จดหมาย rebalance"><g transform="translate(${f1(c[0])} ${f1(c[1])})"><rect x="-1.5" y="-26" width="3" height="26" fill="${MV.trunk}"/>${box(L, -.3, -.2, .6, .4, 24, 12, MV.tower)}<g class="${up ? "pulse" : ""}"><rect x="9" y="${up ? -52 : -40}" width="2" height="${up ? 18 : 10}" fill="#5e3c4c"/><rect x="11" y="${up ? -52 : -40}" width="10" height="7" fill="#ff8f7a"/></g></g>${hit(c[0] - 20, c[1] - 56, 44, 60)}</g>`); }
+  { const c = P(t0.i0 + .9, t0.j0 + t0.d - .5, t0.zt);
+    add(2.5, `<g class="pl" data-k="n" tabindex="0" role="button" aria-label="${esc(CONFIG.owner)}"><g transform="translate(${f1(c[0])} ${f1(c[1])})"><g class="bob"><ellipse cy="1" rx="8" ry="3" fill="${MV.plum}" opacity=".18"/><path d="M-6 0 L-4 -16 H4 L6 0z" fill="${MV.plum}"/><circle cy="-19" r="5" fill="#fff6ea"/><path d="M-9 -20 L0 -40 L9 -20z" fill="#fff6ea"/><path d="M0 -40 L9 -20 H0z" fill="#e6d7e8"/></g><g transform="translate(0 -54)"><rect x="-22" y="-9" width="44" height="17" rx="8.5" fill="rgba(58,42,78,.75)"/><text y="3.5" text-anchor="middle" font-family="Anuphan,sans-serif" font-size="10" font-weight="500" fill="#fff6ea">${esc(CONFIG.owner)}</text></g></g>${hit(c[0] - 24, c[1] - 66, 48, 70)}</g>`); }
+  draws.sort((a, b) => a[0] - b[0]);
+  /* กรอบภาพ + ท้องฟ้า */
+  const x0 = BB[0] - 60, y0 = BB[1] - 70, x1 = BB[2] + 60, y1 = L(lt.i0 + lt.w, lt.j0 + lt.d, lt.zt - 150)[1], W = x1 - x0, H = y1 - y0;
+  let s = `<rect x="${f1(x0)}" y="${f1(y0)}" width="${f1(W)}" height="${f1(H)}" fill="url(#mvSky)"/>`;
+  const sun = [x0 + W * .16, y0 + H * .2];
+  s += `<g class="pl" data-k="sun" tabindex="0" role="button" aria-label="ดวงอาทิตย์"><circle cx="${f1(sun[0])}" cy="${f1(sun[1])}" r="120" fill="url(#mvGlow)"/><circle cx="${f1(sun[0])}" cy="${f1(sun[1])}" r="46" fill="#ffe9cf" opacity=".95"/>${hit(sun[0] - 50, sun[1] - 50, 100, 100)}</g>`;
+  for (let q = 0; q < 5; q++) { const cx = x0 + W * (.1 + q * .2), cy = y0 + 40 + (q % 3) * 46; s += `<g class="cloud" style="animation-duration:${90 + q * 25}s;animation-delay:-${q * 30}s"><rect x="${f1(cx)}" y="${f1(cy)}" width="${70 + q % 2 * 40}" height="14" rx="7" fill="#fff6ea" opacity=".35"/><rect x="${f1(cx + 18)}" y="${f1(cy - 9)}" width="40" height="14" rx="7" fill="#fff6ea" opacity=".3"/></g>`; }
+  s += `<rect x="${f1(x0)}" y="${f1(y1 - H * .35)}" width="${f1(W)}" height="${f1(H * .35)}" fill="url(#mvMist)"/>`;
+  s += draws.map(x => x[1]).join("") + LBL.join("");
+  s += `<rect x="${f1(x0)}" y="${f1(y1 - 90)}" width="${f1(W)}" height="90" fill="url(#mvMist2)" pointer-events="none"/>`;
+  const r = rnd(11); for (let q = 0; q < 18; q++) s += `<circle class="ff" style="animation-delay:-${f1(r() * 5)}s;animation-duration:${f1(5 + r() * 4)}s" cx="${f1(x0 + r() * W)}" cy="${f1(y0 + 60 + r() * H * .8)}" r="${f1(1 + r() * 1.6)}" fill="#fff6d0"/>`;
+  BB = null;
+  return { s, vb: `${f1(x0)} ${f1(y0)} ${f1(W)} ${f1(H)}` };
+}
+const ISO_DEFS = `<linearGradient id="mvSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2f6e"/><stop offset=".38" stop-color="#8a5c9e"/><stop offset=".68" stop-color="#e59088"/><stop offset="1" stop-color="#fbd2a2"/></linearGradient>
+<radialGradient id="mvGlow"><stop offset="0" stop-color="#fff1d6" stop-opacity=".75"/><stop offset="1" stop-color="#fff1d6" stop-opacity="0"/></radialGradient>
+<linearGradient id="mvMist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbd2a2" stop-opacity="0"/><stop offset="1" stop-color="#f6c4a8" stop-opacity=".55"/></linearGradient>
+<linearGradient id="mvMist2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c4a8" stop-opacity="0"/><stop offset="1" stop-color="#f3bfa6" stop-opacity=".95"/></linearGradient>
+<linearGradient id="mvFall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fe0d6"/><stop offset=".7" stop-color="#7fd1cc" stop-opacity=".85"/><stop offset="1" stop-color="#7fd1cc" stop-opacity="0"/></linearGradient>`;
+
+document.getElementById("mdefs").innerHTML = MEDAL_DEFS.replace("</defs>", ISO_DEFS + "</defs>");
 const artSvg = (a, w = 60) => `<svg viewBox="0 0 60 76" width="${w}" aria-hidden="true">${ART[a] || ""}</svg>`;
 
 /* ---------- ชิ้นส่วนในฉาก ---------- */
@@ -783,7 +1082,7 @@ const hit = (x, y, w, h) => `<rect class="hit" x="${f1(x)}" y="${f1(y)}" width="
 /* ท้องฟ้า: ดวงอาทิตย์/ดวงจันทร์เลื่อนตามเวลาจริง ดาว นก เมฆ */
 function skyLayer(W, top, hor) {
   const gid = "skyg" + top;
-  let s = `<defs><linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="0" y1="${top}" x2="0" y2="${f1(top + (hor - top) * .64)}"><stop offset="0" stop-color="#0d1622"/><stop offset=".35" stop-color="#1f2c3d"/><stop offset=".6" stop-color="#3e4352"/><stop offset=".84" stop-color="#7d6658"/><stop offset="1" stop-color="#a8846a"/></linearGradient></defs><rect x="0" y="${top - 60}" width="${W}" height="${hor - top + 140}" fill="url(#${gid})"/>`;
+  let s = `<defs><linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="0" y1="${top}" x2="0" y2="${f1(top + (hor - top) * .64)}"><stop offset="0" stop-color="#3b2f6e"/><stop offset=".4" stop-color="#8a5c9e"/><stop offset=".75" stop-color="#e59088"/><stop offset="1" stop-color="#fbd2a2"/></linearGradient></defs><rect x="0" y="${top - 60}" width="${W}" height="${hor - top + 140}" fill="url(#${gid})"/>`;
   const t = PHASE === "night" ? ((HR - 18 + 24) % 24) / 12 : .32, tt = Math.min(1, Math.max(0, t));
   const cx = 70 + tt * (W - 140), cy = hor - Math.sin(Math.PI * tt) * (hor - top - 46);
   if (NIGHT) {
@@ -977,70 +1276,8 @@ function render(d, from) {
   const mt = x => 236 + 22 * Math.sin(x / 120 + 2) + 12 * Math.abs(Math.sin(x / 47));
   const h1 = x => 386 + 9 * Math.sin(x / 130 + 1) + 5 * Math.sin(x / 41);
 
-  let s = skyLayer(W, 150, 300);
-  if (plPct > .03) s += `<g opacity="${NIGHT ? .25 : .5}" fill="none" stroke-width="7">${["#ff5a4e", "#ffa53d", "#ffd84d", "#6cc56f", "#2f9bff", "#8b6fd6"].map((c, i) => `<path d="M140 ${300} A360 150 0 0 1 860 300" transform="translate(0 ${i * 7})" stroke="${c}"/>`).join("")}</g>`;
-  s += `<path d="${ridge(mt, W, bottom)}" fill="light-dark(#cfe3ee,#33445a)"/>`;
-  s += `<path d="${ridge(h2, W, bottom)}" fill="var(--hill2)"/>`;
-  /* ป่าเล็ก ๆ บนเนินหลัง */
-  const spotsX = { sign: 30, well: 400, greenhouse: 470, pond: 545, windmill: 615, treehouse: 690, goldtree: 770, castle: 860, island: 300 };
-  const taken = [...unlocked, ...(next ? [next] : [])].map(m => spotsX[m.art] ?? -99);
-  const fr = rnd(77);
-  for (let i = 0; i < 26; i++) { const x = fr() * W, k = .6 + fr() * .6; if (taken.some(t => Math.abs(t + 27 - x) < 38)) continue; const y = h2(x) + 3; s += `<g transform="translate(${f1(x)} ${f1(y)}) scale(${f1(k)})"><rect x="-1.5" y="-10" width="3" height="10" fill="light-dark(#8a6a4a,#3d3328)"/><circle cy="-16" r="9" fill="light-dark(#8cc477,#24493a)"/><circle cx="-4" cy="-19" r="4" fill="light-dark(#a5d690,#2c5745)"/></g>`; }
-  /* ของสะสมที่ปลดล็อกแล้ว + ชิ้นถัดไปแบบโปร่งใส */
-  const spotY = m => m.art === "island" ? 160 : h2((spotsX[m.art] ?? 500) + 27) - 66;
-  unlocked.forEach(m => { s += `<g transform="translate(${spotsX[m.art] ?? 500} ${f1(spotY(m))}) scale(.9)"><g class="grow">${ART[m.art] || ""}</g></g>`; if (m.art === "treehouse" || m.art === "castle") s += `<circle class="smoke" cx="${(spotsX[m.art] ?? 500) + 40}" cy="${f1(spotY(m) + 10)}" r="5" fill="#fff" opacity=".6"/>`; });
-  if (next) { const px = spotsX[next.art] ?? 500, py = spotY(next), p = Math.round((d.total - prev) / (next.at - prev) * 100);
-    s += `<g class="pl" data-k="ms" tabindex="0" role="button" aria-label="ของสะสมชิ้นถัดไป ${esc(next.name)}"><g transform="translate(${px} ${f1(py)}) scale(.9)" opacity=".3" style="filter:grayscale(1)">${ART[next.art] || ""}</g>
-      <g transform="translate(${px + 27} ${f1(py - 8)})"><rect x="-24" y="-11" width="48" height="18" rx="9" fill="var(--card)" stroke="var(--gold)" stroke-width="1.5"/><text y="2" text-anchor="middle" font-family="Anuphan,sans-serif" font-size="11" font-weight="600" fill="var(--ink)">${HIDE ? MASK : p + "%"}</text></g>${hit(px - 4, py - 22, 62, 90)}</g>`; }
-  /* เนินกลาง + รั้วไม้ */
-  s += `<path d="${ridge(h1, W, bottom)}" fill="var(--hill)"/>`;
-  for (let x = 6; x < W; x += 42) s += `<rect x="${x}" y="${f1(h1(x) + 2)}" width="5" height="20" rx="2" fill="light-dark(#e9d2a6,#6b5a40)"/>`;
-  s += `<path d="${line(h1, W, 8)}" stroke="light-dark(#e9d2a6,#6b5a40)" stroke-width="3" fill="none"/><path d="${line(h1, W, 15)}" stroke="light-dark(#e9d2a6,#6b5a40)" stroke-width="3" fill="none"/>`;
-  for (let i = 0; i < 9; i++) { const x = 50 + i * 115 + fr() * 40; s += `<g transform="translate(${f1(x)} ${f1(h1(x) + 24)})"><circle r="10" fill="light-dark(#5fae5a,#1f4a35)"/><circle cx="9" cy="2" r="8" fill="light-dark(#6dbb66,#24543c)"/><circle cx="-8" cy="3" r="7" fill="light-dark(#57a352,#1c432f)"/></g>`; }
-  s += `<rect y="452" width="${W}" height="${bottom - 452}" fill="var(--grass)"/><rect y="452" width="${W}" height="${bottom - 452}" fill="url(#lawn)"/><rect y="452" width="${W}" height="6" fill="var(--grass2)"/>`;
-
-  /* ต้นไม้ทีละแถว */
-  const flyCand = [];
-  rows.forEach((row, k) => {
-    const G = Gs[k];
-    if (k > 0) s += terrace(Gs[k - 1] + 64, W, bottom);
-    const rw = row.reduce((a, h) => a + sw(h), 0), fct = Math.min(1.3, SPAN / rw), x0s = L + (SPAN - rw * fct) / 2;
-    const gr = rnd(k * 31 + 5);
-    for (let i = 0; i < 22; i++) { const tx = 10 + gr() * (W - 20); s += i % 4 ? tuft(tx, G + 4 + gr() * 4, "var(--grass2)") : wildflower(tx, G + 6, ["#fff", "#ff9ad5", "#ffd84d", "#9ad0ff"][i % 4]); }
-    let x0 = x0s; const zoneSpan = {};
-    row.forEach(h => {
-      const w = sw(h) * fct, x = x0 + w / 2; x0 += w;
-      (zoneSpan[h.n] = zoneSpan[h.n] || [x - w / 2, 0])[1] = x + w / 2;
-      const v = Hf(h.value), g = Hf(tgtV(h)), mx = Math.max(v, g), idx = TIPW.indexOf(h);
-      const art = h.n === 1 ? chest(x, G, v, g, h) : h.n === 2 ? tree(x, G, v, g, h, true, w * .58) : h.n === 4 ? hive(x, G, v, g, h) : h.n === 5 ? pot(x, G, v, g, h) : tree(x, G, v, g, h, false, w * .6);
-      const top = h.n === 4 ? G - Math.max(v, g) - 4 : h.n === 5 ? G - 22 - mx * .7 - 12 : G - mx - 6;
-      const a = actionInfo(h.action);
-      s += `<g class="pl" data-k="w" data-i="${idx}" tabindex="0" role="button" aria-label="${esc(h.ticker)} มูลค่า ${usd(h.value)}${a ? " ควร" + a.t : ""}">${art}${badge(x, Math.max(k === 0 ? 166 : Gs[k - 1] + 84, top - 6), h)}
-        <text x="${f1(x)}" y="${G + 19}" text-anchor="middle" font-family="Anuphan,sans-serif" font-size="12.5" font-weight="600" fill="#fff">${esc(h.ticker)}</text>
-        <text x="${f1(x)}" y="${G + 32}" text-anchor="middle" font-family="IBM Plex Sans Thai,sans-serif" font-size="10.5" fill="#fff" opacity=".85">${h.value > 0 ? usd(h.value) : "รอปลูก"}</text>${hit(x - w / 2 + 2, top - 18, w - 4, G - top + 52)}</g>`;
-      if ((h.n === 2 || h.n === 3) && h.gain > 0) flyCand.push([x, G - v * .75]);
-    });
-    Object.entries(zoneSpan).forEach(([n, [a, b]]) => {
-      const z = CONFIG.zones[n] || { name: "โซน " + n, color: "#999" }, pw = Math.min(124, b - a - 6);
-      if (pw > 40) s += `<g transform="translate(${f1((a + b) / 2)} ${G + 50})"><rect x="${f1(-pw / 2)}" y="-11" width="${f1(pw)}" height="20" rx="10" fill="color-mix(in srgb,#000 22%,transparent)"/>
-        <text y="3" text-anchor="middle" font-family="IBM Plex Sans Thai,sans-serif" font-size="11.5" font-weight="700" fill="#fff">${esc(z.name)}</text></g>`;
-    });
-  });
-  flyCand.slice(0, 4).forEach(([x, y], i) => s += butterfly(x + 14, y, ["#d9b2be", "#e6d2a2", "#a9c4c4", "#efe8d8"][i], i * 1.6));
-  if (plPct < -.03) s += rainCloud(500, 190, 1.4);
-  if (NIGHT) s += fireflies(W, 330, lastG + 40, 16, 9);
-
-  /* ทางเดินหน้าสวน ตู้จดหมาย ป้าย และ Nitisu */
-  s += `<rect x="0" y="${pathY}" width="${W}" height="30" rx="14" fill="#463d31"/><rect x="0" y="${pathY}" width="${W}" height="2" fill="#5a4f40"/><rect x="0" y="${pathY + 28}" width="${W}" height="2" fill="#2e271f"/>`;
-  const pr = rnd(3); for (let i = 0; i < 40; i++) s += `<ellipse cx="${f1(pr() * W)}" cy="${f1(pathY + 5 + pr() * 20)}" rx="${f1(2 + pr() * 3)}" ry="${f1(1.2 + pr() * 1.5)}" fill="#5d5243"/>`;
-  const dd = parseInt(d.days) || 0, flagUp = dd > 0 && dd <= 30;
-  s += `<g class="pl" data-k="m" tabindex="0" role="button" aria-label="ตู้จดหมาย rebalance"><rect x="38" y="${pathY - 30}" width="4" height="32" fill="#4a3527"/><rect x="26" y="${pathY - 44}" width="30" height="18" rx="9" fill="#46606a"/><rect x="26" y="${pathY - 35}" width="30" height="9" fill="#46606a"/><path d="M30 ${pathY - 33} h22" stroke="#2c3d43" stroke-width="1"/>
-    <g class="${flagUp ? "pulse" : ""}"><rect x="54" y="${pathY - (flagUp ? 58 : 40)}" width="3" height="${flagUp ? 20 : 12}" fill="#555"/><rect x="57" y="${pathY - (flagUp ? 58 : 40)}" width="12" height="8" fill="var(--exit)"/></g>${hit(20, pathY - 62, 54, 66)}</g>`;
-  s += `<g class="pl" data-k="s" tabindex="0" role="button" aria-label="ป้ายสวน มูลค่า ${usd(d.total)}"><rect x="938" y="${pathY - 34}" width="4" height="36" fill="#4a3527"/><rect x="972" y="${pathY - 34}" width="4" height="36" fill="#4a3527"/><rect x="926" y="${pathY - 58}" width="62" height="30" rx="3" fill="#2a2a22" stroke="#8c6d3c" stroke-width="1"/><rect x="929" y="${pathY - 55}" width="56" height="24" rx="2" fill="none" stroke="#c8a96b" stroke-width=".5"/>
-    <text x="957" y="${pathY - 46}" text-anchor="middle" font-family="IBM Plex Sans Thai,sans-serif" font-size="8.5" font-weight="500" fill="#a7a99a">มูลค่าสวน</text><text x="957" y="${pathY - 34}" text-anchor="middle" font-family="Anuphan,sans-serif" font-size="11" font-weight="600" fill="#e6d2a2">${usd(d.total)}</text>${hit(922, pathY - 62, 70, 66)}</g>`;
-  s += streamLayer(d, W, streamY, bottom);
-  s += `<g class="walk"><g transform="translate(0 ${pathY - 8})">${nitisuBtn(`<g class="bob">${nitisu()}</g>`)}</g></g>`;
-  const svg = $("svg"); svg.setAttribute("viewBox", `0 150 ${W} ${bottom - 150}`); svg.innerHTML = s;
+  const sc = isoScene(d, hs, ms, unlocked, next, prev);
+  const svg = $("svg"); svg.setAttribute("viewBox", sc.vb); svg.innerHTML = sc.s;
 
   /* ตัวเลขด้านซ้าย */
   fillIncome(d);
@@ -1057,7 +1294,7 @@ function render(d, from) {
   $("upd").textContent = d.updated ? "ข้อมูล ณ " + d.updated : "";
 
   $("shelf").innerHTML = ms.map((m, i) => { const st = d.total >= m.at ? "got" : m === next ? "next" : "lock", pc = m === next ? Math.max(0, Math.min(1, (d.total - prev) / (m.at - prev))) : 0;
-    return `<div class="item ${st}"><div class="mw">${medal(m.art, st, pc, i)}</div><small>${st === "got" ? "ปลดล็อกแล้ว" : st === "next" ? "ชิ้นถัดไป · " + (HIDE ? MASK : Math.round(pc * 100) + "%") : "ยังล็อกอยู่"}</small><b>${esc(m.name)}</b><span>${usdRaw(m.at)}</span>${st === "next" ? `<em>อีก ${usd(m.at - d.total)}</em>` : ""}</div>`; }).join("");
+    return `<div class="item ${st}"><div class="mw">${buildingThumb(m.art, st, pc)}</div><small>${String(i + 1).padStart(2, "0")} · ${st === "got" ? "สร้างเสร็จแล้ว" : st === "next" ? "กำลังสร้าง " + (HIDE ? MASK : Math.round(pc * 100) + "%") : "พิมพ์เขียว"}</small><b>${esc(m.name)}</b><span>${usdRaw(m.at)}</span>${st === "next" ? `<div class="bbar"><i style="width:${HIDE ? 0 : Math.round(pc * 100)}%"></i></div><em>อีก ${usd(m.at - d.total)}</em>` : ""}</div>`; }).join("");
 
   const mxl = Math.max(.5, ...d.layers.map(l => Math.max(l.target, l.actual)));
   $("zl").innerHTML = d.layers.map(l => {
@@ -1176,7 +1413,7 @@ function renderCareer() {
     /* ทางก้อนหิน: ก้อนที่เดินผ่านมาแล้วเป็นสีทอง */
     const stones = [];
     row.forEach(b => {
-      const ts = b.ts, bw = pad * 2 + ts.length * slot, si = steps.indexOf(b.st), info = CONFIG.career.beds[b.st] || { name: "", color: "#c98a78" };
+      const ts = b.ts, bw = pad * 2 + ts.length * slot, si = steps.indexOf(b.st), info = CONFIG.career.beds[b.st] || { name: "", color: "#ff9f8a" };
       s += `<ellipse cx="${f1(x + bw / 2)}" cy="${G + 1}" rx="${f1(bw / 2)}" ry="4" fill="#000" opacity=".1"/><rect x="${f1(x)}" y="${G - 26}" width="${f1(bw)}" height="26" rx="6" fill="#5a4130"/><rect x="${f1(x)}" y="${G - 31}" width="${f1(bw)}" height="8" rx="4" fill="#6e5238"/><rect x="${f1(x + 5)}" y="${G - 27}" width="${f1(bw - 10)}" height="5" fill="var(--soil)"/>`;
       for (let px = x + 10; px < x + bw - 6; px += 18) s += `<path d="M${f1(px)} ${G - 20} v14" stroke="#0001" stroke-width="2"/>`;
       ts.forEach((t, i) => {
@@ -1218,7 +1455,7 @@ function renderCareer() {
   $("csrc").textContent = cfrom;
   DYN.career = next ? `วันนี้ไปรดน้ำต้น "${next.task.length > 40 ? next.task.slice(0, 40) + "…" : next.task}" กันเถอะ` : "สวนอาชีพบานครบแล้ว ภูมิใจในตัวเองได้เลย";
   $("bl").innerHTML = steps.map(st => {
-    const ts = list.filter(t => t.step === st), dn = ts.filter(t => t.status === "done").length, info = CONFIG.career.beds[st] || { name: "", color: "#c98a78" }, p = Math.round(dn / ts.length * 100);
+    const ts = list.filter(t => t.step === st), dn = ts.filter(t => t.status === "done").length, info = CONFIG.career.beds[st] || { name: "", color: "#ff9f8a" }, p = Math.round(dn / ts.length * 100);
     return `<div class="bd"><h3><i style="background:${info.color}"></i>${esc(st)} · ${esc(info.name)}</h3><div class="meta">${dn}/${ts.length} งาน · ${p}%</div>
       <div class="bar"><div style="width:${p}%;background:${info.color}"></div></div>
       <ul>${ts.map(t => `<li class="${t.status}"><s style="${t.status !== "todo" ? "background:" + info.color + ";border-color:" + info.color : ""}"></s><span>${esc(t.task)}</span><em>${esc(thDate(t.due))}</em></li>`).join("")}</ul></div>`;
@@ -1237,6 +1474,8 @@ function tipWealth(el) {
   if (!WD) return "";
   const ms = CONFIG.milestones.slice().sort((a, b) => a.at - b.at), next = ms.find(m => WD.total < m.at);
   if (k === "ms" && next) return `<h4>${esc(next.name)}</h4><p>ของสะสมชิ้นถัดไป ปลดล็อกเมื่อสวนมีมูลค่า ${usdRaw(next.at)} ตอนนี้ขาดอีก ${usd(next.at - WD.total)}</p>`;
+  if (k === "b") { const m = ms.find(x => x.art === el.dataset.a); if (!m) return ""; const i = ms.indexOf(m), got = WD.total >= m.at, pv = i ? ms[i - 1].at : 0, pc = Math.max(0, Math.min(1, (WD.total - pv) / (m.at - pv)));
+    return `<h4>${esc(m.name)}</h4><div class="tz">สิ่งปลูกสร้างชิ้นที่ ${i + 1} จาก ${ms.length}</div><div class="tr"><span>สร้างเมื่อสวนมีค่า</span><b>${usdRaw(m.at)}</b></div>${got ? `<p>สร้างเสร็จแล้ว ตั้งอยู่ในสวนถาวร</p>` : m === next ? `<div class="tr"><span>ความคืบหน้า</span><b>${HIDE ? MASK : Math.round(pc * 100) + "%"}</b></div><div class="w"><i style="width:${HIDE ? 0 : pc * 100}%"></i></div><div class="tr"><span>ขาดอีก</span><b>${usd(m.at - WD.total)}</b></div>` : `<p>ยังเป็นพิมพ์เขียว ต้องสร้างชิ้นก่อนหน้าให้เสร็จก่อน</p>`}`; }
   if (k === "inc") return tipIncome();
   if (k === "m") return `<h4>ตู้จดหมาย rebalance</h4><div class="tr"><span>ครั้งถัดไป</span><b>${esc(WD.reb || "–")}</b></div><div class="tr"><span>เหลืออีก</span><b>${esc((WD.days || "–").replace("days", "วัน"))}</b></div><div class="tr"><span>ต้นที่ต้องดูแล</span><b>${WD.actions} ต้น</b></div><p>ธงแดงจะยกขึ้นเมื่อเหลือไม่ถึง 30 วัน</p>`;
   if (k === "s") return `<h4>มูลค่าสวน ${usd(WD.total)}</h4><div class="tr"><span>กำไร/ขาดทุนที่ยังไม่ขาย</span><b class="${WD.pl >= 0 ? "up" : "down"}">${signUsd(WD.pl)}</b></div><div class="tr"><span>จำนวนต้นในสวน</span><b>${WD.holdings.length} ต้น</b></div>`;
