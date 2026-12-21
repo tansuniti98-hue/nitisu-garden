@@ -43,7 +43,7 @@ nav a.tab[aria-current=page]{color:var(--ink);box-shadow:inset 0 -3px 0 var(--go
 </style>
 <nav><div class="wrap">
   <a class="logo" href="#garden"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="13" y="14" width="4" height="14" rx="2" fill="#9a6b45"/><circle cx="15" cy="11" r="9" fill="#3fa34d"/><circle cx="11" cy="9" r="2.4" fill="#f2b705"/><circle cx="18" cy="13" r="2.4" fill="#f2b705"/></svg><span id="brand">สวนของ Nitisu</span></a>
-  <a class="l tab" href="#wealth" data-tab="wealth">สวนความมั่งคั่ง</a><a class="l tab" href="#career" data-tab="career">สวนอาชีพ</a><a class="l" href="learn.html">📖 ห้องเรียน</a><a class="l" href="#how">วิธีอัปเดต</a>
+  <a class="l tab" href="#wealth" data-tab="wealth">สวนความมั่งคั่ง</a><a class="l tab" href="#career" data-tab="career">สวนอาชีพ</a><a class="l" href="https://tansuniti98-hue.github.io/nitisu-garden/learn.html">📖 ห้องเรียน</a><a class="l" href="#how">วิธีอัปเดต</a>
 </div></nav>
 
 <style>
@@ -65,8 +65,12 @@ nav a.tab[aria-current=page]{color:var(--ink);box-shadow:inset 0 -3px 0 var(--go
 .hero{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(16px,3vw,36px);align-items:end}
 @media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
 .intro{padding-bottom:clamp(16px,3vw,40px)}
+.tagrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.tagrow .tag{margin-bottom:0}
+.priv{font:700 14px Sarabun,sans-serif;min-height:34px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:inherit;cursor:pointer}
+.priv[aria-pressed=true]{background:var(--gold);color:#22301f;border-color:var(--gold)}
 .tag{display:inline-block;background:var(--card);color:#b88700;font-weight:700;border-radius:999px;padding:4px 14px;font-size:14px;margin-bottom:12px}
 h1{font-size:clamp(30px,3.8vw,46px);color:light-dark(#1d2a1a,#fff)}
+#garden,#cgarden{color:var(--ink)}
 .goal{margin-top:18px;background:var(--card);border-radius:20px;padding:16px;box-shadow:0 3px 0 var(--line)}
 .goal small{color:var(--muted);font-size:14px}
 .goal .row{display:flex;justify-content:space-between;gap:10px;font-weight:700;margin:4px 0 8px}
@@ -75,6 +79,13 @@ h1{font-size:clamp(30px,3.8vw,46px);color:light-dark(#1d2a1a,#fff)}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
 .stat{background:var(--card);border-radius:18px;padding:12px 14px;box-shadow:0 3px 0 var(--line)}
 .stat b{display:block;font:600 24px/1.15 Mitr,sans-serif}
+.inc{margin-top:10px;background:linear-gradient(135deg,light-dark(#e3f4ff,#13304a),light-dark(#fff7d6,#3a3320));border-radius:20px;padding:14px 16px;box-shadow:0 3px 0 var(--line);cursor:pointer}
+.inc small{display:block;font-weight:700;color:light-dark(#2f6fd6,#9ad0ff)}
+.inc .big{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.inc .big b{font:600 28px/1.1 Mitr,sans-serif}.inc .big span{font-weight:700}
+.inc p{margin:4px 0 8px;font-size:13.5px;color:light-dark(#3d4c39,#c4cfc0)}
+.inc .jar{height:12px}.inc .jar div{background:linear-gradient(90deg,#2f9bff,#6cc0ff)}
+.coin{animation:coin linear infinite}@keyframes coin{from{transform:translateX(-60px)}to{transform:translateX(1060px)}}
+.wave{animation:wave 3s ease-in-out infinite alternate}@keyframes wave{to{transform:translateX(-18px)}}
 .stat span{font-size:13.5px;color:var(--muted)}
 .up{color:#1f9a4a}.down{color:#d6453b}
 #src,#csrc{display:block;font-size:13px;margin-top:12px;color:light-dark(#4d5c49,#c4cfc0)}
@@ -84,7 +95,7 @@ h1{font-size:clamp(30px,3.8vw,46px);color:light-dark(#1d2a1a,#fff)}
 </style>
 <section id="garden" class="band"><div class="wrap hero">
   <div class="intro">
-    <span class="tag">สวนความมั่งคั่ง</span>
+    <div class="tagrow"><span class="tag">สวนความมั่งคั่ง</span><button id="privBtn" class="priv" type="button" aria-pressed="false">🙈 ซ่อนตัวเลข</button></div>
     <h1 id="title">สวนของคุณกำลังโต</h1>
     <div class="goal"><small>ของสะสมชิ้นต่อไป</small><div class="row"><span id="gName">…</span><span id="gLeft"></span></div><div class="jar"><div id="gBar"></div></div></div>
     <div class="stats">
@@ -92,6 +103,13 @@ h1{font-size:clamp(30px,3.8vw,46px);color:light-dark(#1d2a1a,#fff)}
       <div class="stat"><b id="kPL">–</b><span>กำไร/ขาดทุนที่ยังไม่ขาย</span></div>
       <div class="stat"><b id="kAct">–</b><span>ต้นที่ต้องดูแลตอน rebalance</span></div>
       <div class="stat"><b id="kReb">–</b><span id="kRebD">วัน rebalance ครั้งถัดไป</span></div>
+    </div>
+    <div class="inc" id="kIncCard" role="button" tabindex="0" aria-label="รายได้ปันผลต่อเดือน">
+      <small>💧 ลำธารปันผล · รายได้ passive ต่อเดือน</small>
+      <div class="big"><b id="kInc">–</b><span id="kIncTh"></span></div>
+      <p id="kIncNote">ประมาณการจากหุ้นที่ถืออยู่ตอนนี้</p>
+      <div class="jar"><div id="kIncBar" style="width:0"></div></div>
+      <p id="kIncGoal" style="margin:6px 0 0"></p>
     </div>
     <span id="src">กำลังโหลดข้อมูล…</span>
   </div>
@@ -198,7 +216,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
       <div class="stat"><b id="cHrs">0</b><span>ชั่วโมงจริง / เป้าหมาย</span></div>
       <div class="stat"><b id="cStep">Step 0</b><span>แปลงที่กำลังปลูก</span></div>
     </div>
-    <div class="ctrl"><button id="cdemo" type="button" aria-pressed="false">ดูตอนบานครบ</button><a href="learn.html#home"><button type="button">📖 เปิดห้องเรียน (ติวเตอร์)</button></a><a href="learn.html#certs"><button type="button">🏅 เส้นทาง Cert</button></a></div>
+    <div class="ctrl"><button id="cdemo" type="button" aria-pressed="false">ดูตอนบานครบ</button><a href="https://tansuniti98-hue.github.io/nitisu-garden/learn.html#home"><button type="button">📖 เปิดห้องเรียน (ติวเตอร์)</button></a><a href="https://tansuniti98-hue.github.io/nitisu-garden/learn.html#certs"><button type="button">🏅 เส้นทาง Cert</button></a></div>
     <span id="csrc">กำลังโหลดข้อมูล…</span>
   </div>
   <div><div class="stage"><div class="scene"><svg id="csvg" viewBox="0 195 1000 347" role="img" aria-label="สวนอาชีพ แปลงดอกไม้แต่ละ Step แตะดอกไม้เพื่อดูรายละเอียด"></svg></div><div class="tip" id="ctip" role="dialog" aria-label="รายละเอียด" hidden></div></div>
@@ -323,10 +341,11 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
    ===================================================================== */
 const CONFIG = {
   sheetId: "1XRGCM8sB30ZctsZafahwkdSLLZqpVc8G9lJltIRr7mo",
-  range: "Portfolio!A1:M60",
+  range: "Portfolio!A1:Z61",
   sheetCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRDW7dH_RFH5zPJMjboXrHnV9rhs709ODJLI6CcfkDx-lzIaNqKEBSE3Akzf_h7cRvuFscSexbX85Z6/pub?gid=3001&single=true&output=csv",
   owner: "Nitisu",
   /* ของสะสม: มูลค่าพอร์ต (USD) ที่ปลดล็อก + ชื่อ + รูป (sign, well, greenhouse, pond, windmill, treehouse, goldtree, castle, island) */
+  incomeGoals: [50, 100, 250, 500, 1000, 2000],
   milestones: [
     { at: 1000, name: "ป้ายหน้าสวน", art: "sign" },
     { at: 5000, name: "บ่อน้ำ", art: "well" },
@@ -374,38 +393,38 @@ const CONFIG = {
   }
 };
 
-/* สำเนาข้อมูลจากแท็บ Portfolio (19 ธ.ค. 2026 09:59) ใช้เมื่อโหลดสดไม่ได้ */
+/* สำเนาข้อมูลจากแท็บ Portfolio (21 ธ.ค. 2026 10:54) ใช้เมื่อโหลดสดไม่ได้ */
 const SNAPSHOT = [
-["Portfolio", "", "", "สวนของ Nitisu ↗", "", "Open dashboard ↗", "", "Last updated", "2026-12-19 14:59"],
-["Total value (USD)", "", "Unrealized P/L", "", "Cash", "", "Actions", "", "Next rebalance"],
-["13,674.84", "", "+106.91", "", "0.00", "", "10", "", "15 Jan 2027", "27 days"],
+["Portfolio", "", "", "สวนของ Nitisu ↗", "", "Open dashboard ↗", "", "Last updated", "2026-12-21 10:54"],
+["Total value (USD)", "", "Unrealized P/L", "", "Cash", "", "Actions", "", "Next rebalance", "", "Passive income/mo (USD)", "Passive income/mo (THB)", "Dividend yield"],
+["17,944.82", "", "-223.87", "", "3,250.00", "", "9", "", "15 Jan 2027", "25 days", "51.55", "1,759.92", "4.21%"],
 [],
 ["Layer", "Target", "Actual", "Gap"],
 ["1 Defense", "6.0%", "0.0%", "-6.0%"],
-["2 Core", "25.7%", "0.0%", "-25.7%"],
-["3 Satellite", "36.0%", "51.2%", "15.2%"],
-["4 Stability", "28.0%", "43.3%", "15.3%"],
-["5 Optionality", "4.3%", "5.5%", "1.2%"],
-["Total", "100.0%", "100.0%"],
+["2 Core", "25.7%", "5.6%", "-20.2%"],
+["3 Satellite", "36.0%", "39.0%", "3.0%"],
+["4 Stability", "43.3%", "33.2%", "-10.1%"],
+["5 Optionality", "4.3%", "4.2%", "-0.1%"],
+["Total", "115.3%", "81.9%"],
 [],
-["Ticker", "Layer", "Action", "Buy (+) / Sell (−)", "DCA this month", "Target", "Weight", "Value", "Gain %", "Price", "Shares", "Avg cost", "Why I own it"],
-["GLDM", "1 Defense", "BUY", "+820", "", "6.0%", "0.0%", "0", "", "72.12", "0.0", "", "Low-cost gold ETF. Diversifier when stocks fall; no earnings, no dividends."],
-["VT", "2 Core", "BUY", "+3,516", "", "25.7%", "0.0%", "0", "", "148.24", "0.0", "", "Vanguard Total World Stock ETF. Owns ~10,000 companies worldwide, so future winners come in automatically."],
-["BRK.B", "3 Satellite", "TRIM", "-770", "", "7.7%", "13.3%", "1,825", "+21.9%", "576.17", "3.1676", "472.79", "Buffett's conglomerate: insurance, BNSF railroad, utilities and a big stock portfolio. Defensive anchor with a large cash pile."],
-["NVDA", "3 Satellite", "TRIM", "-407", "", "5.1%", "8.1%", "1,110", "-7.4%", "141.22", "7.859", "152.55", "GPUs and CUDA software that power AI data centers."],
-["GOOGL", "3 Satellite", "HOLD", "+41", "", "5.1%", "4.8%", "662", "-16.5%", "282.49", "2.3445", "338.28", "Search, YouTube, Android and Google Cloud. Ad cash flow plus Cloud and AI growth."],
-["AMZN", "3 Satellite", "HOLD", "+57", "", "5.1%", "4.7%", "646", "+11.5%", "264.38", "2.4427", "237.06", "Online retail, AWS cloud and advertising. AWS is the profit engine."],
-["TSM", "3 Satellite", "HOLD", "+138", "", "4.3%", "3.3%", "448", "-6.5%", "355.06", "1.2616", "379.82", "Makes the most advanced chips for Apple, Nvidia, AMD and others."],
-["PLTR", "3 Satellite", "TRIM", "-1,034", "", "3.4%", "11.0%", "1,503", "+58.3%", "204.26", "7.3598", "129.00", "Data and AI software for governments and companies. Fast growth, expensive valuation."],
-["TSLA", "3 Satellite", "TRIM", "-355", "", "2.6%", "5.2%", "707", "+8.9%", "393.33", "1.7974", "361.06", "EVs, energy storage and self-driving. Price driven by autonomy hopes more than today's profit."],
-["LLY", "3 Satellite", "BUY", "+254", "", "2.6%", "0.7%", "97", "-2.5%", "1,315.00", "0.074", "1,348.66", "Eli Lilly: diabetes and obesity drugs (Mounjaro, Zepbound) with strong growth."],
-["SCHD", "4 Stability", "-", "+0", "", "0.0%", "0.0%", "0", "", "34.19", "0.0", "", "Schwab US Dividend Equity ETF. Quality dividend payers to balance the growth stocks."],
-["JEPI", "4 Stability", "TRIM", "-319", "", "5.0%", "7.3%", "1,002", "+0.2%", "56.24", "17.8253", "56.10", "S&P 500 income ETF with lower volatility. Monthly income."],
-["WMT", "4 Stability", "HOLD", "+34", "", "3.0%", "2.7%", "376", "+7.5%", "121.78", "3.0858", "113.24", "World's largest retailer. Steady, defensive growth."],
-["JEPQ", "4 Stability", "TRIM", "-1,654", "", "10.0%", "22.1%", "3,021", "-6.2%", "55.09", "54.841", "58.73", "EXITING: overlaps the Nasdaq-100 names already held, caps upside, taxed income. Sell gradually into VT."],
-["BKK:PTT", "4 Stability", "HOLD", "-159", "", "10.0%", "11.2%", "1,526", "+0.8%", "1.09", "1,400.0", "1.08", "PTT: Thailand's national energy group (gas, refining, petrochemicals). Price comes in THB and is converted to USD automatically. Enter Avg cost in USD."],
-["RKLB", "5 Optionality", "TRIM", "-122", "", "2.6%", "3.5%", "474", "-30.1%", "59.93", "7.9097", "85.74", "Rocket Lab: small-satellite launches, spacecraft, and the Neutron rocket in development."],
-["SNDK", "5 Optionality", "HOLD", "-42", "", "1.7%", "2.0%", "277", "-50.6%", "92.32", "2.998", "186.88", "Sandisk: NAND flash memory. Profits swing with memory prices; re-check the cycle."]
+["Ticker", "Layer", "Action", "Buy (+) / Sell (−)", "DCA this month", "Target", "Weight", "Value", "Gain %", "Price", "Shares", "Avg cost", "Why I own it", "Div/yr", "Income/yr"],
+["GLDM", "1 Defense", "BUY", "+1,077", "", "6.0%", "0.0%", "0", "", "72.12", "0.0", "", "Low-cost gold ETF. Diversifier when stocks fall; no earnings, no dividends.", "0.00", "0.00"],
+["VT", "2 Core", "BUY", "+3,618", "", "25.7%", "5.6%", "996", "+0.0%", "148.24", "6.72", "148.24", "Vanguard Total World Stock ETF. Owns ~10,000 companies worldwide, so future winners come in automatically.", "2.46", "16.53"],
+["BRK.B", "3 Satellite", "TRIM", "-441", "", "7.7%", "10.2%", "1,825", "+21.4%", "576.17", "3.1676", "474.67", "Buffett's conglomerate: insurance, BNSF railroad, utilities and a big stock portfolio. Defensive anchor with a large cash pile.", "0.00", "0.00"],
+["NVDA", "3 Satellite", "HOLD", "-187", "", "5.1%", "6.2%", "1,110", "-28.3%", "141.22", "7.859", "196.91", "GPUs and CUDA software that power AI data centers.", "1.00", "7.86"],
+["GOOGL", "3 Satellite", "BUY", "+261", "", "5.1%", "3.7%", "662", "-16.5%", "282.49", "2.3445", "338.28", "Search, YouTube, Android and Google Cloud. Ad cash flow plus Cloud and AI growth.", "0.88", "2.06"],
+["AMZN", "3 Satellite", "BUY", "+277", "", "5.1%", "3.6%", "646", "+11.5%", "264.38", "2.4427", "237.06", "Online retail, AWS cloud and advertising. AWS is the profit engine.", "0.00", "0.00"],
+["TSM", "3 Satellite", "BUY", "+321", "", "4.3%", "2.5%", "448", "-6.5%", "355.06", "1.2616", "379.82", "Makes the most advanced chips for Apple, Nvidia, AMD and others.", "4.46", "5.63"],
+["PLTR", "3 Satellite", "TRIM", "-888", "", "3.4%", "8.4%", "1,503", "+58.3%", "204.26", "7.3598", "129.00", "Data and AI software for governments and companies. Fast growth, expensive valuation.", "0.00", "0.00"],
+["TSLA", "3 Satellite", "TRIM", "-246", "", "2.6%", "3.9%", "707", "+8.9%", "393.33", "1.7974", "361.06", "EVs, energy storage and self-driving. Price driven by autonomy hopes more than today's profit.", "0.00", "0.00"],
+["LLY", "3 Satellite", "BUY", "+364", "", "2.6%", "0.5%", "97", "-2.5%", "1,315.00", "0.074", "1,348.66", "Eli Lilly: diabetes and obesity drugs (Mounjaro, Zepbound) with strong growth.", "7.96", "0.59"],
+["SCHD", "4 Stability", "-", "+0", "", "0.0%", "0.0%", "0", "", "34.19", "0.0", "", "Schwab US Dividend Equity ETF. Quality dividend payers to balance the growth stocks.", "1.06", "0.00"],
+["JEPI", "4 Stability", "HOLD", "+307", "", "7.3%", "5.6%", "1,002", "+0.2%", "56.24", "17.8253", "56.10", "S&P 500 income ETF with lower volatility. Monthly income.", "4.60", "82.00"],
+["WMT", "4 Stability", "HOLD", "+109", "", "2.7%", "2.1%", "376", "+7.5%", "121.78", "3.0858", "113.24", "World's largest retailer. Steady, defensive growth.", "0.99", "3.05"],
+["JEPQ", "4 Stability", "HOLD", "+945", "", "22.1%", "16.8%", "3,021", "-6.2%", "55.09", "54.841", "58.73", "CASH COW: JPMorgan Nasdaq Equity Premium Income ETF. Pays monthly income from Nasdaq-100 stocks plus option premiums. Held for steady cash flow; upside is capped in strong rallies.", "7.04", "386.08"],
+["BKK:PTT", "4 Stability", "HOLD", "+460", "", "11.2%", "8.6%", "1,550", "+2.4%", "1.11", "1,400.0", "1.08", "PTT: Thailand's national energy group (gas, refining, petrochemicals). Price comes in THB and is converted to USD automatically. Enter Avg cost in USD.", "0.08", "114.80"],
+["RKLB", "5 Optionality", "HOLD", "-13", "", "2.6%", "2.6%", "474", "-30.1%", "59.93", "7.9097", "85.74", "Rocket Lab: small-satellite launches, spacecraft, and the Neutron rocket in development.", "0.00", "0.00"],
+["SNDK", "5 Optionality", "HOLD", "+31", "", "1.7%", "1.5%", "277", "-50.6%", "92.32", "2.998", "186.88", "Sandisk: NAND flash memory. Profits swing with memory prices; re-check the cycle.", "0.00", "0.00"]
 ];
 
 /* สำเนาข้อมูลแท็บ แผนการเรียน (19 ธ.ค. 2026) ใช้เมื่อโหลดสดไม่ได้ */
@@ -447,9 +466,15 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const num = s => { const n = parseFloat(String(s ?? "").replace(/[,$%+\s]/g, "").replace(/[−–]/g, "-")); return isFinite(n) ? n : 0; };
 const pctv = s => num(s) / 100;
-const usd = (n, d = 0) => "$" + Math.round(n).toLocaleString("en-US", { maximumFractionDigits: d });
+/* โหมดซ่อนตัวเลข: ซ่อนจำนวนเงินทั้งหมด (เปอร์เซ็นต์และหน้าตาสวนยังแสดงตามปกติ) */
+let HIDE = false; try { HIDE = localStorage.getItem("nitisu-hide") === "1"; } catch (e) { }
+const MASK = "•••";
+const usdRaw = (n, d = 0) => "$" + Math.round(n).toLocaleString("en-US", { maximumFractionDigits: d });
+const usd = (n, d = 0) => HIDE ? "$" + MASK : usdRaw(n, d);
+const usd2 = n => HIDE ? "$" + MASK : "$" + (n || 0).toFixed(2);
+const thb = n => HIDE ? "฿" + MASK : "฿" + Math.round(n || 0).toLocaleString("en-US");
 const DYN = {};
-const signUsd = n => (n >= 0 ? "+" : "−") + "$" + Math.abs(n).toLocaleString("en-US", { maximumFractionDigits: 2, minimumFractionDigits: 2 });
+const signUsd = n => HIDE ? (n >= 0 ? "+" : "−") + "$" + MASK : (n >= 0 ? "+" : "−") + "$" + Math.abs(n).toLocaleString("en-US", { maximumFractionDigits: 2, minimumFractionDigits: 2 });
 
 function parseCSV(text) {
   const rows = []; let row = [], cell = "", q = false;
@@ -468,12 +493,13 @@ function parseCSV(text) {
 function parse(rows) {
   rows = rows.map(r => (r || []).map(c => String(c ?? "").trim()));
   const at = (pred) => rows.findIndex(pred);
-  const out = { total: 0, pl: 0, actions: 0, reb: "", days: "", updated: "", layers: [], holdings: [] };
+  const out = { total: 0, pl: 0, actions: 0, incMo: 0, incTh: 0, yld: 0, reb: "", days: "", updated: "", layers: [], holdings: [] };
   const lu = rows[0] ? rows[0].indexOf("Last updated") : -1; if (lu >= 0) out.updated = rows[0][lu + 1] || "";
   const k = at(r => r[0] === "Total value (USD)");
   if (k >= 0 && rows[k + 1]) {
     const h = rows[k], v = rows[k + 1], g = name => v[h.indexOf(name)] ?? "";
     out.total = num(v[0]); out.pl = num(g("Unrealized P/L")); out.actions = num(g("Actions"));
+    out.incMo = num(g("Passive income/mo (USD)")); out.incTh = num(g("Passive income/mo (THB)")); out.yld = pctv(g("Dividend yield"));
     const ri = h.indexOf("Next rebalance"); out.reb = v[ri] || ""; out.days = v[ri + 1] || "";
   }
   const L = at(r => r[0] === "Layer" && r[1] === "Target");
@@ -487,9 +513,15 @@ function parse(rows) {
     const r = rows[i]; if (!r[0]) continue;
     out.holdings.push({ ticker: r[0], layer: r[c("Layer")] || "", n: parseInt(r[c("Layer")]) || 0, action: (r[c("Action")] || "").toUpperCase(),
       delta: num(r[iD]), target: pctv(r[c("Target")]), weight: pctv(r[c("Weight")]), value: num(r[c("Value")]),
-      gain: r[c("Gain %")] ? pctv(r[c("Gain %")]) : null, why: r[c("Why I own it")] || "" });
+      gain: r[c("Gain %")] ? pctv(r[c("Gain %")]) : null, why: r[c("Why I own it")] || "",
+      div: c("Div/yr") >= 0 ? num(r[c("Div/yr")]) : 0, inc: c("Income/yr") >= 0 ? num(r[c("Income/yr")]) : 0 });
   }
   if (!out.total) out.total = out.holdings.reduce((a, h) => a + h.value, 0);
+  const incYr = out.holdings.reduce((a, h) => a + h.inc, 0);
+  if (!out.incMo) out.incMo = incYr / 12;
+  /* ภาษีหัก ณ ที่จ่ายโดยประมาณ: หุ้น/ETF สหรัฐฯ 15% (W-8BEN), TSM ไต้หวัน 21%, หุ้นไทย 10% */
+  out.incNet = out.holdings.reduce((a, h) => a + h.inc * (h.ticker.startsWith("BKK:") ? .9 : h.ticker === "TSM" ? .79 : .85), 0) / 12;
+  out.payers = out.holdings.filter(h => h.inc > 0).sort((a, b) => b.inc - a.inc);
   return out;
 }
 
@@ -640,8 +672,47 @@ const terrace = (y, W, bottom) => {
 
 /* ---------- วาดสวนความมั่งคั่ง ---------- */
 let TIPW = [], WD = null;
+/* ลำธารปันผล: กว้างขึ้นและมีเหรียญมากขึ้นตามรายได้ต่อเดือน */
+function streamLayer(d, W, y0, bottom) {
+  const mo = d.incMo || 0, k = Math.min(1, Math.sqrt(mo / 500));
+  const wd = 16 + 30 * k, mid = y0 + 40, cy = x => mid + 5 * Math.sin(x / 90) + 3 * Math.sin(x / 33);
+  const top = x => cy(x) - wd / 2, bot = x => cy(x) + wd / 2;
+  let up = `M0 ${f1(top(0))}`, dn = ""; for (let x = 10; x <= W; x += 10) up += ` L${x} ${f1(top(x))}`;
+  for (let x = W; x >= 0; x -= 10) dn += ` L${x} ${f1(bot(x))}`;
+  let s = `<rect y="${y0}" width="${W}" height="${bottom - y0}" fill="var(--grass)"/>`;
+  s += `<g class="pl" data-k="inc" tabindex="0" role="button" aria-label="ลำธารปันผล ${usd2(mo)} ต่อเดือน">`;
+  s += `<path d="${up}${dn}z" fill="light-dark(#5bb8ff,#1d5f9a)"/><path d="${up}" stroke="light-dark(#c8eaff,#3d86c4)" stroke-width="3" fill="none"/>`;
+  for (let i = 0; i < 7; i++) { const x = 40 + i * 150; s += `<g class="wave" style="animation-delay:-${(i * .4).toFixed(1)}s"><path d="M${x} ${f1(cy(x))} q8 -4 16 0 q8 4 16 0" stroke="#fff" stroke-width="1.6" fill="none" opacity=".7"/></g>`; }
+  /* เหรียญลอยตามน้ำ: 1 เหรียญต่อ $8/เดือน (2–18 เหรียญ) */
+  const n = mo > 0 ? Math.max(2, Math.min(18, Math.round(mo / 8))) : 0;
+  for (let i = 0; i < n; i++) { const dur = 16 + (i % 5) * 3, dy = ((i * 37) % 9) - 4;
+    s += `<g class="coin" style="animation-duration:${dur}s;animation-delay:-${f1(i * dur / n)}s"><g transform="translate(0 ${f1(mid + dy * k)})"><circle r="6.5" fill="#f2b705" stroke="#b88700" stroke-width="1.5"/><text y="3.5" text-anchor="middle" font-family="Mitr,sans-serif" font-size="8" font-weight="600" fill="#7a5600">$</text></g></g>`; }
+  /* กังหันน้ำ */
+  const wx = 860, wy = cy(860) - 6;
+  s += `<rect x="${wx - 3}" y="${f1(wy - 2)}" width="6" height="${f1(bottom - wy)}" fill="#8a5a3c"/><g class="spin" style="animation-duration:${mo > 0 ? f1(Math.max(3, 14 - mo / 20)) : 60}s"><g transform="translate(${wx} ${f1(wy)})"><circle r="26" fill="none" stroke="#8a5a3c" stroke-width="4"/>${Array.from({ length: 8 }, (_, i) => `<rect x="-3" y="-30" width="6" height="12" rx="2" fill="#c98b4f" transform="rotate(${i * 45})"/>`).join("")}<circle r="5" fill="#5a3d2a"/></g></g>`;
+  /* ป้ายบอกรายได้ */
+  s += `<g transform="translate(150 ${f1(bottom - 14)})"><rect x="-88" y="-14" width="176" height="24" rx="12" fill="color-mix(in srgb,#000 30%,transparent)"/><text y="3" text-anchor="middle" font-family="Mitr,sans-serif" font-size="12.5" font-weight="600" fill="#fff">ปันผล ${usd2(mo)}/เดือน</text></g>`;
+  s += hit(0, y0, W, bottom - y0) + `</g>`;
+  return s;
+}
+function fillIncome(d) {
+  const mo = d.incMo || 0, th = d.incTh || 0, goals = CONFIG.incomeGoals || [100];
+  const next = goals.find(g => mo < g), prev = [...goals].reverse().find(g => mo >= g) || 0;
+  $("kInc").textContent = usd2(mo);
+  $("kIncTh").textContent = th ? `≈ ${thb(th)} / เดือน` : "/ เดือน";
+  $("kIncNote").textContent = `ก่อนภาษี · หลังหักภาษี ณ ที่จ่ายประมาณ ${usd2(d.incNet)} · อัตราปันผล ${(d.yld * 100 || 0).toFixed(2)}%`;
+  $("kIncBar").style.width = next ? Math.min(100, (mo - prev) / (next - prev) * 100) + "%" : "100%";
+  $("kIncGoal").textContent = next ? `เป้าถัดไป $${next}/เดือน · ขาดอีก ${usd2(next - mo)} (≈ ต้องมีหุ้นปันผลเพิ่ม ${usd((next - mo) * 12 / Math.max(.01, d.yld || .04))} ที่อัตราปันผลเท่าเดิม)` : "ถึงเป้าสูงสุดแล้ว 🎉";
+  DYN.income = mo > 0 ? `ลำธารปันผลไหลเข้าสวนเดือนละ ${usd2(mo)} แล้วนะ ${next ? "อีก " + usd2(next - mo) + " ถึงเป้า $" + next : ""}` : "";
+}
+function tipIncome() {
+  const d = WD; if (!d) return "";
+  const rows = d.payers.slice(0, 6).map(h => `<div class="tr"><span>${esc(h.ticker)}</span><b>${usd2(h.inc / 12)}</b></div>`).join("");
+  return `<h4>ลำธารปันผล ${usd2(d.incMo)}/เดือน</h4>${d.incTh ? `<div class="tr"><span>เป็นเงินบาท</span><b>≈ ${thb(d.incTh)}</b></div>` : ""}<div class="tr"><span>หลังภาษี ณ ที่จ่าย (ประมาณ)</span><b>${usd2(d.incNet)}</b></div><div class="tr"><span>ต่อปี</span><b>${usd((d.incMo || 0) * 12)}</b></div><div class="tz">ใครเติมน้ำมากสุด (ต่อเดือน)</div>${rows}<p>อัตราปันผลจาก CNBC คิดจากเงินปันผลต่อปีล่าสุด JEPQ/JEPI จ่ายรายเดือนและยอดเปลี่ยนทุกเดือน</p>`;
+}
+let WFROM = "";
 function render(d, from) {
-  WD = d;
+  WD = d; WFROM = from;
   const W = 1000, L = 20, SPAN = 960;
   const hs = d.holdings.slice().sort((a, b) => a.n - b.n);
   TIPW = hs;
@@ -660,7 +731,7 @@ function render(d, from) {
   if (cur.length) rows.push(cur);
   const Gs = [];
   rows.forEach((r, k) => { const mh = Math.max(...r.map(h => Math.max(Hf(h.value), Hf(tgtV(h))))); Gs.push(k === 0 ? 452 : Gs[k - 1] + 72 + mh + 40); });
-  const lastG = Gs[Gs.length - 1], pathY = lastG + 68, bottom = pathY + 44;
+  const lastG = Gs[Gs.length - 1], pathY = lastG + 68, streamY = pathY + 40, bottom = streamY + 84;
 
   const h2 = x => 272 + 16 * Math.sin(x / 160 + .8) + 8 * Math.sin(x / 55);
   const mt = x => 236 + 22 * Math.sin(x / 120 + 2) + 12 * Math.abs(Math.sin(x / 47));
@@ -680,7 +751,7 @@ function render(d, from) {
   unlocked.forEach(m => { s += `<g transform="translate(${spotsX[m.art] ?? 500} ${f1(spotY(m))}) scale(.9)"><g class="grow">${ART[m.art] || ""}</g></g>`; if (m.art === "treehouse" || m.art === "castle") s += `<circle class="smoke" cx="${(spotsX[m.art] ?? 500) + 40}" cy="${f1(spotY(m) + 10)}" r="5" fill="#fff" opacity=".6"/>`; });
   if (next) { const px = spotsX[next.art] ?? 500, py = spotY(next), p = Math.round((d.total - prev) / (next.at - prev) * 100);
     s += `<g class="pl" data-k="ms" tabindex="0" role="button" aria-label="ของสะสมชิ้นถัดไป ${esc(next.name)}"><g transform="translate(${px} ${f1(py)}) scale(.9)" opacity=".3" style="filter:grayscale(1)">${ART[next.art] || ""}</g>
-      <g transform="translate(${px + 27} ${f1(py - 8)})"><rect x="-24" y="-11" width="48" height="18" rx="9" fill="var(--card)" stroke="var(--gold)" stroke-width="1.5"/><text y="2" text-anchor="middle" font-family="Mitr,sans-serif" font-size="11" font-weight="600" fill="var(--ink)">${p}%</text></g>${hit(px - 4, py - 22, 62, 90)}</g>`; }
+      <g transform="translate(${px + 27} ${f1(py - 8)})"><rect x="-24" y="-11" width="48" height="18" rx="9" fill="var(--card)" stroke="var(--gold)" stroke-width="1.5"/><text y="2" text-anchor="middle" font-family="Mitr,sans-serif" font-size="11" font-weight="600" fill="var(--ink)">${HIDE ? MASK : p + "%"}</text></g>${hit(px - 4, py - 22, 62, 90)}</g>`; }
   /* เนินกลาง + รั้วไม้ */
   s += `<path d="${ridge(h1, W, bottom)}" fill="var(--hill)"/>`;
   for (let x = 6; x < W; x += 42) s += `<rect x="${x}" y="${f1(h1(x) + 2)}" width="5" height="20" rx="2" fill="light-dark(#e9d2a6,#6b5a40)"/>`;
@@ -727,14 +798,16 @@ function render(d, from) {
     <g class="${flagUp ? "pulse" : ""}"><rect x="54" y="${pathY - (flagUp ? 58 : 40)}" width="3" height="${flagUp ? 20 : 12}" fill="#555"/><rect x="57" y="${pathY - (flagUp ? 58 : 40)}" width="12" height="8" fill="var(--exit)"/></g>${hit(20, pathY - 62, 54, 66)}</g>`;
   s += `<g class="pl" data-k="s" tabindex="0" role="button" aria-label="ป้ายสวน มูลค่า ${usd(d.total)}"><rect x="938" y="${pathY - 34}" width="4" height="36" fill="#8a5a3c"/><rect x="972" y="${pathY - 34}" width="4" height="36" fill="#8a5a3c"/><rect x="926" y="${pathY - 58}" width="62" height="30" rx="6" fill="#c98b4f"/>
     <text x="957" y="${pathY - 46}" text-anchor="middle" font-family="Sarabun,sans-serif" font-size="9" font-weight="700" fill="#fff">มูลค่าสวน</text><text x="957" y="${pathY - 34}" text-anchor="middle" font-family="Mitr,sans-serif" font-size="11" font-weight="600" fill="#fff">${usd(d.total)}</text>${hit(922, pathY - 62, 70, 66)}</g>`;
+  s += streamLayer(d, W, streamY, bottom);
   s += `<g class="walk"><g transform="translate(0 ${pathY - 8})">${nitisuBtn(`<g class="bob">${nitisu()}</g>`)}</g></g>`;
   const svg = $("svg"); svg.setAttribute("viewBox", `0 150 ${W} ${bottom - 150}`); svg.innerHTML = s;
 
   /* ตัวเลขด้านซ้าย */
+  fillIncome(d);
   $("title").textContent = next ? `สวนมีค่า ${usd(d.total)} อีก ${usd(next.at - d.total)} จะได้${next.name}` : `สวนมีค่า ${usd(d.total)} สะสมครบทุกชิ้นแล้ว`;
   DYN.wealth = next ? `อีกแค่ ${usd(next.at - d.total)} สวนเราจะมี${next.name}แล้ว รดน้ำต่ออีกนิดนะ` : "";
-  $("gName").textContent = next ? `${next.name} ที่ ${usd(next.at)}` : "ครบทุกชิ้นแล้ว";
-  $("gLeft").textContent = next ? `${Math.round((d.total - prev) / (next.at - prev) * 100)}%` : "100%";
+  $("gName").textContent = next ? `${next.name} ที่ ${usdRaw(next.at)}` : "ครบทุกชิ้นแล้ว";
+  $("gLeft").textContent = HIDE ? MASK : next ? `${Math.round((d.total - prev) / (next.at - prev) * 100)}%` : "100%";
   requestAnimationFrame(() => $("gBar").style.width = (next ? (d.total - prev) / (next.at - prev) * 100 : 100) + "%");
   $("kTotal").textContent = usd(d.total);
   $("kPL").textContent = signUsd(d.pl); $("kPL").className = d.pl >= 0 ? "up" : "down";
@@ -743,7 +816,7 @@ function render(d, from) {
   $("src").textContent = from + (d.updated ? ` · ชีตอัปเดต ${d.updated}` : "");
   $("upd").textContent = d.updated ? "ข้อมูล ณ " + d.updated : "";
 
-  $("shelf").innerHTML = ms.map(m => `<div class="item ${d.total >= m.at ? "" : m === next ? "next" : "lock"}">${artSvg(m.art, 90)}<b>${esc(m.name)}</b><span>${d.total >= m.at ? "ได้แล้ว" : m === next ? "อีก " + usd(m.at - d.total) : usd(m.at)}</span></div>`).join("");
+  $("shelf").innerHTML = ms.map(m => `<div class="item ${d.total >= m.at ? "" : m === next ? "next" : "lock"}">${artSvg(m.art, 90)}<b>${esc(m.name)}</b><span>${d.total >= m.at ? "ได้แล้ว" : m === next ? "อีก " + usd(m.at - d.total) : usdRaw(m.at)}</span></div>`).join("");
 
   const mxl = Math.max(.5, ...d.layers.map(l => Math.max(l.target, l.actual)));
   $("zl").innerHTML = d.layers.map(l => {
@@ -756,7 +829,7 @@ function render(d, from) {
   $("cards").innerHTML = hs.map(h => {
     const a = actionInfo(h.action), z = CONFIG.zones[h.n] || { name: h.layer };
     const m = Math.max(h.target, h.weight, .01) * 1.25;
-    return `<div class="pc" id="card-${esc(h.ticker)}"><div class="h"><h3>${esc(h.ticker)}</h3>${a ? `<span class="badge" style="background:${a.c}">${a.t} ${h.delta ? (h.delta > 0 ? "+" : "−") + "$" + Math.abs(Math.round(h.delta)).toLocaleString("en-US") : ""}</span>` : `<span class="badge" style="background:#7a8a76">ปล่อยให้โต</span>`}</div>
+    return `<div class="pc" id="card-${esc(h.ticker)}"><div class="h"><h3>${esc(h.ticker)}</h3>${a ? `<span class="badge" style="background:${a.c}">${a.t} ${h.delta ? (h.delta > 0 ? "+" : "−") + usd(Math.abs(h.delta)) : ""}</span>` : `<span class="badge" style="background:#7a8a76">ปล่อยให้โต</span>`}</div>
       <div class="n"><span>${esc(z.name)}</span><span>มูลค่า <b>${usd(h.value)}</b></span>${h.gain !== null ? `<span class="${h.gain >= 0 ? "up" : "down"}">${h.gain >= 0 ? "+" : "−"}${Math.abs(h.gain * 100).toFixed(1)}%</span>` : ""}</div>
       <div class="w" title="สัดส่วนจริงเทียบเป้า"><i style="width:${h.weight / m * 100}%"></i><u style="left:${h.target / m * 100}%"></u></div>
       <div class="n"><span>จริง ${(h.weight * 100).toFixed(1)}%</span><span>เป้า ${(h.target * 100).toFixed(1)}%</span></div>
@@ -919,10 +992,11 @@ const talk = key => `<h4>${esc(CONFIG.owner)}</h4><p class="say">${esc(DYN[key] 
 function tipWealth(el) {
   const k = el.dataset.k;
   if (k === "sun") return sunTip();
-  if (k === "n") return talk("wealth");
+  if (k === "n") return talk(DYN.income && Math.random() < .5 ? "income" : "wealth");
   if (!WD) return "";
   const ms = CONFIG.milestones.slice().sort((a, b) => a.at - b.at), next = ms.find(m => WD.total < m.at);
-  if (k === "ms" && next) return `<h4>${esc(next.name)}</h4><p>ของสะสมชิ้นถัดไป ปลดล็อกเมื่อสวนมีมูลค่า ${usd(next.at)} ตอนนี้ขาดอีก ${usd(next.at - WD.total)}</p>`;
+  if (k === "ms" && next) return `<h4>${esc(next.name)}</h4><p>ของสะสมชิ้นถัดไป ปลดล็อกเมื่อสวนมีมูลค่า ${usdRaw(next.at)} ตอนนี้ขาดอีก ${usd(next.at - WD.total)}</p>`;
+  if (k === "inc") return tipIncome();
   if (k === "m") return `<h4>ตู้จดหมาย rebalance</h4><div class="tr"><span>ครั้งถัดไป</span><b>${esc(WD.reb || "–")}</b></div><div class="tr"><span>เหลืออีก</span><b>${esc((WD.days || "–").replace("days", "วัน"))}</b></div><div class="tr"><span>ต้นที่ต้องดูแล</span><b>${WD.actions} ต้น</b></div><p>ธงแดงจะยกขึ้นเมื่อเหลือไม่ถึง 30 วัน</p>`;
   if (k === "s") return `<h4>มูลค่าสวน ${usd(WD.total)}</h4><div class="tr"><span>กำไร/ขาดทุนที่ยังไม่ขาย</span><b class="${WD.pl >= 0 ? "up" : "down"}">${signUsd(WD.pl)}</b></div><div class="tr"><span>จำนวนต้นในสวน</span><b>${WD.holdings.length} ต้น</b></div>`;
   const h = TIPW[+el.dataset.i]; if (!h) return "";
@@ -930,9 +1004,10 @@ function tipWealth(el) {
   return `<h4>${esc(h.ticker)}</h4><div class="tz">${esc(z.name)}</div>
     <div class="tr"><span>มูลค่า</span><b>${usd(h.value)}</b></div>
     ${h.gain !== null ? `<div class="tr"><span>กำไร/ขาดทุน</span><b class="${h.gain >= 0 ? "up" : "down"}">${h.gain >= 0 ? "+" : "−"}${Math.abs(h.gain * 100).toFixed(1)}%</b></div>` : ""}
+    ${h.inc > 0 ? `<div class="tr"><span>ปันผล / เดือน</span><b>${usd2(h.inc / 12)}</b></div>` : ""}
     <div class="tr"><span>สัดส่วน จริง / เป้า</span><b>${(h.weight * 100).toFixed(1)}% / ${(h.target * 100).toFixed(1)}%</b></div>
     <div class="w"><i style="width:${h.weight / m * 100}%"></i><u style="left:${h.target / m * 100}%"></u></div>
-    <div class="tr"><span>ตอน rebalance</span><b>${a ? a.t + (h.delta ? " " + (h.delta > 0 ? "+" : "−") + "$" + Math.abs(Math.round(h.delta)).toLocaleString("en-US") : "") : "ปล่อยให้โต"}</b></div>
+    <div class="tr"><span>ตอน rebalance</span><b>${a ? a.t + (h.delta ? " " + (h.delta > 0 ? "+" : "−") + usd(Math.abs(h.delta)) : "") : "ปล่อยให้โต"}</b></div>
     ${h.why ? `<p>${esc(h.why.length > 140 ? h.why.slice(0, 140) + "…" : h.why)}</p>` : ""}<button type="button" data-go="card-${esc(h.ticker)}">ดูการ์ดเต็ม</button>`;
 }
 function tipCareer(el) {
@@ -949,6 +1024,13 @@ function tipCareer(el) {
     ${t.status !== "done" && dd !== null ? `<div class="tr"><span>${dd >= 0 ? "เหลืออีก" : "เลยกำหนด"}</span><b class="${dd >= 0 ? "" : "down"}">${Math.abs(dd)} วัน</b></div>` : ""}
     <div class="tr"><span>ชั่วโมง จริง / เป้า</span><b>${t.actual} / ${t.target}</b></div>`;
 }
+function openIncomeTip() {
+  const el = document.querySelector('#svg [data-k="inc"]'); if (!el) return;
+  el.scrollIntoView({ block: "center", behavior: "smooth" });
+  setTimeout(() => { const r = el.getBoundingClientRect(); el.dispatchEvent(new MouseEvent("click", { bubbles: true, clientX: r.left + r.width * .3, clientY: r.top + r.height / 2 })); }, 450);
+}
+document.addEventListener("click", e => { if (e.target.closest("#kIncCard")) openIncomeTip(); });
+document.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.closest && e.target.closest("#kIncCard")) { e.preventDefault(); openIncomeTip(); } });
 function bindStage(svgId, tipId, build) {
   const svg = $(svgId), tip = $(tipId), stage = tip.parentElement;
   const open = (el, cx, cy) => {
@@ -969,6 +1051,15 @@ function bindStage(svgId, tipId, build) {
   document.addEventListener("click", () => { tip.hidden = true; });
   document.addEventListener("keydown", e => { if (e.key === "Escape") tip.hidden = true; });
 }
+function setHide(v) {
+  HIDE = v; try { localStorage.setItem("nitisu-hide", v ? "1" : "0"); } catch (e) { }
+  const b = $("privBtn"); b.setAttribute("aria-pressed", v); b.textContent = v ? "👁 แสดงตัวเลข" : "🙈 ซ่อนตัวเลข";
+  b.title = v ? "แสดงจำนวนเงินทั้งหมด" : "ซ่อนจำนวนเงินทั้งหมด (เช่น ตอนเปิดให้คนอื่นดู)";
+  document.querySelectorAll(".tip").forEach(t => t.hidden = true);
+  if (WD) render(WD, WFROM);
+}
+$("privBtn").addEventListener("click", () => setHide(!HIDE));
+setHide(HIDE);
 bindStage("svg", "tip", tipWealth);
 bindStage("csvg", "ctip", tipCareer);
 
@@ -983,7 +1074,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 function show(rows, from) { try { render(parse(rows), from); return true; } catch (e) { return false; } }
 function cshow(rows, from) { try { CTASKS = parseCareer(rows); cfrom = from; renderCareer(); return true; } catch (e) { return false; } }
 const FEEDS = [
-  { key: "nitisu-wealth", url: CONFIG.sheetCsvUrl, apply: show, el: "src", snap: SNAPSHOT, snapLabel: "ข้อมูลสำรองในไฟล์ (19 ธ.ค. 2026)" },
+  { key: "nitisu-wealth", url: CONFIG.sheetCsvUrl, apply: show, el: "src", snap: SNAPSHOT, snapLabel: "ข้อมูลสำรองในไฟล์ (21 ธ.ค. 2026)" },
   { key: "nitisu-career", url: CONFIG.career.sheetCsvUrl, apply: cshow, el: "csrc", snap: CAREER_SNAPSHOT, snapLabel: "ข้อมูลสำรองในไฟล์ (19 ธ.ค. 2026)" }
 ];
 FEEDS.forEach(f => {
