@@ -7,7 +7,7 @@
 <meta name="claude:search" content="สวนความมั่งคั่งแบบแอนิเมชันน่ารัก หุ้นแต่ละตัวในพอร์ตเป็นต้นไม้ กองทอง รังผึ้ง หรือกระถางต้นกล้าที่โตตามมูลค่า มีเส้นประบอกขนาดเป้าหมาย และของสะสมที่ปลดล็อกเมื่อมูลค่าพอร์ตถึงหลักใหม่ มีแท็บสวนอาชีพที่แต่ละงานเป็นดอกไม้ในแปลง ตัวละครคนสวนชื่อ Nitisu และคำคมสร้างกำลังใจที่หมุนเปลี่ยน ดึงข้อมูลจาก Google Sheet ได้ทั้งเมื่อเปิดใน Claude และบนเว็บส่วนตัว คล้ายเกมปลูกผักหรือ portfolio tracker">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Mitr:wght@400;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Trirong:wght@400;500;600&family=Mitr:wght@400;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 /* ===== สีทั้งหน้า (แก้ได้ตรงนี้) ===== */
 :root{color-scheme:light dark;
@@ -34,7 +34,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 <body>
 <div id="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 <canvas id="fx" aria-hidden="true"></canvas>
-<div id="splash" aria-hidden="true"><div class="c"><svg viewBox="-60 -120 120 130"><defs><radialGradient id="sg"><stop offset="0" stop-color="#fff8b0"/><stop offset="1" stop-color="#ffd23f" stop-opacity="0"/></radialGradient></defs><ellipse cx="0" cy="6" rx="46" ry="7" fill="#38f3ff" opacity=".25"/><path class="stem" d="M0 6 C0 -30 -4 -60 2 -92" stroke="#b8ff3d" stroke-width="5" fill="none" stroke-linecap="round" style="filter:drop-shadow(0 0 6px #b8ff3d)"/><path class="lf a" d="M1 -40 C18 -62 44 -58 48 -50 C40 -34 16 -30 1 -40z" fill="#38f3ff" style="filter:drop-shadow(0 0 8px #38f3ff)"/><path class="lf b" d="M0 -62 C-16 -84 -42 -82 -46 -74 C-38 -58 -14 -54 0 -62z" fill="#ff4fd8" style="filter:drop-shadow(0 0 8px #ff4fd8)"/><g class="orb"><circle cx="2" cy="-98" r="26" fill="url(#sg)"/><circle cx="2" cy="-98" r="9" fill="#ffd23f" style="filter:drop-shadow(0 0 10px #ffd23f)"/><text x="2" y="-94.5" text-anchor="middle" font-size="11" font-weight="700" fill="#3a2a00">$</text></g></svg><h2>NITISU GARDEN</h2><p>กำลังปลุกสวนเรืองแสง…</p></div></div>
+<div id="splash" aria-hidden="true"><div class="c"><svg viewBox="-50 -100 100 110" fill="none" stroke="#c9a96e" stroke-width="1.4" stroke-linecap="round"><path class="ln" d="M0 8 C0 -20 -2 -50 2 -88"/><path class="ln b" d="M1 -30 C14 -48 34 -50 40 -44 C32 -28 14 -24 1 -30z M1 -30 L30 -42"/><path class="ln c" d="M0 -54 C-12 -72 -32 -74 -38 -68 C-30 -52 -12 -48 0 -54z M0 -54 L-28 -66"/><path class="ln c" d="M2 -88 c8 -4 12 -10 10 -16 c-8 2 -12 8 -10 16z"/><path class="ln" d="M-30 8 H30" stroke-width="1"/></svg><h2>NITISU</h2><div class="rule"></div><p>Garden of Wealth</p></div></div>
 
 <style>
 nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
@@ -336,136 +336,114 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 </style>
 
 <style id="neon">
-/* ===== ธีมนีออน: สวนแฟนตาซีเรืองแสง (แก้สีหลักได้ตรงนี้) ===== */
+/* ===== ธีม Botanical Luxe: สวนพฤกษศาสตร์ยามสนธยา เขียวป่าลึก ทองแชมเปญ งาช้าง (แก้สีหลักได้ตรงนี้) ===== */
 :root,:root[data-theme]{color-scheme:dark;
---bg:#060918;--ink:#eef2ff;--muted:#9ba8cf;--card:rgba(22,28,62,.62);--card2:rgba(30,38,84,.5);--line:rgba(150,170,255,.16);
---sky1:#04071a;--sky2:#1e1150;--hill2:#141a44;--hill:#0e2c45;--grass:#0b3a3a;--grass2:#0a2e2f;--soil:#3b2a3a;
---n1:#38f3ff;--n2:#ff4fd8;--n3:#b8ff3d;--n4:#8b6bff;--gold:#ffd23f;--gold2:#fff08a;--water:#38b6ff;--trim:#ff8a3d;--exit:#ff4f6d;
---glow1:0 0 24px rgba(56,243,255,.35);--glow2:0 0 24px rgba(255,79,216,.35)}
-body{background:var(--bg);position:relative}
+--bg:#0c1410;--ink:#efe8d8;--muted:#a3a593;--card:rgba(20,31,26,.78);--line:rgba(212,186,134,.18);
+--sky1:#101a24;--sky2:#2a3340;--hill2:#2c3d3c;--hill:#28392f;--grass:#2f4532;--grass2:#26392a;--soil:#4a3527;
+--gold:#c9a96e;--gold2:#e4cf9f;--sage:#93a98a;--leaf:#466f43;--leaf2:#87a866;--wilt:#94793a;--fruit:#c0583f;--honey:#c8913a;
+--water:#6e97b3;--trim:#c08a55;--exit:#b0545c;--ghost:#d9c493}
+body{background:var(--bg);position:relative;font-family:"IBM Plex Sans Thai",Sarabun,system-ui,sans-serif}
 body>*:not(#fx):not(#aurora):not(#splash){position:relative;z-index:1}
 nav{z-index:6!important}
-.num,.stat b,.inc .big b,.goal .row,.z em,.pc .n b,.tip .tr b{font-family:"Chakra Petch",Mitr,sans-serif;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+h1,h2,h3,.logo{font-family:Trirong,"Noto Serif Thai",Georgia,serif!important;font-weight:500!important;letter-spacing:.005em}
+.num,.stat b,.inc .big b,.goal .row,.z em,.pc .n b{font-family:"Cormorant Garamond",Trirong,Georgia,serif;font-variant-numeric:lining-nums tabular-nums}
 
-/* พื้นหลังทั้งหน้า: ออโรราเคลื่อนไหว + หิ่งห้อย */
-#aurora{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:radial-gradient(1200px 700px at 80% -10%,#2a1470 0%,transparent 60%),radial-gradient(900px 600px at -10% 30%,#06345a 0%,transparent 60%),radial-gradient(800px 500px at 60% 110%,#3a0c4a 0%,transparent 60%),var(--bg)}
-#aurora i{position:absolute;width:70vmax;height:70vmax;border-radius:50%;filter:blur(80px);opacity:.42;mix-blend-mode:screen;animation:blob 24s ease-in-out infinite alternate}
-#aurora i:nth-child(1){background:radial-gradient(circle,#18e1ff,transparent 65%);left:-20vmax;top:-25vmax}
-#aurora i:nth-child(2){background:radial-gradient(circle,#ff3fd0,transparent 65%);right:-25vmax;top:10vh;animation-duration:31s;animation-delay:-9s}
-#aurora i:nth-child(3){background:radial-gradient(circle,#7dff4a,transparent 65%);left:20vw;bottom:-40vmax;opacity:.22;animation-duration:37s;animation-delay:-17s}
-@keyframes blob{0%{transform:translate(0,0) scale(1)}50%{transform:translate(8vw,6vh) scale(1.15)}100%{transform:translate(-6vw,10vh) scale(.95)}}
-#aurora::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(140,160,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(140,160,255,.06) 1px,transparent 1px);background-size:56px 56px;mask-image:linear-gradient(to bottom,transparent,#000 30%,#000 70%,transparent)}
+/* พื้นหลัง: แสงอุ่นจาง ๆ กับลายใบไม้บาง ๆ */
+#aurora{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(1100px 620px at 78% -8%,rgba(201,169,110,.13),transparent 62%),radial-gradient(900px 600px at 0% 40%,rgba(70,111,67,.16),transparent 60%),radial-gradient(900px 500px at 70% 110%,rgba(40,57,47,.6),transparent 60%),var(--bg)}
+#aurora i{display:none}
+#aurora::after{content:"";position:absolute;inset:0;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%23e4cf9f' stroke-width='1'%3E%3Cpath d='M20 140 C40 100 60 90 90 60 M45 108 c-12 -4 -20 -14 -22 -26 c12 2 20 10 22 26z M62 90 c2 -14 10 -24 22 -28 c-2 12 -10 22 -22 28z M78 74 c-12 -6 -18 -16 -18 -28 c12 4 18 14 18 28z'/%3E%3Ccircle cx='128' cy='30' r='2'/%3E%3Ccircle cx='120' cy='120' r='1.5'/%3E%3C/g%3E%3C/svg%3E")}
 #fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 
 /* หน้าเปิด */
-#splash{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:radial-gradient(circle at 50% 55%,#1b1150,#04061a 70%);transition:opacity .7s,visibility .7s;cursor:pointer}
+#splash{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:radial-gradient(circle at 50% 50%,#17241d,#080d0a 72%);transition:opacity .8s,visibility .8s;cursor:pointer}
 #splash.out{opacity:0;visibility:hidden}
 #splash .c{text-align:center}
-#splash svg{width:min(170px,40vw);height:auto;overflow:visible}
-#splash .stem{stroke-dasharray:140;stroke-dashoffset:140;animation:draw 1s .1s ease-out forwards}
-#splash .lf{transform-box:fill-box;transform-origin:0% 100%;transform:scale(0);animation:pop .5s cubic-bezier(.3,1.6,.5,1) forwards}
-#splash .lf.b{transform-origin:100% 100%;animation-delay:.75s}#splash .lf.a{animation-delay:.55s}
-#splash .orb{opacity:0;animation:orb .6s 1s ease-out forwards}
-#splash h2{margin-top:14px;font:700 clamp(26px,5vw,40px)/1 "Chakra Petch",Mitr,sans-serif;letter-spacing:.14em;background:linear-gradient(90deg,var(--n1),var(--n2),var(--n3),var(--n1));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 3s linear infinite,fadeup .6s .3s both}
-#splash p{margin:10px 0 0;color:var(--muted);font-size:14px;letter-spacing:.2em;animation:fadeup .6s .5s both}
-@keyframes draw{to{stroke-dashoffset:0}}@keyframes pop{to{transform:scale(1)}}
-@keyframes orb{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}
-@keyframes fadeup{from{opacity:0;transform:translateY(12px)}}
-@keyframes shine{to{background-position:300% 0}}
+#splash svg{width:min(120px,32vw);height:auto;overflow:visible}
+#splash .ln{stroke-dasharray:400;stroke-dashoffset:400;animation:draw 1.6s ease-out forwards}
+#splash .ln.b{animation-delay:.35s}#splash .ln.c{animation-delay:.6s}
+#splash h2{margin-top:18px;font:400 clamp(28px,5vw,42px)/1 "Cormorant Garamond",Trirong,serif!important;letter-spacing:.32em;color:var(--gold2);animation:fadeup 1s .5s both}
+#splash p{margin:12px 0 0;color:var(--muted);font-size:12px;letter-spacing:.42em;text-transform:uppercase;animation:fadeup 1s .8s both}
+#splash .rule{width:60px;height:1px;margin:14px auto 0;background:var(--gold);animation:grow2 1s .7s both}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes fadeup{from{opacity:0;transform:translateY(10px)}}@keyframes grow2{from{transform:scaleX(0)}}
 
 /* แถบเมนู + คำคม */
-nav{background:rgba(6,9,24,.62)!important;backdrop-filter:blur(14px) saturate(1.4)!important;border-bottom:1px solid var(--line)!important}
-nav a.tab[aria-current=page]{box-shadow:none!important;color:#fff!important;text-shadow:0 0 12px rgba(56,243,255,.8);position:relative}
-nav a.tab[aria-current=page]::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--n1),var(--n2));box-shadow:0 0 12px var(--n1)}
-.logo span{background:linear-gradient(90deg,#fff,var(--n1));-webkit-background-clip:text;background-clip:text;color:transparent}
-.logo svg{filter:drop-shadow(0 0 8px rgba(184,255,61,.6))}
-.quote{background:linear-gradient(90deg,rgba(56,243,255,.12),rgba(139,107,255,.14),rgba(255,79,216,.12))!important;color:var(--ink)!important;border-bottom:1px solid var(--line)}
-.quote p b{color:var(--n3)!important;text-shadow:0 0 10px rgba(184,255,61,.5)}
+nav{background:rgba(12,20,16,.82)!important;backdrop-filter:blur(12px)!important;border-bottom:1px solid var(--line)!important}
+nav a.l{color:var(--muted)!important;letter-spacing:.02em}
+nav a.tab[aria-current=page]{box-shadow:inset 0 -1px 0 var(--gold)!important;color:var(--gold2)!important}
+.logo span{color:var(--ink)}
+.quote{background:rgba(201,169,110,.07)!important;color:var(--ink)!important;border-bottom:1px solid var(--line)}
+.quote p{font-family:Trirong,serif;font-style:italic;font-size:15.5px}
+.quote p b{color:var(--gold)!important;font-style:normal}
 
-/* ปุ่ม */
-button{border:1px solid rgba(150,170,255,.35);background:rgba(30,38,84,.55);color:var(--ink);transition:transform .2s,box-shadow .2s,border-color .2s,background .2s}
-button:hover{border-color:var(--n1);box-shadow:var(--glow1);transform:translateY(-1px)}
-button[aria-pressed=true]{background:linear-gradient(90deg,var(--n1),var(--n4))!important;color:#05071a!important;border-color:transparent!important}
-.priv{background:rgba(30,38,84,.55)!important;border:1px solid rgba(150,170,255,.35)!important}
-.priv[aria-pressed=true]{background:linear-gradient(90deg,var(--gold),#ff9d3d)!important;color:#1a1300!important;box-shadow:0 0 18px rgba(255,210,63,.5)}
+/* ปุ่ม: ขอบทองบาง */
+button{border:1px solid rgba(201,169,110,.45);background:transparent;color:var(--ink);font-weight:500;letter-spacing:.02em;transition:background .25s,color .25s,border-color .25s}
+button:hover{background:rgba(201,169,110,.12);border-color:var(--gold)}
+button[aria-pressed=true]{background:var(--gold)!important;color:#1a140a!important;border-color:var(--gold)!important}
+.priv{background:transparent!important;border:1px solid rgba(201,169,110,.45)!important;font-weight:500!important}
+.priv[aria-pressed=true]{background:var(--gold)!important;color:#1a140a!important}
 
-/* ส่วนบนสุด */
+/* ส่วนบน */
 #garden,#cgarden{background:transparent!important}
-.tag{background:rgba(255,210,63,.1)!important;color:var(--gold)!important;border:1px solid rgba(255,210,63,.4);text-shadow:0 0 10px rgba(255,210,63,.5)}
-h1{background:linear-gradient(100deg,#fff 0%,var(--n1) 35%,var(--n2) 65%,#fff 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:shine 7s linear infinite;filter:drop-shadow(0 0 22px rgba(56,243,255,.25));padding-bottom:4px}
+.tag{background:transparent!important;color:var(--gold)!important;border:0;border-radius:0!important;padding:0!important;font-size:13.5px!important;letter-spacing:.04em;font-weight:500!important}
+.tag::before{content:"";display:inline-block;width:28px;height:1px;background:var(--gold);vertical-align:middle;margin-right:10px}
+h1{color:var(--ink)!important;font-size:clamp(30px,3.6vw,46px)!important;line-height:1.2!important}
 
-/* การ์ดกระจกนีออน */
-.goal,.stat,.inc,.next,.pc,.item,.bd,.rt,.daily,.tip{position:relative;background:var(--card)!important;border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06)!important;isolation:isolate}
-.goal,.stat,.inc,.next,.tip{backdrop-filter:blur(12px) saturate(1.3)}
-.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(56,243,255,.16),transparent 60%)}
-.glass:hover::before{opacity:1}
-.glass{transition:transform .25s ease,border-color .25s,box-shadow .25s;transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
-.glass:hover{border-color:rgba(56,243,255,.45);box-shadow:0 16px 40px rgba(0,0,0,.45),0 0 26px rgba(56,243,255,.18)!important}
-.stat b{font-size:clamp(22px,2.2vw,28px)!important;font-weight:700!important;color:#fff;text-shadow:0 0 16px rgba(56,243,255,.35)}
-.stat:nth-child(1) b{color:var(--n1)}
-.stat span{color:var(--muted)!important}
-.up{color:#3dffa2!important;text-shadow:0 0 14px rgba(61,255,162,.45)!important}.down{color:#ff5c7a!important;text-shadow:0 0 14px rgba(255,92,122,.45)!important}
-.goal small,.next small{color:var(--muted)!important}
+/* การ์ด: เรียบ ขอบทองบาง เงานุ่ม */
+.goal,.stat,.inc,.next,.pc,.item,.bd,.rt,.daily,.tip{position:relative;background:var(--card)!important;border:1px solid var(--line);border-radius:14px!important;box-shadow:0 18px 40px -20px rgba(0,0,0,.6)!important}
+.goal,.stat,.inc,.next,.tip{backdrop-filter:blur(10px)}
+.glass{transition:border-color .3s,transform .3s}
+.glass:hover{border-color:rgba(201,169,110,.42)}
+.pc.glass:hover,.item.glass:hover{transform:translateY(-2px)}
+.stat b{font-size:clamp(26px,2.4vw,32px)!important;font-weight:600!important;color:var(--ink)}
+.stat span,.goal small,.next small{color:var(--muted)!important;font-size:12.5px!important;letter-spacing:.04em}
+.up{color:#9cc08f!important}.down{color:#d28c7c!important}
 
-/* ถังเป้า + แถบความคืบหน้า */
-.jar,.track,.pc .w,.tip .w,.bd .bar{background:rgba(150,170,255,.12)!important;box-shadow:inset 0 0 0 1px rgba(150,170,255,.12)}
-.jar div,.bd .bar div{position:relative;overflow:hidden;background:linear-gradient(90deg,var(--gold),#ff8a3d,var(--n2))!important;box-shadow:0 0 14px rgba(255,170,60,.6)}
-.jar div::after,.bd .bar div::after,.track i::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 20%,rgba(255,255,255,.55) 50%,transparent 80%);transform:translateX(-100%);animation:sweep 2.6s ease-in-out infinite}
-@keyframes sweep{60%,100%{transform:translateX(100%)}}
-.track i{overflow:hidden;box-shadow:0 0 14px currentColor}
-.track u,.pc .w u,.tip .w u{background:#fff!important;box-shadow:0 0 8px #fff}
-.pc .w i,.tip .w i{background:linear-gradient(90deg,var(--n3),var(--n1))!important;box-shadow:0 0 10px rgba(184,255,61,.5)}
+/* แถบความคืบหน้า: เส้นทองบาง */
+.jar,.track,.pc .w,.tip .w,.bd .bar{background:rgba(239,232,216,.08)!important;box-shadow:none}
+.jar{height:6px!important}
+.jar div,.bd .bar div{background:linear-gradient(90deg,#9c7f4b,var(--gold2))!important}
+.track i{opacity:.85}
+.track u,.pc .w u,.tip .w u{background:var(--ink)!important}
+.pc .w i,.tip .w i{background:var(--sage)!important}
 
 /* การ์ดปันผล */
-.inc{background:linear-gradient(135deg,rgba(14,80,120,.55),rgba(60,20,110,.5))!important;border-color:rgba(56,243,255,.35)!important;overflow:hidden}
-.inc::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:conic-gradient(from var(--ang,0deg),var(--n1),transparent 30%,var(--n2) 50%,transparent 70%,var(--n1));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:ring 6s linear infinite;pointer-events:none}
-@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
-@keyframes ring{to{--ang:360deg}}
-.inc small{color:var(--n1)!important;letter-spacing:.02em}
-.inc .big b{font-size:clamp(30px,3vw,38px)!important;font-weight:700!important;color:#fff;text-shadow:0 0 18px rgba(56,243,255,.7)}
-.inc .big span{color:var(--gold)}
-.inc p{color:#c9d3f5!important}
-.inc .jar div{background:linear-gradient(90deg,var(--n1),var(--n4))!important;box-shadow:0 0 14px rgba(56,243,255,.7)}
-#src,#csrc{color:var(--muted)!important}
-#src::before,#csrc::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--n3);box-shadow:0 0 10px var(--n3);margin-right:8px;vertical-align:1px;animation:pulse 1.6s ease-in-out infinite}
+.inc{background:linear-gradient(160deg,rgba(32,48,40,.85),rgba(24,30,26,.85))!important;border-color:rgba(201,169,110,.35)!important}
+.inc small{color:var(--gold)!important;letter-spacing:.06em;font-weight:500!important}
+.inc .big b{font-size:clamp(34px,3.2vw,42px)!important;font-weight:600!important;color:var(--gold2)}
+.inc .big span{color:var(--ink);font-weight:400!important}
+.inc p{color:var(--muted)!important}
+.inc .jar div{background:linear-gradient(90deg,#5f7f86,#a9c4c4)!important}
+#src,#csrc{color:var(--muted)!important;font-size:12.5px!important}
+#src::before,#csrc::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--sage);margin-right:8px;vertical-align:1px;animation:pulse 2.4s ease-in-out infinite}
 
-/* ฉากสวน: กรอบนีออน เอียงตามเมาส์ ออโรราบนฟ้า */
-.stage{border-radius:26px;perspective:1200px}
-.scene{border-radius:24px;border:1px solid rgba(56,243,255,.25);box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 50px rgba(139,107,255,.22);background:#04071a}
-.scene svg{transition:transform .5s cubic-bezier(.2,.8,.2,1);transform:rotateX(var(--sx,0deg)) rotateY(var(--sy,0deg)) scale(1.0);filter:saturate(1.35) contrast(1.05)}
+/* ฉากสวน: กรอบรูปทองบาง ท้องฟ้าสนธยา */
+.scene{border-radius:16px;border:1px solid rgba(201,169,110,.35);box-shadow:0 40px 80px -30px rgba(0,0,0,.75);background:linear-gradient(#0f1823 0%,#1d2a38 16%,#45475a 27%,#8a6e5e 34%,#b78e68 39%,#2b3c33 41%)}
 .scene{position:relative}
-.scene::before{content:"";position:absolute;left:0;right:0;top:0;height:46%;z-index:1;pointer-events:none;mix-blend-mode:screen;opacity:.75;background:linear-gradient(100deg,transparent 5%,rgba(56,243,255,.35) 22%,transparent 38%,rgba(184,255,61,.25) 55%,transparent 68%,rgba(255,79,216,.3) 84%,transparent 98%);background-size:200% 100%;filter:blur(18px);animation:aur 14s ease-in-out infinite alternate;mask-image:linear-gradient(#000,transparent)}
-@keyframes aur{from{background-position:0 0;transform:skewY(-3deg)}to{background-position:100% 0;transform:skewY(3deg)}}
-.scene::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 60px rgba(4,7,26,.9)}
-.key{color:var(--muted)!important}
+.scene::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 0 6px rgba(12,20,16,.55),inset 0 0 0 7px rgba(201,169,110,.25),inset 0 0 70px rgba(5,9,7,.55)}
+.scene svg{filter:saturate(.92)}
+.key{color:var(--muted)!important;font-size:12.5px!important}
 
 /* ส่วนอื่น ๆ */
-#collect,#zones,#plants,#beds,#how{background:transparent!important;color:var(--ink)!important}
-#collect h2,#zones h2,#plants h2,#how h2,#beds h2{background:linear-gradient(90deg,#fff,var(--n1));-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
+#collect,#zones,#plants,#beds,#how{background:transparent!important;color:var(--ink)!important;border-top:1px solid rgba(201,169,110,.1)}
+#collect h2,#zones h2,#plants h2,#how h2,#beds h2{color:var(--ink)!important;font-size:clamp(28px,3vw,38px)!important}
 .sub{color:var(--muted);opacity:1!important}
 .item{color:var(--ink)}
-.item.next{box-shadow:0 0 0 2px var(--gold),0 0 30px rgba(255,210,63,.35)!important;animation:float 3s ease-in-out infinite}
-@keyframes float{50%{transform:translateY(-6px)}}
-.item:not(.lock) svg{filter:drop-shadow(0 0 10px rgba(184,255,61,.45))}
-.pc h3{font-family:"Chakra Petch",Mitr,sans-serif;font-weight:700;letter-spacing:.02em}
-.badge{box-shadow:0 0 12px currentColor}
+.item.next{box-shadow:0 0 0 1px var(--gold),0 18px 40px -20px rgba(0,0,0,.6)!important}
+.pc h3{font-family:"Cormorant Garamond",Trirong,serif!important;font-weight:600!important;font-size:23px!important;letter-spacing:.03em}
+.badge{font-weight:500!important;letter-spacing:.03em;border:1px solid rgba(255,255,255,.18)}
 .pc.flash{animation:flash2 1.8s}
-@keyframes flash2{0%,60%{box-shadow:0 0 0 2px var(--gold),0 0 40px rgba(255,210,63,.6)}}
-.daily{background:linear-gradient(135deg,rgba(11,58,58,.7),rgba(30,20,80,.6))!important}
-pre{background:rgba(2,4,14,.8)!important;border:1px solid var(--line)}
-footer{background:rgba(4,6,18,.8)!important;color:var(--muted)!important;border-top:1px solid var(--line)}
-.tip{border-color:rgba(56,243,255,.4)!important;box-shadow:0 20px 50px rgba(0,0,0,.6),0 0 30px rgba(56,243,255,.25)!important;background:rgba(14,18,44,.88)!important}
+@keyframes flash2{0%,60%{box-shadow:0 0 0 1px var(--gold2),0 0 30px rgba(201,169,110,.35)}}
+.daily{background:rgba(47,69,50,.55)!important}
+pre{background:rgba(5,9,7,.75)!important;border:1px solid var(--line)}
+footer{background:rgba(8,13,10,.9)!important;color:var(--muted)!important;border-top:1px solid var(--line)}
+.tip{border-color:rgba(201,169,110,.4)!important;background:rgba(16,24,20,.94)!important}
+.tip h4{font-family:Trirong,serif!important;font-weight:500!important}
 
 /* เผยตัวตอนเลื่อน */
-.rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv{opacity:0;transform:translateY(18px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
-.band.in .cards>*,.band.in .shelf>*,.band.in .zones>*,.band.in .beds>*{animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
-.cards>*:nth-child(n),.shelf>*:nth-child(n){animation-delay:calc(var(--i,0)*45ms)}
-@keyframes rise{from{opacity:0;transform:translateY(24px) scale(.97)}}
-
-/* ซ่อนตัวเลข */
-.masked{filter:blur(0)}
-@media (max-width:700px){#aurora i{filter:blur(60px)}.glass{transform:none!important}}
+.band.in .cards>*,.band.in .shelf>*,.band.in .zones>*,.band.in .beds>*{animation:rise .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*50ms)}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
 @media (prefers-reduced-motion:reduce){#splash{display:none}.rv{opacity:1;transform:none}}
 </style>
 
@@ -693,7 +671,7 @@ const f1 = n => n.toFixed(1);
 const NOW = new Date(), HR = NOW.getHours() + NOW.getMinutes() / 60;
 const PHASE = HR >= 19 || HR < 5 ? "night" : HR < 7 ? "dawn" : HR >= 17 ? "dusk" : "day";
 const OS_DARK = matchMedia("(prefers-color-scheme: dark)").matches;
-const NIGHT = true; /* ธีมนีออน: สวนเรืองแสงยามค่ำคืนตลอดเวลา */
+const NIGHT = true; /* ธีม Botanical Luxe: สวนยามสนธยาตลอดเวลา */
 const PHASE_TH = { night: "กลางคืน", dawn: "รุ่งเช้า", dusk: "ยามเย็น", day: "กลางวัน" };
 ["garden", "cgarden"].forEach(id => {
   const el = $(id); if (!el) return;
@@ -715,11 +693,12 @@ const hit = (x, y, w, h) => `<rect class="hit" x="${f1(x)}" y="${f1(y)}" width="
 
 /* ท้องฟ้า: ดวงอาทิตย์/ดวงจันทร์เลื่อนตามเวลาจริง ดาว นก เมฆ */
 function skyLayer(W, top, hor) {
-  let s = "";
+  const gid = "skyg" + top;
+  let s = `<defs><linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="0" y1="${top}" x2="0" y2="${f1(top + (hor - top) * .64)}"><stop offset="0" stop-color="#0d1622"/><stop offset=".35" stop-color="#1f2c3d"/><stop offset=".62" stop-color="#4a4a5a"/><stop offset=".82" stop-color="#9a7660"/><stop offset="1" stop-color="#c79a6c"/></linearGradient></defs><rect x="0" y="${top - 60}" width="${W}" height="${hor - top + 140}" fill="url(#${gid})"/>`;
   const t = PHASE === "night" ? ((HR - 18 + 24) % 24) / 12 : .32, tt = Math.min(1, Math.max(0, t));
   const cx = 70 + tt * (W - 140), cy = hor - Math.sin(Math.PI * tt) * (hor - top - 46);
   if (NIGHT) {
-    for (let i = 0; i < 46; i++) s += `<circle class="tw" style="animation-delay:-${(i * .37).toFixed(2)}s" cx="${(i * 131 + 17) % (W - 10) + 5}" cy="${f1(top + 8 + (i * 67) % Math.max(20, hor - top - 10))}" r="${i % 4 ? 1.2 : 2}" fill="#fff6a8"/>`;
+    for (let i = 0; i < 46; i++) s += `<circle class="tw" style="animation-delay:-${(i * .37).toFixed(2)}s" cx="${(i * 131 + 17) % (W - 10) + 5}" cy="${f1(top + 6 + (i * 67) % Math.max(20, (hor - top) * .5))}" r="${i % 4 ? .9 : 1.5}" fill="#f4ead2" opacity=".8"/>`;
     s += `<g class="shoot"><line x1="${W * .72}" y1="${top + 22}" x2="${W * .72 + 46}" y2="${top + 8}" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>`;
     s += `<g class="pl" data-k="sun" tabindex="0" role="button" aria-label="ดวงจันทร์"><circle cx="${f1(cx)}" cy="${f1(cy)}" r="42" fill="#f3efd9" opacity=".12"/><circle cx="${f1(cx)}" cy="${f1(cy)}" r="22" fill="#f3efd9"/><circle cx="${f1(cx - 7)}" cy="${f1(cy - 4)}" r="4" fill="#ddd6b8"/><circle cx="${f1(cx + 6)}" cy="${f1(cy + 7)}" r="3" fill="#ddd6b8"/><circle cx="${f1(cx + 8)}" cy="${f1(cy - 8)}" r="2" fill="#ddd6b8"/>${hit(cx - 30, cy - 30, 60, 60)}</g>`;
   } else {
@@ -733,28 +712,62 @@ function skyLayer(W, top, hor) {
 }
 
 /* ---------- ต้นไม้แต่ละแบบ ---------- */
+/* ต้นไม้แบบมีรายละเอียด: ลำต้นเรียวมีกิ่ง พุ่มใบหลายชั้น (เงา กลาง แสง) และใบไม้เล็ก ๆ */
+const PAL = {
+  core: ["#18332b", "#24493a", "#3a6a52", "#7fa58a", "#a9c7a6"],
+  fruit: ["#1d3424", "#2c4d31", "#466f43", "#87a866", "#b9cf8c"],
+  wilt: ["#4a3d22", "#6e5a2c", "#94793a", "#c3a65e", "#e0cd92"]
+};
+function canopy(x, cy, R, p, r, big) {
+  const B = [];
+  const n = big ? 15 : 12;
+  for (let i = 0; i < n; i++) {
+    const a = Math.PI * (1.05 + .9 * i / (n - 1)) + (r() - .5) * .25, d = R * (.55 + r() * .2);
+    B.push([x + Math.cos(a) * d * (big ? 1.12 : 1), cy + Math.sin(a) * d * .9 + R * .12, R * (.34 + r() * .16)]);
+  }
+  for (let i = 0; i < 5; i++) B.push([x + (r() - .5) * R * .9, cy + (r() - .4) * R * .6, R * (.38 + r() * .14)]);
+  for (let i = 0; i < 4; i++) B.push([x + (r() - .5) * R * 1.5 * (big ? 1.1 : 1), cy + R * (.35 + r() * .2), R * (.3 + r() * .12)]);
+  let s = "";
+  s += B.map(([bx, by, br]) => `<circle cx="${f1(bx + br * .12)}" cy="${f1(by + br * .16)}" r="${f1(br)}" fill="${p[0]}"/>`).join("");
+  s += B.map(([bx, by, br]) => `<circle cx="${f1(bx)}" cy="${f1(by)}" r="${f1(br * .92)}" fill="${p[1]}"/>`).join("");
+  s += B.filter(([bx, by]) => by < cy + R * .25).map(([bx, by, br]) => `<circle cx="${f1(bx - br * .18)}" cy="${f1(by - br * .2)}" r="${f1(br * .62)}" fill="${p[2]}"/>`).join("");
+  s += B.filter(([bx, by]) => bx < x + R * .2 && by < cy).map(([bx, by, br]) => `<circle cx="${f1(bx - br * .3)}" cy="${f1(by - br * .32)}" r="${f1(br * .3)}" fill="${p[3]}" opacity=".85"/>`).join("");
+  const lv = Math.round(R * (big ? 1.5 : 1.2));
+  for (let i = 0; i < lv; i++) {
+    const a = r() * Math.PI * 2, d = Math.sqrt(r()) * R * .95, lx = x + Math.cos(a) * d * (big ? 1.15 : 1), ly = cy + Math.sin(a) * d * .85;
+    const up = ly < cy && lx < x + R * .3;
+    s += `<ellipse cx="${f1(lx)}" cy="${f1(ly)}" rx="${f1(1.6 + r() * 1.6)}" ry="${f1(.9 + r() * .6)}" transform="rotate(${Math.round(r() * 180)} ${f1(lx)} ${f1(ly)})" fill="${up ? p[4] : p[0]}" opacity="${up ? .8 : .55}"/>`;
+  }
+  s += `<ellipse cx="${f1(x)}" cy="${f1(cy + R * .05)}" rx="${f1(R * (big ? 1.12 : 1))}" ry="${f1(R * .95)}" fill="url(#cvol)"/>`;
+  return s;
+}
 function tree(x, G, H, HG, h, big, maxR) {
   let R = Math.min(maxR, Math.max(10, H * (big ? .36 : .32))), RG = Math.min(maxR, Math.max(10, HG * (big ? .36 : .32)));
   const trunkH = Math.max(10, H - R * 1.4), cy = G - trunkH - R * .5, cyG = G - Math.max(10, HG - RG * 1.4) - RG * .5;
-  const wilt = h.gain !== null && h.gain < 0, col = wilt ? "var(--wilt)" : big ? "#2e8b57" : "var(--leaf)", col2 = wilt ? "#ddd08a" : "var(--leaf2)";
-  let s = `<circle cx="${f1(x)}" cy="${f1(cyG)}" r="${f1(RG)}" fill="none" stroke="var(--ghost)" stroke-width="1.6" stroke-dasharray="5 5" opacity=".55"/>`;
+  const wilt = h.gain !== null && h.gain < 0, p = wilt ? PAL.wilt : big ? PAL.core : PAL.fruit;
+  let s = `<circle cx="${f1(x)}" cy="${f1(cyG)}" r="${f1(RG)}" fill="none" stroke="var(--ghost)" stroke-width="1.2" stroke-dasharray="2 5" stroke-linecap="round" opacity=".7"/>`;
   const r = rnd(seedOf(h.ticker));
   if (h.value <= 0) {
-    return s + `<path d="M${f1(x - 11)} ${G} q11 -9 22 0z" fill="#7a5233"/><g class="sway"><path d="M${x} ${G} V${G - 18}" stroke="#5b8f3a" stroke-width="3"/><ellipse cx="${x - 7}" cy="${G - 20}" rx="7" ry="4" fill="var(--leaf2)"/><ellipse cx="${x + 7}" cy="${G - 22}" rx="7" ry="4" fill="var(--leaf)"/></g>
-      <g transform="translate(${f1(x + 15)} ${G - 2})"><path d="M-6 0 h12 l-1 -13 h-10z" fill="#e8d2a0"/><path d="M-5 -13 h10 l-1 -3 h-8z" fill="#cbb07a"/><circle cy="-6" r="2.5" fill="#6cc56f"/></g>`;
+    return s + `<ellipse cx="${x}" cy="${G + 1}" rx="16" ry="4" fill="#2a1f17"/><path d="M${f1(x - 11)} ${G} q11 -9 22 0z" fill="#4a3526"/><g class="sway"><path d="M${x} ${G} q-1 -9 0 -18" stroke="#5f7d45" stroke-width="2.2" fill="none"/><path d="M${x} ${G - 13} q-9 -6 -13 0 q6 4 13 0z" fill="#7f9a5c"/><path d="M${x} ${G - 17} q9 -7 13 -1 q-6 5 -13 1z" fill="#93ad6c"/></g>
+      <g transform="translate(${f1(x + 17)} ${G})"><path d="M-1 0 v-16" stroke="#8a7458" stroke-width="1.6"/><rect x="-7" y="-22" width="14" height="9" rx="1.5" fill="#e8dcc0"/><path d="M-4 -18.5 h8" stroke="#8a7458" stroke-width="1"/></g>`;
   }
-  s += `<ellipse cx="${f1(x)}" cy="${G + 2}" rx="${f1(R * .95)}" ry="4.5" fill="#000" opacity=".12"/>`;
-  s += `<g class="sway grow" style="animation-delay:-${f1(r() * 4)}s"><rect x="${f1(x - Math.max(3, R * .16))}" y="${f1(G - trunkH)}" width="${f1(Math.max(6, R * .32))}" height="${f1(trunkH)}" rx="3" fill="var(--soil)"/>
-    <path d="M${f1(x - 1)} ${f1(G - trunkH * .7)} v${f1(trunkH * .25)} M${f1(x + 2)} ${f1(G - trunkH * .4)} v${f1(trunkH * .2)}" stroke="#0003" stroke-width="1.4" stroke-linecap="round"/>
-    <circle cx="${f1(x)}" cy="${f1(cy)}" r="${f1(R)}" fill="${col}"/><circle cx="${f1(x - R * .55)}" cy="${f1(cy + R * .25)}" r="${f1(R * .7)}" fill="${col}"/><circle cx="${f1(x + R * .55)}" cy="${f1(cy + R * .2)}" r="${f1(R * .72)}" fill="${col}"/>
-    <ellipse cx="${f1(x)}" cy="${f1(cy + R * .62)}" rx="${f1(R * 1.15)}" ry="${f1(R * .3)}" fill="#000" opacity=".08"/>
-    <circle cx="${f1(x - R * .25)}" cy="${f1(cy - R * .35)}" r="${f1(R * .45)}" fill="${col2}" opacity=".7"/>`;
-  if (h.gain > 0) { const n = Math.min(8, Math.max(1, Math.ceil(h.gain * 14))); for (let i = 0; i < n; i++) s += `<circle cx="${f1(x + (r() - .5) * R * 1.6)}" cy="${f1(cy + (r() - .3) * R * .9)}" r="${f1(Math.max(2.6, R * .1))}" fill="${big ? "var(--gold)" : "var(--fruit)"}"/>`; }
+  const wB = Math.max(6, R * .32), wT = wB * .5, top = cy + R * .1, bark = "#4a3527", barkD = "#2e2118";
+  s += `<ellipse cx="${f1(x + R * .25)}" cy="${G + 2}" rx="${f1(R * 1.05)}" ry="${f1(Math.max(3.5, R * .13))}" fill="#0b120d" opacity=".35"/>`;
+  s += `<g class="sway grow" style="animation-delay:-${f1(r() * 4)}s">`;
+  s += `<path d="M${f1(x - wB * 1.1)} ${G} Q${f1(x - wB * .45)} ${f1(G - 3)} ${f1(x - wB / 2)} ${f1(G - trunkH * .35)} L${f1(x - wT / 2)} ${f1(top)} L${f1(x + wT / 2)} ${f1(top)} L${f1(x + wB / 2)} ${f1(G - trunkH * .35)} Q${f1(x + wB * .45)} ${f1(G - 3)} ${f1(x + wB * 1.15)} ${G}z" fill="${bark}"/>`;
+  s += `<path d="M${f1(x + wB * .05)} ${G} L${f1(x + wT * .1)} ${f1(top)} L${f1(x + wT / 2)} ${f1(top)} L${f1(x + wB / 2)} ${f1(G - trunkH * .35)} Q${f1(x + wB * .45)} ${f1(G - 3)} ${f1(x + wB * 1.15)} ${G}z" fill="${barkD}" opacity=".7"/>`;
+  for (let i = 0; i < 3; i++) { const by = G - trunkH * (.2 + i * .22); s += `<path d="M${f1(x - wB * .25)} ${f1(by)} q${f1(wB * .15)} -4 0 -8" stroke="${barkD}" stroke-width=".9" fill="none" opacity=".8"/>`; }
+  s += `<path d="M${f1(x)} ${f1(cy + R * .55)} Q${f1(x - R * .25)} ${f1(cy + R * .2)} ${f1(x - R * .55)} ${f1(cy)} M${f1(x)} ${f1(cy + R * .45)} Q${f1(x + R * .3)} ${f1(cy + R * .15)} ${f1(x + R * .6)} ${f1(cy - R * .05)} M${f1(x)} ${f1(cy + R * .5)} L${f1(x + R * .05)} ${f1(cy - R * .35)}" stroke="${bark}" stroke-width="${f1(Math.max(1.6, wT * .55))}" fill="none" stroke-linecap="round"/>`;
+  s += canopy(x, cy, R, p, r, big);
+  if (h.gain > 0) { const n = Math.min(9, Math.max(1, Math.ceil(h.gain * 14))), fr = Math.max(2.4, R * .085);
+    for (let i = 0; i < n; i++) { const a = r() * Math.PI * 2, d = Math.sqrt(r()) * R * .78, fx = x + Math.cos(a) * d, fy = cy + Math.sin(a) * d * .8 + R * .1, c = big ? "#d9b26a" : "var(--fruit)";
+      s += `<circle cx="${f1(fx)}" cy="${f1(fy)}" r="${f1(fr)}" fill="${c}"/><circle cx="${f1(fx - fr * .35)}" cy="${f1(fy - fr * .35)}" r="${f1(fr * .32)}" fill="#fff" opacity=".55"/><path d="M${f1(fx)} ${f1(fy - fr)} q${f1(fr * .8)} ${f1(-fr * .9)} ${f1(fr * 1.4)} ${f1(-fr * .5)}" stroke="#3d5a2e" stroke-width="1" fill="none"/>`; } }
   s += `</g>`;
-  if (h.gain > .2) s += `<circle class="drop" style="--d:${f1(G - cy - 4)}px;animation-delay:-${f1(r() * 7)}s" cx="${f1(x + R * .4)}" cy="${f1(cy)}" r="${f1(Math.max(2.6, R * .1))}" fill="${big ? "var(--gold)" : "var(--fruit)"}"/>`;
-  if (h.gain > .15) s += `<g transform="translate(${f1(x - R * .9 - 4)} ${G})"><circle cx="-3" cy="-9" r="3" fill="var(--fruit)"/><circle cx="3" cy="-9" r="3" fill="var(--fruit)"/><circle cy="-12" r="3" fill="#ff7b6e"/><path d="M-9 -8 h18 l-2 8 h-14z" fill="#c48d55"/><path d="M-8 -5 h16" stroke="#9a6b45" stroke-width="1"/></g>`;
+  for (let i = 0; i < 5; i++) { const gx = x + (r() - .5) * R * 1.8; s += `<path d="M${f1(gx - 3)} ${G + 1} q1 -5 2 -7 M${f1(gx)} ${G + 1} q0 -6 1 -9 M${f1(gx + 3)} ${G + 1} q-1 -5 -2 -7" stroke="${i % 2 ? "#6f8f55" : "#4f6e3e"}" stroke-width="1.1" fill="none" stroke-linecap="round"/>`; }
+  if (h.gain > .2) s += `<circle class="drop" style="--d:${f1(G - cy - 4)}px;animation-delay:-${f1(r() * 7)}s" cx="${f1(x + R * .4)}" cy="${f1(cy)}" r="${f1(Math.max(2.4, R * .085))}" fill="${big ? "#d9b26a" : "var(--fruit)"}"/>`;
+  if (h.gain > .15) s += `<g transform="translate(${f1(x - R * .9 - 6)} ${G})"><path d="M-10 -9 h20 l-2 9 h-16z" fill="#8a6a45"/><path d="M-10 -9 h20" stroke="#6b5034" stroke-width="1.4"/><path d="M-9 -5 h18" stroke="#6b5034" stroke-width=".8"/><circle cx="-4" cy="-11" r="3" fill="var(--fruit)"/><circle cx="2" cy="-11.5" r="3" fill="var(--fruit)"/><circle cx="-1" cy="-14" r="3" fill="#d9705a"/></g>`;
   if (h.gain > .5) for (let i = 0; i < 3; i++) s += sparkle(x + (r() - .5) * R * 1.8, cy - R * .6 + r() * R, r() * 3);
-  if (wilt) s += `<ellipse class="leafFall" style="animation-delay:-${f1(r() * 5)}s" cx="${f1(x + R * .6)}" cy="${f1(cy + R * .6)}" rx="4" ry="2.4" fill="var(--wilt)"/>`;
+  if (wilt) for (let i = 0; i < 2; i++) s += `<ellipse class="leafFall" style="animation-delay:-${f1(r() * 5)}s" cx="${f1(x + (r() - .3) * R)}" cy="${f1(cy + R * .6)}" rx="3.4" ry="1.8" fill="${p[3]}"/>`;
   if (h.gain !== null && h.gain < -.2) s += rainCloud(x, cy - R - 16, .62);
   return s;
 }
@@ -770,7 +783,7 @@ function hive(x, G, H, HG, h) {
   s += `<ellipse cx="${x}" cy="${G + 2}" rx="18" ry="3.5" fill="#000" opacity=".12"/><rect x="${x - 1.5}" y="${G - 26}" width="3" height="26" fill="#8a5a3c"/>${wildflower(x - 14, G, "#ff9ad5")}${wildflower(x + 14, G, "#fff")}`;
   if (h.value > 0) {
     const n = Math.max(1, Math.round((H - 22) / 16));
-    for (let i = 0; i < n; i++) s += `<rect class="grow" x="${x - 16 + (i % 2) * 2}" y="${G - 26 - (i + 1) * 15}" width="${32 - (i % 2) * 4}" height="14" rx="6" fill="${i % 2 ? "#f5b84a" : "var(--honey)"}"/>`;
+    for (let i = 0; i < n; i++) s += `<rect class="grow" x="${x - 16 + (i % 2) * 2}" y="${G - 26 - (i + 1) * 15}" width="${32 - (i % 2) * 4}" height="14" rx="6" fill="${i % 2 ? "#b58440" : "var(--honey)"}"/>`;
     const tp = G - 26 - n * 15;
     s += `<circle cx="${x}" cy="${G - 34}" r="3" fill="#5a3d2a"/><path class="drip" d="M${x + 10} ${G - 30} q2 4 0 6 q-2 -2 0 -6z" fill="var(--honey)"/>` + beeAt(x + 18, tp, 0) + beeAt(x - 16, tp + 20, 1.5);
     if (h.action === "EXIT") s += `<g transform="translate(${x + 24} ${G})"><path d="M0 -10 h22 l-4 9 h-16z" fill="#8a96a3"/><circle cx="6" cy="0" r="3.5" fill="#444"/><path d="M22 -10 l8 -6" stroke="#8a5a3c" stroke-width="2.5" stroke-linecap="round"/></g>`;
@@ -874,9 +887,9 @@ function render(d, from) {
   const mt = x => 236 + 22 * Math.sin(x / 120 + 2) + 12 * Math.abs(Math.sin(x / 47));
   const h1 = x => 386 + 9 * Math.sin(x / 130 + 1) + 5 * Math.sin(x / 41);
 
-  let s = skyLayer(W, 150, 300);
+  let s = `<defs><radialGradient id="cvol" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff3d6" stop-opacity=".16"/><stop offset=".5" stop-color="#fff3d6" stop-opacity="0"/><stop offset=".82" stop-color="#050a07" stop-opacity=".2"/><stop offset="1" stop-color="#050a07" stop-opacity="0"/></radialGradient></defs>` + skyLayer(W, 150, 300);
   if (plPct > .03) s += `<g opacity="${NIGHT ? .25 : .5}" fill="none" stroke-width="7">${["#ff5a4e", "#ffa53d", "#ffd84d", "#6cc56f", "#2f9bff", "#8b6fd6"].map((c, i) => `<path d="M140 ${300} A360 150 0 0 1 860 300" transform="translate(0 ${i * 7})" stroke="${c}"/>`).join("")}</g>`;
-  s += `<path d="${ridge(mt, W, bottom)}" fill="light-dark(#cfe3ee,#16213d)"/>`;
+  s += `<path d="${ridge(mt, W, bottom)}" fill="light-dark(#cfe3ee,#33445a)"/>`;
   s += `<path d="${ridge(h2, W, bottom)}" fill="var(--hill2)"/>`;
   /* ป่าเล็ก ๆ บนเนินหลัง */
   const spotsX = { sign: 30, well: 400, greenhouse: 470, pond: 545, windmill: 615, treehouse: 690, goldtree: 770, castle: 860, island: 300 };
@@ -1039,7 +1052,7 @@ function renderCareer() {
   const mt = x => 288 + 18 * Math.sin(x / 110 + 1.3) + 10 * Math.abs(Math.sin(x / 43));
   const h1 = x => 386 + 8 * Math.sin(x / 120 + 2) + 5 * Math.sin(x / 37);
   let s = skyLayer(W, 195, 312);
-  s += `<path d="${ridge(mt, W, bottom)}" fill="light-dark(#cfe3ee,#16213d)"/><path d="${ridge(h2, W, bottom)}" fill="var(--hill2)"/>`;
+  s += `<path d="${ridge(mt, W, bottom)}" fill="light-dark(#cfe3ee,#33445a)"/><path d="${ridge(h2, W, bottom)}" fill="var(--hill2)"/>`;
   const fr = rnd(41);
   for (let i = 0; i < 18; i++) { const x = 230 + fr() * 600, k = .55 + fr() * .5; s += `<g transform="translate(${f1(x)} ${f1(h2(x) + 3)}) scale(${f1(k)})"><rect x="-1.5" y="-10" width="3" height="10" fill="light-dark(#8a6a4a,#3d3328)"/><circle cy="-16" r="9" fill="light-dark(#8cc477,#24493a)"/></g>`; }
   /* ถังน้ำ = ชั่วโมงเรียนจริงเทียบเป้า */
@@ -1124,7 +1137,7 @@ function renderCareer() {
 /* ---------- กล่องรายละเอียดเมื่อแตะ ---------- */
 const STATUS_TH = { done: "เสร็จแล้ว", doing: "กำลังทำ", todo: "ยังไม่เริ่ม" };
 const pick = a => a[Math.floor(Math.random() * a.length)];
-const sunTip = () => `<h4>${NIGHT ? "ดวงจันทร์" : "ดวงอาทิตย์"}</h4><p>ตอนนี้ ${String(NOW.getHours()).padStart(2, "0")}:${String(NOW.getMinutes()).padStart(2, "0")} สวนนี้เรืองแสงทั้งวันทั้งคืน ดวงจันทร์ แสงออโรรา และหิ่งห้อยคอยเฝ้าต้นไม้ของคุณ</p>`;
+const sunTip = () => `<h4>${NIGHT ? "ดวงจันทร์" : "ดวงอาทิตย์"}</h4><p>ตอนนี้ ${String(NOW.getHours()).padStart(2, "0")}:${String(NOW.getMinutes()).padStart(2, "0")} สวนนี้อยู่ในแสงสนธยาตลอดเวลา มีดวงจันทร์และหิ่งห้อยคอยเฝ้าต้นไม้ของคุณ</p>`;
 const talk = key => `<h4>${esc(CONFIG.owner)}</h4><p class="say">${esc(DYN[key] && Math.random() < .5 ? DYN[key] : pick(CONFIG.quotes))}</p>`;
 function tipWealth(el) {
   const k = el.dataset.k;
@@ -1326,17 +1339,8 @@ document.addEventListener("pointermove", e => {
   const el = e.target.closest && e.target.closest(".glass"); if (!el) return;
   const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
   el.style.setProperty("--mx", (x * 100).toFixed(1) + "%"); el.style.setProperty("--my", (y * 100).toFixed(1) + "%");
-  if (FINE && !RM && r.width < 520) { el.style.setProperty("--ry", ((x - .5) * 7).toFixed(2) + "deg"); el.style.setProperty("--rx", ((.5 - y) * 7).toFixed(2) + "deg"); }
 }, { passive: true });
 document.addEventListener("pointerout", e => { const el = e.target.closest && e.target.closest(".glass"); if (el && !el.contains(e.relatedTarget)) { el.style.setProperty("--rx", "0deg"); el.style.setProperty("--ry", "0deg"); } });
-
-/* ฉากสวนเอียงตามเมาส์ (เฉพาะจอคอม) */
-document.querySelectorAll(".stage").forEach(st => {
-  if (!FINE || RM) return;
-  const sv = st.querySelector(".scene svg");
-  st.addEventListener("pointermove", e => { const r = st.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; sv.style.setProperty("--sy", (x * 4).toFixed(2) + "deg"); sv.style.setProperty("--sx", (-y * 3).toFixed(2) + "deg"); }, { passive: true });
-  st.addEventListener("pointerleave", () => { sv.style.setProperty("--sy", "0deg"); sv.style.setProperty("--sx", "0deg"); });
-});
 
 /* เผยตัวตอนเลื่อนลงมา */
 const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 }) : null;
@@ -1355,9 +1359,9 @@ if (typeof CTASKS !== "undefined" && CTASKS) renderCareer();
 (() => {
   const cv = $("fx"); if (!cv || RM) return;
   const g = cv.getContext("2d"); let W = 0, H = 0, D = Math.min(1.5, devicePixelRatio || 1), P = [], mx = -999, my = -999;
-  const COL = ["56,243,255", "184,255,61", "255,79,216", "255,210,63"];
-  const size = () => { W = innerWidth; H = innerHeight; cv.width = W * D; cv.height = H * D; g.setTransform(D, 0, 0, D, 0, 0); const n = Math.round(Math.min(70, W * H / 22000)); while (P.length < n) P.push(spawn(true)); P.length = n; };
-  const spawn = any => ({ x: Math.random() * W, y: any ? Math.random() * H : H + 10, r: .8 + Math.random() * 2.2, vy: -.12 - Math.random() * .35, ph: Math.random() * 6.28, c: COL[Math.random() * COL.length | 0], vx: 0 });
+  const COL = ["228,207,159", "240,214,150", "200,220,170"];
+  const size = () => { W = innerWidth; H = innerHeight; cv.width = W * D; cv.height = H * D; g.setTransform(D, 0, 0, D, 0, 0); const n = Math.round(Math.min(28, W * H / 50000)); while (P.length < n) P.push(spawn(true)); P.length = n; };
+  const spawn = any => ({ x: Math.random() * W, y: any ? Math.random() * H : H + 10, r: .6 + Math.random() * 1.4, vy: -.05 - Math.random() * .15, ph: Math.random() * 6.28, c: COL[Math.random() * COL.length | 0], vx: 0 });
   addEventListener("resize", size); size();
   addEventListener("pointermove", e => { mx = e.clientX; my = e.clientY; }, { passive: true });
   let last = 0;
@@ -1370,7 +1374,7 @@ if (typeof CTASKS !== "undefined" && CTASKS) renderCareer();
       const dx = p.x - mx, dy = p.y - my, d2 = dx * dx + dy * dy;
       if (d2 < 12000) { const f = (1 - d2 / 12000) * 1.4; p.vx += dx / Math.sqrt(d2 + 1) * f; p.y += dy / Math.sqrt(d2 + 1) * f; }
       if (p.y < -10 || p.x < -20 || p.x > W + 20) Object.assign(p, spawn(false));
-      const a = .35 + .45 * Math.sin(p.ph * 1.7) ** 2, gr = g.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 6);
+      const a = .1 + .5 * Math.sin(p.ph * .9) ** 2, gr = g.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 6);
       gr.addColorStop(0, `rgba(${p.c},${a})`); gr.addColorStop(1, `rgba(${p.c},0)`);
       g.fillStyle = gr; g.beginPath(); g.arc(p.x, p.y, p.r * 6, 0, 6.29); g.fill();
       g.fillStyle = `rgba(255,255,255,${a})`; g.beginPath(); g.arc(p.x, p.y, p.r * .6, 0, 6.29); g.fill();
@@ -1385,7 +1389,7 @@ if (typeof CTASKS !== "undefined" && CTASKS) renderCareer();
   let seen = false; try { seen = sessionStorage.getItem("nitisu-splash") === "1"; sessionStorage.setItem("nitisu-splash", "1"); } catch (e) { }
   const out = () => { sp.classList.add("out"); setTimeout(() => sp.remove(), 800); };
   if (seen || RM) { sp.remove(); return; }
-  sp.addEventListener("click", out); setTimeout(out, 2100);
+  sp.addEventListener("click", out); setTimeout(out, 2300);
 })();
 
 }
