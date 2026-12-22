@@ -31,9 +31,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
-<div id="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
-<canvas id="fx" aria-hidden="true"></canvas>
+<body class="opening">
+<div id="sky" aria-hidden="true"><canvas id="stars"></canvas><div id="moon"><i></i></div></div>
 <div id="mdefs"></div>
 
 <style>
@@ -98,17 +97,16 @@ h1{font-size:clamp(30px,3.8vw,46px);color:light-dark(#1d2a1a,#fff)}
 </style>
 <section id="garden" class="band"><div class="wrap hero">
   <div class="intro">
-    <div class="tagrow"><button id="privBtn" class="priv" type="button" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6C3.8 8.4 2 12 2 12s3.6 7 10 7a9.6 9.6 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg><span>ซ่อนตัวเลข</span></button></div>
-    <h1 id="title">สวนของคุณกำลังโต</h1>
-    <div class="goal"><small>ของสะสมชิ้นต่อไป</small><div class="row"><span id="gName">…</span><span id="gLeft"></span></div><div class="jar"><div id="gBar"></div></div></div>
+    <div class="tagrow"><span class="hello"></span><button id="privBtn" class="priv" type="button" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6C3.8 8.4 2 12 2 12s3.6 7 10 7a9.6 9.6 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg><span>ซ่อนตัวเลข</span></button></div>
+    <h1><span id="title">สวนของคุณมีค่า</span><b id="kTotal">–</b></h1>
+    <div class="goal"><div class="row"><span id="gName">…</span><span id="gLeft"></span></div><div class="jar"><div id="gBar"></div></div></div>
     <div class="stats">
-      <div class="stat"><b id="kTotal">–</b><span>มูลค่าสวนทั้งหมด (USD)</span></div>
       <div class="stat"><b id="kPL">–</b><span>กำไร/ขาดทุนที่ยังไม่ขาย</span></div>
       <div class="stat"><b id="kAct">–</b><span>ต้นที่ต้องดูแลตอน rebalance</span></div>
       <div class="stat"><b id="kReb">–</b><span id="kRebD">วัน rebalance ครั้งถัดไป</span></div>
     </div>
     <div class="inc" id="kIncCard" role="button" tabindex="0" aria-label="รายได้ปันผลต่อเดือน">
-      <small><svg class="ic" viewBox="0 0 24 24"><path d="M12 3s-6 6.6-6 11a6 6 0 0 0 12 0c0-4.4-6-11-6-11z"/></svg>ลำธารปันผล · รายได้ passive ต่อเดือน</small>
+      <small><svg class="ic" viewBox="0 0 24 24"><path d="M12 3s-6 6.6-6 11a6 6 0 0 0 12 0c0-4.4-6-11-6-11z"/></svg>รายได้ปันผลต่อเดือน</small>
       <div class="big"><b id="kInc">–</b><span id="kIncTh"></span></div>
       <p id="kIncNote">ประมาณการจากหุ้นที่ถืออยู่ตอนนี้</p>
       <div class="jar"><div id="kIncBar" style="width:0"></div></div>
@@ -210,7 +208,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 </style>
 <section id="cgarden" class="band"><div class="wrap hero">
   <div class="intro">
-    
+    <div class="tagrow"><span class="hello"></span></div>
     <h1 id="ctitle">สวนอาชีพของ Nitisu</h1>
     <div class="next"><small>ต้นที่ Nitisu กำลังรดน้ำ</small><strong id="cNext">…</strong><small id="cDue"></small></div>
     <div class="stats">
@@ -370,10 +368,6 @@ button:focus-visible,a:focus-visible,.pl:focus-visible{outline:2px solid var(--g
 .band{padding-block:clamp(36px,5vw,72px)!important}
 #garden.band,#cgarden.band{padding-top:clamp(20px,3vw,36px)!important}
 .hero{grid-template-columns:minmax(0,1fr)!important;gap:28px!important}
-.hero .intro{display:grid!important;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)!important;gap:0 56px!important;align-items:start!important;padding-bottom:0!important}
-.hero .intro>*{grid-column:1!important}
-.hero .intro .stats{grid-column:2!important;grid-row:1/span 2!important;margin-top:0!important;align-self:start!important}
-#garden .intro .inc{grid-column:2!important;grid-row:3/span 3;align-self:start}
 .tagrow{margin-bottom:14px!important}
 h1{color:var(--ink)!important;font-size:clamp(28px,3vw,40px)!important;line-height:1.3!important;text-wrap:balance}
 .goal,.stat,.inc,.next{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important}
@@ -392,7 +386,6 @@ h1{color:var(--ink)!important;font-size:clamp(28px,3vw,40px)!important;line-heig
 .inc .big span{color:var(--muted);font-weight:400!important;font-size:14px}
 .inc p{color:var(--faint)!important;font-size:13px!important}
 #src,#csrc{color:var(--faint)!important;font-size:12.5px!important;margin-top:14px!important;display:block}
-@media(max-width:860px){.hero .intro{grid-template-columns:minmax(0,1fr)!important}.hero .intro .stats,#garden .intro .inc{grid-column:1!important;grid-row:auto!important}.hero .intro .stats{margin-top:22px!important}}
 /* ฉาก */
 .stage{position:relative;border-radius:16px;overflow:hidden;background:#192a24}
 .scene{overflow:hidden!important;border-radius:0!important}
@@ -437,6 +430,78 @@ pre{background:#0a110e!important;border:0}
 footer{background:transparent!important;color:var(--faint)!important;border-top:1px solid var(--line);font-size:12.5px!important}
 .rv{opacity:1}
 @media (prefers-reduced-motion:reduce){.flow1,.wave,.sway,.bee,.spin{animation:none!important}}
+
+/* ===== ท้องฟ้าทั้งหน้า ===== */
+html{background:#0c1512}
+body{background:transparent!important;overflow-x:clip}
+#sky{position:absolute;inset:0 0 auto;height:760px;z-index:-1;overflow:hidden;pointer-events:none;
+background:radial-gradient(70% 46% at 78% 14%,rgba(120,150,190,.30),transparent 70%),radial-gradient(60% 40% at 12% 58%,rgba(74,128,136,.30),transparent 72%),radial-gradient(90% 26% at 50% 100%,rgba(240,178,132,.50),transparent 76%),linear-gradient(180deg,#070c18 0%,#0d1829 26%,#1a2f43 52%,#3c5364 74%,#8a7f80 89%,#d9a785 100%)}
+#sky::after{content:"";position:absolute;inset:0;opacity:.35;mix-blend-mode:soft-light;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+#stars{position:absolute;inset:0;width:100%;height:100%}
+#moon{--s:clamp(92px,15vw,212px);position:absolute;right:max(6vw,calc(50vw - 560px));top:clamp(104px,12vw,148px);width:var(--s);height:var(--s);transform:translateY(var(--sy,0))}
+#moon::before{content:"";position:absolute;inset:-130%;border-radius:50%;background:radial-gradient(circle,rgba(246,236,210,.30) 0,rgba(246,236,210,.12) 28%,rgba(180,205,225,.05) 48%,transparent 66%)}
+#moon i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 30% 66%,rgba(160,146,120,.30) 0 8%,transparent 13%),radial-gradient(circle at 62% 34%,rgba(160,146,120,.24) 0 12%,transparent 18%),radial-gradient(circle at 46% 48%,rgba(160,146,120,.16) 0 7%,transparent 12%),radial-gradient(circle at 70% 68%,rgba(160,146,120,.18) 0 6%,transparent 10%),radial-gradient(circle at 36% 32%,#fffaf0,#f3e8cc 52%,#d5c6a2 100%);box-shadow:0 0 60px rgba(246,236,210,.28)}
+nav{background:transparent!important;border-bottom-color:transparent!important;backdrop-filter:none!important;transition:background .3s,border-color .3s}
+.scrolled nav{background:rgba(9,15,26,.78)!important;backdrop-filter:blur(16px) saturate(1.2)!important;border-bottom-color:var(--line)!important}
+.quote p{color:#c3ccd0}
+nav .wrap,.quote .wrap{width:calc(100% - 2*max(5vw,16px));padding-inline:0!important}
+/* หัวหน้าเว็บ */
+.hero .intro{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:0!important}
+.hero .intro>*{grid-column:1!important;grid-row:auto!important}
+#garden.band,#cgarden.band{padding-top:clamp(28px,5vw,72px)!important;padding-bottom:0!important}
+.hello{font:400 15.5px var(--f-text);color:#c9d3d6}
+.tagrow{display:flex;gap:16px!important;margin-bottom:clamp(14px,2vw,26px)!important}
+.priv{background:rgba(9,15,26,.28)!important;color:#d5dcdc!important}
+h1{max-width:min(100%,760px);text-shadow:0 2px 30px rgba(7,12,24,.35)}
+#garden h1 span{display:block;font:400 clamp(17px,1.7vw,22px)/1.4 var(--f-display);color:#d9e0e0}
+#garden h1 b{display:block;font:500 clamp(60px,10.4vw,136px)/1.04 var(--f-display);letter-spacing:-.045em;font-variant-numeric:tabular-nums;color:#fffaf0}
+#cgarden h1{font-size:clamp(34px,5.2vw,68px)!important;line-height:1.2!important;letter-spacing:-.02em}
+.goal,.next{max-width:460px;margin-top:clamp(16px,2vw,26px)!important}
+.goal .row{color:#f1ecdf}.jar{background:rgba(255,250,240,.18)!important}
+.next strong{font:500 17px/1.5 var(--f-display)}
+.stats{order:5;grid-template-columns:repeat(4,minmax(0,1fr))!important;margin-top:clamp(34px,5vw,64px)!important;gap:0 32px!important}
+#garden .intro{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.5fr)!important;column-gap:32px!important}
+#garden .intro>*{grid-column:1/-1!important}
+#garden .intro .stats{grid-column:1/4!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}
+#garden .intro .inc{order:5;grid-column:4!important;margin-top:clamp(34px,5vw,64px)!important}
+.stat,.inc{border-top-color:rgba(255,250,240,.24)!important}
+.stat span,.inc small,.inc p,.inc .big span{color:#cdd3d1!important}
+.inc .big b{font-size:clamp(22px,2vw,27px)!important}#kIncNote{display:none}
+.next small{color:#cdd3d1!important}.inc .jar{margin:8px 0}
+#src,#csrc{order:6;color:#c3c9c6!important;grid-column:1/-1!important}
+.ctrl{margin-top:20px!important}.ctrl button{background:rgba(9,15,26,.28)}
+@media(max-width:860px){#garden .intro{grid-template-columns:minmax(0,1fr)!important}#garden .intro .stats,#garden .intro .inc{grid-column:1!important}#garden .intro .inc{margin-top:0!important}#garden .intro .stats,.stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:0 22px!important}#garden .stat:nth-child(3){grid-column:1/-1}#moon{top:118px;right:20px}#garden .tagrow,#cgarden .tagrow{flex-direction:column;align-items:flex-start;gap:10px!important}}
+/* สวนเต็มความกว้างจอ ไม่มีกรอบ */
+.hero{gap:0!important}
+.hero>div:last-child{width:100vw;margin-left:calc(50% - 50vw);margin-top:clamp(10px,2vw,26px);background:linear-gradient(transparent 50%,#192a24 50%)}
+.stage{border-radius:0!important;background:transparent!important;overflow:visible!important}
+.scene{background:transparent!important}
+.key{justify-content:center;padding:4px 20px 30px!important;background:#192a24;color:#9fada3!important}
+#collect,#beds{background:linear-gradient(#192a24,#0f1a16 70%,#0c1512)!important;border-top:0!important}
+#zones,#plants,#how{border-top-color:rgba(236,229,211,.07)!important}
+#zones{background:radial-gradient(60% 90% at 100% 20%,rgba(79,128,136,.16),transparent 70%),#0c1512!important}
+#plants{background:radial-gradient(50% 50% at 0 10%,rgba(224,192,124,.09),transparent 70%),radial-gradient(50% 50% at 100% 80%,rgba(79,146,138,.13),transparent 70%),#0c1512!important}
+#how{background:radial-gradient(60% 80% at 50% 0,rgba(79,128,136,.12),transparent 70%),#0c1512!important}
+.pc,.bd,.rt,.daily{background:rgba(236,229,211,.045)!important}
+footer{background:#0c1512!important}
+/* ฉากเปิด */
+@media (prefers-reduced-motion:no-preference){
+.opening #sky{animation:fadeIn 1.2s ease-out both}
+.opening #moon i,.opening #moon::before{animation:moonrise 1.9s cubic-bezier(.16,.8,.24,1) both}
+.opening #stars{animation:fadeIn 2s .3s ease-out both}
+.opening nav,.opening .quote{animation:fadeIn .8s .2s ease-out both}
+.opening .intro>*{animation:lift .95s cubic-bezier(.16,.8,.24,1) both;animation-delay:.25s}
+.opening .intro h1{animation-delay:.38s}.opening .intro .goal,.opening .intro .next{animation-delay:.55s}.opening .intro .ctrl{animation-delay:.65s}.opening .intro .stats{animation-delay:.75s}.opening .intro .inc{animation-delay:.85s}.opening .intro #src,.opening .intro #csrc{animation-delay:1s}
+.opening .scene .up{animation:hillup 1.25s cubic-bezier(.16,.8,.24,1) both;animation-delay:calc(var(--d) + var(--el,0s))}
+.opening .scene .fd{animation:fadeIn .8s ease-out both;animation-delay:calc(var(--d) + var(--el,0s))}
+.opening .scene .gr{transform-box:fill-box;transform-origin:50% 100%;animation:sprout .95s cubic-bezier(.2,1.25,.4,1) both;animation-delay:calc(var(--d) + var(--el,0s))}
+}
+.sl1{paint-order:stroke;stroke:rgba(24,38,48,.55);stroke-width:3px;stroke-linejoin:round}
+@keyframes fadeIn{from{opacity:0}}
+@keyframes moonrise{from{opacity:0;transform:translateY(190px) scale(.9)}}
+@keyframes lift{from{opacity:0;transform:translateY(26px)}}
+@keyframes hillup{from{transform:translateY(130px);opacity:0}}
+@keyframes sprout{from{transform:scale(0)}}
 </style>
 
 <script>
@@ -748,24 +813,20 @@ function packRows(groups, cap) {
   flush(); return rows;
 }
 function calmScene(o) {
-  const m = o.m, W = m ? 400 : 1120, hor = m ? 176 : 232, rows = packRows(o.groups, W - (m ? 16 : 50)), lh = m ? 72 : 86;
+  const m = o.m, W = m ? 400 : Math.round(Math.max(1160, Math.min(1760, innerWidth / 1.12)) / 20) * 20, cap = m ? 384 : Math.min(W - 60, 1230), hor = m ? 92 : 104, rows = packRows(o.groups, cap), lh = m ? 72 : 86;
   const Gs = []; rows.forEach((r, k) => Gs.push((k ? Gs[k - 1] + lh : hor + (m ? 34 : 44)) + Math.max(...r.map(g => g.h)) + (m ? 20 : 26)));
   const last = Gs[Gs.length - 1], sy = last + lh + (m ? 30 : 34), H = sy + (m ? 74 : 86);
-  /* ฟ้า */
-  let s = `<rect width="${W}" height="${hor + 60}" fill="url(#cSky)"/>`;
-  for (let i = 0; i < (m ? 12 : 26); i++) s += `<circle class="tw" style="animation-delay:-${f1(i * .53)}s" cx="${(i * 137 + 31) % (W - 20) + 10}" cy="${f1(12 + (i * 53) % (hor * .5))}" r="${i % 5 ? .9 : 1.5}" fill="#f3ecd9"/>`;
-  const mx = W * (m ? .8 : .82), my = m ? 54 : 74, mr = m ? 20 : 30;
-  s += `<g class="pl" data-k="sun" tabindex="0" role="button" aria-label="ดวงจันทร์"><circle cx="${mx}" cy="${my}" r="${mr * 2.6}" fill="url(#cMoon)"/><circle cx="${mx}" cy="${my}" r="${mr}" fill="#f4eeda"/>${hit(mx - 34, my - 34, 68, 68)}</g>`;
+  let s = "";
   /* เนินสามชั้น */
   const hill = [hor + 2, m ? 9 : 14, m ? 70 : 150, 1.9];
-  s += `<path d="${wave(W, hor - (m ? 26 : 36), m ? 12 : 20, m ? 52 : 118, .4)} V${H} H0z" fill="#3d5663"/><path d="${wave(W, hor - (m ? 10 : 14), m ? 9 : 14, m ? 84 : 190, 3.6)} V${H} H0z" fill="#38565a"/><path d="${wave(W, ...hill)} V${H} H0z" fill="#33524b"/>`;
+  s += `<path class="up" style="--d:.35s" d="${wave(W, hor - (m ? 26 : 36), m ? 12 : 20, m ? 52 : 118, .4)} V${H} H0z" fill="#3b5564"/><path class="up" style="--d:.5s" d="${wave(W, hor - (m ? 10 : 14), m ? 9 : 14, m ? 84 : 190, 3.6)} V${H} H0z" fill="#36555a"/><path class="up" style="--d:.65s" d="${wave(W, ...hill)} V${H} H0z" fill="#33524b"/>`;
   s += o.onHill(x => waveY(x, ...hill) + 5, W, hor);
-  rows.forEach((row, k) => {
-    const G = Gs[k], crest = [G - (m ? 12 : 16), m ? 4 : 7, m ? 60 : 140, k * 1.7 + .6], tw = row.reduce((a, g) => a + g.items.length * g.w, 0), gp = row.length > 1 ? Math.min(m ? 10 : 56, (W - 16 - tw) / row.length) : 0, fx = Math.min(m ? 1.2 : 1.18, (W - (m ? 16 : 50) - gp * (row.length - 1)) / tw);
-    s += `<path d="${wave(W, ...crest)} V${H} H0z" fill="${BANDS[Math.min(k, BANDS.length - 1)]}"/>`;
+  let nth = 0; rows.forEach((row, k) => {
+    const G = Gs[k], crest = [G - (m ? 12 : 16), m ? 4 : 7, m ? 60 : 140, k * 1.7 + .6], tw = row.reduce((a, g) => a + g.items.length * g.w, 0), gp = row.length > 1 ? Math.min(m ? 10 : 56, (cap - tw) / row.length) : 0, fx = Math.min(m ? 1.2 : 1.15, (cap - gp * (row.length - 1)) / tw);
+    s += `<path class="up" style="--d:${f1(.75 + k * .12)}s" d="${wave(W, ...crest)} V${H} H0z" fill="${BANDS[Math.min(k, BANDS.length - 1)]}"/>`;
     let x = (W - tw * fx - gp * (row.length - 1)) / 2;
     row.forEach(g => {
-      const x0 = x; g.items.forEach(it => { const w = g.w * fx; s += o.draw(it, x + w / 2, G, w, g); x += w; });
+      const x0 = x; g.items.forEach(it => { const w = g.w * fx; s += o.draw(it, x + w / 2, G, w, g).replace("<!--g-->", `<g class="gr" style="--d:${(1 + nth++ * .05).toFixed(2)}s">`); x += w; });
       const mid = (x0 + x) / 2, ly = G + (m ? 53 : 63); s += `<path d="M${f1(x0 + 10)} ${ly - (m ? 8 : 9)} H${f1(x - 10)}" stroke="${C.ivory}" stroke-opacity=".14"/>` + T(mid, ly + (m ? 7 : 8), esc(g.title) + (g.sub ? `<tspan fill="${C.dim}" dx="6">${g.sub}</tspan>` : ""), m ? 10.5 : 12.5, "#cfd3c4");
       x += gp;
     });
@@ -773,7 +834,7 @@ function calmScene(o) {
   /* ทางเดิน + ลำธาร */
   s += `<path d="${wave(W, sy - (m ? 24 : 26), m ? 2 : 3, 130, 1)} V${H} H0z" fill="#192a24"/>`;
   s += o.front(W, sy, H);
-  return { s, vb: `0 0 ${W} ${f1(H)}` };
+  return { s, vb: `0 0 ${W} ${f1(H)}`, hor: hor / W, W };
 }
 const tick = (h, x, y, m) => { const a = actionInfo(h.action); if (!a) return ""; const p = h.action === "BUY" ? "M0 -3.6 V3.6 M-3.6 0 H3.6" : h.action === "TRIM" ? "M-3.6 0 H3.6" : "M-3 -3 L3 3 M3 -3 L-3 3"; return `<g transform="translate(${f1(x)} ${f1(y)})"><circle r="${m ? 7 : 8}" fill="${a.c}"/><path d="${p}" stroke="#fffdf5" stroke-width="1.7" stroke-linecap="round"/></g>`; };
 
@@ -783,11 +844,11 @@ function wealthCalm(d, hs, ms, next, prev) {
   const seen = {}, mo = d.incMo || 0;
   return calmScene({
     m, groups,
-    onHill: (yAt, W, hor) => { const list = ms.filter(q => d.total >= q.at || q === next), n = list.length; let s = ""; const k = m ? Math.min(.62, 3.6 / n) : Math.min(1.05, 8 / n); list.forEach((q, i) => { const x = W * (m ? .1 : .09) + (W * (m ? .8 : .8)) * (n > 1 ? i / (n - 1) : .5), y = yAt(x), st = q === next ? "next" : "got", pc = q === next ? Math.max(0, Math.min(1, (d.total - prev) / (q.at - prev))) : 1; s += `<g class="pl" data-k="ms" data-a="${q.art}" tabindex="0" role="button" aria-label="${esc(q.name)}"><g transform="translate(${f1(x)} ${f1(y)}) scale(${f1(k * 100) / 100})">${icon(q.art, st, pc)}</g>${st === "next" ? T(x, y - 78 * k, HIDE ? MASK : Math.round(pc * 100) + "%", m ? 11 : 13, C.gold, 500) : ""}${hit(x - 34 * k, y - 84 * k, 68 * k, 88 * k)}</g>`; }); return s; },
+    onHill: (yAt, W, hor) => { const list = ms.filter(q => d.total >= q.at || q === next), n = list.length; let s = ""; const k = m ? Math.min(.62, 3.6 / n) : Math.min(1.05, 8 / n); list.forEach((q, i) => { const x = W * (m ? .1 : .09) + (W * (m ? .8 : .8)) * (n > 1 ? i / (n - 1) : .5), y = yAt(x), st = q === next ? "next" : "got", pc = q === next ? Math.max(0, Math.min(1, (d.total - prev) / (q.at - prev))) : 1; s += `<g class="pl" data-k="ms" data-a="${q.art}" tabindex="0" role="button" aria-label="${esc(q.name)}"><g transform="translate(${f1(x)} ${f1(y)}) scale(${f1(k * 100) / 100})"><g class="gr" style="--d:${f1(.8 + i * .1)}s">${icon(q.art, st, pc)}</g></g>${st === "next" ? `<g class="sl1 fd" style="--d:1.5s">${T(x, y - 78 * k, HIDE ? MASK : Math.round(pc * 100) + "%", m ? 12 : 14, "#fff3d8", 600)}</g>` : ""}${hit(x - 34 * k, y - 84 * k, 68 * k, 88 * k)}</g>`; }); return s; },
     draw: (h, x, y, w) => {
       const i = seen[h.n] = (seen[h.n] ?? -1) + 1, k = Math.sqrt(Math.max(0, h.value) / maxV), [art, top] = growing(h, i, x, y, k, w, m), a = actionInfo(h.action), idx = TIPW.indexOf(h), storm = h.gain !== null && h.gain < -.2 && h.value > 0;
       const bw = m ? 40 : 50, p = h.target > 0 ? h.weight / h.target : 0, over = p > 1.1, by = y + (m ? 33 : 39);
-      return `<g class="pl" data-k="w" data-i="${idx}" tabindex="0" role="button" aria-label="${esc(h.ticker)} มูลค่า ${usd(h.value)}${a ? " ควร" + a.t : ""}">${art}${storm ? drizzle(x, top - (m ? 10 : 14), m ? .62 : .85) : ""}`
+      return `<g class="pl" data-k="w" data-i="${idx}" tabindex="0" role="button" aria-label="${esc(h.ticker)} มูลค่า ${usd(h.value)}${a ? " ควร" + a.t : ""}"><!--g-->${art}</g>${storm ? drizzle(x, top - (m ? 10 : 14), m ? .62 : .85) : ""}`
         + T(x, y + (m ? 15 : 18), esc(h.ticker.replace(/^BKK:/, "")), m ? 12.5 : 14.5, "#f4efe1", 600) + T(x, y + (m ? 27 : 32), h.value > 0 ? usd(h.value) : "รอปลูก", m ? 10.5 : 12, "#b9c2b5")
         + (h.target > 0 ? `<rect x="${f1(x - bw / 2)}" y="${by}" width="${bw}" height="2.6" rx="1.3" fill="${C.ivory}" opacity=".16"/><rect x="${f1(x - bw / 2)}" y="${by}" width="${f1(bw * Math.min(1, p))}" height="2.6" rx="1.3" fill="${over ? C.gold : "#8fc3a0"}"/>` : "")
         + (a ? tick(h, x + h.ticker.replace(/^BKK:/, "").length * (m ? 4.4 : 5.1) + (m ? 11 : 14), y + (m ? 11 : 13), m) : "") + hit(x - w / 2 + 2, top - 8, w - 4, y - top + 52) + `</g>`;
@@ -820,12 +881,12 @@ function careerCalm(list, steps, pct, hrs, tgt, next, overdue) {
     m, groups,
     onHill: (yAt, W) => {
       const q = m ? .7 : 1.1, tx = W * .16, ty = yAt(tx), gx = W * .5, gy = yAt(gx), g = q * (.7 + .5 * pct), id = "tk" + (++UID);
-      return `<g class="pl" data-k="tank" tabindex="0" role="button" aria-label="ถังน้ำชั่วโมงเรียน"><g transform="translate(${tx} ${f1(ty)}) scale(${q})"><path d="M-14 0 L-10 -24 M14 0 L10 -24" stroke="${C.trunk}" stroke-width="4" stroke-linecap="round"/><clipPath id="${id}"><rect x="-20" y="-64" width="40" height="42" rx="7"/></clipPath><rect x="-20" y="-64" width="40" height="42" rx="7" fill="#22363a"/><rect x="-20" y="${f1(-22 - Math.max(3, 42 * ratio))}" width="40" height="44" fill="${C.waterL}" clip-path="url(#${id})"/><rect x="-20" y="-64" width="40" height="42" rx="7" fill="none" stroke="${C.ivory}" stroke-width="2.6"/></g>${T(tx, ty - 72 * q, Math.round(ratio * 100) + "%", m ? 11 : 13, C.gold, 500)}${hit(tx - 28 * q, ty - 86 * q, 56 * q, 90 * q)}</g>
-        <g class="pl" data-k="goal" tabindex="0" role="button" aria-label="ต้นไม้เป้าหมาย"><g transform="translate(${gx} ${f1(gy)}) scale(${f1(g * 100) / 100})">${ICON.goldtree}</g>${T(gx, gy - 82 * g, "งานใหม่ " + Math.round(pct * 100) + "%", m ? 11 : 13, C.gold, 500)}${hit(gx - 40, gy - 90 * g, 80, 94 * g)}</g>`;
+      return `<g class="pl" data-k="tank" tabindex="0" role="button" aria-label="ถังน้ำชั่วโมงเรียน"><g transform="translate(${tx} ${f1(ty)}) scale(${q})"><path d="M-14 0 L-10 -24 M14 0 L10 -24" stroke="${C.trunk}" stroke-width="4" stroke-linecap="round"/><clipPath id="${id}"><rect x="-20" y="-64" width="40" height="42" rx="7"/></clipPath><rect x="-20" y="-64" width="40" height="42" rx="7" fill="#22363a"/><rect x="-20" y="${f1(-22 - Math.max(3, 42 * ratio))}" width="40" height="44" fill="${C.waterL}" clip-path="url(#${id})"/><rect x="-20" y="-64" width="40" height="42" rx="7" fill="none" stroke="${C.ivory}" stroke-width="2.6"/></g><g class="sl1 fd" style="--d:1.2s">${T(tx, ty - 72 * q, Math.round(ratio * 100) + "%", m ? 12 : 14, "#fff3d8", 600)}</g>${hit(tx - 28 * q, ty - 86 * q, 56 * q, 90 * q)}</g>
+        <g class="pl" data-k="goal" tabindex="0" role="button" aria-label="ต้นไม้เป้าหมาย"><g transform="translate(${gx} ${f1(gy)}) scale(${f1(g * 100) / 100})">${ICON.goldtree}</g><g class="sl1 fd" style="--d:1.3s">${T(gx, gy - 82 * g, "งานใหม่ " + Math.round(pct * 100) + "%", m ? 12 : 14, "#fff3d8", 600)}</g>${hit(gx - 40, gy - 90 * g, 80, 94 * g)}</g>`;
     },
     draw: (t, x, y, w, g) => {
       const info = CONFIG.career.beds[t.step] || { color: "#e58f78" }, od = overdue(t), isN = t === next, i = CLIST.indexOf(t);
-      return `<g class="pl" data-k="c" data-i="${i}" tabindex="0" role="button" aria-label="${esc(t.id)} ${esc(t.task)}">${ground(x, y, 13 * k)}${lessonBloom(x, y, k, info.color, g.si % 4, t.status)}${isN ? `<circle class="pulse" cx="${f1(x)}" cy="${f1(y - 30 * k)}" r="3.4" fill="${C.gold}"/>` : ""}${od ? drizzle(x, y - 60 * k, .6) : ""}${isN ? `<rect x="${f1(x - 21)}" y="${y + 6}" width="42" height="${m ? 17 : 19}" rx="8.5" fill="${C.gold}"/>` : ""}${T(x, y + (m ? 18.5 : 20), esc(t.id), m ? 11 : 12, isN ? C.ink : t.status === "done" ? info.color : "#c3cabd", isN || t.status === "done" ? 600 : 400)}${hit(x - w / 2 + 1, y - 62 * k, w - 2, 62 * k + 30)}</g>`;
+      return `<g class="pl" data-k="c" data-i="${i}" tabindex="0" role="button" aria-label="${esc(t.id)} ${esc(t.task)}">${ground(x, y, 13 * k)}<!--g-->${lessonBloom(x, y, k, info.color, g.si % 4, t.status)}</g>${isN ? `<circle class="pulse" cx="${f1(x)}" cy="${f1(y - 30 * k)}" r="3.4" fill="${C.gold}"/>` : ""}${od ? drizzle(x, y - 60 * k, .6) : ""}${isN ? `<rect x="${f1(x - 21)}" y="${y + 6}" width="42" height="${m ? 17 : 19}" rx="8.5" fill="${C.gold}"/>` : ""}${T(x, y + (m ? 18.5 : 20), esc(t.id), m ? 11 : 12, isN ? C.ink : t.status === "done" ? info.color : "#c3cabd", isN || t.status === "done" ? 600 : 400)}${hit(x - w / 2 + 1, y - 62 * k, w - 2, 62 * k + 30)}</g>`;
     },
     front: (W, sy, H) => `<path d="${wave(W, sy + 14, m ? 4 : 6, m ? 62 : 120, 0)} V${sy + 40} H0z" fill="${C.water}"/><path d="${wave(W, sy + 38, m ? 4 : 6, m ? 62 : 120, 0)} V${H} H0z" fill="#192a24"/><path d="${wave(W, sy + 14, m ? 4 : 6, m ? 62 : 120, 0)}" fill="none" stroke="${C.waterL}" stroke-width="1.6"/><g transform="translate(${m ? 34 : 70} ${sy - (m ? 13 : 18)}) scale(${m ? .82 : 1.05})">${nitisuBtn(nitisu())}</g>${next ? T(W / 2, H - (m ? 10 : 13), "บทถัดไป " + esc(next.id), m ? 12 : 14, C.gold, 500) : ""}`
   });
@@ -835,6 +896,41 @@ function nitisu() {
   return `<g class="bob">${ground(0, 18, 12)}<path d="M-9 18 V2 a9 9 0 0 1 18 0 V18z" fill="${GREEN[0][1]}"/><circle cx="0" cy="-13" r="9.5" fill="#f1cfb0"/><circle cx="-3.4" cy="-12.5" r="1.2" fill="${C.ink}"/><circle cx="3.4" cy="-12.5" r="1.2" fill="${C.ink}"/><path d="M-2.4 -8.8 q2.4 2 4.8 0" stroke="${C.ink}" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M-9 -19 a9 8 0 0 1 18 0z" fill="${C.gold}"/><rect x="-15" y="-20" width="30" height="3.4" rx="1.7" fill="${C.gold}"/><path d="M12 4 h9 v9 h-9z M21 7 l7 -5" fill="${C.shade}" stroke="${C.shade}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></g>${T(0, -34, esc(CONFIG.owner), 10.5, "#cfd3c4", 500)}${hit(-22, -46, 52, 68)}`;
 }
 document.getElementById("mdefs").innerHTML = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="cSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16242f"/><stop offset=".38" stop-color="#2f4552"/><stop offset=".58" stop-color="#75757a"/><stop offset=".72" stop-color="#cfa384"/></linearGradient><radialGradient id="cMoon"><stop offset=".3" stop-color="#f4eeda" stop-opacity=".28"/><stop offset="1" stop-color="#f4eeda" stop-opacity="0"/></radialGradient></defs></svg>`;
+
+/* ---------- ท้องฟ้าของทั้งหน้า: ไล่สีลงมาชนเนินเขาพอดี + ดาว + พระจันทร์ ---------- */
+let HORZ = 700; const HOR = {};
+function fitSky() {
+  const id = $("tab-career").hidden ? "svg" : "csvg", el = $(id), r = el.getBoundingClientRect(); if (!r.width) return;
+  HORZ = r.top + scrollY + (HOR[id] || .08) * r.width + 24; $("sky").style.height = HORZ + "px"; sizeStars();
+}
+let STARS = [], SW = 0, SH = 0; const starCv = document.getElementById("stars"), starCx = starCv.getContext("2d");
+function sizeStars() {
+  const D = Math.min(2, devicePixelRatio || 1), w = innerWidth, h = Math.round(HORZ); if (w === SW && h === SH) return;
+  SW = w; SH = h; starCv.width = w * D; starCv.height = h * D; starCx.setTransform(D, 0, 0, D, 0, 0);
+  const q = rnd(29); STARS = Array.from({ length: Math.min(340, Math.round(w * h / 4200)) }, () => { const y = Math.pow(q(), 1.35), z = q(); return { x: q(), y, r: z > .97 ? 1.7 : z > .8 ? 1.1 : .65, a: (.25 + q() * .7) * (1 - y * .75), p: q() * 6.28, v: .4 + q() * 1.3, z: .3 + z * .7, c: q() > .82 ? "255,226,190" : q() > .7 ? "190,215,255" : "244,240,228" }; });
+  drawStars(performance.now());
+}
+let PX = 0, PY = 0, TX = 0, TY = 0, SHOOT = null, NEXTS = 4200;
+function drawStars(t) {
+  const g = starCx, y0 = scrollY; g.clearRect(0, 0, SW, SH); PX += (TX - PX) * .05; PY += (TY - PY) * .05;
+  for (const s of STARS) { const x = s.x * SW + PX * s.z * 14, y = s.y * SH * .92 + PY * s.z * 9 + y0 * s.z * .16, a = s.a * (.62 + .38 * Math.sin(s.p + t / 1000 * s.v)); if (y > SH) continue; g.fillStyle = `rgba(${s.c},${a.toFixed(3)})`; g.beginPath(); g.arc(x, y, s.r, 0, 6.29); g.fill(); if (s.r > 1.5) { const gl = g.createRadialGradient(x, y, 0, x, y, 11); gl.addColorStop(0, `rgba(${s.c},${(a * .38).toFixed(3)})`); gl.addColorStop(1, `rgba(${s.c},0)`); g.fillStyle = gl; g.beginPath(); g.arc(x, y, 11, 0, 6.29); g.fill(); } }
+  if (!SHOOT && t > NEXTS) { SHOOT = { t, x: SW * (.15 + Math.random() * .45), y: SH * (.05 + Math.random() * .2) }; NEXTS = t + 9000 + Math.random() * 9000; }
+  if (SHOOT) { const k = (t - SHOOT.t) / 900; if (k > 1) SHOOT = null; else { const x = SHOOT.x + k * 320, y = SHOOT.y + k * 120, gr = g.createLinearGradient(x - 110, y - 41, x, y); gr.addColorStop(0, "rgba(255,250,235,0)"); gr.addColorStop(1, `rgba(255,250,235,${(.85 * Math.sin(Math.PI * k)).toFixed(3)})`); g.strokeStyle = gr; g.lineWidth = 1.6; g.beginPath(); g.moveTo(x - 110, y - 41); g.lineTo(x, y); g.stroke(); } }
+}
+const CALMRM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (!CALMRM) {
+  let last = 0; const loop = t => { requestAnimationFrame(loop); if (document.hidden || scrollY > SH || t - last < 32) return; last = t; drawStars(t); }; requestAnimationFrame(loop);
+  addEventListener("pointermove", e => { TX = e.clientX / innerWidth - .5; TY = e.clientY / innerHeight - .5; }, { passive: true });
+}
+const onScroll = () => { document.body.classList.toggle("scrolled", scrollY > 24); if (!CALMRM && scrollY < SH) $("moon").style.setProperty("--sy", (scrollY * .22).toFixed(1) + "px"); };
+addEventListener("scroll", onScroll, { passive: true }); onScroll();
+new ResizeObserver(fitSky).observe(document.getElementById("svg")); new ResizeObserver(fitSky).observe(document.getElementById("csvg"));
+new ResizeObserver(fitSky).observe(document.body);
+/* ฉากเปิด: เล่นครั้งเดียวตอนโหลดหน้า ข้อมูลสดที่มาทีหลังไม่ทำให้เริ่มใหม่ */
+const T0 = performance.now(); setTimeout(() => document.body.classList.remove("opening"), 4200);
+const putScene = (id, sc) => { const svg = $(id); svg.setAttribute("viewBox", sc.vb); svg.style.setProperty("--el", -((performance.now() - T0) / 1000).toFixed(2) + "s"); svg.innerHTML = sc.s; HOR[id] = sc.hor; fitSky(); };
+const hello = () => { const h = new Date().getHours(); return h < 5 ? "ดึกแล้วนะ" : h < 12 ? "สวัสดีตอนเช้า" : h < 17 ? "สวัสดีตอนบ่าย" : "สวัสดีตอนเย็น"; };
+document.querySelectorAll(".hello").forEach(e => e.textContent = hello() + " " + CONFIG.owner);
 
 function fillIncome(d) {
   const mo = d.incMo || 0, th = d.incTh || 0, goals = CONFIG.incomeGoals || [100];
@@ -858,13 +954,13 @@ function render(d, from) {
   TIPW = hs;
   const ms = CONFIG.milestones.slice().sort((a, b) => a.at - b.at);
   const unlocked = ms.filter(m => d.total >= m.at), next = ms.find(m => d.total < m.at), prev = unlocked.length ? unlocked[unlocked.length - 1].at : 0;
-  const sc = wealthCalm(d, hs, ms, next, prev), svg = $("svg"); svg.setAttribute("viewBox", sc.vb); svg.innerHTML = sc.s;
+  const sc = wealthCalm(d, hs, ms, next, prev); putScene("svg", sc);
 
   /* ตัวเลขด้านซ้าย */
   fillIncome(d);
-  $("title").textContent = next ? `สวนมีค่า ${usd(d.total)} อีก ${usd(next.at - d.total)} จะได้${next.name}` : `สวนมีค่า ${usd(d.total)} สะสมครบทุกชิ้นแล้ว`;
+  $("title").textContent = "สวนของคุณมีค่า";
   DYN.wealth = next ? `อีกแค่ ${usd(next.at - d.total)} สวนเราจะมี${next.name}แล้ว รดน้ำต่ออีกนิดนะ` : "";
-  $("gName").textContent = next ? `${next.name} ที่ ${usdRaw(next.at)}` : "ครบทุกชิ้นแล้ว";
+  $("gName").textContent = next ? `อีก ${usd(next.at - d.total)} จะได้${next.name}` : "ได้ของสะสมครบทุกชิ้นแล้ว";
   $("gLeft").textContent = HIDE ? MASK : next ? `${Math.round((d.total - prev) / (next.at - prev) * 100)}%` : "100%";
   requestAnimationFrame(() => $("gBar").style.width = (next ? (d.total - prev) / (next.at - prev) * 100 : 100) + "%");
   $("kTotal").textContent = usd(d.total);
@@ -944,7 +1040,7 @@ function renderCareer() {
   const overdue = t => t.status !== "done" && t.due && t.due < TODAY;
   CSUM = { hrs, tgt, pct, done, n, next };
 
-  const sc = careerCalm(list, steps, pct, hrs, tgt, next, overdue), svg = $("csvg"); svg.setAttribute("viewBox", sc.vb); svg.innerHTML = sc.s;
+  const sc = careerCalm(list, steps, pct, hrs, tgt, next, overdue); putScene("csvg", sc);
 
   $("ctitle").textContent = done === n ? "สวนอาชีพบานครบทุกดอกแล้ว" : done ? `ดอกไม้บานแล้ว ${done} จาก ${n} ดอก` : `เมล็ดพร้อมแล้ว ${n} เมล็ด รอ ${CONFIG.owner} ปลูก`;
   $("cPct").textContent = Math.round(pct * 100) + "%"; $("cDone").textContent = `${done} / ${n}`;
@@ -1036,8 +1132,8 @@ function setHide(v) {
   b.title = v ? "แสดงจำนวนเงินทั้งหมด" : "ซ่อนจำนวนเงินทั้งหมด (เช่น ตอนเปิดให้คนอื่นดู)";
   document.querySelectorAll(".tip").forEach(t => t.hidden = true);
   if (WD) render(WD, WFROM);
-let MW = isMob("svg"), MC = isMob("csvg");
-addEventListener("resize", () => { const a = isMob("svg"), b = isMob("csvg"); if (a !== MW && WD) { MW = a; render(WD, WFROM); } if (b !== MC && CTASKS) { MC = b; renderCareer(); } });
+let MW = isMob("svg"), MC = isMob("csvg"), RW = innerWidth, RZ = 0;
+addEventListener("resize", () => { const a = isMob("svg"), b = isMob("csvg"); clearTimeout(RZ); RZ = setTimeout(() => { if (Math.abs(innerWidth - RW) < 60 && a === MW && b === MC) return; RW = innerWidth; MW = a; MC = b; if (WD) render(WD, WFROM); if (CTASKS) renderCareer(); }, 160); });
 }
 $("privBtn").addEventListener("click", () => setHide(!HIDE));
 setHide(HIDE);
@@ -1120,7 +1216,7 @@ function route() {
   $("tab-wealth").hidden = t !== "wealth"; $("tab-career").hidden = t !== "career";
   document.querySelectorAll("a.tab").forEach(a => a.setAttribute("aria-current", a.dataset.tab === t ? "page" : "false"));
 }
-addEventListener("hashchange", route); route();
+addEventListener("hashchange", () => { route(); fitSky(); }); route(); fitSky();
 
 /* คำคมของ Nitisu */
 $("qname").textContent = CONFIG.owner;
@@ -1187,32 +1283,7 @@ if (WD) render(WD, WFROM);
 if (typeof CTASKS !== "undefined" && CTASKS) renderCareer();
 
 /* หิ่งห้อยและสปอร์เรืองแสงทั้งหน้า (หนีเมาส์/นิ้ว) */
-(() => {
-  const cv = $("fx"); if (!cv || RM) return;
-  const g = cv.getContext("2d"); let W = 0, H = 0, D = Math.min(1.5, devicePixelRatio || 1), P = [], mx = -999, my = -999;
-  const COL = ["228,207,159", "240,214,150", "200,220,170"];
-  const size = () => { W = innerWidth; H = innerHeight; cv.width = W * D; cv.height = H * D; g.setTransform(D, 0, 0, D, 0, 0); const n = Math.round(Math.min(28, W * H / 50000)); while (P.length < n) P.push(spawn(true)); P.length = n; };
-  const spawn = any => ({ x: Math.random() * W, y: any ? Math.random() * H : H + 10, r: .6 + Math.random() * 1.4, vy: -.05 - Math.random() * .15, ph: Math.random() * 6.28, c: COL[Math.random() * COL.length | 0], vx: 0 });
-  addEventListener("resize", size); size();
-  addEventListener("pointermove", e => { mx = e.clientX; my = e.clientY; }, { passive: true });
-  let last = 0;
-  const tick = t => {
-    requestAnimationFrame(tick);
-    if (document.hidden || t - last < 30) return; last = t;
-    g.clearRect(0, 0, W, H); g.globalCompositeOperation = "lighter";
-    for (const p of P) {
-      p.ph += .03; p.y += p.vy; p.x += Math.sin(p.ph) * .3 + p.vx; p.vx *= .94;
-      const dx = p.x - mx, dy = p.y - my, d2 = dx * dx + dy * dy;
-      if (d2 < 12000) { const f = (1 - d2 / 12000) * 1.4; p.vx += dx / Math.sqrt(d2 + 1) * f; p.y += dy / Math.sqrt(d2 + 1) * f; }
-      if (p.y < -10 || p.x < -20 || p.x > W + 20) Object.assign(p, spawn(false));
-      const a = .1 + .5 * Math.sin(p.ph * .9) ** 2, gr = g.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 6);
-      gr.addColorStop(0, `rgba(${p.c},${a})`); gr.addColorStop(1, `rgba(${p.c},0)`);
-      g.fillStyle = gr; g.beginPath(); g.arc(p.x, p.y, p.r * 6, 0, 6.29); g.fill();
-      g.fillStyle = `rgba(255,255,255,${a})`; g.beginPath(); g.arc(p.x, p.y, p.r * .6, 0, 6.29); g.fill();
-    }
-  };
-  requestAnimationFrame(tick);
-})();
+
 
 /* หน้าเปิด: แสดงครั้งเดียวต่อการเปิดเบราว์เซอร์ แตะเพื่อข้าม */
 (() => {
