@@ -9,12 +9,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;
---bg:#f3f5f0;--ink:#17342c;--muted:#5c6f66;--faint:#7d8d85;
---card:#fffffc;--card2:#f6f8f3;--line:rgba(23,52,44,.12);--line2:rgba(23,52,44,.24);
---gold:#1f5f4e;--gold2:#17483b;--gold3:#2f9e8a;--leaf:#4d8a62;--grass:#a9c795;--sky:#e6ece4;
---codebg:#17342c;--codefg:#e3f2ee;--good:#2b7a5c;--bad:#b5562f;
---p1:#e9b64f;--p2:#ef8f7c;--p3:#e79ab8;--p4:#a78fd0;--pc:var(--p1);
+:root{color-scheme:dark;
+--bg:#0f1714;--ink:#f1ecdf;--muted:#a2aca2;--faint:#7e8a81;
+--card:#15201b;--card2:#1a2721;--line:rgba(236,229,211,.1);--line2:rgba(236,229,211,.2);
+--gold:#e0c07c;--gold2:#e0c07c;--gold3:#8c6d3c;--leaf:#6f8f62;--grass:#2f4532;--sky:#16241d;
+--codebg:#070b09;--codefg:#e6dfcf;--good:#7fa673;--bad:#c9786a;
+--p1:#e0c07c;--p2:#e58f78;--p3:#d8a3b4;--p4:#8fb8cc;--pc:var(--p1);
 --f-display:Anuphan,"IBM Plex Sans Thai",system-ui,sans-serif;--f-text:"IBM Plex Sans Thai",Anuphan,system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:76px}
@@ -174,13 +174,13 @@ footer{color:var(--muted);font-size:14px;text-align:center;padding:30px 0 50px}
 </style>
 <style id="ds">
 /* ===== Nitisu Design System · ชุดเดียวกับหน้าสวน ===== */
-body{font:16px/1.8 var(--f-text)!important;background:radial-gradient(1000px 600px at 85% -10%,rgba(127,227,204,.16),transparent 60%),radial-gradient(900px 600px at -10% 40%,rgba(184,149,79,.08),transparent 60%),var(--bg) fixed;-webkit-font-smoothing:antialiased}
+body{font:16px/1.8 var(--f-text)!important;background:radial-gradient(1000px 560px at 82% -6%,rgba(200,169,107,.09),transparent 62%),radial-gradient(900px 640px at -6% 36%,rgba(70,111,67,.1),transparent 60%),var(--bg) fixed;-webkit-font-smoothing:antialiased}
 h1,h2,h3,h4,.mitr,.logo{font-family:var(--f-display)!important;font-weight:500!important;letter-spacing:-.005em}
 .tile .t2,b,strong{font-weight:600}
-button{font:500 14px var(--f-text)!important;min-height:40px!important;border:1px solid var(--line2)!important;background:var(--card)!important;color:var(--ink)!important;transition:background .25s,border-color .25s}
-button:hover{transform:none!important;background:rgba(47,158,138,.1)!important;border-color:var(--gold)!important}
-.btn-main,button[aria-pressed=true]{background:var(--gold)!important;color:#ffffff!important;border-color:var(--gold)!important}
-nav{background:rgba(243,245,240,.9)!important;border-bottom:1px solid var(--line)!important;backdrop-filter:blur(14px)!important}
+button{font:500 14px var(--f-text)!important;min-height:40px!important;border:1px solid var(--line2)!important;background:rgba(255,255,255,.02)!important;color:var(--ink)!important;transition:background .25s,border-color .25s}
+button:hover{transform:none!important;background:rgba(200,169,107,.1)!important;border-color:var(--gold)!important}
+.btn-main,button[aria-pressed=true]{background:var(--gold)!important;color:#17120a!important;border-color:var(--gold)!important}
+nav{background:rgba(15,23,20,.92)!important;border-bottom:1px solid var(--line)!important;backdrop-filter:blur(14px)!important}
 .logo{font-size:18px!important}
 nav .lnk{font:500 14.5px var(--f-text)!important}
 .toprog{height:2px!important;background:rgba(238,232,218,.06)!important}.toprog i{background:linear-gradient(90deg,var(--gold3),var(--gold2))!important}
@@ -190,9 +190,9 @@ aside .search{border:1px solid var(--line2)!important;border-radius:999px!import
 .sl b{font:500 12px var(--f-display)!important;color:var(--faint)}
 .sl[aria-current=page]{background:var(--card2)!important;box-shadow:inset 2px 0 0 var(--gold)!important}
 .dot{border:1px solid var(--line2)!important;width:16px!important;height:16px!important}
-.dot.done{background:var(--good)!important;border-color:var(--good)!important;color:#fff!important}
+.dot.done{background:var(--good)!important;border-color:var(--good)!important;color:#0f1714!important}
 .dot.doing{border-color:var(--gold)!important;background:conic-gradient(var(--gold) var(--pp,30%),transparent 0)!important}
-.hero{border-radius:20px!important;background:linear-gradient(160deg,#fffffc,#e3f2ee)!important;border:1px solid var(--line);padding:40px 40px 24px!important;align-items:center!important}
+.hero{border-radius:20px!important;background:linear-gradient(160deg,#16231c,#0f1713)!important;border:1px solid var(--line);padding:40px 40px 24px!important;align-items:center!important}
 .hero p.sub{font-size:16.5px!important}
 .hero h1{font-size:clamp(30px,3.6vw,44px)!important}
 .hero>div>p:first-child,.hero .eyebrow{color:var(--gold)!important}
@@ -216,32 +216,46 @@ aside .search{border:1px solid var(--line2)!important;border-radius:999px!import
 .tile:hover{border-color:var(--line2)!important}
 .tile .t1{font:500 12.5px var(--f-display)!important}
 .tile .t2{font-weight:500!important}
-.lhero{border-radius:20px!important;background:linear-gradient(160deg,color-mix(in srgb,var(--pc) 18%,#fffffc),#fffffc)!important}
+.lhero{border-radius:20px!important;background:linear-gradient(160deg,color-mix(in srgb,var(--pc) 16%,#131d18),#111a15)!important}
 .lhero .crumb{color:var(--gold);opacity:1!important;font:500 13px var(--f-display)!important}
 .lhero .deco{opacity:.3!important}
-.chip{background:#fffffc!important;border:1px solid var(--line2);font-weight:500!important;font-size:13px!important}
+.chip{background:rgba(255,255,255,.03)!important;border:1px solid var(--line2);font-weight:500!important;font-size:13px!important}
 .card{border-radius:18px!important;padding:26px 28px!important}
 .card>h2{font-size:20px!important;gap:12px!important}
 .card>h2 .ic{display:none!important}
 .card>h2::before{content:"";width:18px;height:1px;background:var(--gold);flex:none}
-code{background:rgba(47,158,138,.12)!important;color:var(--gold2)}pre code{background:none!important;color:inherit!important}
+code{background:rgba(200,169,107,.12)!important;color:var(--gold2)}
 pre{border:1px solid var(--line)!important;border-radius:12px!important}
 details.q,.q{border-color:var(--line)!important}
 .cc{border-radius:16px!important}
 .cc.main{border-color:var(--gold)!important}
-a{text-decoration-color:rgba(47,158,138,.5)}
+a{text-decoration-color:rgba(200,169,107,.5)}
 footer{color:var(--faint)!important;border-top:1px solid var(--line)}
-.analogy{background:linear-gradient(160deg,#e8f3ee,#fffffc)!important;color:var(--ink)!important;border:1px solid rgba(47,158,138,.28);border-radius:18px!important}
+.analogy{background:linear-gradient(160deg,#1d2a22,#151e19)!important;color:var(--ink)!important;border:1px solid rgba(200,169,107,.28);border-radius:18px!important}
 .analogy .lab{color:var(--gold)!important}
-.analogy svg circle{fill:rgba(47,158,138,.14)!important;opacity:1!important}.analogy svg path,.analogy svg ellipse{stroke:var(--gold2)!important}.analogy svg ellipse{fill:var(--gold2)!important}
-.tip{background:linear-gradient(160deg,#e8f3ee,#fffffc)!important;color:var(--ink)!important;border:1px solid var(--line);border-radius:18px!important;padding-left:28px!important}
+.analogy svg circle{fill:rgba(200,169,107,.14)!important;opacity:1!important}.analogy svg path,.analogy svg ellipse{stroke:var(--gold2)!important}.analogy svg ellipse{fill:var(--gold2)!important}
+.tip{background:linear-gradient(160deg,#18252a,#131c1a)!important;color:var(--ink)!important;border:1px solid var(--line);border-radius:18px!important;padding-left:28px!important}
 .tip .em{display:none}
-.cc.main{background:linear-gradient(160deg,#eef6f1,#fffffc)!important;color:var(--ink)!important}
-#doneBtn[aria-pressed=true]{background:var(--good)!important;color:#fff!important;border-color:var(--good)!important}
-pre .kw{color:#ffd49a}pre .st{color:#ffb3a7}pre .cm{color:#8fe0c0}
+.cc.main{background:linear-gradient(160deg,#1f2a20,#161d18)!important;color:var(--ink)!important}
+#doneBtn[aria-pressed=true]{background:var(--good)!important;color:#0f1714!important;border-color:var(--good)!important}
+pre .kw{color:#e6c98a}pre .st{color:#d9a9a0}pre .cm{color:#8fa98a}
 .cc .bt a,.cc a.b{border:1px solid var(--line2)!important;font-weight:500!important;color:var(--ink)!important}.cc .bt a:hover{border-color:var(--gold)!important}.cc .pt{color:var(--gold);opacity:1!important;font-weight:500!important}
 .lk{border:1px solid var(--line)!important}.lk:hover{border-color:var(--line2)!important}
-.donebar{background:rgba(255,255,252,.95)!important;border:1px solid var(--line2)!important;backdrop-filter:blur(12px)}
+.donebar{background:rgba(15,23,19,.94)!important;border:1px solid var(--line2)!important;backdrop-filter:blur(12px)}
+</style>
+<style id="calm">
+body{background:var(--bg)!important}
+.hero,.lhero{background:var(--card)!important;border:0!important;box-shadow:none!important;border-radius:16px!important}
+.stat{background:transparent!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;box-shadow:none!important;padding:14px 0!important}
+.tc,.partcard,.card,.cc,.tile{box-shadow:none!important;border:0!important;background:var(--card)!important;border-radius:14px!important}
+.tile{background:var(--card2)!important}
+.tc::before,.partcard::before,.card>h2::before{display:none!important}
+.analogy,.tip{background:var(--card2)!important;border:0!important;border-radius:14px!important}
+button,.btn-main{border-radius:10px!important}
+.btn-main{background:var(--ink)!important;color:var(--bg)!important;border-color:var(--ink)!important}
+.sl[aria-current=page]{box-shadow:none!important}
+.toprog i{background:var(--gold)!important}
+.logo svg{display:none}
 </style>
 </head>
 <body>
@@ -1290,10 +1304,10 @@ const CERTS=[
 "use strict";
 const CSV_URL="https://docs.google.com/spreadsheets/d/e/2PACX-1vRDW7dH_RFH5zPJMjboXrHnV9rhs709ODJLI6CcfkDx-lzIaNqKEBSE3Akzf_h7cRvuFscSexbX85Z6/pub?gid=3010&single=true&output=csv";
 const PARTS={
- 1:{name:"Excel ขั้นสูง + Power BI",short:"Part 1",color:"var(--p1)",hex:"#e9b64f",flower:"sunflower",desc:"สร้างฐานที่ใช้ได้ทันทีในงาน และได้ใบรับรองเดียวของหลักสูตร (PL-300)"},
- 2:{name:"SQL + ระบบอัตโนมัติ + AI",short:"Part 2",color:"var(--p2)",hex:"#ef8f7c",flower:"tulip",desc:"ดึงข้อมูลเอง ให้ระบบทำงานซ้ำแทน และใช้ AI อย่างมืออาชีพ"},
- 3:{name:"การเงินการลงทุนสำหรับงานข้อมูล",short:"Part 3",color:"var(--p3)",hex:"#e79ab8",flower:"rose",desc:"พูดภาษาธุรกิจลงทุนและ wealth ให้เป็น — จุดขายที่ทำให้คุณต่างจากคนอื่น"},
- 4:{name:"Python + ภาษาอังกฤษ + CV",short:"Part 4",color:"var(--p4)",hex:"#a78fd0",flower:"bluebell",desc:"ปิดหลักสูตรด้วยเครื่องมือเสริม การสื่อสาร และ CV ที่เล่าเรื่องชัด"}};
+ 1:{name:"Excel ขั้นสูง + Power BI",short:"Part 1",color:"var(--p1)",hex:"#e0c07c",flower:"sunflower",desc:"สร้างฐานที่ใช้ได้ทันทีในงาน และได้ใบรับรองเดียวของหลักสูตร (PL-300)"},
+ 2:{name:"SQL + ระบบอัตโนมัติ + AI",short:"Part 2",color:"var(--p2)",hex:"#e58f78",flower:"tulip",desc:"ดึงข้อมูลเอง ให้ระบบทำงานซ้ำแทน และใช้ AI อย่างมืออาชีพ"},
+ 3:{name:"การเงินการลงทุนสำหรับงานข้อมูล",short:"Part 3",color:"var(--p3)",hex:"#d8a3b4",flower:"rose",desc:"พูดภาษาธุรกิจลงทุนและ wealth ให้เป็น — จุดขายที่ทำให้คุณต่างจากคนอื่น"},
+ 4:{name:"Python + ภาษาอังกฤษ + CV",short:"Part 4",color:"var(--p4)",hex:"#8fb8cc",flower:"bluebell",desc:"ปิดหลักสูตรด้วยเครื่องมือเสริม การสื่อสาร และ CV ที่เล่าเรื่องชัด"}};
 const ORDER=LESSONS.slice();
 const byId=Object.fromEntries(ORDER.map(l=>[l.id,l]));
 const $=s=>document.querySelector(s);
@@ -1315,7 +1329,7 @@ function nitisu(book=true){return `<ellipse cx="0" cy="20" rx="12" ry="3" fill="
 <ellipse cx="0" cy="-25" rx="16" ry="4" fill="#cdb27a"/><path d="M-9 -25 a9 8 0 0 1 18 0z" fill="#cdb27a"/>
 ${book?`<g transform="translate(0 2)"><path d="M-14 -2 L0 2 L14 -2 L14 9 L0 13 L-14 9Z" fill="#fff" stroke="#7a5b3a" stroke-width="1.2"/><path d="M0 2V13" stroke="#7a5b3a" stroke-width="1.2"/><path d="M-11 1.5l8 2.3M-11 4.5l8 2.3M3 3.8l8-2.3M3 6.8l8-2.3" stroke="#c9b89a" stroke-width=".9"/></g>`:""}`}
 function flower(kind,c,s=1){
- const st=`<path d="M0 0V-34" stroke="#62b09a" stroke-width="3"/><ellipse cx="-8" cy="-14" rx="8" ry="3.5" fill="#87a866" transform="rotate(-25 -8 -14)"/><ellipse cx="8" cy="-22" rx="8" ry="3.5" fill="#466f43" transform="rotate(25 8 -22)"/>`;
+ const st=`<path d="M0 0V-34" stroke="#6f8f62" stroke-width="3"/><ellipse cx="-8" cy="-14" rx="8" ry="3.5" fill="#87a866" transform="rotate(-25 -8 -14)"/><ellipse cx="8" cy="-22" rx="8" ry="3.5" fill="#466f43" transform="rotate(25 8 -22)"/>`;
  let h="";
  if(kind==="sunflower"){for(let i=0;i<12;i++)h+=`<ellipse cx="0" cy="-10" rx="3.2" ry="7" fill="${c}" transform="rotate(${i*30})"/>`;h=`<g transform="translate(0 -40)">${h}<circle r="6" fill="#5a4130"/></g>`}
  else if(kind==="tulip")h=`<g transform="translate(0 -40)"><path d="M-9 -4 Q-10 -18 -4 -16 L0 -22 L4 -16 Q10 -18 9 -4 Q0 6 -9 -4Z" fill="${c}"/><path d="M0 -22 L0 -2" stroke="#0002"/></g>`;
@@ -1326,22 +1340,22 @@ function partIcon(n){const p=PARTS[n];return `<svg viewBox="-28 -64 56 70" aria-
 function heroArt(){
  const pct=ORDER.filter(l=>isDone(l.id)).length/ORDER.length, C=2*Math.PI*96;
  let f="";[1,2,3,4].forEach((n,i)=>{const done=ORDER.filter(l=>l.part===n&&isDone(l.id)).length,tot=ORDER.filter(l=>l.part===n).length,x=96+i*76;
-  f+=`<g transform="translate(${x} 272)"><path d="M0 0 C-1 -10 1 -18 0 -26" stroke="#62b09a" stroke-width="1.3" fill="none"/><path d="M0 -12 c-6 -4 -10 -2 -11 1 c4 2 8 2 11 -1z" fill="#62b09a"/><g transform="translate(0 -30)">${[0,60,120,180,240,300].map(a=>`<ellipse cy="-4.5" rx="2.6" ry="4.6" fill="${PARTS[n].hex}" opacity="${done?1:.45}" transform="rotate(${a})"/>`).join("")}<circle r="2.4" fill="#1f5f4e"/></g><text y="20" text-anchor="middle" font-family="Anuphan,sans-serif" font-size="11" fill="#5c6f66">${PARTS[n].short} · ${done}/${tot}</text></g>`});
+  f+=`<g transform="translate(${x} 272)"><path d="M0 0 C-1 -10 1 -18 0 -26" stroke="#7f9a6a" stroke-width="1.3" fill="none"/><path d="M0 -12 c-6 -4 -10 -2 -11 1 c4 2 8 2 11 -1z" fill="#6f8f62"/><g transform="translate(0 -30)">${[0,60,120,180,240,300].map(a=>`<ellipse cy="-4.5" rx="2.6" ry="4.6" fill="${PARTS[n].hex}" opacity="${done?1:.45}" transform="rotate(${a})"/>`).join("")}<circle r="2.4" fill="#e0c07c"/></g><text y="20" text-anchor="middle" font-family="Anuphan,sans-serif" font-size="11" fill="#9fa597">${PARTS[n].short} · ${done}/${tot}</text></g>`});
  return `<svg viewBox="0 0 420 300" role="img" aria-label="หนังสือที่มีต้นกล้างอกขึ้นมา และดอกไม้ 4 แปลงของหลักสูตร">
- <defs><radialGradient id="hg" cx=".5" cy=".45" r=".55"><stop offset="0" stop-color="#b8954f" stop-opacity=".16"/><stop offset="1" stop-color="#b8954f" stop-opacity="0"/></radialGradient></defs>
+ <defs><radialGradient id="hg" cx=".5" cy=".45" r=".55"><stop offset="0" stop-color="#e0c07c" stop-opacity=".16"/><stop offset="1" stop-color="#e0c07c" stop-opacity="0"/></radialGradient></defs>
  <circle cx="210" cy="112" r="108" fill="url(#hg)"/>
- <circle cx="210" cy="112" r="96" fill="none" stroke="#b8954f" stroke-opacity=".35" stroke-width="1"/>
- <circle cx="210" cy="112" r="96" fill="none" stroke="#1f5f4e" stroke-width="2" stroke-linecap="round" stroke-dasharray="${(C*Math.max(.015,pct)).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 210 112)"/>
- <circle cx="210" cy="112" r="88" fill="none" stroke="#b8954f" stroke-opacity=".3" stroke-width=".8" stroke-dasharray=".1 4" stroke-linecap="round"/>
- <g fill="none" stroke="#1f5f4e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+ <circle cx="210" cy="112" r="96" fill="none" stroke="#e0c07c" stroke-opacity=".22" stroke-width="1"/>
+ <circle cx="210" cy="112" r="96" fill="none" stroke="#e0c07c" stroke-width="2" stroke-linecap="round" stroke-dasharray="${(C*Math.max(.015,pct)).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 210 112)"/>
+ <circle cx="210" cy="112" r="88" fill="none" stroke="#e0c07c" stroke-opacity=".3" stroke-width=".8" stroke-dasharray=".1 4" stroke-linecap="round"/>
+ <g fill="none" stroke="#e0c07c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
   <path d="M150 150 C170 140 196 142 210 152 C224 142 250 140 270 150 V176 C250 166 224 168 210 178 C196 168 170 166 150 176 Z"/>
   <path d="M210 152 V178"/><path d="M160 156 c12 -5 28 -5 40 0 M160 163 c12 -5 28 -5 40 0 M220 156 c12 -5 28 -5 40 0 M220 163 c12 -5 28 -5 40 0" stroke-opacity=".55" stroke-width="1"/>
   <path class="sway" style="transform-origin:210px 150px" d="M210 150 C209 126 213 104 210 76"/>
-  <path d="M211 118 C226 100 248 100 252 108 C244 122 226 124 211 118z M211 118 L240 108" fill="#62b09a" fill-opacity=".35"/>
-  <path d="M210 96 C196 80 174 80 170 88 C178 102 196 104 210 96z M210 96 L182 88" fill="#62b09a" fill-opacity=".35"/>
-  <path d="M210 76 c7 -4 10 -10 8 -15 c-7 2 -10 8 -8 15z" fill="#b8954f" fill-opacity=".45"/>
+  <path d="M211 118 C226 100 248 100 252 108 C244 122 226 124 211 118z M211 118 L240 108" fill="#6f8f62" fill-opacity=".35"/>
+  <path d="M210 96 C196 80 174 80 170 88 C178 102 196 104 210 96z M210 96 L182 88" fill="#6f8f62" fill-opacity=".35"/>
+  <path d="M210 76 c7 -4 10 -10 8 -15 c-7 2 -10 8 -8 15z" fill="#e0c07c" fill-opacity=".45"/>
  </g>
- <text x="210" y="200" text-anchor="middle" font-family="Anuphan,sans-serif" font-size="10" letter-spacing="2.5" fill="#b8954f">${Math.round(pct*100)}% OF THE JOURNEY</text>
+ <text x="210" y="200" text-anchor="middle" font-family="Anuphan,sans-serif" font-size="10" letter-spacing="2.5" fill="#e0c07c">${Math.round(pct*100)}% OF THE JOURNEY</text>
  ${f}
  </svg>`}
 const ICON={note:`<svg viewBox="0 0 50 50" aria-hidden="true"><circle cx="25" cy="25" r="24" fill="#fff" opacity=".7"/><path d="M20 34V13l16-4v21" stroke="#3b2a1a" stroke-width="3" fill="none"/><ellipse cx="16" cy="34" rx="5" ry="4" fill="#3b2a1a"/><ellipse cx="32" cy="30" rx="5" ry="4" fill="#3b2a1a"/></svg>`};
@@ -1349,44 +1363,44 @@ const ICON={note:`<svg viewBox="0 0 50 50" aria-hidden="true"><circle cx="25" cy
 /* ไดอะแกรมประกอบบทเรียน */
 const DIAG={
 star:{cap:"Star schema: Fact อยู่กลาง Dimension ล้อมรอบ ลูกศรกรองไหลจากฝั่ง 1 → many",svg:`<svg viewBox="0 0 520 300" font-family="IBM Plex Sans Thai,sans-serif" font-size="14">
- <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff9f8a"/></marker></defs>
- ${[["Customer","CustomerID · Name · Group",40,30],["Part","PartNo · Grade · Thickness",320,30],["Date","Date · Month · Year",40,220],["Warehouse","WhCode · Location",320,220]].map(([t,s,x,y])=>`<rect x="${x}" y="${y}" width="160" height="54" rx="14" fill="#eaf1f6" stroke="#8fc8e0" stroke-width="2"/><text x="${x+80}" y="${y+22}" text-anchor="middle" font-weight="700" fill="#17342c">${t}</text><text x="${x+80}" y="${y+41}" text-anchor="middle" font-size="11.5" fill="#5c6f66">${s}</text>`).join("")}
- <rect x="170" y="118" width="180" height="64" rx="16" fill="#fbe4dd" stroke="#f4bb5e" stroke-width="3"/><text x="260" y="143" text-anchor="middle" font-weight="700" fill="#17342c">Shipments (Fact)</text><text x="260" y="163" text-anchor="middle" font-size="11.5" fill="#5c6f66">Date · CustomerID · PartNo · Qty</text>
- ${[[120,84,200,118],[400,84,320,118],[120,220,200,182],[400,220,330,182]].map(([a,b,c,d])=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="#ff9f8a" stroke-width="2.5" marker-end="url(#ar)"/>`).join("")}
- <text x="140" y="108" fill="#ff9f8a" font-weight="700">1</text><text x="190" y="114" fill="#ff9f8a" font-weight="700">*</text></svg>`},
+ <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c9786a"/></marker></defs>
+ ${[["Customer","CustomerID · Name · Group",40,30],["Part","PartNo · Grade · Thickness",320,30],["Date","Date · Month · Year",40,220],["Warehouse","WhCode · Location",320,220]].map(([t,s,x,y])=>`<rect x="${x}" y="${y}" width="160" height="54" rx="14" fill="#18232a" stroke="#8fa9b8" stroke-width="2"/><text x="${x+80}" y="${y+22}" text-anchor="middle" font-weight="700" fill="#eee8da">${t}</text><text x="${x+80}" y="${y+41}" text-anchor="middle" font-size="11.5" fill="#9fa597">${s}</text>`).join("")}
+ <rect x="170" y="118" width="180" height="64" rx="16" fill="#2a2618" stroke="#e0c07c" stroke-width="3"/><text x="260" y="143" text-anchor="middle" font-weight="700" fill="#eee8da">Shipments (Fact)</text><text x="260" y="163" text-anchor="middle" font-size="11.5" fill="#9fa597">Date · CustomerID · PartNo · Qty</text>
+ ${[[120,84,200,118],[400,84,320,118],[120,220,200,182],[400,220,330,182]].map(([a,b,c,d])=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="#c9786a" stroke-width="2.5" marker-end="url(#ar)"/>`).join("")}
+ <text x="140" y="108" fill="#c9786a" font-weight="700">1</text><text x="190" y="114" fill="#c9786a" font-weight="700">*</text></svg>`},
 filter:{cap:"measure เดียวกัน แต่ละช่องได้ตัวกรองต่างกัน — CALCULATE คือการเปลี่ยนตัวกรองนั้น",svg:`<svg viewBox="0 0 520 230" font-family="IBM Plex Sans Thai,sans-serif" font-size="14">
- <rect x="10" y="10" width="500" height="210" rx="16" fill="#fffffc"/>
- <text x="30" y="40" font-weight="700" fill="#17342c">ลูกค้า</text><text x="200" y="40" font-weight="700" fill="#17342c">ม.ค.</text><text x="300" y="40" font-weight="700" fill="#17342c">ก.พ.</text><text x="400" y="40" font-weight="700" fill="#17342c">รวม</text>
- ${["TMT","HMT","รวม"].map((c,i)=>`<text x="30" y="${80+i*50}" fill="#17342c">${c}</text>`).join("")}
- ${[[1200,900,2100],[800,1000,1800],[2000,1900,3900]].map((r,i)=>r.map((v,j)=>`<rect x="${185+j*100}" y="${58+i*50}" width="84" height="34" rx="9" fill="${i===0&&j===1?"#f4bb5e":"#f4f0e6"}" ${i===0&&j===1?'stroke="#f4bb5e" stroke-width="2.5"':""}/><text x="${227+j*100}" y="${80+i*50}" text-anchor="middle" fill="#17342c">${v.toLocaleString()}</text>`).join("")).join("")}
+ <rect x="10" y="10" width="500" height="210" rx="16" fill="#131d18"/>
+ <text x="30" y="40" font-weight="700" fill="#eee8da">ลูกค้า</text><text x="200" y="40" font-weight="700" fill="#eee8da">ม.ค.</text><text x="300" y="40" font-weight="700" fill="#eee8da">ก.พ.</text><text x="400" y="40" font-weight="700" fill="#eee8da">รวม</text>
+ ${["TMT","HMT","รวม"].map((c,i)=>`<text x="30" y="${80+i*50}" fill="#eee8da">${c}</text>`).join("")}
+ ${[[1200,900,2100],[800,1000,1800],[2000,1900,3900]].map((r,i)=>r.map((v,j)=>`<rect x="${185+j*100}" y="${58+i*50}" width="84" height="34" rx="9" fill="${i===0&&j===1?"#d9b26a":"#151f1a"}" ${i===0&&j===1?'stroke="#e0c07c" stroke-width="2.5"':""}/><text x="${227+j*100}" y="${80+i*50}" text-anchor="middle" fill="#eee8da">${v.toLocaleString()}</text>`).join("")).join("")}
  
- <text x="300" y="214" text-anchor="middle" font-size="12.5" fill="#ff9f8a">ช่องนี้: Customer = TMT  และ  Month = ก.พ.  → [Total Qty] = 900</text></svg>`},
+ <text x="300" y="214" text-anchor="middle" font-size="12.5" fill="#c9786a">ช่องนี้: Customer = TMT  และ  Month = ก.พ.  → [Total Qty] = 900</text></svg>`},
 sqlorder:{cap:"เขียนจากบนลงล่าง แต่ฐานข้อมูลทำงานตามลำดับตัวเลข",svg:`<svg viewBox="0 0 520 210" font-family="IBM Plex Sans Thai,sans-serif" font-size="14">
- ${[["FROM / JOIN","หยิบตาราง"],["WHERE","คัดแถว"],["GROUP BY","จับกลุ่ม"],["HAVING","คัดกลุ่ม"],["SELECT","เลือกคอลัมน์"],["ORDER BY","เรียง"],["LIMIT","ตัดจำนวน"]].map(([k,t],i)=>{const x=12+i*72;return `<rect x="${x}" y="40" width="66" height="96" rx="14" fill="${["#f4bb5e","#ff9f8a","#e6a3c6","#c9a3c8","#8fc8e0","#7fd1c9","#8fc8e0"][i]}"/><circle cx="${x+33}" cy="64" r="13" fill="#fffffc"/><text x="${x+33}" y="69" text-anchor="middle" font-weight="700" fill="#17342c">${i+1}</text><text x="${x+33}" y="100" text-anchor="middle" font-size="${k.length>8?10:11.5}" font-weight="700" fill="#17342c">${k}</text><text x="${x+33}" y="120" text-anchor="middle" font-size="11" fill="#17342c">${t}</text>${i<6?`<path d="M${x+66} 88 h6" stroke="#17342c" stroke-width="2"/>`:""}`}).join("")}
- <text x="260" y="170" text-anchor="middle" font-size="13" fill="#5c6f66">SELECT ทำงานลำดับที่ 5 → จึงใช้ alias ใน WHERE (ลำดับ 2) ไม่ได้</text></svg>`},
+ ${[["FROM / JOIN","หยิบตาราง"],["WHERE","คัดแถว"],["GROUP BY","จับกลุ่ม"],["HAVING","คัดกลุ่ม"],["SELECT","เลือกคอลัมน์"],["ORDER BY","เรียง"],["LIMIT","ตัดจำนวน"]].map(([k,t],i)=>{const x=12+i*72;return `<rect x="${x}" y="40" width="66" height="96" rx="14" fill="${["#d9b26a","#c98a78","#c39bb0","#a99bc0","#8fa9b8","#93a98a","#8fa9b8"][i]}"/><circle cx="${x+33}" cy="64" r="13" fill="#131d18"/><text x="${x+33}" y="69" text-anchor="middle" font-weight="700" fill="#eee8da">${i+1}</text><text x="${x+33}" y="100" text-anchor="middle" font-size="${k.length>8?10:11.5}" font-weight="700" fill="#eee8da">${k}</text><text x="${x+33}" y="120" text-anchor="middle" font-size="11" fill="#eee8da">${t}</text>${i<6?`<path d="M${x+66} 88 h6" stroke="#eee8da" stroke-width="2"/>`:""}`}).join("")}
+ <text x="260" y="170" text-anchor="middle" font-size="13" fill="#9fa597">SELECT ทำงานลำดับที่ 5 → จึงใช้ alias ใน WHERE (ลำดับ 2) ไม่ได้</text></svg>`},
 flow:{cap:"Trigger → Actions → Condition: โครงของทุก flow",svg:`<svg viewBox="0 0 520 220" font-family="IBM Plex Sans Thai,sans-serif" font-size="13">
- <circle cx="60" cy="100" r="44" fill="#f4bb5e"/><text x="60" y="96" text-anchor="middle" font-weight="700" fill="#17342c">Trigger</text><text x="60" y="114" text-anchor="middle" font-size="11" fill="#17342c">ทุกวัน 07:30</text>
- <rect x="130" y="72" width="110" height="56" rx="12" fill="#eaf1f6" stroke="#8fc8e0" stroke-width="2"/><text x="185" y="96" text-anchor="middle" font-weight="700" fill="#17342c">List rows</text><text x="185" y="113" text-anchor="middle" font-size="11" fill="#17342c">Excel Online</text>
- <path d="M300 60 L350 100 L300 140 L250 100Z" fill="#2a1c1e" stroke="#e6a3c6" stroke-width="2"/><text x="300" y="104" text-anchor="middle" font-weight="700" fill="#17342c">มีรายการ?</text>
- <rect x="380" y="30" width="126" height="50" rx="12" fill="#e8f2e6" stroke="#8fe0c0" stroke-width="2"/><text x="443" y="60" text-anchor="middle" font-weight="700" fill="#17342c">ส่งอีเมล/Teams</text>
- <rect x="380" y="122" width="126" height="50" rx="12" fill="#f1ede6" stroke="#6d7468" stroke-width="2"/><text x="443" y="152" text-anchor="middle" fill="#17342c">ไม่ทำอะไร</text>
- <path d="M104 100H130M240 100h10M340 92 L380 60M340 108 L380 145" stroke="#17342c" stroke-width="2" fill="none"/>
- <text x="352" y="66" font-size="11" fill="#8fe0c0" font-weight="700">ใช่</text><text x="350" y="146" font-size="11" fill="#6d7468" font-weight="700">ไม่</text></svg>`},
+ <circle cx="60" cy="100" r="44" fill="#d9b26a"/><text x="60" y="96" text-anchor="middle" font-weight="700" fill="#eee8da">Trigger</text><text x="60" y="114" text-anchor="middle" font-size="11" fill="#eee8da">ทุกวัน 07:30</text>
+ <rect x="130" y="72" width="110" height="56" rx="12" fill="#18232a" stroke="#8fa9b8" stroke-width="2"/><text x="185" y="96" text-anchor="middle" font-weight="700" fill="#eee8da">List rows</text><text x="185" y="113" text-anchor="middle" font-size="11" fill="#eee8da">Excel Online</text>
+ <path d="M300 60 L350 100 L300 140 L250 100Z" fill="#2a1c1e" stroke="#c39bb0" stroke-width="2"/><text x="300" y="104" text-anchor="middle" font-weight="700" fill="#eee8da">มีรายการ?</text>
+ <rect x="380" y="30" width="126" height="50" rx="12" fill="#17241c" stroke="#7fa673" stroke-width="2"/><text x="443" y="60" text-anchor="middle" font-weight="700" fill="#eee8da">ส่งอีเมล/Teams</text>
+ <rect x="380" y="122" width="126" height="50" rx="12" fill="#1a201d" stroke="#6d7468" stroke-width="2"/><text x="443" y="152" text-anchor="middle" fill="#eee8da">ไม่ทำอะไร</text>
+ <path d="M104 100H130M240 100h10M340 92 L380 60M340 108 L380 145" stroke="#eee8da" stroke-width="2" fill="none"/>
+ <text x="352" y="66" font-size="11" fill="#7fa673" font-weight="700">ใช่</text><text x="350" y="146" font-size="11" fill="#6d7468" font-weight="700">ไม่</text></svg>`},
 fin3:{cap:"3 งบเชื่อมกัน: กำไรสุทธิ → เงินสดจากการดำเนินงาน และกำไรสะสม · เงินสดปลายงวด = เงินสดในงบดุล",svg:`<svg viewBox="0 0 520 240" font-family="IBM Plex Sans Thai,sans-serif" font-size="13">
- <rect x="14" y="20" width="150" height="190" rx="16" fill="#fbe4dd" stroke="#f4bb5e" stroke-width="2"/><text x="89" y="46" text-anchor="middle" font-weight="700" fill="#17342c">งบกำไรขาดทุน</text>
- ${["รายได้","− ต้นทุนขาย","= กำไรขั้นต้น","− ค่าใช้จ่าย","− ดอกเบี้ย ภาษี"].map((t,i)=>`<text x="30" y="${74+i*22}" fill="#17342c">${t}</text>`).join("")}<rect x="24" y="178" width="130" height="24" rx="8" fill="#f4bb5e"/><text x="89" y="195" text-anchor="middle" font-weight="700" fill="#17342c">กำไรสุทธิ</text>
- <rect x="185" y="20" width="150" height="190" rx="16" fill="#eaf1f6" stroke="#8fc8e0" stroke-width="2"/><text x="260" y="46" text-anchor="middle" font-weight="700" fill="#17342c">งบกระแสเงินสด</text>
- ${["CFO ดำเนินงาน","CFI ลงทุน","CFF จัดหาเงิน"].map((t,i)=>`<text x="200" y="${80+i*28}" fill="#17342c">${t}</text>`).join("")}<rect x="195" y="178" width="130" height="24" rx="8" fill="#8fc8e0"/><text x="260" y="195" text-anchor="middle" font-weight="700" fill="#17342c">เงินสดปลายงวด</text>
- <rect x="356" y="20" width="150" height="190" rx="16" fill="#e8f2e6" stroke="#8fe0c0" stroke-width="2"/><text x="431" y="46" text-anchor="middle" font-weight="700" fill="#17342c">งบดุล</text>
- <text x="370" y="78" fill="#17342c">สินทรัพย์ (เงินสด,</text><text x="370" y="96" fill="#17342c">สต็อก, เครื่องจักร)</text><text x="431" y="124" text-anchor="middle" font-weight="700" fill="#17342c">=</text><text x="370" y="150" fill="#17342c">หนี้สิน</text><text x="370" y="172" fill="#17342c">+ ส่วนผู้ถือหุ้น</text><text x="370" y="190" font-size="11" fill="#7fd1c9">(รวมกำไรสะสม)</text>
- <path d="M154 190 C170 190 170 80 195 80" stroke="#ff9f8a" stroke-width="2.4" fill="none"/><path d="M325 190 C345 190 345 72 360 72" stroke="#ff9f8a" stroke-width="2.4" fill="none"/>
- <path d="M89 210 C89 236 431 236 431 192" stroke="#ff9f8a" stroke-width="2" fill="none" stroke-dasharray="5 4"/></svg>`},
+ <rect x="14" y="20" width="150" height="190" rx="16" fill="#2a2618" stroke="#e0c07c" stroke-width="2"/><text x="89" y="46" text-anchor="middle" font-weight="700" fill="#eee8da">งบกำไรขาดทุน</text>
+ ${["รายได้","− ต้นทุนขาย","= กำไรขั้นต้น","− ค่าใช้จ่าย","− ดอกเบี้ย ภาษี"].map((t,i)=>`<text x="30" y="${74+i*22}" fill="#eee8da">${t}</text>`).join("")}<rect x="24" y="178" width="130" height="24" rx="8" fill="#d9b26a"/><text x="89" y="195" text-anchor="middle" font-weight="700" fill="#eee8da">กำไรสุทธิ</text>
+ <rect x="185" y="20" width="150" height="190" rx="16" fill="#18232a" stroke="#8fa9b8" stroke-width="2"/><text x="260" y="46" text-anchor="middle" font-weight="700" fill="#eee8da">งบกระแสเงินสด</text>
+ ${["CFO ดำเนินงาน","CFI ลงทุน","CFF จัดหาเงิน"].map((t,i)=>`<text x="200" y="${80+i*28}" fill="#eee8da">${t}</text>`).join("")}<rect x="195" y="178" width="130" height="24" rx="8" fill="#8fa9b8"/><text x="260" y="195" text-anchor="middle" font-weight="700" fill="#eee8da">เงินสดปลายงวด</text>
+ <rect x="356" y="20" width="150" height="190" rx="16" fill="#17241c" stroke="#7fa673" stroke-width="2"/><text x="431" y="46" text-anchor="middle" font-weight="700" fill="#eee8da">งบดุล</text>
+ <text x="370" y="78" fill="#eee8da">สินทรัพย์ (เงินสด,</text><text x="370" y="96" fill="#eee8da">สต็อก, เครื่องจักร)</text><text x="431" y="124" text-anchor="middle" font-weight="700" fill="#eee8da">=</text><text x="370" y="150" fill="#eee8da">หนี้สิน</text><text x="370" y="172" fill="#eee8da">+ ส่วนผู้ถือหุ้น</text><text x="370" y="190" font-size="11" fill="#93a98a">(รวมกำไรสะสม)</text>
+ <path d="M154 190 C170 190 170 80 195 80" stroke="#c9786a" stroke-width="2.4" fill="none"/><path d="M325 190 C345 190 345 72 360 72" stroke="#c9786a" stroke-width="2.4" fill="none"/>
+ <path d="M89 210 C89 236 431 236 431 192" stroke="#c9786a" stroke-width="2" fill="none" stroke-dasharray="5 4"/></svg>`},
 drawdown:{cap:"Drawdown = ระยะตกจากจุดสูงสุดเดิม · Max drawdown = จุดที่ตกลึกที่สุด",svg:(()=>{const v=[100,108,104,118,130,121,104,91,99,112,124,134];const X=i=>40+i*40,Y=x=>200-(x-80)*2.4;let p=v.map((x,i)=>`${i?"L":"M"}${X(i)} ${Y(x).toFixed(1)}`).join(" ");
- return `<svg viewBox="0 0 520 240" font-family="IBM Plex Sans Thai,sans-serif" font-size="13"><rect x="20" y="14" width="490" height="206" rx="16" fill="#fffffc"/>
- <path d="M${X(4)} ${Y(130)} H${X(10)+20}" stroke="#8fe0c0" stroke-dasharray="5 4" stroke-width="2"/><text x="${X(4)}" y="${Y(130)-8}" fill="#8fe0c0" font-weight="700">จุดสูงสุด 130</text>
- <path d="M${X(7)} ${Y(130)} V${Y(91)}" stroke="#ff9f8a" stroke-width="3"/><text x="${X(7)+8}" y="${(Y(130)+Y(91))/2}" fill="#ff9f8a" font-weight="700">−30%</text>
- <path d="${p} L${X(11)} 210 L${X(0)} 210Z" fill="#8fc8e0" opacity=".18"/><path d="${p}" stroke="#8fc8e0" stroke-width="3" fill="none"/>
- <circle cx="${X(7)}" cy="${Y(91)}" r="5" fill="#ff9f8a"/><text x="${X(7)-10}" y="${Y(91)+20}" fill="#ff9f8a">จุดต่ำสุด 91</text></svg>`})()}
+ return `<svg viewBox="0 0 520 240" font-family="IBM Plex Sans Thai,sans-serif" font-size="13"><rect x="20" y="14" width="490" height="206" rx="16" fill="#131d18"/>
+ <path d="M${X(4)} ${Y(130)} H${X(10)+20}" stroke="#7fa673" stroke-dasharray="5 4" stroke-width="2"/><text x="${X(4)}" y="${Y(130)-8}" fill="#7fa673" font-weight="700">จุดสูงสุด 130</text>
+ <path d="M${X(7)} ${Y(130)} V${Y(91)}" stroke="#c9786a" stroke-width="3"/><text x="${X(7)+8}" y="${(Y(130)+Y(91))/2}" fill="#c9786a" font-weight="700">−30%</text>
+ <path d="${p} L${X(11)} 210 L${X(0)} 210Z" fill="#8fa9b8" opacity=".18"/><path d="${p}" stroke="#8fa9b8" stroke-width="3" fill="none"/>
+ <circle cx="${X(7)}" cy="${Y(91)}" r="5" fill="#c9786a"/><text x="${X(7)-10}" y="${Y(91)+20}" fill="#c9786a">จุดต่ำสุด 91</text></svg>`})()}
 };
 
 /* ---------- ไฮไลต์โค้ดแบบเบา ---------- */
@@ -1410,12 +1424,12 @@ function renderSide(filter=""){
 
 /* ---------- หน้าแรก ---------- */
 const TECH=[
- ["","ซ้อมเหมือนซ้อมสเกล","ทุกบทมีแบบฝึกหัด ลงมือทำในไฟล์จริงทันที 20 นาทีหลังอ่าน ดีกว่าอ่าน 2 ชั่วโมงแล้วไม่ได้ทำ","#f4bb5e"],
- ["","Active recall: ปิดแล้วนึก","ก่อนเปิดเฉลย ให้ตอบเองก่อนเสมอ สมองจำได้ดีที่สุดตอน \"พยายามดึง\" ความรู้ออกมา","#ff9f8a"],
- ["","ทบทวนแบบเว้นระยะ","ทบทวนบทเดิมหลังเรียน 1 วัน, 3 วัน, 7 วัน แค่ทำแบบฝึกหัดซ้ำ 10 นาที ความจำจะติดยาว","#e6a3c6"],
- ["","Feynman: สอนให้คนอื่นเข้าใจ","อธิบายแนวคิดด้วยภาษาง่ายเหมือนสอนเด็ก ส่วนที่อธิบายไม่ได้ = ส่วนที่ยังไม่เข้าใจจริง","#8fc8e0"],
- ["","Pomodoro 25 + 5","เรียน 25 นาที พัก 5 นาที 2–3 รอบต่อวัน = 6 ชม./สัปดาห์ตามแผน โดยไม่รู้สึกหนัก","#7fd1c9"],
- ["","ผูกกับงานจริงทุกครั้ง","ทุกบทถามตัวเองว่า \"ใช้กับงานหรือพอร์ตของฉันได้ตรงไหน\" ความรู้ที่มีที่ใช้จะไม่หายไป","#c9a3c8"]];
+ ["","ซ้อมเหมือนซ้อมสเกล","ทุกบทมีแบบฝึกหัด ลงมือทำในไฟล์จริงทันที 20 นาทีหลังอ่าน ดีกว่าอ่าน 2 ชั่วโมงแล้วไม่ได้ทำ","#d9b26a"],
+ ["","Active recall: ปิดแล้วนึก","ก่อนเปิดเฉลย ให้ตอบเองก่อนเสมอ สมองจำได้ดีที่สุดตอน \"พยายามดึง\" ความรู้ออกมา","#c98a78"],
+ ["","ทบทวนแบบเว้นระยะ","ทบทวนบทเดิมหลังเรียน 1 วัน, 3 วัน, 7 วัน แค่ทำแบบฝึกหัดซ้ำ 10 นาที ความจำจะติดยาว","#c39bb0"],
+ ["","Feynman: สอนให้คนอื่นเข้าใจ","อธิบายแนวคิดด้วยภาษาง่ายเหมือนสอนเด็ก ส่วนที่อธิบายไม่ได้ = ส่วนที่ยังไม่เข้าใจจริง","#8fa9b8"],
+ ["","Pomodoro 25 + 5","เรียน 25 นาที พัก 5 นาที 2–3 รอบต่อวัน = 6 ชม./สัปดาห์ตามแผน โดยไม่รู้สึกหนัก","#93a98a"],
+ ["","ผูกกับงานจริงทุกครั้ง","ทุกบทถามตัวเองว่า \"ใช้กับงานหรือพอร์ตของฉันได้ตรงไหน\" ความรู้ที่มีที่ใช้จะไม่หายไป","#a99bc0"]];
 function renderHome(){
  const done=ORDER.filter(l=>isDone(l.id)).length,hrs=ORDER.reduce((a,l)=>a+l.hours,0),hrsDone=ORDER.filter(l=>isDone(l.id)).reduce((a,l)=>a+l.hours,0);
  const next=ORDER.find(l=>!isDone(l.id)&&l.id!=="P4-03")||ORDER[0];
@@ -1436,7 +1450,7 @@ function renderHome(){
  h+=`<footer>ความคืบหน้าในหน้านี้บันทึกในเบราว์เซอร์ของคุณ · สถานะ \"เสร็จแล้ว\" จากชีต Career Learning Tracker จะขึ้นที่นี่อัตโนมัติ</footer>`;
  $("#main").innerHTML=h;document.title="ห้องเรียนของ Nitisu · หลักสูตร Data/BI สายลงทุน"}
 
-const TAG={cert:["Cert","#f4bb5e"],free:["ฟรี","#7fd1c9"],course:["คอร์ส","#8fc8e0"],doc:["คู่มือ","#c9a3c8"]};
+const TAG={cert:["Cert","#d9b26a"],free:["ฟรี","#93a98a"],course:["คอร์ส","#8fa9b8"],doc:["คู่มือ","#a99bc0"]};
 function linksHTML(id){const ls=(typeof LINKS!=="undefined"&&LINKS[id])||[];if(!ls.length)return "";
  return `<div class="links">${ls.map(([t,n,u])=>`<a class="lk ${t}" href="${esc(u)}" target="_blank" rel="noopener"><b style="background:${TAG[t][1]}">${TAG[t][0]}</b><span>${esc(n)}</span><i>${esc(new URL(u).hostname.replace(/^www\./,""))} ↗</i></a>`).join("")}</div>`}
 function certBar(l){const c=l.part===1?["Microsoft PL-300","เส้นทางสอบใบหลัก",U.pl300]:l.id.startsWith("P2-0")&&+l.id.slice(3)<=3?["DataCamp SQL Associate","ใบทางเลือก",U.dcsqlcert]:l.part===3?["วุฒิบัตร SET e-Learning","ฟรี",U.setel]:(l.id==="P4-01"||l.id==="P4-02")?["DataCamp Data Analyst Associate","ใบทางเลือก",U.dcdacert]:null;
