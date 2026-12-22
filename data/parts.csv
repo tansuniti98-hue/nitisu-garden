@@ -1,0 +1,5 @@
+part_no,part_name,grade,price
+A100,Coil 1.2 mm,SPCC,30
+B200,Sheet 0.8 mm,SPCC,45
+C300,Coil 2.3 mm,SPHC,28
+D400,Sheet 0.5 mm,SPCC,52

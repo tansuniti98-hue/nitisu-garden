@@ -1,0 +1,7 @@
+Monthly Shipment Report,,,
+Month: Jan 2026,,,
+Customer ,Part No,Ship Date,Qty
+Customer A ,a100,05/01/2026,500
+,B200,20/01/2026,250
+Customer B ,A100,09/01/2026,1200
+TOTAL,,,1950

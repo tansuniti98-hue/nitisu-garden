@@ -1,0 +1,6 @@
+customer_id,customer_name,province,segment
+C1,Customer A,Bangkok,Key
+C2,Customer B,Rayong,Key
+C3,Customer C,Chonburi,Standard
+C4,Customer D,Bangkok,Standard
+C5,Customer E,Rayong,Standard
