@@ -173,7 +173,7 @@ $("tools").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(
 const aim=()=>$("aim").textContent=AIF?"Claude จะสรุปให้ในหน้านี้ ใช้โควตาบัญชี Claude ของคุณ":"กดแล้วระบบจะคัดลอกคำสั่งพร้อมข่าวทั้งหมด และเปิดแชต Claude ให้วางแล้วส่ง";aim();
 /* ---------- โหลดข้อมูล ---------- */
 let F=null,Q=null;const hhmm=()=>new Date().toLocaleTimeString("th-TH",{hour:"2-digit",minute:"2-digit"});
-function use(f,p,src){const d=build(f,p);if(!d)return false;const first=!D;D=d;render(src);if(first||location.hash.length>1&&!use.j){use.j=true;setTimeout(jump,60)}return true}
+function use(f,p,src){const d=build(f,p);if(!d||d.fg==null&&!Object.keys(d.mq).length)return false;const first=!D;D=d;render(src);if(first||location.hash.length>1&&!use.j){use.j=true;setTimeout(jump,60)}return true}
 use(SNAP.feed,SNAP.port,"ข้อมูลสำรอง "+SNAP.at+" · กำลังโหลดข่าวสด…");const cc=store.get("nitisu-cafe");if(cc&&cc.f)use(cc.f,cc.p,"ข้อมูลที่โหลดไว้ล่าสุด "+cc.at+" · กำลังโหลดข่าวสด…");
 let LIVE=false,MCP=false;
 async function csv(g){const r=await fetch(PUB+g+"&t="+Date.now(),{cache:"no-store"}),t=await r.text();if(!r.ok||/^\s*</.test(t)||t.length<200)throw 0;return parseCSV(t)}
