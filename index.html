@@ -220,12 +220,12 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
     <div class="ctrl"><button id="cdemo" type="button" aria-pressed="false">ดูตอนบานครบ</button><a href="https://tansuniti98-hue.github.io/nitisu-garden/learn.html#home"><button type="button"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg>เปิดห้องเรียน</button></a><a href="https://tansuniti98-hue.github.io/nitisu-garden/learn.html#certs"><button type="button"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 13.9L7 22l5-3 5 3-1.5-8.1"/></svg>เส้นทาง Cert</button></a></div>
     <span id="csrc">กำลังโหลดข้อมูล…</span>
   </div>
-  <div><div class="stage"><div class="scene"><svg id="csvg" viewBox="0 195 1000 347" role="img" aria-label="สวนอาชีพ แปลงดอกไม้แต่ละ Step แตะดอกไม้เพื่อดูรายละเอียด"></svg></div><div class="tip" id="ctip" role="dialog" aria-label="รายละเอียด" hidden></div></div>
-  <div class="key"><span>แตะที่ดอกไม้เพื่อดูรายละเอียด</span><span>ต้นอ่อน: ยังไม่เริ่ม</span><span>ดอกตูม: กำลังเรียน</span><span>ดอกบาน: เรียนจบแล้ว</span><span>ป้ายทอง: บทถัดไป</span></div></div>
+  <div><div class="stage"><div class="scene"><svg id="csvg" viewBox="0 195 1000 347" role="img" aria-label="สวนอาชีพ สมุดสะสมดอกไม้ แตะดอกไม้เพื่อดูรายละเอียด"></svg></div><div class="tip" id="ctip" role="dialog" aria-label="รายละเอียด" hidden></div></div>
+  <div class="key"><span>แตะดอกไม้เพื่อแอบดูตอนบาน</span><span>ดอกตูม: ยังไม่เริ่ม</span><span>ดอกแย้ม: กำลังเรียน</span><span>ดอกบานมีผีเสื้อ: เรียนจบแล้ว</span><span>ป้ายทอง: บทถัดไป</span></div></div>
 </div></section>
 <section id="beds" class="band"><div class="wrap">
-  <h2>แปลงดอกไม้แต่ละ Step</h2>
-  <p class="sub">ทุกอย่างมาจากแท็บ "แผนการเรียน" ใน Career Learning Tracker</p>
+  <h2>สมุดสะสมดอกไม้</h2>
+  <p class="sub">28 บทเรียน 28 พันธุ์ เรียนจบบทไหน ดอกนั้นจะมีสีขึ้นมา</p>
   <div class="beds" id="bl"></div>
 </div></section>
 </div>
@@ -502,6 +502,39 @@ footer{background:#0c1512!important}
 @keyframes lift{from{opacity:0;transform:translateY(26px)}}
 @keyframes hillup{from{transform:translateY(130px);opacity:0}}
 @keyframes sprout{from{transform:scale(0)}}
+/* ดอกไม้: ตูม แย้ม บาน */
+.fl{transform-box:view-box;transform-origin:0 0;transition:transform .8s cubic-bezier(.2,1.2,.4,1)}
+.fl .ly{transform-box:view-box;transform-origin:0 0;transition:transform .9s cubic-bezier(.2,1.25,.35,1);transition-delay:calc(var(--l)*70ms)}
+.fl .open,.fl .bud,.fl .halo,.fl .dew{transition:opacity .4s}
+.fl.todo{transform:scale(.8)}
+.fl.todo .open,.fl .halo,.fl .dew{opacity:0}
+.fl.todo .ly{transform:scale(.12) rotate(-70deg)}
+.fl.doing .ly{transform:scale(.62) rotate(-18deg)}
+.fl.doing .bud,.fl.done .bud{opacity:0}
+.fl.done .halo{opacity:.85}.fl.doing .halo{opacity:.4}.fl.done .dew{opacity:1}
+.pl:hover .fl,.pl.peek .fl,.pl:focus-visible .fl{transform:scale(1.08)}
+.pl:hover .fl .ly,.pl.peek .fl .ly,.pl:focus-visible .fl .ly{transform:none}
+.pl:hover .fl .open,.pl.peek .fl .open,.pl:focus-visible .fl .open{opacity:1}
+.pl:hover .fl .bud,.pl.peek .fl .bud,.pl:focus-visible .fl .bud{opacity:0}
+.pl:hover .fl .halo,.pl.peek .fl .halo{opacity:1}
+.mini{width:34px;height:34px;overflow:visible}.mini.off{filter:grayscale(1) brightness(.75);opacity:.3}
+.herb{display:flex;flex-wrap:wrap;gap:6px 7px;margin:12px 0 14px}
+.tipfl{display:flex;gap:12px;align-items:center;margin-bottom:8px}.tipfl .mini{width:58px;height:58px;flex:none;margin:2px}.tipfl h4{margin:0!important}.tipfl p{margin:2px 0 0!important}
+@media (prefers-reduced-motion:no-preference){
+.fl.done .ly{animation:bloomly 1.15s cubic-bezier(.2,1.3,.35,1) backwards;animation-delay:calc(var(--fl,0s) + .5s + var(--n)*65ms + var(--l)*90ms)}
+.ff{animation:ff 12s ease-in-out infinite}
+.bf{animation:bf 11s ease-in-out infinite}
+.wing{transform-box:view-box;transform-origin:0 0;animation:flap .42s ease-in-out infinite alternate}
+}
+@media (prefers-reduced-motion:reduce){.fl,.fl .ly{transition:none}}
+@keyframes bloomly{from{transform:scale(.08) rotate(-90deg)}}
+@keyframes ff{0%,100%{transform:translate(0,0);opacity:0}20%{opacity:1}35%{transform:translate(26px,-22px);opacity:.25}55%{transform:translate(-8px,-38px);opacity:1}80%{transform:translate(-30px,-12px);opacity:.5}}
+@keyframes bf{0%,36%,100%{transform:translate(0,0)}48%{transform:translate(20px,-20px) rotate(14deg)}62%{transform:translate(-4px,-34px) rotate(-8deg)}78%{transform:translate(-24px,-14px) rotate(-16deg)}90%{transform:translate(-6px,-4px)}}
+@keyframes flap{to{transform:scaleX(.35)}}
+.pl[data-hx]:hover .hit,.pl[data-hx]:focus-visible .hit{fill:transparent!important;stroke:none!important}
+.bd li{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto!important}.bd li em{white-space:nowrap}
+@media(max-width:600px){.bd li em{grid-column:2;font-size:13px;margin-left:0!important}}
+.deco{opacity:.95!important}
 </style>
 
 <script>
@@ -738,6 +771,149 @@ const hit = (x, y, w, h) => `<rect class="hit" x="${f1(x)}" y="${f1(y)}" width="
 
 const nitisuBtn = (inner) => `<g class="pl" data-k="n" tabindex="0" role="button" aria-label="${esc(CONFIG.owner)}">${inner}</g>`;
 let TIPW = [], WD = null;
+/* ===== พฤกษชาติของ Nitisu: 28 พันธุ์ หนึ่งบทเรียนต่อหนึ่งดอก =====
+   n ชื่อ · m ความหมาย · f ทรงดอก · c [โคนเข้ม, กลาง, ปลายอ่อน] · h ความสูงก้าน · l ทรงใบ */
+const BLOOMS = {
+  1: [
+    { n: "ทานตะวัน", m: "หันหาแสงเสมอ", f: "sunflower", c: ["#b8691f", "#eda73a", "#ffe08a"], h: 74, l: "broad" },
+    { n: "เดซี่", m: "เริ่มต้นใหม่อย่างสดใส", f: "daisy", c: ["#d9c9a8", "#f6efdf", "#ffffff"], h: 56, l: "fern" },
+    { n: "แดฟโฟดิล", m: "โอกาสที่กำลังมา", f: "daffodil", c: ["#d79a2c", "#f7d566", "#fff3b8"], h: 64, l: "strap" },
+    { n: "รักเร่สีน้ำผึ้ง", m: "ความมั่นใจที่สง่า", f: "dahlia", c: ["#a24f1e", "#e2913c", "#ffd590"], h: 70, l: "broad" },
+    { n: "ดาวกระจาย", m: "ความเป็นระเบียบที่งดงาม", f: "cosmos", c: ["#d88a2a", "#ffc861", "#fff0b5"], h: 62, l: "fern" },
+    { n: "กุหลาบเหลือง", m: "มิตรภาพและความใส่ใจ", f: "rose", c: ["#b9772a", "#eebc5a", "#fff0c0"], h: 72, l: "rose" },
+    { n: "ป๊อปปี้ไอซ์แลนด์", m: "จินตนาการ", f: "poppy", c: ["#c9671f", "#f7a04a", "#ffdf9c"], h: 60, l: "fern" },
+    { n: "ลิลลี่ทอง", m: "ความสง่างาม", f: "lily", c: ["#c06a22", "#f2ad4b", "#ffeab0"], h: 76, l: "strap" },
+    { n: "ดาวเรือง", m: "ความมั่งคั่งรุ่งเรือง", f: "marigold", c: ["#a9500f", "#ec8f22", "#ffc95a"], h: 54, l: "fern" },
+    { n: "เบญจมาศ", m: "ความเพียรและอายุยืน", f: "mum", c: ["#a67a2a", "#e6c25f", "#fff4c4"], h: 66, l: "broad" },
+    { n: "รานันคูลัส", m: "เสน่ห์ที่ซ้อนอยู่หลายชั้น", f: "ranunculus", c: ["#c98a3e", "#f6cf8a", "#fff6dc"], h: 60, l: "fern" }],
+  2: [
+    { n: "ทิวลิปปะการัง", m: "ความตั้งใจจริง", f: "tulip", c: ["#a83a34", "#ee7d63", "#ffc9a8"], h: 64, l: "strap" },
+    { n: "ชบา", m: "ความงามที่กล้าแสดงออก", f: "hibiscus", c: ["#8f1f3a", "#ee6a63", "#ffb7a0"], h: 62, l: "broad" },
+    { n: "โบตั๋น", m: "เกียรติยศและโชคดี", f: "peony", c: ["#b8405a", "#f08d94", "#ffdcd6"], h: 66, l: "broad" },
+    { n: "เยอบีร่า", m: "ความร่าเริงและพลัง", f: "gerbera", c: ["#b03a35", "#f27f62", "#ffc8a5"], h: 72, l: "low" },
+    { n: "คามิเลีย", m: "ความสมบูรณ์แบบ", f: "camellia", c: ["#9c2f45", "#e96f74", "#ffbdb2"], h: 60, l: "rose" },
+    { n: "แอนนีโมนี", m: "ความคาดหวัง", f: "anemone", c: ["#8e2444", "#e35f6d", "#ffb1a6"], h: 58, l: "fern" },
+    { n: "รักเร่ปะการัง", m: "ความแข็งแกร่งจากข้างใน", f: "dahlia", c: ["#8f2b3a", "#ea6d58", "#ffbf96"], h: 74, l: "broad" },
+    { n: "คาร์เนชั่น", m: "ความชื่นชม", f: "carnation", c: ["#b34a54", "#f4938a", "#ffe0d2"], h: 62, l: "strap" }],
+  3: [
+    { n: "บัวหลวง", m: "งอกงามจากโคลนตม", f: "lotus", c: ["#a8507f", "#eba3bf", "#fff0f2"], h: 56, l: "lotus" },
+    { n: "กุหลาบชมพู", m: "ความขอบคุณ", f: "rose", c: ["#a03f6b", "#e58fae", "#ffdbe2"], h: 72, l: "rose" },
+    { n: "ฟาแลนนอปซิส", m: "ความหรูหราและมั่งคั่ง", f: "orchid", c: ["#9a4f95", "#dba0d0", "#fdeaf6"], h: 76, l: "low" },
+    { n: "ซากุระ", m: "จังหวะเวลาที่มีค่า", f: "sakura", c: ["#d0658f", "#f7b9cc", "#fff2f4"], h: 68, l: "rose" },
+    { n: "แมกโนเลีย", m: "ความมั่นคงและศักดิ์ศรี", f: "magnolia", c: ["#a5557f", "#ecb7c9", "#fffaf5"], h: 70, l: "rose" }],
+  4: [
+    { n: "คอร์นฟลาวเวอร์", m: "ความหวังและความละเอียด", f: "cornflower", c: ["#2f4fa8", "#6b93ea", "#bcd6ff"], h: 60, l: "strap" },
+    { n: "ไฮเดรนเยีย", m: "ความเข้าใจ", f: "hydrangea", c: ["#4a5fb0", "#8fb0ec", "#dcebff"], h: 62, l: "broad" },
+    { n: "ไอริส", m: "สารจากปัญญา", f: "iris", c: ["#43348f", "#8583dc", "#d6d8ff"], h: 74, l: "strap" },
+    { n: "ดอกพระจันทร์", m: "เบ่งบานในคืนที่มืดที่สุด", f: "moonflower", c: ["#6f9fce", "#cfe6fb", "#ffffff"], h: 72, l: "heart" }]
+};
+const bloomOf = (id, i = 0) => { const q = /(\d+)\D+(\d+)/.exec(id || ""), p = q ? +q[1] : 1, a = BLOOMS[p] || BLOOMS[(p - 1) % 4 + 1], k = q ? +q[2] - 1 : i; return a[((k % a.length) + a.length) % a.length]; };
+const FL = (() => {
+  const n1 = v => (+v).toFixed(1).replace(/\.0$/, ""), defs = {}; let sent = 0;
+  const mix = (a, b, t) => "#" + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t).toString(16).padStart(2, "0")).join("");
+  /* ไล่สีจากโคนกลีบ (ล่าง) ไปปลายกลีบ (บน) */
+  const G = (a, b, c) => { const id = "pg" + (a + b + c).replace(/#/g, ""); defs[id] = `<linearGradient id="${id}" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="${a}"/><stop offset=".5" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient>`; return `url(#${id})`; };
+  const RG = (a, b) => { const id = "pr" + (a + b).replace(/#/g, ""); defs[id] = `<radialGradient id="${id}" cx=".4" cy=".35"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient>`; return `url(#${id})`; };
+  const HALO = c => { const id = "ph" + c.slice(1); defs[id] = `<radialGradient id="${id}"><stop offset="0" stop-color="${c}" stop-opacity=".5"/><stop offset=".5" stop-color="${c}" stop-opacity=".16"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`; return `url(#${id})`; };
+  /* กลีบ: โคนที่ 0,0 ปลายชี้ขึ้น */
+  const S = {
+    round: (l, w) => `M0 0C${n1(-w * .5)} ${n1(-l * .2)} ${n1(-w * 1.25)} ${n1(-l)} 0 ${n1(-l)}C${n1(w * 1.25)} ${n1(-l)} ${n1(w * .5)} ${n1(-l * .2)} 0 0z`,
+    point: (l, w) => `M0 0C${n1(-w)} ${n1(-l * .3)} ${n1(-w)} ${n1(-l * .68)} 0 ${n1(-l)}C${n1(w)} ${n1(-l * .68)} ${n1(w)} ${n1(-l * .3)} 0 0z`,
+    notch: (l, w) => `M0 0C${n1(-w * .6)} ${n1(-l * .3)} ${n1(-w * 1.35)} ${n1(-l * .8)} ${n1(-w * .5)} ${n1(-l)}Q${n1(-w * .2)} ${n1(-l * .98)} 0 ${n1(-l * .86)}Q${n1(w * .2)} ${n1(-l * .98)} ${n1(w * .5)} ${n1(-l)}C${n1(w * 1.35)} ${n1(-l * .8)} ${n1(w * .6)} ${n1(-l * .3)} 0 0z`,
+    frill: (l, w) => `M0 0C${n1(-w * .6)} ${n1(-l * .25)} ${n1(-w * 1.15)} ${n1(-l * .6)} ${n1(-w)} ${n1(-l * .86)}Q${n1(-w * .74)} ${n1(-l * .84)} ${n1(-w * .6)} ${n1(-l * .97)}Q${n1(-w * .34)} ${n1(-l * .88)} ${n1(-w * .1)} ${n1(-l)}Q${n1(w * .2)} ${n1(-l * .9)} ${n1(w * .46)} ${n1(-l * .98)}Q${n1(w * .7)} ${n1(-l * .86)} ${n1(w)} ${n1(-l * .84)}C${n1(w * 1.15)} ${n1(-l * .6)} ${n1(w * .6)} ${n1(-l * .25)} 0 0z`,
+    tooth: (l, w) => `M0 0C${n1(-w * .3)} ${n1(-l * .4)} ${n1(-w)} ${n1(-l * .6)} ${n1(-w)} ${n1(-l * .94)}L${n1(-w * .45)} ${n1(-l * .78)}L0 ${n1(-l)}L${n1(w * .45)} ${n1(-l * .78)}L${n1(w)} ${n1(-l * .94)}C${n1(w)} ${n1(-l * .6)} ${n1(w * .3)} ${n1(-l * .4)} 0 0z`
+  };
+  /* วงกลีบหนึ่งชั้น: ly ใช้ไล่จังหวะบาน */
+  const ring = (n, l, w, sh, fill, o = {}) => {
+    const d = S[sh](l, w), e = o.edge || "#3a1420", v = o.vein;
+    let s = `<g class="ly" style="--l:${o.ly || 0}">`;
+    for (let i = 0; i < n; i++) { const a = (o.r || 0) + i * 360 / n; s += `<g transform="rotate(${n1(a)})"><path d="${d}" fill="${fill}" stroke="${e}" stroke-opacity="${o.eo || .16}" stroke-width=".5"/>${v ? `<path d="M0 ${n1(-l * .2)}V${n1(-l * .8)}M${n1(-w * .12)} ${n1(-l * .25)}Q${n1(-w * .45)} ${n1(-l * .5)} ${n1(-w * .42)} ${n1(-l * .76)}M${n1(w * .12)} ${n1(-l * .25)}Q${n1(w * .45)} ${n1(-l * .5)} ${n1(w * .42)} ${n1(-l * .76)}" stroke="${v}" stroke-width=".45" stroke-opacity=".5" fill="none"/>` : ""}</g>`; }
+    return s + `</g>`;
+  };
+  const L = (k, s) => `<g class="ly" style="--l:${k}">${s}</g>`;
+  const seeds = (n, r, cs) => { let s = ""; for (let i = 1; i <= n; i++) { const a = i * 2.39996, q = r * Math.sqrt(i / n); s += `<circle cx="${n1(q * Math.cos(a))}" cy="${n1(q * Math.sin(a))}" r="${n1(.45 + .5 * q / r)}" fill="${cs[i % cs.length]}"/>`; } return s; };
+  const stamen = (n, l, c, tip, r0 = 0, k = .9) => Array.from({ length: n }, (_, i) => { const a = i * 6.2832 / n + .2, q = l * (i % 2 ? 1 : .8), x = Math.cos(a), y = Math.sin(a); return `<path d="M${n1(x * r0)} ${n1(y * r0)}L${n1(x * q)} ${n1(y * q)}" stroke="${c}" stroke-width=".55"/><circle cx="${n1(x * q)}" cy="${n1(y * q)}" r="${k}" fill="${tip}"/>`; }).join("");
+  const fan = (as, l, w, sh, fill, o = {}) => L(o.ly || 0, as.map(a => `<g transform="rotate(${a})"><path d="${S[sh](l - Math.abs(a) * (o.dr || 0), w)}" fill="${fill}" stroke="${o.edge || "#3a1420"}" stroke-opacity=".18" stroke-width=".5"/><path d="M0 ${n1(-l * .2)}V${n1(-l * .72)}" stroke="${o.v || "#fff"}" stroke-opacity=".35" stroke-width=".5"/></g>`).join(""));
+  const HEAD = {
+    sunflower: ([a, b, c]) => ring(17, 21, 3.6, "point", G(a, a, b), { ly: 0 }) + ring(17, 19.5, 3.7, "point", G(a, b, c), { r: 10.6, ly: 1, vein: a }) + L(2, `<circle r="9.2" fill="${RG("#7a4a22", "#2c1609")}"/>${seeds(62, 8.4, ["#c98a3a", "#5a3416", "#8f5a24"])}<circle r="3" fill="#6b7a35" opacity=".55"/>`),
+    daisy: ([a, b, c]) => ring(16, 18.5, 2.9, "round", G(a, b, b), {}) + ring(16, 17, 2.9, "round", G(a, b, c), { r: 11.2, ly: 1 }) + L(2, `<circle r="5.6" fill="${RG("#ffe07a", "#cf8a1e")}"/>${seeds(30, 4.8, ["#fff0a8", "#b8741a"])}`),
+    gerbera: ([a, b, c]) => ring(20, 21, 2.6, "round", G(a, a, b), {}) + ring(20, 19, 2.6, "round", G(a, b, c), { r: 9, ly: 1 }) + ring(18, 10, 1.5, "round", G(a, b, c), { r: 4, ly: 2 }) + L(3, `<circle r="5" fill="${RG("#5a2630", "#241016")}"/>${seeds(34, 4.7, ["#ffd37a", "#e58f4a"])}`),
+    cosmos: ([a, b, c]) => ring(8, 20.5, 7, "notch", G(a, b, c), { vein: a }) + L(1, `<circle r="4.4" fill="${RG("#ffcf5a", "#b8691f")}"/>${seeds(22, 4, ["#7a3f14", "#fff0a8"])}`),
+    daffodil: ([a, b, c]) => ring(3, 21, 6.6, "point", G(b, c, "#fffbe2"), { r: 60, vein: a }) + ring(3, 21, 6.6, "point", G(b, c, "#fffbe2"), { ly: 1, vein: a }) + L(2, `<g transform="scale(1.02)">${Array.from({ length: 12 }, (_, i) => `<circle cx="${n1(7.2 * Math.cos(i * .5236))}" cy="${n1(7.2 * Math.sin(i * .5236))}" r="2.3" fill="#ef9a2e"/>`).join("")}<circle r="7.6" fill="${RG("#a85312", "#f6b03e")}"/></g>${stamen(6, 3.4, "#ffe9a0", "#ffe9a0", 0, .8)}`),
+    dahlia: ([a, b, c]) => ring(16, 21, 4, "point", G(a, a, b), {}) + ring(16, 18, 3.9, "point", G(a, b, c), { r: 11, ly: 1 }) + ring(13, 14, 3.6, "point", G(a, b, c), { r: 4, ly: 2 }) + ring(11, 10, 3, "point", G(a, b, c), { r: 12, ly: 3 }) + ring(8, 6.4, 2.4, "point", G(a, b, b), { ly: 4 }) + L(5, `<circle r="2.2" fill="${a}"/>`),
+    mum: ([a, b, c]) => ring(24, 21, 2, "round", G(a, a, b), {}) + ring(22, 18, 2, "round", G(a, b, c), { r: 7, ly: 1 }) + ring(18, 14, 1.9, "round", G(a, b, c), { r: 3, ly: 2 }) + ring(14, 10, 1.8, "round", G(a, b, c), { r: 9, ly: 3 }) + ring(9, 6, 1.6, "round", G(a, b, c), { ly: 4 }),
+    marigold: ([a, b, c]) => ring(14, 19, 5, "frill", G(a, a, b), {}) + ring(13, 16, 4.8, "frill", G(a, b, c), { r: 12, ly: 1 }) + ring(11, 12, 4.2, "frill", G(a, b, c), { r: 5, ly: 2 }) + ring(8, 8, 3.4, "frill", G(a, b, c), { r: 14, ly: 3 }) + ring(5, 4.6, 2.4, "frill", G(a, b, c), { ly: 4 }),
+    carnation: ([a, b, c]) => ring(9, 20, 7.4, "tooth", G(a, b, c), {}) + ring(8, 16.5, 6.6, "tooth", G(a, b, c), { r: 22, ly: 1 }) + ring(7, 12.5, 5.6, "tooth", G(a, b, c), { r: 8, ly: 2 }) + ring(6, 8.5, 4.4, "tooth", G(a, b, c), { r: 30, ly: 3 }) + ring(4, 5, 3, "tooth", G(a, b, c), { r: 10, ly: 4 }),
+    ranunculus: ([a, b, c]) => ring(8, 19.5, 8.4, "round", G(a, b, c), {}) + ring(8, 16, 7.4, "round", G(a, b, c), { r: 22, ly: 1, eo: .24 }) + ring(7, 12.6, 6.4, "round", G(a, b, c), { r: 8, ly: 2, eo: .26 }) + ring(6, 9.4, 5.4, "round", G(a, b, c), { r: 30, ly: 3, eo: .28 }) + ring(5, 6.4, 4.2, "round", G(a, b, c), { r: 12, ly: 4, eo: .3 }) + L(5, `<circle r="2.6" fill="#9db56a"/><circle r="1.1" fill="#4d5f2c"/>`),
+    peony: ([a, b, c]) => ring(8, 21, 9, "frill", G(a, b, c), { vein: a }) + ring(7, 17.5, 8.4, "frill", G(a, b, c), { r: 24, ly: 1, eo: .22 }) + ring(7, 13.5, 7, "frill", G(a, b, c), { r: 6, ly: 2, eo: .26 }) + ring(6, 9.6, 5.6, "frill", G(a, b, c), { r: 30, ly: 3, eo: .28 }) + L(4, stamen(12, 5.2, "#ffe6a0", "#ffcf5a", 0, 1)),
+    camellia: ([a, b, c]) => ring(9, 20.5, 7.6, "round", G(a, b, c), { eo: .24 }) + ring(9, 17, 6.8, "round", G(a, b, c), { r: 20, ly: 1, eo: .26 }) + ring(8, 13.4, 5.8, "round", G(a, b, c), { r: 6, ly: 2, eo: .28 }) + ring(7, 10, 4.8, "round", G(a, b, c), { r: 26, ly: 3, eo: .3 }) + ring(5, 6.8, 3.8, "round", G(a, b, c), { r: 8, ly: 4, eo: .3 }) + ring(3, 3.8, 2.4, "point", G(a, b, c), { r: 30, ly: 5 }),
+    rose: ([a, b, c]) => ring(5, 20.5, 12, "round", G(a, b, c), { eo: .22 }) + ring(5, 17, 10.6, "round", G(a, b, c), { r: 36, ly: 1, eo: .28 }) + ring(5, 13, 8.6, "round", G(a, b, c), { r: 12, ly: 2, eo: .32 }) + ring(4, 9.4, 6.8, "round", G(a, b, c), { r: 50, ly: 3, eo: .36 }) + L(4, `<circle r="5" fill="${RG(b, a)}"/><path d="M-3.6 .4a3.6 3.6 0 0 1 6.9-1.6 3 3 0 0 1-4.6 3.4 2 2 0 0 1 .8-3.5" fill="none" stroke="${c}" stroke-width=".9" stroke-linecap="round"/><path d="M-4.6 1.6a4.8 4.8 0 0 0 8 1.4" fill="none" stroke="${c}" stroke-opacity=".7" stroke-width=".8" stroke-linecap="round"/>`),
+    poppy: ([a, b, c]) => ring(3, 21, 13, "frill", G(a, b, c), { r: 60, vein: a }) + ring(3, 19.5, 12, "frill", G(a, b, c), { ly: 1, vein: a }) + L(2, stamen(22, 7.4, "#fff0b0", "#ffd24a", 2, .9) + `<circle r="3.4" fill="${RG("#c4d08a", "#6f8040")}"/><path d="M-2.4 0H2.4M0-2.4V2.4M-1.7-1.7L1.7 1.7M1.7-1.7L-1.7 1.7" stroke="#49572a" stroke-width=".5"/>`),
+    anemone: ([a, b, c]) => ring(8, 20.5, 7.8, "round", G(a, b, c), { vein: a }) + ring(7, 17, 7, "round", G("#ffe9e2", b, c), { r: 20, ly: 1 }) + L(2, stamen(24, 8, "#2b1a33", "#2b1a33", 2, .8) + `<circle r="4" fill="${RG("#574066", "#1a0f22")}"/>${seeds(16, 3.2, ["#7a6290", "#2b1a33"])}`),
+    hibiscus: ([a, b, c]) => ring(5, 22, 10.4, "frill", G(a, b, c), { vein: a, eo: .22 }) + L(1, `<circle r="5" fill="${a}" opacity=".7"/>`) + L(2, `<path d="M0 0Q5-6 9.5-13" stroke="#ffe3b8" stroke-width="1.7" fill="none" stroke-linecap="round"/>${[[4.2, -7.8], [7.6, -7.6], [6, -10.6], [9.4, -10.2], [7.4, -12.8]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r=".95" fill="#ffd24a"/>`).join("")}${[[9, -15], [11, -14.4], [11.4, -12.6]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.1" fill="${a}"/>`).join("")}`),
+    lily: ([a, b, c]) => ring(3, 23, 6, "point", G(a, b, c), { r: 60, vein: a }) + ring(3, 23.5, 7, "point", G(a, b, c), { ly: 1, vein: a }) + L(2, Array.from({ length: 18 }, (_, i) => { const p = (i % 6) * 60, q = 5.5 + Math.floor(i / 6) * 2.4; return `<circle cx="${n1(q * Math.sin(p / 57.3) + (i % 3 - 1) * .8)}" cy="${n1(-q * Math.cos(p / 57.3))}" r=".55" fill="${a}"/>`; }).join("") + Array.from({ length: 6 }, (_, i) => `<g transform="rotate(${i * 60 + 28})"><path d="M0 0Q1.6-5 0-10.5" stroke="#f3f0c0" stroke-width=".7" fill="none"/><ellipse cy="-11" rx="2" ry=".9" fill="#8a3a14"/></g>`).join("") + `<circle r="1.6" fill="#a9bf6a"/>`),
+    tulip: ([a, b, c]) => `<g transform="translate(0 9)">` + fan([-24, 24], 29, 8.4, "point", G(a, a, b), { ly: 0, v: c }) + fan([0], 31, 9.6, "point", G(a, b, c), { ly: 1, v: c }) + fan([-13, 13], 28, 8.6, "point", G(a, b, c), { ly: 2, v: c }) + `</g>`,
+    lotus: ([a, b, c]) => `<g transform="translate(0 9)">` + fan([-66, 66, -46, 46], 25, 6.4, "point", G(b, b, a), { ly: 0, v: a }) + fan([-26, 26, 0], 28, 7.4, "point", G(c, b, a), { ly: 1, v: a }) + L(2, `<ellipse cy="-9" rx="6.5" ry="3" fill="#ffe08a"/>${stamen(10, 0, "#ffd24a", "#ffd24a")}`) + fan([-56, 56, -34, 34], 21, 6.8, "point", G(c, c, b), { ly: 2, v: a }) + fan([-15, 15], 19, 7.2, "point", G(c, c, b), { ly: 3, v: a }) + `</g>`,
+    magnolia: ([a, b, c]) => `<g transform="translate(0 9)">` + fan([-50, 50, 0], 27, 9, "round", G(a, b, c), { ly: 0, v: a }) + fan([-27, 27], 27, 9.4, "round", G(a, c, c), { ly: 1, v: a }) + L(2, `<ellipse cy="-9" rx="2.6" ry="5" fill="#c9cf86"/>`) + fan([-72, 72], 21, 7.4, "round", G(a, b, c), { ly: 2, v: a }) + fan([-10, 12], 17, 8.6, "round", G(a, b, c), { ly: 3, v: a }) + `</g>`,
+    orchid: ([a, b, c]) => { const one = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})">${ring(3, 14, 5, "round", G(a, b, c), { r: 0, vein: a })}<g class="ly" style="--l:1">${[-82, 82].map(q => `<path transform="rotate(${q})" d="${S.round(15, 9.6)}" fill="${G(a, b, c)}" stroke="${a}" stroke-opacity=".3" stroke-width=".5"/>`).join("")}</g>${L(2, `<path d="M0 0C-5 1-5 6-1.6 6L0 10L1.6 6C5 6 5 1 0 0z" fill="#8d2468"/><path d="M-1.6 2.6h3.2M-1.2 4.4h2.4" stroke="#ffd24a" stroke-width=".9"/><circle cy="-.4" r="1.7" fill="#fff3d0"/>`)}</g>`; return one(-9, 10, .66) + one(11, 6, .74) + one(-1, -8, .98); },
+    sakura: ([a, b, c]) => { const one = (x, y, k, r) => `<g transform="translate(${x} ${y}) scale(${k}) rotate(${r})">${ring(5, 14, 6.4, "notch", G(a, b, c), { vein: a })}${L(1, stamen(10, 6, a, "#ffd97a", 0, .8) + `<circle r="1.4" fill="${a}"/>`)}</g>`; return one(-10, 6, .72, 12) + one(10, 7, .78, 40) + one(9, -9, .62, 20) + one(-3, -6, .96, 0); },
+    cornflower: ([a, b, c]) => ring(11, 21, 5.4, "tooth", G(a, b, c), {}) + ring(9, 16, 4.6, "tooth", G(a, b, c), { r: 16, ly: 1 }) + L(2, `<circle r="4" fill="#3a2a78"/>${stamen(14, 7, "#6a4fc0", "#d9b8ff", 0, .9)}`),
+    hydrangea: ([a, b, c]) => { let s = ""; const f = [G(a, b, c), G(a, a, b), G("#7a5fb8", "#b9a4ec", "#f0e6ff")]; [[0, 0, 1], [7, 9, 2], [12, 16, 3]].reverse().forEach(([n, q, z], zi) => { let g = ""; for (let i = 0; i < Math.max(1, n); i++) { const t = i * 6.2832 / Math.max(1, n) + z, x = q * Math.cos(t), y = q * Math.sin(t) * .86; g += `<g transform="translate(${n1(x)} ${n1(y)}) rotate(${(i * 37) % 90}) scale(${z === 3 ? .92 : 1})">${[0, 90, 180, 270].map(r => `<path transform="rotate(${r})" d="${S.round(6, 3.6)}" fill="${f[(i + z) % 3]}" stroke="${a}" stroke-opacity=".25" stroke-width=".4"/>`).join("")}<circle r="1" fill="#fff7d8"/></g>`; } s += L(zi, (zi ? "" : `<ellipse rx="17" ry="14.5" fill="${a}"/>`) + g); }); return s; },
+    iris: ([a, b, c]) => fan([-30, 30, 0], 23, 8, "frill", G(a, b, c), { ly: 0, v: c }) + L(1, [180, 118, -118].map(r => `<g transform="rotate(${r})"><path d="${S.frill(20, 8.4)}" fill="${G(a, a, b)}" stroke="${a}" stroke-opacity=".4" stroke-width=".5"/><path d="M0-2V-11" stroke="#ffd24a" stroke-width="2.2" stroke-linecap="round"/><path d="M-1.6-4L-4.6-13M1.6-4L4.6-13" stroke="${c}" stroke-width=".5" stroke-opacity=".7"/></g>`).join("")) + L(2, `<path d="${S.point(9, 4)}" fill="${c}"/>`),
+    moonflower: ([a, b, c]) => ring(5, 22, 13, "round", G(a, b, c), { eo: .1, edge: a }) + ring(5, 21, 2.4, "point", G(a, "#ffffff", "#ffffff"), { ly: 1, eo: .06 }) + L(2, `<circle r="4.4" fill="${RG("#fff6c8", "#a8cbe8")}"/>${stamen(5, 3.4, "#fff", "#ffe08a", 0, 1)}`)
+  };
+  /* ใบ ใช้หน่วยเดียวกับก้าน โคนที่ 0,0 */
+  const leafP = (x, y, l, w, a, f, v) => `<g transform="translate(${n1(x)} ${n1(y)}) rotate(${a})"><path d="M0 0C${-w} ${n1(-l * .3)} ${-w} ${n1(-l * .7)} 0 ${-l}C${w} ${n1(-l * .7)} ${w} ${n1(-l * .3)} 0 0z" fill="${f}"/><path d="M0 -1V${n1(-l * .86)}${l > 14 ? `M0 ${n1(-l * .3)}L${n1(-w * .55)} ${n1(-l * .48)}M0 ${n1(-l * .3)}L${n1(w * .55)} ${n1(-l * .48)}M0 ${n1(-l * .52)}L${n1(-w * .48)} ${n1(-l * .68)}M0 ${n1(-l * .52)}L${n1(w * .48)} ${n1(-l * .68)}` : ""}" stroke="${v}" stroke-width=".6" stroke-opacity=".55" fill="none"/></g>`;
+  const LV = () => [G("#24513f", "#3f7f58", "#7fb67c"), G("#1f4a40", "#35706b", "#6aa88f"), "#bfe0b0"];
+  const FOL = {
+    broad: h => { const [a, b, v] = LV(); return leafP(0, -h * .3, 21, 7, -62, a, v) + leafP(0, -h * .46, 18, 6, 58, b, v) + leafP(0, -h * .12, 16, 6, 66, a, v); },
+    rose: h => { const [a, b, v] = LV(); return [[.62, -52, 11], [.5, 50, 12], [.34, -60, 13], [.24, 60, 13]].map(([p, r, l], i) => leafP(0, -h * p, l, 4.8, r, i % 2 ? b : a, v)).join("") + `<path d="M1 ${n1(-h * .42)}l2-1M-1 ${n1(-h * .56)}l-2-1M1 ${n1(-h * .16)}l2-1" stroke="#7fb67c" stroke-width=".8"/>`; },
+    strap: h => { const [a, b, v] = LV(); return leafP(0, 0, h * .74, 4.2, -19, a, v) + leafP(0, 0, h * .62, 4.2, 21, b, v) + leafP(0, 0, h * .4, 3.6, -40, b, v); },
+    low: h => { const [a, b, v] = LV(); return leafP(0, 0, 24, 7.4, -64, a, v) + leafP(0, 0, 23, 7.4, 62, b, v) + leafP(0, 0, 18, 6, -30, b, v); },
+    fern: h => { let s = ""; [[.2, -1], [.32, 1], [.48, -1], [.58, 1]].forEach(([p, d], i) => { const l = 17 - i * 2.4; let t = `M0 0Q${n1(d * l * .5)} ${n1(-l * .2)} ${n1(d * l)} ${n1(-l * .7)}`; for (let q = 1; q < 5; q++) { const k = q / 5, x = d * l * k, y = -l * .7 * k * (.5 + .5 * k); t += `M${n1(x)} ${n1(y)}l${n1(d * 1)} ${n1(-5 + q * .5)}M${n1(x)} ${n1(y)}l${n1(d * 5)} ${n1(1 - q * .2)}`; } s += `<path transform="translate(0 ${n1(-h * p)})" d="${t}" stroke="${i % 2 ? "#6fae7c" : "#5a9a7d"}" stroke-width="1.15" fill="none" stroke-linecap="round"/>`; }); return s; },
+    heart: h => { const [a, b, v] = LV(); return [[.66, -58, 12, a], [.5, 60, 14, b], [.3, -62, 15, b], [.16, 58, 15, a]].map(([p, r, l, f]) => `<g transform="translate(0 ${n1(-h * p)}) rotate(${r})"><path d="M0 -3C-10 2 -11 ${n1(-l * .6)} 0 ${n1(-l - 3)}C11 ${n1(-l * .6)} 10 2 0 -3z" fill="${f}"/><path d="M0 0V${n1(-l)}" stroke="${v}" stroke-width=".6" stroke-opacity=".5"/></g>`).join("") + `<path d="M0 ${n1(-h * .2)}q9 -6 3 -11M0 ${n1(-h * .56)}q-9 -4 -5 -10" stroke="#7fb67c" stroke-width=".9" fill="none"/>`; },
+    lotus: h => { const [a, b] = LV(); return `<ellipse cx="-15" cy="-4" rx="14" ry="5" fill="${a}"/><ellipse cx="16" cy="-9" rx="13" ry="4.6" fill="${b}"/><path d="M-15 -4l-11 -1M-15 -4l9 -2.6M-15 -4l2 4M16 -9l-10 -1.4M16 -9l10 -1M16 -9l1 4" stroke="#bfe0b0" stroke-opacity=".5" stroke-width=".6"/><path d="M4 0Q14 -2 16 -9" stroke="#3f7f58" stroke-width="1.6" fill="none"/>`; }
+  };
+  /* ดอกตูม: กลีบเลี้ยงห่ออยู่ ปลายกลีบโผล่สี */
+  const bud = ([a, b, c]) => `<g class="bud"><path d="M0 7C-8.6 4 -8 -7 0 -16C8 -7 8.6 4 0 7z" fill="${G(a, b, c)}"/><path d="M0 7C-4 2 -3.4 -8 0 -16M0 7C4 1 4 -6 1.4 -13" stroke="${a}" stroke-width=".7" stroke-opacity=".6" fill="none"/><path d="M0 8C-9 6 -9.4 -1 -6.4 -6C-5 -1 -2.4 2 0 3C2.4 2 5 -1 6.4 -6C9.4 -1 9 6 0 8z" fill="${G("#24513f", "#4c8a5c", "#8cc088")}"/><path d="M0 8V1" stroke="#bfe0b0" stroke-width=".6" stroke-opacity=".6"/><ellipse cx="-3" cy="-7" rx="1" ry="2.6" fill="#fff" opacity=".4" transform="rotate(14 -3 -7)"/></g>`;
+  const dew = `<g class="dew"><circle cx="-8" cy="-7" r="1.3" fill="#fff" opacity=".85"/><circle cx="9" cy="5" r="1" fill="#fff" opacity=".7"/><circle cx="4" cy="-12" r=".8" fill="#fff" opacity=".8"/></g>`;
+  /* ต้นเต็ม: โคนอยู่ที่ 0,0 */
+  function plant(b, st, i = 0) {
+    const h = b.h, bend = [-3, 4, -5, 2, 5][i % 5], lean = [-6, 5, -3, 7, 0][i % 5];
+    return `<g class="fl ${st}" style="--n:${i}"><path d="M0 0Q${bend} ${n1(-h * .5)} 0 ${-h}" stroke="${"#35704f"}" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M-.6 0Q${bend - .6} ${n1(-h * .5)} -.6 ${-h}" stroke="#8cc088" stroke-opacity=".6" stroke-width=".8" fill="none"/>${FOL[b.l](h)}<g transform="translate(0 ${-h})"><circle class="halo" r="40" fill="${HALO(b.c[1])}"/>${bud(b.c)}<g class="open" transform="rotate(${lean})">${HEAD[b.f](b.c)}${dew}</g></g></g>`;
+  }
+  const headOnly = b => HEAD[b.f](b.c);
+  /* ส่งไล่สีเข้าหน้าเว็บ (เรียกหลังสร้างฉาก) */
+  function flush() { const k = Object.keys(defs); if (k.length === sent) return; sent = k.length; let e = document.getElementById("fldefs"); if (!e) { e = document.createElement("div"); e.id = "fldefs"; e.style.cssText = "position:absolute;width:0;height:0;overflow:hidden"; document.body.prepend(e); } e.innerHTML = `<svg width="0" height="0" aria-hidden="true"><defs>${k.map(q => defs[q]).join("")}</defs></svg>`; }
+  return { plant, headOnly, flush, G, mix };
+})();
+/* ทุ่งดอกไม้เล็ก: กอหญ้าและดอกจิ๋วกระจายบนสันเนิน */
+function meadow(W, yAt, n, seed, m, pal) {
+  const r = rnd(seed); let s = "";
+  for (let i = 0; i < n; i++) {
+    const x = (i + .15 + r() * .7) * W / n, y = yAt(x) + 2 + r() * (m ? 5 : 9), k = (m ? .62 : .85) + r() * .5, t = r();
+    if (t < .42) s += `<path d="M${f1(x - 4 * k)} ${f1(y)}q${f1(2 * k)} ${f1(-6 * k)} ${f1(-1 * k)} ${f1(-10 * k)}M${f1(x)} ${f1(y)}q${f1(-k)} ${f1(-8 * k)} ${f1(k)} ${f1(-14 * k)}M${f1(x + 4 * k)} ${f1(y)}q${f1(-k)} ${f1(-6 * k)} ${f1(3 * k)} ${f1(-9 * k)}" stroke="#4f8a68" stroke-opacity=".7" stroke-width="1.2" fill="none" stroke-linecap="round"/>`;
+    else { const c = pal[Math.floor(r() * pal.length)], h = (9 + r() * 9) * k, q = 2.3 * k; s += `<g opacity=".82"><path d="M${f1(x)} ${f1(y)}v${f1(-h)}M${f1(x)} ${f1(y - h * .3)}q${f1(3 * k)} ${f1(-1 * k)} ${f1(4 * k)} ${f1(-4 * k)}" stroke="#5a9a7d" stroke-width="1" fill="none"/>${[0, 1, 2, 3, 4].map(a => `<circle cx="${f1(x + q * 1.05 * Math.sin(a * 1.2566))}" cy="${f1(y - h - q * 1.05 * Math.cos(a * 1.2566))}" r="${f1(q * .82)}" fill="${c}"/>`).join("")}<circle cx="${f1(x)}" cy="${f1(y - h)}" r="${f1(q * .55)}" fill="#fff3c4"/></g>`; }
+  }
+  return s;
+}
+const MEADOW = ["#f4d58a", "#f0a08c", "#e3b2cb", "#a9c8ec", "#f3eee0"];
+const glowFlies = (W, y0, y1, n, seed) => { const r = rnd(seed); return `<g pointer-events="none">${Array.from({ length: n }, (_, i) => `<g transform="translate(${f1((i + r()) * W / n)} ${f1(y0 + r() * (y1 - y0))})"><g class="ff" style="animation-duration:${f1(9 + r() * 8)}s;animation-delay:-${f1(r() * 12)}s"><circle r="6" fill="#ffe9a0" opacity=".16"/><circle r="1.7" fill="#fff1b8"/></g></g>`).join("")}</g>`; };
+/* ผีเสื้อ: มาเกาะเฉพาะดอกที่เรียนจบแล้ว */
+const mothOn = (x, y, k, c, i) => `<g transform="translate(${f1(x)} ${f1(y)}) scale(${k})" pointer-events="none"><g class="bf" style="animation-delay:-${f1(i * 1.7 % 9)}s"><g transform="rotate(18)">${[1, -1].map(d => `<g transform="scale(${d} 1)"><g class="wing"><path d="M0 0C3 -9 13 -11 12 -4C11.5 0 6 2 0 1z" fill="${c[1]}"/><path d="M0 1C5 1 9 4 7 8C5 11 1 7 0 2z" fill="${c[0]}"/><path d="M3 -3C6 -7 10 -8 10 -4.6C9 -2 6 -1 3 -1z" fill="${c[2]}" opacity=".85"/><circle cx="5" cy="5.4" r="1.1" fill="${c[2]}"/></g></g>`).join("")}<path d="M0 -4V6M0 -4Q-2 -8 -4 -8.6M0 -4Q2 -8 4 -8.6" stroke="#2b2233" stroke-width="1.1" fill="none" stroke-linecap="round"/></g></g></g>`;
+/* แตะดอกไม้: กลีบปลิวกระจายแล้วลอยลง */
+function petalBurst(svg, el) {
+  const g = el.querySelector(".fl"); if (!g || !el.dataset.hx || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const now = performance.now(); if (now - (el._b || 0) < 900) return; el._b = now;
+  const [x, y, a, b] = [+el.dataset.hx, +el.dataset.hy, el.dataset.c1, el.dataset.c2], NS = "http://www.w3.org/2000/svg", o = document.createElementNS(NS, "g"); o.setAttribute("transform", `translate(${x} ${y})`); o.setAttribute("pointer-events", "none"); svg.appendChild(o);
+  for (let i = 0; i < 14; i++) {
+    const p = document.createElementNS(NS, "path"); p.setAttribute("d", i % 3 ? "M0 0C-3 -3 -3 -8 0 -10C3 -8 3 -3 0 0z" : "M0 0a1.6 1.6 0 1 0 .1 0z"); p.setAttribute("fill", i % 3 ? (i % 2 ? a : b) : "#fff1b8"); o.appendChild(p);
+    const t = i / 14 * 6.28 + Math.random() * .5, d = 24 + Math.random() * 30, dx = Math.cos(t) * d, dy = Math.sin(t) * d * .8, w = (Math.random() - .5) * 40, q = Math.random() * 360;
+    p.animate([{ transform: `translate(0,0) rotate(${q}deg) scale(.3)`, opacity: 1 }, { transform: `translate(${dx}px,${dy - 14}px) rotate(${q + 160}deg) scale(1)`, opacity: 1, offset: .35 }, { transform: `translate(${dx + w}px,${dy + 58}px) rotate(${q + 420}deg) scale(.8)`, opacity: 0 }], { duration: 1900 + Math.random() * 900, easing: "cubic-bezier(.2,.7,.4,1)", fill: "forwards" });
+  }
+  setTimeout(() => o.remove(), 3000);
+}
+const bloomMini = (b, on = true) => `<svg class="mini${on ? "" : " off"}" viewBox="-26 -26 52 52" role="img" aria-label="${esc(b.n)}"><title>${esc(b.n)}${on ? "" : " (ยังไม่บาน)"}</title>${FL.headOnly(b)}</svg>`;
 /* ===== สวนของ Nitisu · Calm: ฉากมุมข้างยามค่ำ วาดแบบมินิมอล =====
    ท้องฟ้า พระจันทร์ เนินเขา ต้นไม้ รังผึ้ง กระถาง ลำธาร · แต่ละแถวยืนบนเนินของตัวเอง
    แถวจัดใหม่ตามความกว้างจอเอง เพิ่มหุ้นได้เรื่อย ๆ */
@@ -775,10 +951,9 @@ function growing(h, i, x, y, k, w, m) {
     return [s, t - 14];
   }
   if (h.n === 5) {
-    const q = m ? .82 : 1, sh = (26 + 34 * k) * q, t = y - 21 * q; let s = ground(x, y, 16 * q) + `<g class="sway"><path d="M${x} ${t} V${f1(t - sh)}" stroke="${c[1]}" stroke-width="2" stroke-linecap="round"/>`;
-    [[.3, -1], [.52, 1], [.74, -1]].forEach(([p, d], z) => { const ly = t - sh * p; s += `<path d="M${x} ${f1(ly)} q${f1(d * 8 * q)} ${f1(-9 * q)} ${f1(d * 17 * q)} ${f1(-4 * q)} q${f1(-d * 7 * q)} ${f1(8 * q)} ${f1(-d * 17 * q)} ${f1(4 * q)}z" fill="${c[z % 2 + 1]}"/>`; });
-    s += `<circle cx="${x}" cy="${f1(t - sh - 3)}" r="${6 * q}" fill="${loss ? OCHRE[2] : "#e3a596"}"/><circle cx="${x}" cy="${f1(t - sh - 3)}" r="${2.2 * q}" fill="${C.ivory}"/></g><path d="M${f1(x - 13 * q)} ${f1(t)} h${26 * q} l${-3.5 * q} ${21 * q} h${-19 * q}z" fill="${C.clay}"/><rect x="${f1(x - 15 * q)}" y="${f1(t - 3)}" width="${30 * q}" height="${6 * q}" rx="2" fill="#cf8d70"/>`;
-    return [s, t - sh - 10];
+    const q = m ? .82 : 1, t = y - 21 * q, b = [BLOOMS[4][3], BLOOMS[2][0], BLOOMS[3][1], BLOOMS[4][0], BLOOMS[1][4], BLOOMS[2][4]][i % 6], z = q * (.84 + .35 * k), sh = b.h * z;
+    const s = ground(x, y, 16 * q) + `<g transform="translate(${f1(x)} ${f1(t)}) scale(${f1(z * 100) / 100})"><g class="sway" style="animation-delay:-${i}s">${FL.plant(b, loss ? "doing" : "done", i)}</g></g><path d="M${f1(x - 13 * q)} ${f1(t)} h${26 * q} l${-3.5 * q} ${21 * q} h${-19 * q}z" fill="${C.clay}"/><path d="M${f1(x + 4 * q)} ${f1(t)} h${9 * q} l${-3.5 * q} ${21 * q} h${-7 * q}z" fill="${C.clayD}" opacity=".5"/><rect x="${f1(x - 15 * q)}" y="${f1(t - 3)}" width="${30 * q}" height="${6 * q}" rx="2" fill="#cf8d70"/>`;
+    return [s, t - sh - 24 * z];
   }
   const core = h.n === 2, R = Math.min(w * (core ? .42 : .46), (m ? 19 : 25) + k * (m ? 23 : core ? 46 : 36)), form = core ? 2 : i % 3, th = (m ? 15 : 20) + R * .45, cy = y - th - R * .62;
   let s = ground(x, y, R * .8) + `<g class="sway" style="animation-delay:-${f1(r() * 4)}s"><path d="M${f1(x - R * .09)} ${y} L${f1(x - R * .05)} ${f1(cy)} H${f1(x + R * .05)} L${f1(x + R * .09)} ${y}z" fill="${C.trunk}"/>${leaves(x, cy, R, form, core ? (loss ? OCHRE : GREEN[2]) : c, r)}<path d="M${f1(x)} ${f1(cy + R * .62)} l${f1(-R * .2)} ${f1(-R * .28)} M${f1(x)} ${f1(cy + R * .5)} l${f1(R * .2)} ${f1(-R * .26)}" stroke="${C.trunk}" stroke-width="${f1(Math.max(1.4, R * .05))}" stroke-linecap="round"/>`;
@@ -815,7 +990,7 @@ function packRows(groups, cap) {
 function calmScene(o) {
   const m = o.m, W = m ? 400 : Math.round(Math.max(1160, Math.min(1760, innerWidth / 1.12)) / 20) * 20, cap = m ? 384 : Math.min(W - 60, 1230), hor = m ? 92 : 104, rows = packRows(o.groups, cap), lh = m ? 72 : 86;
   const Gs = []; rows.forEach((r, k) => Gs.push((k ? Gs[k - 1] + lh : hor + (m ? 34 : 44)) + Math.max(...r.map(g => g.h)) + (m ? 20 : 26)));
-  const last = Gs[Gs.length - 1], sy = last + lh + (m ? 30 : 34), H = sy + (m ? 74 : 86);
+  const last = Gs[Gs.length - 1], sy = last + lh + (m ? 44 : 54), H = sy + (m ? 74 : 86);
   let s = "";
   /* เนินสามชั้น */
   const hill = [hor + 2, m ? 9 : 14, m ? 70 : 150, 1.9];
@@ -823,7 +998,7 @@ function calmScene(o) {
   s += o.onHill(x => waveY(x, ...hill) + 5, W, hor);
   let nth = 0; rows.forEach((row, k) => {
     const G = Gs[k], crest = [G - (m ? 12 : 16), m ? 4 : 7, m ? 60 : 140, k * 1.7 + .6], tw = row.reduce((a, g) => a + g.items.length * g.w, 0), gp = row.length > 1 ? Math.min(m ? 10 : 56, (cap - tw) / row.length) : 0, fx = Math.min(m ? 1.2 : 1.15, (cap - gp * (row.length - 1)) / tw);
-    s += `<path class="up" style="--d:${f1(.75 + k * .12)}s" d="${wave(W, ...crest)} V${H} H0z" fill="${BANDS[Math.min(k, BANDS.length - 1)]}"/>`;
+    s += `<path class="up" style="--d:${f1(.75 + k * .12)}s" d="${wave(W, ...crest)} V${H} H0z" fill="${BANDS[Math.min(k, BANDS.length - 1)]}"/><g class="fd" style="--d:${f1(1.1 + k * .12)}s">${meadow(W, x => waveY(x, ...crest), Math.round(W / (o.lush ? 26 : 44)), 11 + k * 7, m, MEADOW)}</g>`;
     let x = (W - tw * fx - gp * (row.length - 1)) / 2;
     row.forEach(g => {
       const x0 = x; g.items.forEach(it => { const w = g.w * fx; s += o.draw(it, x + w / 2, G, w, g).replace("<!--g-->", `<g class="gr" style="--d:${(1 + nth++ * .05).toFixed(2)}s">`); x += w; });
@@ -832,8 +1007,8 @@ function calmScene(o) {
     });
   });
   /* ทางเดิน + ลำธาร */
-  s += `<path d="${wave(W, sy - (m ? 24 : 26), m ? 2 : 3, 130, 1)} V${H} H0z" fill="#192a24"/>`;
-  s += o.front(W, sy, H);
+  s += `<path d="${wave(W, sy - (m ? 24 : 26), m ? 2 : 3, 130, 1)} V${H} H0z" fill="#192a24"/><g class="fd" style="--d:1.5s">${meadow(W, x => waveY(x, sy - (m ? 24 : 26), m ? 2 : 3, 130, 1), Math.round(W / (o.lush ? 17 : 34)), 97, m, MEADOW)}</g>`;
+  s += o.front(W, sy, H) + glowFlies(W, hor + 30, sy - 20, m ? 9 : 18, 41);
   return { s, vb: `0 0 ${W} ${f1(H)}`, hor: hor / W, W };
 }
 const tick = (h, x, y, m) => { const a = actionInfo(h.action); if (!a) return ""; const p = h.action === "BUY" ? "M0 -3.6 V3.6 M-3.6 0 H3.6" : h.action === "TRIM" ? "M-3.6 0 H3.6" : "M-3 -3 L3 3 M3 -3 L-3 3"; return `<g transform="translate(${f1(x)} ${f1(y)})"><circle r="${m ? 7 : 8}" fill="${a.c}"/><path d="${p}" stroke="#fffdf5" stroke-width="1.7" stroke-linecap="round"/></g>`; };
@@ -868,25 +1043,19 @@ function wealthCalm(d, hs, ms, next, prev) {
   });
 }
 
-function lessonBloom(x, y, k, c, kind, st) {
-  const stem = h => `<path d="M${f1(x)} ${y} V${f1(y - h * k)}" stroke="#6fa36c" stroke-width="${2 * k}" stroke-linecap="round"/>`, lf = (h, d) => `<path d="M${f1(x)} ${f1(y - h * k)} q${d * 7 * k} ${-8 * k} ${d * 14 * k} ${-3 * k} q${-d * 6 * k} ${7 * k} ${-d * 14 * k} ${3 * k}z" fill="#6fa36c"/>`;
-  if (st === "todo") return `<g opacity=".85">${stem(9)}${lf(7, 1)}${lf(7, -1)}</g>`;
-  if (st === "doing") return `<g class="sway">${stem(34)}${lf(10, 1)}${lf(16, -1)}<path d="M${f1(x)} ${f1(y - 32 * k)} c${-8 * k} ${-3 * k} ${-6 * k} ${-13 * k} 0 ${-18 * k} c${6 * k} ${5 * k} ${8 * k} ${15 * k} 0 ${18 * k}z" fill="${c}"/></g>`;
-  const p = [5, 8, 6, 10][kind], hy = y - 48 * k; return `<g class="sway">${stem(46)}${lf(12, 1)}${lf(20, -1)}<g transform="translate(${f1(x)} ${f1(hy)})">${Array.from({ length: p }, (_, i) => `<ellipse cy="${-8 * k}" rx="${(p > 7 ? 3.4 : 5.4) * k}" ry="${8 * k}" fill="${c}" transform="rotate(${f1(i * 360 / p)})"/>`).join("")}<circle r="${4 * k}" fill="${C.ivory}"/></g></g>`;
-}
 function careerCalm(list, steps, pct, hrs, tgt, next, overdue) {
-  const m = isMob("csvg"), ratio = tgt ? Math.min(1, hrs / tgt) : 0, k = m ? .92 : 1.12;
-  const groups = steps.map((st, si) => { const items = list.filter(t => t.step === st), info = CONFIG.career.beds[st] || { name: "" }; return { si, items, w: m ? 62 : 54, h: m ? 56 : 66, title: m ? st : `${st} · ${info.name}`, sub: `${items.filter(t => t.status === "done").length}/${items.length}` }; });
+  const m = isMob("csvg"), ratio = tgt ? Math.min(1, hrs / tgt) : 0, k = m ? 1.06 : 1.5; let nb = 0;
+  const groups = steps.map((st, si) => { const items = list.filter(t => t.step === st), info = CONFIG.career.beds[st] || { name: "" }; return { si, items, w: m ? 63 : 84, h: m ? 108 : 156, title: m ? st : `${st} · ${info.name}`, sub: `${items.filter(t => t.status === "done").length}/${items.length}` }; });
   return calmScene({
-    m, groups,
+    m, groups, lush: true,
     onHill: (yAt, W) => {
       const q = m ? .7 : 1.1, tx = W * .16, ty = yAt(tx), gx = W * .5, gy = yAt(gx), g = q * (.7 + .5 * pct), id = "tk" + (++UID);
       return `<g class="pl" data-k="tank" tabindex="0" role="button" aria-label="ถังน้ำชั่วโมงเรียน"><g transform="translate(${tx} ${f1(ty)}) scale(${q})"><path d="M-14 0 L-10 -24 M14 0 L10 -24" stroke="${C.trunk}" stroke-width="4" stroke-linecap="round"/><clipPath id="${id}"><rect x="-20" y="-64" width="40" height="42" rx="7"/></clipPath><rect x="-20" y="-64" width="40" height="42" rx="7" fill="#22363a"/><rect x="-20" y="${f1(-22 - Math.max(3, 42 * ratio))}" width="40" height="44" fill="${C.waterL}" clip-path="url(#${id})"/><rect x="-20" y="-64" width="40" height="42" rx="7" fill="none" stroke="${C.ivory}" stroke-width="2.6"/></g><g class="sl1 fd" style="--d:1.2s">${T(tx, ty - 72 * q, Math.round(ratio * 100) + "%", m ? 12 : 14, "#fff3d8", 600)}</g>${hit(tx - 28 * q, ty - 86 * q, 56 * q, 90 * q)}</g>
         <g class="pl" data-k="goal" tabindex="0" role="button" aria-label="ต้นไม้เป้าหมาย"><g transform="translate(${gx} ${f1(gy)}) scale(${f1(g * 100) / 100})">${ICON.goldtree}</g><g class="sl1 fd" style="--d:1.3s">${T(gx, gy - 82 * g, "งานใหม่ " + Math.round(pct * 100) + "%", m ? 12 : 14, "#fff3d8", 600)}</g>${hit(gx - 40, gy - 90 * g, 80, 94 * g)}</g>`;
     },
     draw: (t, x, y, w, g) => {
-      const info = CONFIG.career.beds[t.step] || { color: "#e58f78" }, od = overdue(t), isN = t === next, i = CLIST.indexOf(t);
-      return `<g class="pl" data-k="c" data-i="${i}" tabindex="0" role="button" aria-label="${esc(t.id)} ${esc(t.task)}">${ground(x, y, 13 * k)}<!--g-->${lessonBloom(x, y, k, info.color, g.si % 4, t.status)}</g>${isN ? `<circle class="pulse" cx="${f1(x)}" cy="${f1(y - 30 * k)}" r="3.4" fill="${C.gold}"/>` : ""}${od ? drizzle(x, y - 60 * k, .6) : ""}${isN ? `<rect x="${f1(x - 21)}" y="${y + 6}" width="42" height="${m ? 17 : 19}" rx="8.5" fill="${C.gold}"/>` : ""}${T(x, y + (m ? 18.5 : 20), esc(t.id), m ? 11 : 12, isN ? C.ink : t.status === "done" ? info.color : "#c3cabd", isN || t.status === "done" ? 600 : 400)}${hit(x - w / 2 + 1, y - 62 * k, w - 2, 62 * k + 30)}</g>`;
+      const info = CONFIG.career.beds[t.step] || { color: "#e58f78" }, od = overdue(t), isN = t === next, i = CLIST.indexOf(t), b = bloomOf(t.id, i), z = k * (t.status === "todo" ? .8 : 1), hy = y - b.h * z, dn = t.status === "done", j = nb++;
+      return `<g class="pl" data-k="c" data-i="${i}" data-hx="${f1(x)}" data-hy="${f1(hy)}" data-c1="${b.c[1]}" data-c2="${b.c[2]}" tabindex="0" role="button" aria-label="${esc(t.id)} ${b.n} ${esc(t.task)}">${ground(x, y, 15 * k)}<!--g--><g transform="translate(${f1(x)} ${f1(y)}) scale(${k})"><g class="sway" style="animation-delay:-${f1(j * 1.3 % 4)}s">${FL.plant(b, t.status, j)}</g></g></g>${isN ? `<circle class="pulse" cx="${f1(x)}" cy="${f1(hy - 26 * k)}" r="3.4" fill="${C.gold}"/>` : ""}${dn && (j % 3 === 0 || list.filter(q => q.status === "done").length < 8) ? mothOn(x + 15 * k, hy - 15 * k, m ? .8 : 1, [["#5f7fc0", "#a9c8ec", "#fff3c4"], ["#c9773a", "#f6bd63", "#fff3c4"], ["#a45c9c", "#e6b3da", "#fff3f8"]][Math.floor(j / 3) % 3], j) : ""}${od ? drizzle(x, hy - 30 * k, .6) : ""}${isN ? `<rect x="${f1(x - 21)}" y="${y + 6}" width="42" height="${m ? 17 : 19}" rx="8.5" fill="${C.gold}"/>` : ""}${T(x, y + (m ? 18.5 : 20), esc(t.id), m ? 11 : 12, isN ? C.ink : dn ? info.color : "#c3cabd", isN || dn ? 600 : 400)}${hit(x - w / 2 + 1, hy - 26 * k, w - 2, y - hy + 26 * k + 30)}</g>`;
     },
     front: (W, sy, H) => `<path d="${wave(W, sy + 14, m ? 4 : 6, m ? 62 : 120, 0)} V${sy + 40} H0z" fill="${C.water}"/><path d="${wave(W, sy + 38, m ? 4 : 6, m ? 62 : 120, 0)} V${H} H0z" fill="#192a24"/><path d="${wave(W, sy + 14, m ? 4 : 6, m ? 62 : 120, 0)}" fill="none" stroke="${C.waterL}" stroke-width="1.6"/><g transform="translate(${m ? 34 : 70} ${sy - (m ? 13 : 18)}) scale(${m ? .82 : 1.05})">${nitisuBtn(nitisu())}</g>${next ? T(W / 2, H - (m ? 10 : 13), "บทถัดไป " + esc(next.id), m ? 12 : 14, C.gold, 500) : ""}`
   });
@@ -928,9 +1097,12 @@ new ResizeObserver(fitSky).observe(document.getElementById("svg")); new ResizeOb
 new ResizeObserver(fitSky).observe(document.body);
 /* ฉากเปิด: เล่นครั้งเดียวตอนโหลดหน้า ข้อมูลสดที่มาทีหลังไม่ทำให้เริ่มใหม่ */
 const T0 = performance.now(); setTimeout(() => document.body.classList.remove("opening"), 4200);
-const putScene = (id, sc) => { const svg = $(id); svg.setAttribute("viewBox", sc.vb); svg.style.setProperty("--el", -((performance.now() - T0) / 1000).toFixed(2) + "s"); svg.innerHTML = sc.s; HOR[id] = sc.hor; fitSky(); };
+let PDEMO = false;
+const putScene = (id, sc) => { const svg = $(id); svg.setAttribute("viewBox", sc.vb); svg.style.setProperty("--el", -((performance.now() - T0) / 1000).toFixed(2) + "s"); svg.style.setProperty("--fl", id === "csvg" && cdemo !== PDEMO ? "0s" : -((performance.now() - T0) / 1000).toFixed(2) + "s"); if (id === "csvg") PDEMO = cdemo; svg.innerHTML = sc.s; FL.flush(); HOR[id] = sc.hor; fitSky(); };
 const hello = () => { const h = new Date().getHours(); return h < 5 ? "ดึกแล้วนะ" : h < 12 ? "สวัสดีตอนเช้า" : h < 17 ? "สวัสดีตอนบ่าย" : "สวัสดีตอนเย็น"; };
 document.querySelectorAll(".hello").forEach(e => e.textContent = hello() + " " + CONFIG.owner);
+
+["svg", "csvg"].forEach(id => { const v = document.getElementById(id); v.addEventListener("click", e => { const el = e.target.closest(".pl"); v.querySelectorAll(".peek").forEach(q => q !== el && q.classList.remove("peek")); if (el && el.dataset.hx) { el.classList.add("peek"); petalBurst(v, el); } }); });
 
 function fillIncome(d) {
   const mo = d.incMo || 0, th = d.incTh || 0, goals = CONFIG.incomeGoals || [100];
@@ -1055,8 +1227,9 @@ function renderCareer() {
     const ts = list.filter(t => t.step === st), dn = ts.filter(t => t.status === "done").length, info = CONFIG.career.beds[st] || { name: "", color: "#c98a78" }, p = Math.round(dn / ts.length * 100);
     return `<div class="bd"><h3><i style="background:${info.color}"></i>${esc(st)} · ${esc(info.name)}</h3><div class="meta">${dn}/${ts.length} งาน · ${p}%</div>
       <div class="bar"><div style="width:${p}%;background:${info.color}"></div></div>
+      <div class="herb">${ts.map((t, i) => bloomMini(bloomOf(t.id, i), t.status === "done")).join("")}</div>
       <ul>${ts.map(t => `<li class="${t.status}"><s style="${t.status !== "todo" ? "background:" + info.color + ";border-color:" + info.color : ""}"></s><span>${esc(t.task)}</span><em>${esc(thDate(t.due))}</em></li>`).join("")}</ul></div>`;
-  }).join("");
+  }).join(""); FL.flush();
 }
 
 /* ---------- กล่องรายละเอียดเมื่อแตะ ---------- */
@@ -1093,7 +1266,8 @@ function tipCareer(el) {
   if (k === "goal") return `<h4>ต้นไม้เป้าหมาย: งานใหม่</h4><p>ต้นนี้โตตามความคืบหน้ารวม ตอนนี้ ${Math.round(CSUM.pct * 100)}% ผลสีทองหนึ่งลูก = หนึ่ง Step ที่ทำครบ</p>`;
   const t = CLIST[+el.dataset.i]; if (!t) return "";
   const info = CONFIG.career.beds[t.step] || { name: "" }, dd = t.due ? Math.round((t.due - TODAY) / 864e5) : null;
-  return `<h4>${esc(t.id)}</h4><div class="tz">${esc(t.step)} · ${esc(info.name)}</div><p class="task">${esc(t.task)}</p>
+  const b = bloomOf(t.id, +el.dataset.i);
+  return `<div class="tipfl">${bloomMini(b)}<div><h4>${b.n}</h4><p>${b.m}</p></div></div><div class="tz">${esc(t.id)} · ${esc(info.name)}</div><p class="task">${esc(t.task)}</p>
     <div class="tr"><span>สถานะ</span><b>${STATUS_TH[t.status]}</b></div>
     ${t.due ? `<div class="tr"><span>กำหนดเสร็จ</span><b>${thDate(t.due)}</b></div>` : ""}
     ${t.status !== "done" && dd !== null ? `<div class="tr"><span>${dd >= 0 ? "เหลืออีก" : "เลยกำหนด"}</span><b class="${dd >= 0 ? "" : "down"}">${Math.abs(dd)} วัน</b></div>` : ""}
@@ -1132,12 +1306,12 @@ function setHide(v) {
   b.title = v ? "แสดงจำนวนเงินทั้งหมด" : "ซ่อนจำนวนเงินทั้งหมด (เช่น ตอนเปิดให้คนอื่นดู)";
   document.querySelectorAll(".tip").forEach(t => t.hidden = true);
   if (WD) render(WD, WFROM);
-let MW = isMob("svg"), MC = isMob("csvg"), RW = innerWidth, RZ = 0;
-addEventListener("resize", () => { const a = isMob("svg"), b = isMob("csvg"); clearTimeout(RZ); RZ = setTimeout(() => { if (Math.abs(innerWidth - RW) < 60 && a === MW && b === MC) return; RW = innerWidth; MW = a; MC = b; if (WD) render(WD, WFROM); if (CTASKS) renderCareer(); }, 160); });
 }
 $("privBtn").addEventListener("click", () => setHide(!HIDE));
 setHide(HIDE);
 bindStage("svg", "tip", tipWealth);
+let MW = isMob("svg"), MC = isMob("csvg"), RW = innerWidth, RZ = 0;
+addEventListener("resize", () => { const a = isMob("svg"), b = isMob("csvg"); clearTimeout(RZ); RZ = setTimeout(() => { if (Math.abs(innerWidth - RW) < 60 && a === MW && b === MC) return; RW = innerWidth; MW = a; MC = b; if (WD) render(WD, WFROM); if (CTASKS) renderCareer(); }, 160); });
 bindStage("csvg", "ctip", tipCareer);
 
 /* ---------- โหลดข้อมูล: ทาง 1 Claude connector › ทาง 2 CSV › ข้อมูลล่าสุดที่เคยโหลด › สำเนาในไฟล์ ----------
