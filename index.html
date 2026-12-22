@@ -52,7 +52,7 @@ nav a.tab[aria-current=page]{color:var(--ink);box-shadow:inset 0 -3px 0 var(--go
 </style>
 <nav><div class="wrap">
   <a class="logo" href="#garden"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="13" y="14" width="4" height="14" rx="2" fill="#9a6b45"/><circle cx="15" cy="11" r="9" fill="#3fa34d"/><circle cx="11" cy="9" r="2.4" fill="#f2b705"/><circle cx="18" cy="13" r="2.4" fill="#f2b705"/></svg><span id="brand">สวนของ Nitisu</span></a>
-  <a class="l tab" href="#wealth" data-tab="wealth">สวนความมั่งคั่ง</a><a class="l tab" href="#career" data-tab="career">สวนอาชีพ</a><a class="l" href="https://tansuniti98-hue.github.io/nitisu-garden/learn.html">ห้องเรียน</a><a class="l" href="#how">วิธีอัปเดต</a>
+  <a class="l tab" href="#wealth" data-tab="wealth">สวนความมั่งคั่ง</a><a class="l tab" href="#career" data-tab="career">สวนอาชีพ</a><a class="l" href="https://tansuniti98-hue.github.io/nitisu-garden/learn.html">ห้องเรียน</a><a class="l" href="https://tansuniti98-hue.github.io/nitisu-garden/cafe.html">สภากาแฟ</a><a class="l hm" href="#how">วิธีอัปเดต</a>
 </div></nav>
 
 <style>
@@ -593,6 +593,7 @@ footer{background:#0c1512!important}
 [data-sky=evening] :is(.quote p,.hello,#garden h1 span,.stat span,.inc small,.inc p,.inc .big span,.next small,#src,#csrc){color:#f6ece6!important}
 [data-sky=evening] .inc .big b{color:#ffdf9a}[data-sky=evening] .hero .down{color:#ffc3ad!important}
 @media(max-width:860px){#clouds svg:nth-child(3){top:40%!important;opacity:.4}}
+.cfl{display:inline-block;font-size:14px;color:var(--gold);text-decoration:underline;text-underline-offset:3px;padding:6px 0}.tip .cfl{margin-left:14px}@media(max-width:640px){nav a.hm{display:none}}
 </style>
 
 <script>
@@ -1226,7 +1227,7 @@ function render(d, from) {
       <div class="n"><span>${esc(z.name)}</span><span>มูลค่า <b>${usd(h.value)}</b></span>${h.gain !== null ? `<span class="${h.gain >= 0 ? "up" : "down"}">${h.gain >= 0 ? "+" : "−"}${Math.abs(h.gain * 100).toFixed(1)}%</span>` : ""}</div>
       <div class="w" title="สัดส่วนจริงเทียบเป้า"><i style="width:${h.weight / m * 100}%"></i><u style="left:${h.target / m * 100}%"></u></div>
       <div class="n"><span>จริง ${(h.weight * 100).toFixed(1)}%</span><span>เป้า ${(h.target * 100).toFixed(1)}%</span></div>
-      <p>${esc(h.why)}</p></div>`;
+      <p>${esc(h.why)}</p><a class="cfl" href="https://tansuniti98-hue.github.io/nitisu-garden/cafe.html#${encodeURIComponent(h.ticker)}">อ่านข่าวที่สภากาแฟ</a></div>`;
   }).join("");
 }
 
@@ -1322,7 +1323,7 @@ function tipWealth(el) {
     <div class="tr"><span>สัดส่วน จริง / เป้า</span><b>${(h.weight * 100).toFixed(1)}% / ${(h.target * 100).toFixed(1)}%</b></div>
     <div class="w"><i style="width:${h.weight / m * 100}%"></i><u style="left:${h.target / m * 100}%"></u></div>
     <div class="tr"><span>ตอน rebalance</span><b>${a ? a.t + (h.delta ? " " + (h.delta > 0 ? "+" : "−") + usd(Math.abs(h.delta)) : "") : "ปล่อยให้โต"}</b></div>
-    ${h.why ? `<p>${esc(h.why.length > 140 ? h.why.slice(0, 140) + "…" : h.why)}</p>` : ""}<button type="button" data-go="card-${esc(h.ticker)}">ดูการ์ดเต็ม</button>`;
+    ${h.why ? `<p>${esc(h.why.length > 140 ? h.why.slice(0, 140) + "…" : h.why)}</p>` : ""}<button type="button" data-go="card-${esc(h.ticker)}">ดูการ์ดเต็ม</button><a class="cfl" href="https://tansuniti98-hue.github.io/nitisu-garden/cafe.html#${encodeURIComponent(h.ticker)}">อ่านข่าวที่สภากาแฟ</a>`;
 }
 function tipCareer(el) {
   const k = el.dataset.k;
@@ -1536,5 +1537,6 @@ if (typeof CTASKS !== "undefined" && CTASKS) renderCareer();
 
 }
 </script>
+<script>addEventListener("load",()=>{const h=decodeURIComponent(location.hash.slice(1));if(!h.startsWith("card-"))return;setTimeout(()=>{const c=document.getElementById(h);if(c){c.scrollIntoView({block:"center"});c.classList.add("flash")}},900)})</script>
 </body>
 </html>
