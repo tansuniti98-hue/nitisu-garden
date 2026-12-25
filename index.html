@@ -672,7 +672,7 @@ const CONFIG = {
 };
 
 /* สำเนาข้อมูลจากแท็บ Portfolio (25 ธ.ค. 2026 09:20) ใช้เมื่อโหลดสดไม่ได้ */
-const SNAPSHOT = [["Portfolio", "", "", "สวนของ Nitisu ↗", "", "Open dashboard ↗", "", "Last updated", "2026-12-25 09:21", "", "", "", "", "", ""],
+const SNAPSHOT = [["Portfolio", "", "", "สวนของ Nitisu ↗", "", "Open dashboard ↗", "", "Last updated", "2026-12-25 09:21", "", "Data feed", "OK", "", "", ""],
 ["Total value (USD)", "", "Unrealized P/L", "", "Cash", "", "Actions", "", "Next rebalance", "", "Passive income/mo (USD)", "Passive income/mo (THB)", "Dividend yield", "", ""],
 ["19,425.70", "", "-72.25", "", "4,577.04", "", "8", "", "15 Jan 2027", "21 days", "51.61", "1,750.14", "4.17%", "", ""],
 ["", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
@@ -1462,7 +1462,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 function show(rows, from) { try { render(parse(rows), from); return true; } catch (e) { return false; } }
 function cshow(rows, from) { try { CTASKS = parseCareer(rows); cfrom = from; renderCareer(); return true; } catch (e) { return false; } }
 const FEEDS = [
-  { key: "nitisu-wealth", url: CONFIG.sheetCsvUrl, apply: show, el: "src", snap: SNAPSHOT, snapLabel: "ข้อมูลสำรองในไฟล์ (25 ธ.ค. 2026)" },
+  { key: "nitisu-wealth2", ok: rows => { const r = rows[0] || [], i = r.indexOf("Data feed"); return i >= 0 && r[i + 1] === "OK"; }, url: CONFIG.sheetCsvUrl, apply: show, el: "src", snap: SNAPSHOT, snapLabel: "ข้อมูลสำรองในไฟล์ (25 ธ.ค. 2026)" },
   { key: "nitisu-career", url: CONFIG.career.sheetCsvUrl, apply: cshow, el: "csrc", snap: CAREER_SNAPSHOT, snapLabel: "ข้อมูลสำรองในไฟล์ (19 ธ.ค. 2026)" }
 ];
 { const c = store.get("nitisu-detail"); if (c && c.h && c.q) { HIST = c.h; QUO = c.q; } }
@@ -1476,17 +1476,18 @@ const keep = (f, rows) => { f.t = Date.now(); store.set(f.key, { rows, at: new D
 async function pull(f) {
   if (!f.url || f.mcp || f.busy) return;
   f.busy = true;
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < (f.ok ? 12 : 3); i++) { /* ฉบับเผยแพร่ของ Google บางครั้งส่งมาก่อนดึงราคาเสร็จ จึงรับเฉพาะชุดที่ช่อง Data feed เป็น OK */
     try {
       const r = await fetch(f.url + (f.url.includes("?") ? "&" : "?") + "t=" + Date.now(), { cache: "no-store" });
       const t = r.ok ? await r.text() : "";
       if (t && !/^\s*</.test(t)) {
         if (t === f.last) { f.t = Date.now(); f.busy = false; return; }
         const rows = parseCSV(t);
+        if (f.ok && !f.ok(rows)) throw 0;
         if (f.apply(rows, `ข้อมูลสดจาก Google Sheet · โหลดเมื่อ ${hhmm()}`)) { f.last = t; keep(f, rows); f.busy = false; return; }
       }
     } catch (e) { }
-    await sleep(1500 * (i + 1));
+    await sleep(f.ok ? 700 + i * 350 : 1500 * (i + 1));
   }
   f.busy = false;
   if (!f.t && !f.mcp) $(f.el).textContent = f.base + " · โหลดข้อมูลสดไม่สำเร็จ จะลองใหม่ทุก 5 นาที";
