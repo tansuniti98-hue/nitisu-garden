@@ -7,7 +7,7 @@
 <meta name="claude:search" content="สวนความมั่งคั่งแบบแอนิเมชันน่ารัก หุ้นแต่ละตัวในพอร์ตเป็นต้นไม้ กองทอง รังผึ้ง หรือกระถางต้นกล้าที่โตตามมูลค่า มีเส้นประบอกขนาดเป้าหมาย และของสะสมที่ปลดล็อกเมื่อมูลค่าพอร์ตถึงหลักใหม่ มีแท็บสวนอาชีพที่แต่ละงานเป็นดอกไม้ในแปลง ตัวละครคนสวนชื่อ Nitisu และคำคมสร้างกำลังใจที่หมุนเปลี่ยน ดึงข้อมูลจาก Google Sheet ได้ทั้งเมื่อเปิดใน Claude และบนเว็บส่วนตัว คล้ายเกมปลูกผักหรือ portfolio tracker">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600&display=swap" rel="stylesheet">
 <script>
 /* ช่วงของวันตามนาฬิกาเครื่อง: เช้า 05:30 · กลางวัน 10:00 · เย็น 16:30 · กลางคืน 18:45 */
 let SKY="night",SKYLIGHT=false;
@@ -15,7 +15,7 @@ function skyNow(){const q=new URLSearchParams(location.search).get("sky");if(["m
 function setSky(p){SKY=p;SKYLIGHT=p==="morning"||p==="day";const e=document.documentElement;e.dataset.sky=p;e.dataset.lum=SKYLIGHT?"light":"dark"}
 setSky(skyNow());
 </script>
-<style>
+<style>:root{--t1:14px;--t2:16px;--t3:18px;--t4:21px;--t5:clamp(23px,2.1vw,27px);--t6:clamp(28px,3.1vw,38px);--tn:clamp(46px,6vw,76px)}
 /* ===== สีทั้งหน้า (แก้ได้ตรงนี้) ===== */
 :root{color-scheme:light dark;
 --bg:light-dark(#fffaf0,#0f1a2b);--ink:light-dark(#22301f,#eef3e8);--muted:light-dark(#5f6f5a,#b4c2b0);
@@ -27,13 +27,13 @@ setSky(skyNow());
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 IBM Plex Sans Thai,IBM Plex Sans Thai,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.logo{font-family:Anuphan,sans-serif;font-weight:600;line-height:1.1;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--t2)/1.6 IBM Plex Sans Thai,IBM Plex Sans Thai,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.logo{font-family:'IBM Plex Sans Thai Looped',sans-serif;font-weight:600;line-height:1.1;margin:0}
 a{color:inherit}
 .band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1240px;margin-inline:auto}
 pre,.scroll{overflow-x:auto}
-button{font:600 15px IBM Plex Sans Thai,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+button{font:600 var(--t2) IBM Plex Sans Thai,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
 button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -45,7 +45,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 <style>
 nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:12px max(5vw,16px)}
-.logo{display:flex;align-items:center;gap:10px;font-size:20px;text-decoration:none;margin-right:auto}
+.logo{display:flex;align-items:center;gap:10px;font-size:var(--t4);text-decoration:none;margin-right:auto}
 nav a.l{text-decoration:none;color:var(--muted);font-weight:600;padding:10px 2px}
 nav a.l:hover{color:var(--ink)}
 nav a.tab[aria-current=page]{color:var(--ink);box-shadow:inset 0 -3px 0 var(--gold)}
@@ -58,9 +58,9 @@ nav a.tab[aria-current=page]{color:var(--ink);box-shadow:inset 0 -3px 0 var(--go
 <style>
 .quote{background:var(--ink);color:var(--bg)}
 .quote .wrap{display:flex;gap:12px;align-items:center;padding:10px max(5vw,16px)}
-.quote p{margin:0;flex:1;font-size:16px}
-.quote p b{font-family:Anuphan,sans-serif;font-weight:600;color:var(--gold)}
-.quote button{min-height:40px;border-color:currentColor;background:transparent;color:inherit;font-size:14px;flex:none}
+.quote p{margin:0;flex:1;font-size:var(--t2)}
+.quote p b{font-family:'IBM Plex Sans Thai Looped',sans-serif;font-weight:600;color:var(--gold)}
+.quote button{min-height:40px;border-color:currentColor;background:transparent;color:inherit;font-size:var(--t1);flex:none}
 #qt{transition:opacity .35s}
 </style>
 <div class="quote" role="status"><div class="wrap">
@@ -75,31 +75,31 @@ nav a.tab[aria-current=page]{color:var(--ink);box-shadow:inset 0 -3px 0 var(--go
 @media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
 .intro{padding-bottom:clamp(16px,3vw,40px)}
 .tagrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.tagrow .tag{margin-bottom:0}
-.priv{font:700 14px IBM Plex Sans Thai,sans-serif;min-height:34px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:inherit;cursor:pointer}
+.priv{font:700 var(--t1) IBM Plex Sans Thai,sans-serif;min-height:34px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:inherit;cursor:pointer}
 .priv[aria-pressed=true]{background:var(--gold);color:#22301f;border-color:var(--gold)}
-.tag{display:inline-block;background:var(--card);color:#b88700;font-weight:700;border-radius:999px;padding:4px 14px;font-size:14px;margin-bottom:12px}
-h1{font-size:clamp(30px,3.8vw,46px);color:light-dark(#1d2a1a,#fff)}
+.tag{display:inline-block;background:var(--card);color:#b88700;font-weight:700;border-radius:999px;padding:4px 14px;font-size:var(--t1);margin-bottom:12px}
+h1{font-size:var(--t6);color:light-dark(#1d2a1a,#fff)}
 #garden,#cgarden{color:var(--ink)}
 .goal{margin-top:18px;background:var(--card);border-radius:20px;padding:16px;box-shadow:0 3px 0 var(--line)}
-.goal small{color:var(--muted);font-size:14px}
+.goal small{color:var(--muted);font-size:var(--t1)}
 .goal .row{display:flex;justify-content:space-between;gap:10px;font-weight:700;margin:4px 0 8px}
 .jar{height:16px;border-radius:99px;background:var(--line);overflow:hidden}
 .jar div{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width 1s}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
 .stat{background:var(--card);border-radius:18px;padding:12px 14px;box-shadow:0 3px 0 var(--line)}
-.stat b{display:block;font:600 24px/1.15 Anuphan,sans-serif}
+.stat b{display:block;font:600 var(--t5)/1.15 'IBM Plex Sans Thai Looped',sans-serif}
 .inc{margin-top:10px;background:linear-gradient(135deg,light-dark(#e3f4ff,#13304a),light-dark(#fff7d6,#3a3320));border-radius:20px;padding:14px 16px;box-shadow:0 3px 0 var(--line);cursor:pointer}
 .inc small{display:block;font-weight:700;color:light-dark(#2f6fd6,#9ad0ff)}
-.inc .big{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.inc .big b{font:600 28px/1.1 Anuphan,sans-serif}.inc .big span{font-weight:700}
-.inc p{margin:4px 0 8px;font-size:13.5px;color:light-dark(#3d4c39,#c4cfc0)}
+.inc .big{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.inc .big b{font:600 var(--t5)/1.1 'IBM Plex Sans Thai Looped',sans-serif}.inc .big span{font-weight:700}
+.inc p{margin:4px 0 8px;font-size:var(--t1);color:light-dark(#3d4c39,#c4cfc0)}
 .inc .jar{height:12px}.inc .jar div{background:linear-gradient(90deg,#2f9bff,#6cc0ff)}
 .coin{animation:coin linear infinite}@keyframes coin{from{transform:translateX(-60px)}to{transform:translateX(1060px)}}
 .wave{animation:wave 3s ease-in-out infinite alternate}@keyframes wave{to{transform:translateX(-18px)}}
-.stat span{font-size:13.5px;color:var(--muted)}
+.stat span{font-size:var(--t1);color:var(--muted)}
 .up{color:#1f9a4a}.down{color:#d6453b}
-#src,#csrc{display:block;font-size:13px;margin-top:12px;color:light-dark(#4d5c49,#c4cfc0)}
+#src,#csrc{display:block;font-size:var(--t1);margin-top:12px;color:light-dark(#4d5c49,#c4cfc0)}
 .scene{overflow-x:auto}.scene svg{display:block;width:100%;min-width:720px;height:auto}
-.key{display:flex;gap:14px;flex-wrap:wrap;font-size:13.5px;color:light-dark(#3d4c39,#c4cfc0);padding:8px 2px 12px}
+.key{display:flex;gap:14px;flex-wrap:wrap;font-size:var(--t1);color:light-dark(#3d4c39,#c4cfc0);padding:8px 2px 12px}
 .key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
 </style>
 <section id="garden" class="band"><div class="wrap hero">
@@ -126,13 +126,13 @@ h1{font-size:clamp(30px,3.8vw,46px);color:light-dark(#1d2a1a,#fff)}
 
 <style>
 #collect{background:var(--grass);color:#fff}
-#collect h2,#zones h2,#plants h2,#how h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:6px}
+#collect h2,#zones h2,#plants h2,#how h2{font-size:var(--t6);margin-bottom:6px}
 .sub{margin:0 0 22px;opacity:.85}
 .shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
 .item{background:color-mix(in srgb,#fff 16%,transparent);border-radius:20px;padding:12px;text-align:center}
 .item svg{width:100%;height:auto;max-width:110px}
-.item b{display:block;font:600 15px Anuphan,sans-serif}
-.item span{font-size:13px;opacity:.9}
+.item b{display:block;font:600 var(--t2) 'IBM Plex Sans Thai Looped',sans-serif}
+.item span{font-size:var(--t1);opacity:.9}
 .item.lock svg{filter:grayscale(1) brightness(.75);opacity:.45}
 .item.next{background:var(--card);color:var(--ink);box-shadow:0 0 0 3px var(--gold)}
 </style>
@@ -147,18 +147,20 @@ h1{font-size:clamp(30px,3.8vw,46px);color:light-dark(#1d2a1a,#fff)}
 .zones{display:grid;gap:14px;max-width:900px}
 .z{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr) auto;gap:14px;align-items:center}
 @media(max-width:600px){.z{grid-template-columns:minmax(0,1fr) auto}.z .track{grid-column:1/-1;grid-row:2}}
-.z b{font-family:Anuphan,sans-serif;font-weight:600}
-.z small{display:block;color:var(--muted);font-size:13px}
+.z b{font-family:'IBM Plex Sans Thai Looped',sans-serif;font-weight:600}
+.z small{display:block;color:var(--muted);font-size:var(--t1)}
 .track{position:relative;height:22px;border-radius:99px;background:var(--line)}
 .track i{position:absolute;inset:0 auto 0 0;border-radius:99px}
 .track u{position:absolute;top:-5px;bottom:-5px;width:3px;border-radius:2px;background:var(--ink)}
-.z em{font-style:normal;font-weight:700;font-size:14px;white-space:nowrap}
-.legend{font-size:14px;color:var(--muted);margin-top:14px}
+.z em{font-style:normal;font-weight:700;font-size:var(--t1);white-space:nowrap}
+.legend{font-size:var(--t1);color:var(--muted);margin-top:14px}
 </style>
-<section id="zones" class="band"><div class="wrap">
-  <h2>สมดุลของแต่ละโซน</h2>
-  <p class="sub">แถบสีคือสัดส่วนจริงตอนนี้ ขีดคือเป้าหมาย ยิ่งใกล้ขีด สวนยิ่งสมดุล</p>
-  <div class="zones" id="zl"></div>
+<section id="zones" class="band"><div class="wrap zt">
+  <div><h2>สมดุลของแต่ละโซน</h2>
+  <p class="sub">แถบสีคือสัดส่วนจริงตอนนี้ ขีดคือเป้าหมาย ตัวเลขในวงเล็บคือห่างจากเป้ากี่จุด</p>
+  <div class="zones" id="zl"></div></div>
+  <div><h2>เงินอยู่ที่ไหน</h2><p class="sub" id="tmc"></p><div class="tm" id="tm"></div>
+  <div class="tmk"><span>พื้นที่ใหญ่ = เงินมาก</span><span><i style="background:color-mix(in srgb,var(--up) 45%,var(--card))"></i>กำไร</span><span><i style="background:color-mix(in srgb,var(--dn) 45%,var(--card))"></i>ขาดทุน</span></div></div>
 </div></section>
 
 <style>
@@ -166,18 +168,18 @@ h1{font-size:clamp(30px,3.8vw,46px);color:light-dark(#1d2a1a,#fff)}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
 .pc{background:var(--card);border-radius:20px;padding:16px;display:grid;gap:6px;box-shadow:0 3px 0 var(--line)}
 .pc .h{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.pc h3{font-size:20px}
-.badge{font-size:13px;font-weight:700;border-radius:99px;padding:2px 10px;color:#fff;white-space:nowrap}
-.pc .n{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.pc h3{font-size:var(--t4)}
+.badge{font-size:var(--t1);font-weight:700;border-radius:99px;padding:2px 10px;color:#fff;white-space:nowrap}
+.pc .n{display:flex;gap:14px;flex-wrap:wrap;font-size:var(--t1);color:var(--muted)}
 .pc .n b{color:var(--ink)}
-.pc p{margin:0;font-size:14.5px}
+.pc p{margin:0;font-size:var(--t2)}
 .pc .w{height:8px;border-radius:99px;background:var(--line);position:relative}
 .pc .w i{position:absolute;inset:0 auto 0 0;border-radius:99px;background:var(--leaf)}
 .pc .w u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
 </style>
 <section id="plants" class="band"><div class="wrap">
   <h2>ต้นไม้ทุกต้นในสวน</h2>
-  <p class="sub">เรียงตามโซน ข้อความ "ทำไมถือ" มาจากคอลัมน์ Why I own it ในชีต</p>
+  <p class="sub">เรียงตามโซน แตะต้นไม้ในสวนหรือช่องในแผนที่เงินเพื่อกระโดดมาที่การ์ด</p>
   <div class="cards" id="cards"></div>
 </div></section>
 </div>
@@ -192,26 +194,26 @@ h1{font-size:clamp(30px,3.8vw,46px);color:light-dark(#1d2a1a,#fff)}
 #cgarden .intro .stats{grid-column:2;grid-row:1/span 5;margin-top:0;align-self:end}
 @media(max-width:860px){#cgarden .intro{grid-template-columns:minmax(0,1fr)}#cgarden .intro .stats{grid-column:1;grid-row:auto;margin-top:10px}}
 .next{margin-top:18px;background:var(--card);border-radius:18px;padding:14px 16px;box-shadow:0 3px 0 var(--line)}
-.next small{display:block;color:var(--muted);font-size:13.5px}
+.next small{display:block;color:var(--muted);font-size:var(--t1)}
 .ctrl{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 #beds{background:var(--grass);color:#fff}
-#beds h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:6px}
+#beds h2{font-size:var(--t6);margin-bottom:6px}
 .beds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 @media(max-width:760px){.beds{grid-template-columns:minmax(0,1fr)}}
 .bd{background:var(--card);color:var(--ink);border-radius:22px;padding:18px 20px}
-.bd h3{font-size:19px;display:flex;gap:10px;align-items:center}
+.bd h3{font-size:var(--t4);display:flex;gap:10px;align-items:center}
 .bd h3 i{width:18px;height:18px;border-radius:50%;flex:none}
-.bd .meta{font-size:14px;color:var(--muted);margin:4px 0 10px}
+.bd .meta{font-size:var(--t1);color:var(--muted);margin:4px 0 10px}
 .bd .bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
 .bd .bar div{height:100%;border-radius:99px;transition:width .8s}
 .bd ul{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px}
-.bd li{display:flex;gap:10px;font-size:15px;align-items:flex-start}
+.bd li{display:flex;gap:10px;font-size:var(--t2);align-items:flex-start}
 .bd li s{flex:none;width:14px;height:14px;border-radius:50%;margin-top:5px;border:2px dashed var(--ghost)}
 .bd li.done{color:var(--muted);text-decoration:line-through}
 .bd li.done s{border:0}
 .bd li.doing s{border-style:solid}
-.bd li em{font-style:normal;color:var(--muted);font-size:13px;margin-left:auto;white-space:nowrap}
+.bd li em{font-style:normal;color:var(--muted);font-size:var(--t1);margin-left:auto;white-space:nowrap}
 </style>
 <section id="cgarden" class="band"><div class="wrap hero">
   <div class="intro">
@@ -242,13 +244,13 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .routes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 @media(max-width:800px){.routes{grid-template-columns:minmax(0,1fr)}}
 .rt{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px}
-.rt h3{font-size:20px;margin-bottom:4px}
-.rt .who{color:var(--muted);font-size:14px;margin-bottom:10px}
+.rt h3{font-size:var(--t4);margin-bottom:4px}
+.rt .who{color:var(--muted);font-size:var(--t1);margin-bottom:10px}
 .rt ol{margin:0;padding-left:20px;display:grid;gap:6px}
 .daily{margin-top:16px;background:var(--grass);color:#fff;border-radius:22px;padding:20px}
-.daily h3{font-size:20px;margin-bottom:8px}
+.daily h3{font-size:var(--t4);margin-bottom:8px}
 .daily ul{margin:0;padding-left:20px;display:grid;gap:6px}
-pre{background:light-dark(#1d2a1a,#081220);color:#eef3e8;border-radius:16px;padding:16px;font-size:14px;margin:12px 0 0}
+pre{background:light-dark(#1d2a1a,#081220);color:#eef3e8;border-radius:16px;padding:16px;font-size:var(--t1);margin:12px 0 0}
 </style>
 <section id="how" class="band"><div class="wrap">
   <h2>ดูแลง่ายทั้ง 2 ทาง</h2>
@@ -271,7 +273,7 @@ pre{background:light-dark(#1d2a1a,#081220);color:#eef3e8;border-radius:16px;padd
 </div></section>
 
 <style>
-footer{background:var(--ink);color:var(--bg);font-size:14px}
+footer{background:var(--ink);color:var(--bg);font-size:var(--t1)}
 footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 </style>
 <footer class="band"><div class="wrap"><span>ข้อมูลทั้งหมดมาจาก Google Sheet ของ Nitisu เป้าหมายและ Action เป็นแผนส่วนตัว ไม่ใช่คำแนะนำการลงทุน</span><span id="upd"></span></div></footer>
@@ -307,18 +309,18 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 .pl .hit{fill:#fff;fill-opacity:0}
 .pl:hover .hit{fill-opacity:.1}
 .pl:focus-visible .hit{fill-opacity:.12;stroke:var(--gold);stroke-width:3}
-.tip{position:absolute;z-index:4;width:min(290px,calc(100% - 16px));background:var(--card);color:var(--ink);border-radius:18px;padding:14px 16px;box-shadow:0 10px 30px #0003,0 0 0 2px var(--line);font-size:14px}
-.tip h4{margin:0 34px 2px 0;font:600 18px/1.2 Anuphan,sans-serif}
-.tip .tz{color:var(--muted);font-size:13px;margin-bottom:8px}
+.tip{position:absolute;z-index:4;width:min(290px,calc(100% - 16px));background:var(--card);color:var(--ink);border-radius:18px;padding:14px 16px;box-shadow:0 10px 30px #0003,0 0 0 2px var(--line);font-size:var(--t1)}
+.tip h4{margin:0 34px 2px 0;font:600 var(--t3)/1.2 'IBM Plex Sans Thai Looped',sans-serif}
+.tip .tz{color:var(--muted);font-size:var(--t1);margin-bottom:8px}
 .tip .tr{display:flex;justify-content:space-between;gap:12px;padding:2px 0}
 .tip .tr span{color:var(--muted)}
-.tip p{margin:8px 0 0;font-size:13.5px;color:var(--muted)}
-.tip p.say,.tip p.task{color:var(--ink);font-size:15px;margin:4px 0 6px}
+.tip p{margin:8px 0 0;font-size:var(--t1);color:var(--muted)}
+.tip p.say,.tip p.task{color:var(--ink);font-size:var(--t2);margin:4px 0 6px}
 .tip .w{height:8px;border-radius:99px;background:var(--line);position:relative;margin:4px 0 6px}
 .tip .w i{position:absolute;inset:0 auto 0 0;border-radius:99px;background:var(--leaf)}
 .tip .w u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
-.tip button[data-go]{margin-top:10px;min-height:40px;font-size:14px}
-.tip .x{position:absolute;top:6px;right:6px;min-height:36px;width:36px;padding:0;border:0;background:none;font-size:22px;line-height:1}
+.tip button[data-go]{margin-top:10px;min-height:40px;font-size:var(--t1)}
+.tip .x{position:absolute;top:6px;right:6px;min-height:36px;width:36px;padding:0;border:0;background:none;font-size:var(--t4);line-height:1}
 .pc.flash{animation:flash 1.8s}
 @keyframes flash{0%,60%{box-shadow:0 0 0 4px var(--gold)}}
 .cloud.c3{animation-duration:120s;animation-delay:-80s}
@@ -348,69 +350,69 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 --gold:#e0c07c;--gold2:#e0c07c;--sage:#8fc3a0;--up:#8fc3a0;--dn:#e39c84;
 --sky1:#0f1714;--sky2:#0f1714;--hill2:#33524b;--hill:#2c4a3d;--grass:#2c4a3d;--grass2:#243e33;--soil:#6a5546;--leaf:#5a9a7d;--leaf2:#8fc3a0;--wilt:#bd9150;--fruit:#e58f78;--honey:#d9a75a;
 --water:#5b97a3;--trim:#b08a4a;--exit:#b9614f;--ghost:#ece5d3;
---f-display:Anuphan,"IBM Plex Sans Thai",system-ui,sans-serif;--f-text:"IBM Plex Sans Thai",Anuphan,system-ui,sans-serif}
-body{background:var(--bg);font:15.5px/1.7 var(--f-text);color:var(--ink);-webkit-font-smoothing:antialiased}
+--f-display:"IBM Plex Sans Thai Looped","IBM Plex Sans Thai",system-ui,sans-serif;--f-text:"IBM Plex Sans Thai Looped","IBM Plex Sans Thai",system-ui,sans-serif}
+body{background:var(--bg);font:var(--t2)/1.7 var(--f-text);color:var(--ink);-webkit-font-smoothing:antialiased}
 #aurora,#fx{display:none}
 h1,h2,h3,h4,.logo{font-family:var(--f-display)!important;font-weight:500!important}
 .ic{width:1.1em;height:1.1em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.18em;margin-right:.45em;flex:none}
 nav{background:rgba(15,23,20,.92)!important;backdrop-filter:blur(10px)!important;border-bottom:1px solid var(--line)!important}
-.logo{font-size:17px!important}.logo svg{display:none}
-nav a.l{color:var(--muted)!important;font:400 14.5px var(--f-text)!important}
+.logo{font-size:var(--t3)!important}.logo svg{display:none}
+nav a.l{color:var(--muted)!important;font:400 var(--t2) var(--f-text)!important}
 nav a.l:hover{color:var(--ink)!important}
 nav a.tab[aria-current=page]{color:var(--ink)!important;box-shadow:inset 0 -2px 0 var(--gold)!important}
 .quote{background:transparent!important;color:var(--muted)!important}
-.quote svg{display:none}.quote p{font-size:14px!important}.quote p b{color:var(--gold)!important;font-weight:500!important;margin-right:6px}
+.quote svg{display:none}.quote p{font-size:var(--t1)!important}.quote p b{color:var(--gold)!important;font-weight:500!important;margin-right:6px}
 .quote button{border:0!important;min-height:36px!important;color:var(--faint)!important;padding:0 4px!important}
 .quote button:hover{color:var(--ink)!important;background:none!important}
-button{display:inline-flex;align-items:center;justify-content:center;font:500 14px var(--f-text)!important;min-height:40px;padding:0 16px;border-radius:10px;border:1px solid var(--line2);background:transparent;color:var(--ink);transition:background .2s,border-color .2s}
+button{display:inline-flex;align-items:center;justify-content:center;font:500 var(--t1) var(--f-text)!important;min-height:40px;padding:0 16px;border-radius:10px;border:1px solid var(--line2);background:transparent;color:var(--ink);transition:background .2s,border-color .2s}
 button:hover{background:var(--card2);border-color:rgba(236,229,211,.34)}
 button[aria-pressed=true]{background:var(--ink)!important;color:var(--bg)!important;border-color:var(--ink)!important}
 button:focus-visible,a:focus-visible,.pl:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.priv{min-height:34px!important;padding:0 12px!important;font-size:13px!important;border:1px solid var(--line2)!important;background:transparent!important;color:var(--muted)!important;border-radius:10px!important;display:inline-flex}
+.priv{min-height:34px!important;padding:0 12px!important;font-size:var(--t1)!important;border:1px solid var(--line2)!important;background:transparent!important;color:var(--muted)!important;border-radius:10px!important;display:inline-flex}
 .priv[aria-pressed=true]{background:var(--ink)!important;color:var(--bg)!important}
 .ctrl a{text-decoration:none}
-@media(max-width:640px){nav .logo{display:none!important}nav .wrap{flex-wrap:nowrap!important;justify-content:space-between;gap:10px!important;padding-block:4px!important}nav a.l{font-size:13.5px!important;white-space:nowrap}}
+@media(max-width:640px){nav .logo{display:none!important}nav .wrap{flex-wrap:nowrap!important;justify-content:space-between;gap:10px!important;padding-block:4px!important}nav a.l{font-size:var(--t1)!important;white-space:nowrap}}
 /* ส่วนบน: หัวเรื่อง ตัวเลขเรียงเป็นแถบเดียว ไม่มีกล่อง */
 #garden,#cgarden{background:transparent!important;color:var(--ink)!important}
 .band{padding-block:clamp(36px,5vw,72px)!important}
 #garden.band,#cgarden.band{padding-top:clamp(20px,3vw,36px)!important}
 .hero{grid-template-columns:minmax(0,1fr)!important;gap:28px!important}
 .tagrow{margin-bottom:14px!important}
-h1{color:var(--ink)!important;font-size:clamp(28px,3vw,40px)!important;line-height:1.3!important;text-wrap:balance}
+h1{color:var(--ink)!important;font-size:var(--t6)!important;line-height:1.3!important;text-wrap:balance}
 .goal,.stat,.inc,.next{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important}
 .goal,.next{margin-top:22px!important}
-.goal small,.next small,.stat span{color:var(--muted)!important;font-size:13px!important}
-.goal .row{font:500 15.5px var(--f-display)!important}
+.goal small,.next small,.stat span{color:var(--muted)!important;font-size:var(--t1)!important}
+.goal .row{font:500 var(--t2) var(--f-display)!important}
 .stats{gap:0 28px!important}
 .stat{border-top:1px solid var(--line)!important;padding:14px 0 16px!important}
-.stat b{white-space:nowrap;font:500 clamp(22px,2vw,27px)/1.25 var(--f-display)!important;font-variant-numeric:tabular-nums;color:var(--ink)}
+.stat b{white-space:nowrap;font:500 var(--t5)/1.25 var(--f-display)!important;font-variant-numeric:tabular-nums;color:var(--ink)}
 .up{color:var(--up)!important}.down{color:var(--dn)!important}
 .jar,.inc .jar{height:4px!important;background:var(--line)!important}
 .jar div,.inc .jar div{background:var(--gold)!important}
 .inc{border-top:1px solid var(--line)!important;padding-top:14px!important;margin-top:0!important}
-.inc small{color:var(--muted)!important;font-weight:400!important;font-size:13px;display:flex!important;align-items:center}
-.inc .big b{font:500 clamp(28px,2.6vw,36px)/1.25 var(--f-display)!important;color:var(--gold)}
-.inc .big span{color:var(--muted);font-weight:400!important;font-size:14px}
-.inc p{color:var(--faint)!important;font-size:13px!important}
-#src,#csrc{color:var(--faint)!important;font-size:12.5px!important;margin-top:14px!important;display:block}
+.inc small{color:var(--muted)!important;font-weight:400!important;font-size:var(--t1);display:flex!important;align-items:center}
+.inc .big b{font:500 var(--t6)/1.25 var(--f-display)!important;color:var(--gold)}
+.inc .big span{color:var(--muted);font-weight:400!important;font-size:var(--t1)}
+.inc p{color:var(--faint)!important;font-size:var(--t1)!important}
+#src,#csrc{color:var(--faint)!important;font-size:var(--t1)!important;margin-top:14px!important;display:block}
 /* ฉาก */
 .stage{position:relative;border-radius:16px;overflow:hidden;background:#192a24}
 .scene{overflow:hidden!important;border-radius:0!important}
 .scene svg{display:block;width:100%!important;min-width:0!important;height:auto!important}
 .gh *{fill:none!important;stroke:#ece5d3!important;stroke-width:1.2!important;stroke-opacity:.5}
 .flow1{animation:flow1 linear infinite}@keyframes flow1{to{transform:translateX(var(--w))}}
-.key{color:var(--faint)!important;font-size:13px!important;gap:6px 18px!important;padding-top:14px!important;align-items:center}
+.key{color:var(--faint)!important;font-size:var(--t1)!important;gap:6px 18px!important;padding-top:14px!important;align-items:center}
 .key span{display:inline-flex;align-items:center}
 .key i{width:9px!important;height:9px!important;border-radius:50%;margin-right:7px!important;flex:none}
-.key i.s{width:16px!important;height:16px!important;color:#fffdf5;font:600 12px/16px var(--f-display);text-align:center}
+.key i.s{width:16px!important;height:16px!important;color:#fffdf5;font:600 var(--t1)/16px var(--f-display);text-align:center}
 .key u{width:22px;height:3px;border-radius:2px;margin-right:8px;background:linear-gradient(90deg,#8fc3a0 60%,rgba(236,229,211,.2) 60%)}
 .tip{background:#1a2721!important;color:var(--ink);border:1px solid var(--line2);border-radius:12px!important;box-shadow:0 18px 40px rgba(0,0,0,.45)!important}
-.tip h4{font-size:16px}.tip .tr span,.tip .tz,.tip p{color:var(--muted)!important}
+.tip h4{font-size:var(--t2)}.tip .tr span,.tip .tz,.tip p{color:var(--muted)!important}
 .tip .w,.pc .w,.track,.bd .bar{background:var(--line)!important}
 .tip .w i,.pc .w i{background:var(--sage)!important}.tip .w u,.pc .w u,.track u{background:var(--ink)!important;width:2px!important}
 /* ส่วนเนื้อหา */
 #collect,#zones,#plants,#beds,#how{background:transparent!important;color:var(--ink)!important;border-top:1px solid var(--line)}
-#collect h2,#zones h2,#plants h2,#how h2,#beds h2{color:var(--ink)!important;font-size:clamp(22px,2.2vw,28px)!important;margin-bottom:6px!important}
+#collect h2,#zones h2,#plants h2,#how h2,#beds h2{color:var(--ink)!important;font-size:var(--t5)!important;margin-bottom:6px!important}
 .sub{color:var(--muted);opacity:1!important;max-width:60ch;margin-bottom:26px!important}
 /* ของสะสม: วางเรียงบนเส้นพื้นเส้นเดียว */
 .shelf{display:grid!important;grid-template-columns:repeat(9,minmax(0,1fr))!important;gap:0!important}
@@ -420,21 +422,21 @@ h1{color:var(--ink)!important;font-size:clamp(28px,3vw,40px)!important;line-heig
 .rw i::after{content:"";position:absolute;left:50%;top:-3px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--bg);border:1px solid var(--line2)}
 .rw.got i{background:var(--gold)}.rw.got i::after,.rw.next i::after{background:var(--gold);border-color:var(--gold)}
 .rw.next i{background:linear-gradient(90deg,var(--gold) 50%,var(--line2) 50%)}
-.rw b{font:500 14px/1.4 var(--f-display);padding:0 4px}.rw span{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.rw b{font:500 var(--t1)/1.4 var(--f-display);padding:0 4px}.rw span{font-size:var(--t1);color:var(--muted);font-variant-numeric:tabular-nums}
 .rw.next{margin-top:0!important}.rw.next span{color:var(--gold)}.rw.lock b{color:var(--muted)}
 @media(max-width:860px){.shelf{grid-template-columns:repeat(3,minmax(0,1fr))!important;row-gap:28px!important}}
 .track{height:6px!important}.z b{font-weight:500!important}.z small{color:var(--muted)}
 .cards,.beds{gap:12px!important}
 .pc,.bd,.rt{background:var(--card)!important;border:0!important;border-radius:14px!important;box-shadow:none!important;padding:18px 20px!important;color:var(--ink)}
-.pc h3{font-size:18px!important}.pc .n{font-size:13px!important;color:var(--muted)!important}.pc .n b{color:var(--ink);font-weight:500}.pc p{color:#c4c9bb;font-size:14px!important}
+.pc h3{font-size:var(--t3)!important}.pc .n{font-size:var(--t1)!important;color:var(--muted)!important}.pc .n b{color:var(--ink);font-weight:500}.pc p{color:#c4c9bb;font-size:var(--t1)!important}
 .pc .w{height:4px!important}
-.badge{font:500 12.5px var(--f-text)!important;padding:0!important;background:none!important;border:0!important;color:color-mix(in srgb,var(--bc,#7e8a81) 65%,#fff)!important}
+.badge{font:500 var(--t1) var(--f-text)!important;padding:0!important;background:none!important;border:0!important;color:color-mix(in srgb,var(--bc,#7e8a81) 65%,#fff)!important}
 .pc.flash{animation:flash2 1.6s}@keyframes flash2{0%,60%{box-shadow:0 0 0 1px var(--gold)}}
-.bd h3{font-size:16.5px!important}.bd h3 i{width:9px!important;height:9px!important}.bd .bar{height:4px!important}
+.bd h3{font-size:var(--t3)!important}.bd h3 i{width:9px!important;height:9px!important}.bd .bar{height:4px!important}
 .daily{background:var(--card)!important;color:var(--ink)!important;border:0!important;border-radius:14px!important;box-shadow:none!important}
-.rt h3,.daily h3{font-size:17px!important}
+.rt h3,.daily h3{font-size:var(--t3)!important}
 pre{background:#0a110e!important;border:0}
-footer{background:transparent!important;color:var(--faint)!important;border-top:1px solid var(--line);font-size:12.5px!important}
+footer{background:transparent!important;color:var(--faint)!important;border-top:1px solid var(--line);font-size:var(--t1)!important}
 .rv{opacity:1}
 @media (prefers-reduced-motion:reduce){.flow1,.wave,.sway,.bee,.spin{animation:none!important}}
 
@@ -456,16 +458,16 @@ nav .wrap,.quote .wrap{width:calc(100% - 2*max(5vw,16px));padding-inline:0!impor
 .hero .intro{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:0!important}
 .hero .intro>*{grid-column:1!important;grid-row:auto!important}
 #garden.band,#cgarden.band{padding-top:clamp(28px,5vw,72px)!important;padding-bottom:0!important}
-.hello{font:400 15.5px var(--f-text);color:#c9d3d6}
+.hello{font:400 var(--t2) var(--f-text);color:#c9d3d6}
 .tagrow{display:flex;gap:16px!important;margin-bottom:clamp(14px,2vw,26px)!important}
 .priv{background:rgba(9,15,26,.28)!important;color:#d5dcdc!important}
 h1{max-width:min(100%,760px);text-shadow:0 2px 30px rgba(7,12,24,.35)}
-#garden h1 span{display:block;font:400 clamp(17px,1.7vw,22px)/1.4 var(--f-display);color:#d9e0e0}
-#garden h1 b{display:block;font:500 clamp(60px,10.4vw,136px)/1.04 var(--f-display);letter-spacing:-.045em;font-variant-numeric:tabular-nums;color:#fffaf0}
-#cgarden h1{font-size:clamp(34px,5.2vw,68px)!important;line-height:1.2!important;letter-spacing:-.02em}
+#garden h1 span{display:block;font:400 var(--t4)/1.4 var(--f-display);color:#d9e0e0}
+#garden h1 b{display:block;font:500 var(--tn)/1.04 var(--f-display);letter-spacing:-.045em;font-variant-numeric:tabular-nums;color:#fffaf0}
+#cgarden h1{font-size:var(--t6)!important;line-height:1.2!important;letter-spacing:-.02em}
 .goal,.next{max-width:460px;margin-top:clamp(16px,2vw,26px)!important}
 .goal .row{color:#f1ecdf}.jar{background:rgba(255,250,240,.18)!important}
-.next strong{font:500 17px/1.5 var(--f-display)}
+.next strong{font:500 var(--t3)/1.5 var(--f-display)}
 .stats{order:5;grid-template-columns:repeat(4,minmax(0,1fr))!important;margin-top:clamp(34px,5vw,64px)!important;gap:0 32px!important}
 #garden .intro{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.5fr)!important;column-gap:32px!important}
 #garden .intro>*{grid-column:1/-1!important}
@@ -473,7 +475,7 @@ h1{max-width:min(100%,760px);text-shadow:0 2px 30px rgba(7,12,24,.35)}
 #garden .intro .inc{order:5;grid-column:4!important;margin-top:clamp(34px,5vw,64px)!important}
 .stat,.inc{border-top-color:rgba(255,250,240,.24)!important}
 .stat span,.inc small,.inc p,.inc .big span{color:#cdd3d1!important}
-.inc .big b{font-size:clamp(22px,2vw,27px)!important}#kIncNote{display:none}
+.inc .big b{font-size:var(--t5)!important}#kIncNote{display:none}
 .next small{color:#cdd3d1!important}.inc .jar{margin:8px 0}
 #src,#csrc{order:6;color:#c3c9c6!important;grid-column:1/-1!important}
 .ctrl{margin-top:20px!important}.ctrl button{background:rgba(9,15,26,.28)}
@@ -540,7 +542,7 @@ footer{background:#0c1512!important}
 @keyframes flap{to{transform:scaleX(.35)}}
 .pl[data-hx]:hover .hit,.pl[data-hx]:focus-visible .hit{fill:transparent!important;stroke:none!important}
 .bd li{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto!important}.bd li em{white-space:nowrap}
-@media(max-width:600px){.bd li em{grid-column:2;font-size:13px;margin-left:0!important}}
+@media(max-width:600px){.bd li em{grid-column:2;font-size:var(--t1);margin-left:0!important}}
 .deco{opacity:.95!important}
 
 /* ===== ธีมตามเวลา ===== */
@@ -593,7 +595,19 @@ footer{background:#0c1512!important}
 [data-sky=evening] :is(.quote p,.hello,#garden h1 span,.stat span,.inc small,.inc p,.inc .big span,.next small,#src,#csrc){color:#f6ece6!important}
 [data-sky=evening] .inc .big b{color:#ffdf9a}[data-sky=evening] .hero .down{color:#ffc3ad!important}
 @media(max-width:860px){#clouds svg:nth-child(3){top:40%!important;opacity:.4}}
-.cfl{display:inline-block;font-size:14px;color:var(--gold);text-decoration:underline;text-underline-offset:3px;padding:6px 0}.tip .cfl{margin-left:14px}@media(max-width:640px){nav a.hm{display:none}}
+.cfl{display:inline-block;font-size:var(--t1);color:var(--gold);text-decoration:underline;text-underline-offset:3px;padding:6px 0}.tip .cfl{margin-left:14px}@media(max-width:640px){nav a.hm{display:none}}
+
+/* รายละเอียดในกราฟิก */
+h1,h2,h3{letter-spacing:0}.zt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:44px;align-items:start}.zt h2{margin-top:0}
+.tm{position:relative;width:100%}.tm button{position:absolute;border:0!important;border-radius:6px;padding:7px 9px!important;min-height:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;overflow:hidden;color:var(--ink)!important;text-align:left;line-height:1.35!important}.tm b{font-weight:600;font-size:var(--t1)}.tm span,.tm em{font-size:var(--t1);font-style:normal;font-weight:400;white-space:nowrap}.tm button:not(:disabled):hover{outline:2px solid var(--gold);outline-offset:-2px}.tm button:disabled{opacity:1;cursor:default}
+.tmk{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:var(--t1);color:var(--muted);margin-top:10px}.tmk i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+.fa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 14px;margin:12px 0 8px}.fa div{border-top:1px solid var(--line);padding:6px 0;font-size:var(--t1);color:var(--muted);line-height:1.5}.fa b{display:block;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sp{margin:10px 0 4px}.sp svg{width:100%;height:52px;display:block;overflow:visible}.sp path{fill:none;stroke:var(--gold);stroke-width:2;vector-effect:non-scaling-stroke;stroke-linejoin:round}.sp .ck{stroke:var(--faint);stroke-width:1.2;stroke-dasharray:4 4;vector-effect:non-scaling-stroke}.sp figcaption{display:flex;gap:2px 14px;flex-wrap:wrap;font-size:var(--t1);color:var(--muted);line-height:1.6;margin-top:4px}.sp b{font-weight:500}
+.pc p{font-size:var(--t2)!important;line-height:1.65}.pc h3{font-size:var(--t4)!important}.tip{max-width:min(330px,92vw)!important;width:330px}.tip .sp{margin:8px 0}.z em{font-weight:500!important}
+#garden h1 b{letter-spacing:-.02em}
+@media(max-width:900px){.zt{grid-template-columns:minmax(0,1fr);gap:36px}}
+.cd>summary{cursor:pointer;font-size:var(--t1);color:var(--gold);min-height:38px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:3px;list-style:none}.cd>summary::-webkit-details-marker{display:none}@media(min-width:641px){.cd>summary{display:none}}.gnote{background:color-mix(in srgb,var(--gold) 14%,transparent);border-radius:10px;padding:8px 12px}
+.pc{align-content:start!important}.pc>.n,.pc .fa{align-content:start}
 </style>
 
 <script>
@@ -601,7 +615,7 @@ footer{background:#0c1512!important}
    CONFIG — ส่วนเดียวที่อาจต้องแก้
    ทาง 1 (เปิดใน Claude): ใช้ sheetId + range อ่านผ่าน Google Sheets connector อัตโนมัติ
    ทาง 2 (เว็บส่วนตัว): วางลิงก์ CSV ของแท็บ Portfolio ใน sheetCsvUrl
-   ถ้าโหลดไม่ได้ทั้งสองทาง จะใช้ SNAPSHOT (สำเนาข้อมูลวันที่ 19 ธ.ค. 2026)
+   ถ้าโหลดไม่ได้ทั้งสองทาง จะใช้ SNAPSHOT (สำเนาข้อมูลวันที่ 25 ธ.ค. 2026)
    ===================================================================== */
 const CONFIG = {
   sheetId: "",
@@ -657,39 +671,37 @@ const CONFIG = {
   }
 };
 
-/* สำเนาข้อมูลจากแท็บ Portfolio (21 ธ.ค. 2026 10:54) ใช้เมื่อโหลดสดไม่ได้ */
-const SNAPSHOT = [
-["Portfolio", "", "", "สวนของ Nitisu ↗", "", "Open dashboard ↗", "", "Last updated", "2026-12-21 10:54"],
-["Total value (USD)", "", "Unrealized P/L", "", "Cash", "", "Actions", "", "Next rebalance", "", "Passive income/mo (USD)", "Passive income/mo (THB)", "Dividend yield"],
-["17,944.82", "", "-223.87", "", "3,250.00", "", "9", "", "15 Jan 2027", "25 days", "51.55", "1,759.92", "4.21%"],
-[],
-["Layer", "Target", "Actual", "Gap"],
-["1 Defense", "6.0%", "0.0%", "-6.0%"],
-["2 Core", "25.7%", "5.6%", "-20.2%"],
-["3 Satellite", "36.0%", "39.0%", "3.0%"],
-["4 Stability", "43.3%", "33.2%", "-10.1%"],
-["5 Optionality", "4.3%", "4.2%", "-0.1%"],
-["Total", "115.3%", "81.9%"],
-[],
+/* สำเนาข้อมูลจากแท็บ Portfolio (25 ธ.ค. 2026 09:20) ใช้เมื่อโหลดสดไม่ได้ */
+const SNAPSHOT = [["Portfolio", "", "", "สวนของ Nitisu ↗", "", "Open dashboard ↗", "", "Last updated", "2026-12-25 09:21", "", "", "", "", "", ""],
+["Total value (USD)", "", "Unrealized P/L", "", "Cash", "", "Actions", "", "Next rebalance", "", "Passive income/mo (USD)", "Passive income/mo (THB)", "Dividend yield", "", ""],
+["19,425.70", "", "-72.25", "", "4,577.04", "", "8", "", "15 Jan 2027", "21 days", "51.61", "1,750.14", "4.17%", "", ""],
+["", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+["Layer", "Target", "Actual", "Gap", "", "", "", "", "", "", "", "", "", "", ""],
+["1 Defense", "5.2%", "0.0%", "-5.2%", "", "", "", "", "", "", "", "", "", "", ""],
+["2 Core", "22.3%", "5.2%", "-17.1%", "", "", "", "", "", "", "", "", "ใช้ Claude แก้ GLDM to GOLD", "", ""],
+["3 Satellite", "31.2%", "36.6%", "5.4%", "", "", "", "", "", "", "", "", "", "", ""],
+["4 Stability", "37.6%", "31.0%", "-6.6%", "", "", "", "", "", "", "", "", "", "", ""],
+["5 Optionality", "3.7%", "3.6%", "-0.1%", "", "", "", "", "", "", "", "", "", "", ""],
+["Total", "100.0%", "76.4%", "", "Targets below add up to 115.3%. They are scaled to 100% automatically for Action and Buy/Sell.", "", "", "", "", "", "", "", "", "", ""],
+["", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
 ["Ticker", "Layer", "Action", "Buy (+) / Sell (−)", "DCA this month", "Target", "Weight", "Value", "Gain %", "Price", "Shares", "Avg cost", "Why I own it", "Div/yr", "Income/yr"],
-["GLDM", "1 Defense", "BUY", "+1,077", "", "6.0%", "0.0%", "0", "", "72.12", "0.0", "", "Low-cost gold ETF. Diversifier when stocks fall; no earnings, no dividends.", "0.00", "0.00"],
-["VT", "2 Core", "BUY", "+3,618", "", "25.7%", "5.6%", "996", "+0.0%", "148.24", "6.72", "148.24", "Vanguard Total World Stock ETF. Owns ~10,000 companies worldwide, so future winners come in automatically.", "2.46", "16.53"],
-["BRK.B", "3 Satellite", "TRIM", "-441", "", "7.7%", "10.2%", "1,825", "+21.4%", "576.17", "3.1676", "474.67", "Buffett's conglomerate: insurance, BNSF railroad, utilities and a big stock portfolio. Defensive anchor with a large cash pile.", "0.00", "0.00"],
-["NVDA", "3 Satellite", "HOLD", "-187", "", "5.1%", "6.2%", "1,110", "-28.3%", "141.22", "7.859", "196.91", "GPUs and CUDA software that power AI data centers.", "1.00", "7.86"],
-["GOOGL", "3 Satellite", "BUY", "+261", "", "5.1%", "3.7%", "662", "-16.5%", "282.49", "2.3445", "338.28", "Search, YouTube, Android and Google Cloud. Ad cash flow plus Cloud and AI growth.", "0.88", "2.06"],
-["AMZN", "3 Satellite", "BUY", "+277", "", "5.1%", "3.6%", "646", "+11.5%", "264.38", "2.4427", "237.06", "Online retail, AWS cloud and advertising. AWS is the profit engine.", "0.00", "0.00"],
-["TSM", "3 Satellite", "BUY", "+321", "", "4.3%", "2.5%", "448", "-6.5%", "355.06", "1.2616", "379.82", "Makes the most advanced chips for Apple, Nvidia, AMD and others.", "4.46", "5.63"],
-["PLTR", "3 Satellite", "TRIM", "-888", "", "3.4%", "8.4%", "1,503", "+58.3%", "204.26", "7.3598", "129.00", "Data and AI software for governments and companies. Fast growth, expensive valuation.", "0.00", "0.00"],
-["TSLA", "3 Satellite", "TRIM", "-246", "", "2.6%", "3.9%", "707", "+8.9%", "393.33", "1.7974", "361.06", "EVs, energy storage and self-driving. Price driven by autonomy hopes more than today's profit.", "0.00", "0.00"],
-["LLY", "3 Satellite", "BUY", "+364", "", "2.6%", "0.5%", "97", "-2.5%", "1,315.00", "0.074", "1,348.66", "Eli Lilly: diabetes and obesity drugs (Mounjaro, Zepbound) with strong growth.", "7.96", "0.59"],
-["SCHD", "4 Stability", "-", "+0", "", "0.0%", "0.0%", "0", "", "34.19", "0.0", "", "Schwab US Dividend Equity ETF. Quality dividend payers to balance the growth stocks.", "1.06", "0.00"],
-["JEPI", "4 Stability", "HOLD", "+307", "", "7.3%", "5.6%", "1,002", "+0.2%", "56.24", "17.8253", "56.10", "S&P 500 income ETF with lower volatility. Monthly income.", "4.60", "82.00"],
-["WMT", "4 Stability", "HOLD", "+109", "", "2.7%", "2.1%", "376", "+7.5%", "121.78", "3.0858", "113.24", "World's largest retailer. Steady, defensive growth.", "0.99", "3.05"],
-["JEPQ", "4 Stability", "HOLD", "+945", "", "22.1%", "16.8%", "3,021", "-6.2%", "55.09", "54.841", "58.73", "CASH COW: JPMorgan Nasdaq Equity Premium Income ETF. Pays monthly income from Nasdaq-100 stocks plus option premiums. Held for steady cash flow; upside is capped in strong rallies.", "7.04", "386.08"],
-["BKK:PTT", "4 Stability", "HOLD", "+460", "", "11.2%", "8.6%", "1,550", "+2.4%", "1.11", "1,400.0", "1.08", "PTT: Thailand's national energy group (gas, refining, petrochemicals). Price comes in THB and is converted to USD automatically. Enter Avg cost in USD.", "0.08", "114.80"],
-["RKLB", "5 Optionality", "HOLD", "-13", "", "2.6%", "2.6%", "474", "-30.1%", "59.93", "7.9097", "85.74", "Rocket Lab: small-satellite launches, spacecraft, and the Neutron rocket in development.", "0.00", "0.00"],
-["SNDK", "5 Optionality", "HOLD", "+31", "", "1.7%", "1.5%", "277", "-50.6%", "92.32", "2.998", "186.88", "Sandisk: NAND flash memory. Profits swing with memory prices; re-check the cycle.", "0.00", "0.00"]
-];
+["GOLD", "1 Defense", "BUY", "+1,011", "", "6.0%", "0.0%", "0", "", "1,719.26", "0.0", "", "Physical gold bought through a Thai dealer (YLG). Weight in baht-weight, valued at the Gold Traders Association buy-back price. Helps when stocks fall.", "0.00", "0.00"],
+["VT", "2 Core", "BUY", "+3,322", "", "25.7%", "5.2%", "1,010", "+1.2%", "150.92", "6.693", "149.17", "Vanguard Total World Stock ETF. Owns ~10,000 companies worldwide, so future winners come in automatically.", "2.46", "16.46"],
+["BRK.B", "3 Satellite", "TRIM", "-562", "", "7.7%", "9.6%", "1,862", "+23.8%", "587.84", "3.1676", "474.67", "Buffett's conglomerate: insurance, BNSF railroad, utilities and a big stock portfolio. Defensive anchor with a large cash pile.", "0.00", "0.00"],
+["NVDA", "3 Satellite", "TRIM", "-248", "", "5.1%", "5.7%", "1,115", "-28.0%", "141.83", "7.859", "196.91", "GPUs and CUDA software that power AI data centers.", "1.00", "7.86"],
+["GOOGL", "3 Satellite", "HOLD", "+180", "", "5.1%", "3.5%", "687", "-13.4%", "292.91", "2.3445", "338.28", "Search, YouTube, Android and Google Cloud. Ad cash flow plus Cloud and AI growth.", "0.88", "2.06"],
+["AMZN", "3 Satellite", "HOLD", "+197", "", "5.1%", "3.4%", "670", "+15.7%", "274.21", "2.4427", "237.06", "Online retail, AWS cloud and advertising. AWS is the profit engine.", "0.00", "0.00"],
+["TSM", "3 Satellite", "BUY", "+283", "", "4.3%", "2.3%", "439", "-8.3%", "348.11", "1.2616", "379.82", "Makes the most advanced chips for Apple, Nvidia, AMD and others.", "4.46", "5.63"],
+["PLTR", "3 Satellite", "TRIM", "-954", "", "3.4%", "7.9%", "1,532", "+61.4%", "208.16", "7.3598", "129.00", "Data and AI software for governments and companies. Fast growth, expensive valuation.", "0.00", "0.00"],
+["TSLA", "3 Satellite", "TRIM", "-274", "", "2.6%", "3.6%", "707", "+9.0%", "393.52", "1.7974", "361.06", "EVs, energy storage and self-driving. Price driven by autonomy hopes more than today's profit.", "0.00", "0.00"],
+["LLY", "3 Satellite", "BUY", "+333", "", "2.6%", "0.5%", "100", "+0.1%", "1,349.81", "0.074", "1,348.66", "Eli Lilly: diabetes and obesity drugs (Mounjaro, Zepbound) with strong growth.", "7.96", "0.59"],
+["SCHD", "4 Stability", "-", "+0", "", "0.0%", "0.0%", "0", "", "34.82", "0.0", "", "Schwab US Dividend Equity ETF. Quality dividend payers to balance the growth stocks.", "1.06", "0.00"],
+["JEPI", "4 Stability", "HOLD", "+213", "", "7.3%", "5.2%", "1,017", "+1.7%", "57.06", "17.8253", "56.10", "S&P 500 income ETF with lower volatility. Monthly income.", "4.60", "82.00"],
+["WMT", "4 Stability", "HOLD", "+70", "", "2.7%", "2.0%", "385", "+10.1%", "124.71", "3.0858", "113.24", "World's largest retailer. Steady, defensive growth.", "0.99", "3.05"],
+["JEPQ", "4 Stability", "HOLD", "+676", "", "22.1%", "15.7%", "3,048", "-5.4%", "55.57", "54.841", "58.73", "CASH COW: JPMorgan Nasdaq Equity Premium Income ETF. Pays monthly income from Nasdaq-100 stocks plus option premiums. Held for steady cash flow; upside is capped in strong rallies.", "7.04", "386.08"],
+["BKK:PTT", "4 Stability", "HOLD", "+318", "", "11.2%", "8.1%", "1,569", "+3.7%", "1.12", "1,400.0", "1.08", "PTT: Thailand's national energy group (gas, refining, petrochemicals). Price comes in THB and is converted to USD automatically. Enter Avg cost in USD.", "0.08", "115.60"],
+["RKLB", "5 Optionality", "HOLD", "-13", "", "2.6%", "2.3%", "446", "-34.2%", "56.44", "7.9097", "85.74", "Rocket Lab: small-satellite launches, spacecraft, and the Neutron rocket in development.", "0.00", "0.00"],
+["SNDK", "5 Optionality", "HOLD", "+27", "", "1.7%", "1.3%", "262", "-53.2%", "87.46", "2.998", "186.88", "Sandisk: NAND flash memory. Profits swing with memory prices; re-check the cycle.", "0.00", "0.00"]];
 
 /* สำเนาข้อมูลแท็บ แผนการเรียน (19 ธ.ค. 2026) ใช้เมื่อโหลดสดไม่ได้ */
 const CAREER_SNAPSHOT = [
@@ -757,12 +769,12 @@ function parseCSV(text) {
 function parse(rows) {
   rows = rows.map(r => (r || []).map(c => String(c ?? "").trim()));
   const at = (pred) => rows.findIndex(pred);
-  const out = { total: 0, pl: 0, actions: 0, incMo: 0, incTh: 0, yld: 0, reb: "", days: "", updated: "", layers: [], holdings: [] };
+  const out = { cash: 0, total: 0, pl: 0, actions: 0, incMo: 0, incTh: 0, yld: 0, reb: "", days: "", updated: "", layers: [], holdings: [] };
   const lu = rows[0] ? rows[0].indexOf("Last updated") : -1; if (lu >= 0) out.updated = rows[0][lu + 1] || "";
   const k = at(r => r[0] === "Total value (USD)");
   if (k >= 0 && rows[k + 1]) {
     const h = rows[k], v = rows[k + 1], g = name => v[h.indexOf(name)] ?? "";
-    out.total = num(v[0]); out.pl = num(g("Unrealized P/L")); out.actions = num(g("Actions"));
+    out.total = num(v[0]); out.cash = num(g("Cash")); out.pl = num(g("Unrealized P/L")); out.actions = num(g("Actions"));
     out.incMo = num(g("Passive income/mo (USD)")); out.incTh = num(g("Passive income/mo (THB)")); out.yld = pctv(g("Dividend yield"));
     const ri = h.indexOf("Next rebalance"); out.reb = v[ri] || ""; out.days = v[ri + 1] || "";
   }
@@ -777,9 +789,12 @@ function parse(rows) {
     const r = rows[i]; if (!r[0]) continue;
     out.holdings.push({ ticker: r[0], layer: r[c("Layer")] || "", n: parseInt(r[c("Layer")]) || 0, action: (r[c("Action")] || "").toUpperCase(),
       delta: num(r[iD]), target: pctv(r[c("Target")]), weight: pctv(r[c("Weight")]), value: num(r[c("Value")]),
-      gain: r[c("Gain %")] ? pctv(r[c("Gain %")]) : null, why: r[c("Why I own it")] || "",
+      gain: r[c("Gain %")] ? pctv(r[c("Gain %")]) : null, why: r[c("Why I own it")] || "", price: r[c("Price")] ? num(r[c("Price")]) : null, shares: num(r[c("Shares")]), cost: num(r[c("Avg cost")]),
       div: c("Div/yr") >= 0 ? num(r[c("Div/yr")]) : 0, inc: c("Income/yr") >= 0 ? num(r[c("Income/yr")]) : 0 });
   }
+  /* เป้ารวมเกิน 100% ให้เฉลี่ยลงเหลือ 100% เหมือนในชีต */
+  const sumT = out.holdings.reduce((a, h) => a + h.target, 0); if (sumT > 1.005) out.holdings.forEach(h => h.target /= sumT);
+  const sumL = out.layers.reduce((a, l) => a + l.target, 0); if (sumL > 1.005) out.layers.forEach(l => l.target /= sumL);
   if (!out.total) out.total = out.holdings.reduce((a, h) => a + h.value, 0);
   const incYr = out.holdings.reduce((a, h) => a + h.inc, 0);
   if (!out.incMo) out.incMo = incYr / 12;
@@ -977,7 +992,7 @@ const bloomMini = (b, on = true) => `<svg class="mini${on ? "" : " off"}" viewBo
    ท้องฟ้า พระจันทร์ เนินเขา ต้นไม้ รังผึ้ง กระถาง ลำธาร · แต่ละแถวยืนบนเนินของตัวเอง
    แถวจัดใหม่ตามความกว้างจอเอง เพิ่มหุ้นได้เรื่อย ๆ */
 const C = { ivory: "#ece5d3", shade: "#c8bfa8", dim: "#93a198", clay: "#bd7a5e", clayD: "#9a5f48", honey: "#d9a75a", honeyD: "#bb8a42", gold: "#e0c07c", water: "#4f8088", waterL: "#86b1b5", trunk: "#6a5546", ink: "#101a16" };
-const FF = `font-family="Anuphan,'IBM Plex Sans Thai',sans-serif"`;
+const FF = `font-family="'IBM Plex Sans Thai Looped',sans-serif"`;
 const GREEN = [["#3f7862", "#5a9a7d", "#8fc3a0"], ["#4e7f55", "#6fa36c", "#a5cb8f"], ["#35706b", "#4f928a", "#88bfb1"]], OCHRE = ["#94703c", "#bd9150", "#e0bd7c"];
 const BANDS = ["#2c4a3d", "#284438", "#243e33", "#21382f", "#1e332b", "#1b2e27"];
 /* เวลากลางวัน: สลับสีฉากทั้งชุด (หัวตารางคือสีกลางคืน) */
@@ -985,7 +1000,7 @@ const DAYTXT = { "#f4efe1": "#12302a", "#b9c2b5": "#244a3b", "#cfd3c4": "#1f4234
 const DAYFILL = { morning: { "#3b5564": "#a8c6cf", "#36555a": "#a4cdb4", "#33524b": "#a3cf98", "#2c4a3d": "#98c98c", "#284438": "#8cc083", "#243e33": "#80b77b", "#21382f": "#76ae73", "#1e332b": "#6ca56c", "#1b2e27": "#639c66", "#192a24": "#74b072", "#4f8088": "#7fc0d2", "#86b1b5": "#e2f5f5" } };
 DAYFILL.day = { ...DAYFILL.morning, "#3b5564": "#8fbfd6", "#36555a": "#8fc9a6", "#33524b": "#93ca84" };
 const dayScene = s => { const M = DAYFILL[SKY]; if (!M) return s; return s.replace(/rx="1\.3" fill="#8fc3a0"/g, 'rx="1.3" fill="#17693c"').replace(/rx="1\.3" fill="#e0c07c"/g, 'rx="1.3" fill="#a85f00"').replace(/(<path[^>]*?)stroke="#ece5d3" stroke-opacity="\.14"/g, '$1stroke="#12302a" stroke-opacity=".22"').replace(/fill="#ece5d3" opacity="\.16"/g, 'fill="#12302a" opacity=".18"').replace(/#[0-9a-f]{6}/g, h => M[h] || h); };
-const T = (x, y, t, size, fill, w = 400) => `<text x="${f1(x)}" y="${f1(y)}" text-anchor="middle" ${FF} font-size="${size}" font-weight="${w}" fill="${SKYLIGHT ? DAYTXT[fill] || fill : fill}">${t}</text>`;
+const T = (x, y, t, size, fill, w = 400) => `<text x="${f1(x)}" y="${f1(y)}" text-anchor="middle" ${FF} font-size="${f1(Math.max(12.5, size * 1.06))}" font-weight="${w}" fill="${SKYLIGHT ? DAYTXT[fill] || fill : fill}">${t}</text>`;
 const wave = (W, y, a, l, p) => { let d = `M0 ${f1(y + a * Math.sin(p))}`; for (let x = 20; x <= W; x += 20) d += ` L${x} ${f1(y + a * Math.sin(x / l + p))}`; return d; };
 const waveY = (x, y, a, l, p) => y + a * Math.sin(x / l + p);
 
@@ -1052,7 +1067,7 @@ function packRows(groups, cap) {
   flush(); return rows;
 }
 function calmScene(o) {
-  const m = o.m, W = m ? 400 : Math.round(Math.max(1160, Math.min(1760, innerWidth / 1.12)) / 20) * 20, cap = m ? 384 : Math.min(W - 60, 1230), hor = m ? 92 : 104, rows = packRows(o.groups, cap), lh = m ? 72 : 86;
+  const m = o.m, W = m ? 400 : Math.round(Math.max(1160, Math.min(1760, innerWidth / 1.12)) / 20) * 20, cap = m ? 384 : Math.min(W - 60, 1230), hor = m ? 92 : 104, rows = packRows(o.groups, cap), lh = o.tall ? (m ? 91 : 104) : m ? 74 : 88;
   const Gs = []; rows.forEach((r, k) => Gs.push((k ? Gs[k - 1] + lh : hor + (m ? 34 : 44)) + Math.max(...r.map(g => g.h)) + (m ? 20 : 26)));
   const last = Gs[Gs.length - 1], sy = last + lh + (m ? 44 : 54), H = sy + (m ? 74 : 86);
   let s = "";
@@ -1066,7 +1081,7 @@ function calmScene(o) {
     let x = (W - tw * fx - gp * (row.length - 1)) / 2;
     row.forEach(g => {
       const x0 = x; g.items.forEach(it => { const w = g.w * fx; s += o.draw(it, x + w / 2, G, w, g).replace("<!--g-->", `<g class="gr" style="--d:${(1 + nth++ * .05).toFixed(2)}s">`); x += w; });
-      const mid = (x0 + x) / 2, ly = G + (m ? 53 : 63); s += `<path d="M${f1(x0 + 10)} ${ly - (m ? 8 : 9)} H${f1(x - 10)}" stroke="${C.ivory}" stroke-opacity=".14"/>` + T(mid, ly + (m ? 7 : 8), esc(g.title) + (g.sub ? `<tspan fill="${SKYLIGHT ? "#2f5a48" : C.dim}" dx="6">${g.sub}</tspan>` : ""), m ? 10.5 : 12.5, "#cfd3c4");
+      const mid = (x0 + x) / 2, ly = G + (o.tall ? (m ? 71 : 81) : m ? 54 : 64); s += `<path d="M${f1(x0 + 10)} ${ly - (m ? 8 : 9)} H${f1(x - 10)}" stroke="${C.ivory}" stroke-opacity=".14"/>` + T(mid, ly + (m ? 7 : 8), esc(g.title) + (g.sub ? `<tspan fill="${SKYLIGHT ? "#2f5a48" : C.dim}" dx="6">${g.sub}</tspan>` : ""), m ? 10.5 : 12.5, "#cfd3c4");
       x += gp;
     });
   });
@@ -1082,15 +1097,15 @@ function wealthCalm(d, hs, ms, next, prev) {
   const groups = [...new Set(hs.map(h => h.n))].map(n => ({ n, items: hs.filter(h => h.n === n), w: WD0[n] || 90, h: HT[n] || 110, title: (CONFIG.zones[n] || { name: "โซน " + n }).name }));
   const seen = {}, mo = d.incMo || 0;
   return calmScene({
-    m, groups,
+    m, groups, tall: true,
     onHill: (yAt, W, hor) => { const list = ms.filter(q => d.total >= q.at || q === next), n = list.length; let s = ""; const k = m ? Math.min(.62, 3.6 / n) : Math.min(1.05, 8 / n); list.forEach((q, i) => { const x = W * (m ? .1 : .09) + (W * (m ? .8 : .8)) * (n > 1 ? i / (n - 1) : .5), y = yAt(x), st = q === next ? "next" : "got", pc = q === next ? Math.max(0, Math.min(1, (d.total - prev) / (q.at - prev))) : 1; s += `<g class="pl" data-k="ms" data-a="${q.art}" tabindex="0" role="button" aria-label="${esc(q.name)}"><g transform="translate(${f1(x)} ${f1(y)}) scale(${f1(k * 100) / 100})"><g class="gr" style="--d:${f1(.8 + i * .1)}s">${icon(q.art, st, pc)}</g></g>${st === "next" ? `<g class="sl1 fd" style="--d:1.5s">${T(x, y - 78 * k, HIDE ? MASK : Math.round(pc * 100) + "%", m ? 12 : 14, "#fff3d8", 600)}</g>` : ""}${hit(x - 34 * k, y - 84 * k, 68 * k, 88 * k)}</g>`; }); return s; },
     draw: (h, x, y, w) => {
       const i = seen[h.n] = (seen[h.n] ?? -1) + 1, k = Math.sqrt(Math.max(0, h.value) / maxV), [art, top] = growing(h, i, x, y, k, w, m), a = actionInfo(h.action), idx = TIPW.indexOf(h), storm = h.gain !== null && h.gain < -.2 && h.value > 0;
-      const bw = m ? 40 : 50, p = h.target > 0 ? h.weight / h.target : 0, over = p > 1.1, by = y + (m ? 33 : 39);
+      const bw = m ? 40 : 50, p = h.target > 0 ? h.weight / h.target : 0, over = p > 1.1, by = y + (m ? 50 : 57), gc = h.gain >= 0 ? (SKYLIGHT ? "#0b4a26" : "#a9e0bc") : (SKYLIGHT ? "#8a1f0e" : "#ffb9a3");
       return `<g class="pl" data-k="w" data-i="${idx}" tabindex="0" role="button" aria-label="${esc(h.ticker)} มูลค่า ${usd(h.value)}${a ? " ควร" + a.t : ""}"><!--g-->${art}</g>${storm ? drizzle(x, top - (m ? 10 : 14), m ? .62 : .85) : ""}`
-        + T(x, y + (m ? 15 : 18), esc(h.ticker.replace(/^BKK:/, "")), m ? 12.5 : 14.5, "#f4efe1", 600) + T(x, y + (m ? 27 : 32), h.value > 0 ? usd(h.value) : "รอปลูก", m ? 10.5 : 12, "#b9c2b5")
+        + T(x, y + (m ? 15 : 18), esc(h.ticker.replace(/^BKK:/, "")), m ? 12.5 : 14.5, "#f4efe1", 600) + T(x, y + (m ? 29.5 : 34), h.value > 0 ? usd(h.value) : "รอปลูก", m ? 10.5 : 13, "#b9c2b5") + (h.value > 0 && h.gain !== null ? T(x, y + (m ? 43.5 : 50), sgn(h.gain * 100, 0), m ? 10.5 : 13, gc, 500) : "")
         + (h.target > 0 ? `<rect x="${f1(x - bw / 2)}" y="${by}" width="${bw}" height="2.6" rx="1.3" fill="${C.ivory}" opacity=".16"/><rect x="${f1(x - bw / 2)}" y="${by}" width="${f1(bw * Math.min(1, p))}" height="2.6" rx="1.3" fill="${over ? C.gold : "#8fc3a0"}"/>` : "")
-        + (a ? tick(h, x + h.ticker.replace(/^BKK:/, "").length * (m ? 4.4 : 5.1) + (m ? 11 : 14), y + (m ? 11 : 13), m) : "") + hit(x - w / 2 + 2, top - 8, w - 4, y - top + 52) + `</g>`;
+        + (a ? tick(h, x + h.ticker.replace(/^BKK:/, "").length * (m ? 4.7 : 5.5) + (m ? 11 : 14), y + (m ? 11 : 13), m) : "") + hit(x - w / 2 + 2, top - 8, w - 4, y - top + (m ? 60 : 70)) + `</g>`;
     },
     front: (W, sy, H) => {
       const wd = (m ? 16 : 20) + 26 * Math.min(1, Math.sqrt(mo / 500)), a = m ? 4 : 6, l = m ? 62 : 120, n = mo > 0 ? Math.max(2, Math.min(m ? 7 : 14, Math.round(mo / (m ? 12 : 8)))) : 0;
@@ -1187,6 +1202,59 @@ function tipIncome() {
   return `<h4>ลำธารปันผล ${usd2(d.incMo)}/เดือน</h4>${d.incTh ? `<div class="tr"><span>เป็นเงินบาท</span><b>≈ ${thb(d.incTh)}</b></div>` : ""}<div class="tr"><span>หลังภาษี ณ ที่จ่าย (ประมาณ)</span><b>${usd2(d.incNet)}</b></div><div class="tr"><span>ต่อปี</span><b>${usd((d.incMo || 0) * 12)}</b></div><div class="tz">ใครเติมน้ำมากสุด (ต่อเดือน)</div>${rows}<p>อัตราปันผลจาก CNBC คิดจากเงินปันผลต่อปีล่าสุด JEPQ/JEPI จ่ายรายเดือนและยอดเปลี่ยนทุกเดือน</p>`;
 }
 let WFROM = "";
+/* ---------- รายละเอียดเพิ่ม: ราคา รอบล่าสุด และเส้นราคา 1 ปี (มาจากแท็บ cafe_feed) ---------- */
+let HIST = {".SPX":[6929.94,6858.47,6966.28,6940.01,6915.61,6939.03,6932.3,6836.17,6909.51,6878.88,6740.02,6632.19,6506.48,6368.85,6582.69,6816.89,7126.06,7165.08,7230.12,7398.93,7408.5,7473.47,7580.06,7383.74,7431.46,7500.58,7354.02,7483.24,7575.39,7457.69,7411.98,7489.72,7757.64,7785.76,7674.37,7711.76,7718.6,7656.98,7650.5,7743.41,7722.72,7811.54,7659.44,7623.68,7580.07,7376.86,7561.67,6910.39,7297.49,7297.07,7066.17,7301.33],"THB=":[31.05,31.46,31.45,31.39,31.2,31.55,31.51,31.06,31.09,31.14,31.64,32.3,32.88,32.47,32.61,32.18,32.11,32.31,32.49,32.18,32.58,32.68,32.55,32.7,32.85,32.88,33.35,33.3,33.26,33.61,33.68,33.5,33.03,33.12,33.02,33.08,32.9,33.02,33.3,33.35,33.48,33.53,33.42,33.75,33.7,33.53,33.85,34.02,33.92,33.97,33.92,34.24],"GOLD":[89.71,85.74,89.23,90.71,98.61,96.01,98.06,99.61,100.88,104.14,101.97,99.28,89.07,89.34,92.48,94.21,96.04,93.34,91.21,93.49,89.98,89.21,89.93,85.42,83.32,83.44,80.61,81.54,81.29,79.45,80.19,80.14,85.95,86.58,91.32,88.2,87.73,86.0,86.59,84.89,82.05,82.99,82.46,79.13,76.83,80.41,76.7,69.71,72.16,74.87,73.58,72.12],"VT":[142.5,142.1,144.59,144.93,145.2,145.45,146.46,146.34,147.95,147.84,141.93,139.52,136.32,134.62,139.37,144.98,150.84,150.34,151.44,155.18,153.52,155.57,158.12,153.68,156.29,157.66,153.95,156.17,157.63,154.78,154.2,155.86,161.3,162.25,160.77,161.01,161.73,159.94,158.55,160.03,159.13,159.83,156.82,155.9,155.33,151.73,155.3,142.08,149.84,150.86,146.11,148.24],"BRK.B":[498.3,496.85,499.1,493.29,478.97,480.53,508.09,497.55,498.2,504.95,498.98,490.03,480.94,468.49,477.35,479.9,474.58,469.32,473.01,475.94,482.7,486.38,474.48,488.13,489.25,489.46,498.66,507.78,493.71,490.91,494.93,511.54,521.8,504.03,495.82,505.0,506.03,510.37,509.77,505.48,502.65,515.62,532.02,542.19,542.49,570.89,592.94,570.0,580.79,581.95,560.72,576.17],"NVDA":[190.53,188.85,184.86,186.23,187.67,191.13,185.41,182.81,189.82,177.19,177.82,180.25,172.7,167.52,177.39,188.63,201.68,208.27,198.45,215.2,225.32,215.33,211.14,205.1,205.19,210.69,192.53,194.83,210.96,202.81,206.84,200.75,223.96,225.16,214.72,217.55,230.36,218.29,222.27,225.07,233.95,229.28,214.13,210.96,204.64,186.64,162.85,125.53,150.72,138.81,127.53,141.22],"GOOGL":[313.51,315.15,328.57,330.0,327.93,338.0,322.86,305.72,314.98,311.76,298.52,302.28,301.0,274.34,295.77,317.24,341.68,344.4,385.69,400.8,396.78,382.97,380.34,368.53,359.68,368.03,337.39,359.91,357.18,346.77,319.74,356.13,354.3,345.9,344.82,346.59,338.46,338.5,349.54,343.92,343.5,351.66,340.59,320.21,279.84,284.78,295.77,265.29,274.72,285.39,268.85,282.49],"AMZN":[232.52,226.5,247.38,239.12,239.16,239.3,210.32,198.79,210.11,210.0,213.21,207.67,205.37,199.34,209.77,238.38,250.56,263.99,268.26,272.68,264.14,266.32,270.64,246.03,238.55,244.39,232.69,242.67,245.34,247.23,232.11,271.58,274.48,262.65,258.63,266.43,258.51,256.78,253.71,249.67,251.52,262.43,250.0,248.0,240.35,259.3,266.66,246.82,254.12,254.52,252.39,264.38],"TSM":[302.84,319.61,323.63,342.4,334.87,330.56,348.85,366.36,370.54,374.58,338.89,338.31,329.24,326.74,339.04,370.6,370.5,402.46,397.67,411.68,404.35,404.52,418.45,415.17,423.93,462.12,432.35,434.16,434.11,398.37,403.41,404.25,420.04,426.35,418.95,417.52,428.91,433.24,434.67,450.61,472.78,453.31,412.61,418.51,406.13,375.44,398.73,318.71,353.67,358.41,330.97,355.06],"PLTR":[188.71,167.86,177.49,170.96,169.6,146.59,135.9,131.41,135.24,137.19,157.16,150.95,150.68,143.06,148.46,128.06,146.39,143.09,144.07,137.8,133.99,136.88,156.54,135.53,127.99,128.47,112.93,129.3,126.79,132.38,122.92,123.06,172.01,174.04,179.94,186.29,174.33,167.23,177.64,189.67,188.75,209.05,186.03,196.75,184.11,160.38,167.99,143.49,172.25,177.92,179.83,204.26],"TSLA":[475.19,438.07,445.01,437.5,449.06,430.41,411.11,417.44,411.82,402.51,396.73,391.2,367.96,361.83,360.59,348.95,400.62,376.3,390.82,428.35,422.24,426.01,435.79,391.0,406.43,400.49,379.71,393.45,407.76,380.84,313.03,311.21,328.58,342.27,362.86,348.75,354.08,365.44,364.27,372.11,370.59,382.7,354.72,372.22,399.81,358.22,390.22,345.82,400.45,410.65,349.17,393.33],"LLY":[1077.75,1080.36,1063.56,1038.4,1064.29,1037.15,1058.18,1040.0,1009.52,1051.99,990.33,985.08,906.7,878.24,935.58,939.47,927.03,883.96,963.33,948.45,1004.92,1065.0,1105.0,1131.42,1133.0,1098.57,1208.12,1213.91,1188.58,1179.11,1196.03,1148.84,1185.71,1180.16,1255.4,1174.61,1149.36,1115.7,1152.93,1183.46,1142.85,1179.27,1257.03,1273.46,1417.54,1354.0,1443.5,1347.11,1392.38,1424.07,1374.86,1315.0],"SCHD":[27.64,27.73,28.55,28.9,29.14,29.82,31.47,31.61,31.61,31.77,31.13,30.8,30.39,30.44,30.56,30.56,31.05,31.2,31.86,31.62,31.72,32.83,32.5,32.3,32.82,31.86,32.09,32.39,32.4,32.91,33.29,33.47,33.9,34.52,35.11,34.9,34.8,34.12,33.68,33.21,32.72,33.04,34.35,35.27,35.78,35.17,36.12,33.94,35.67,35.71,34.02,34.19],"JEPI":[58.02,57.32,58.25,58.41,58.38,58.56,59.11,59.31,59.49,59.88,58.09,57.09,56.09,55.55,56.45,57.54,57.79,57.32,56.82,55.96,55.89,56.33,56.04,55.52,56.04,56.1,56.16,56.71,56.76,56.55,56.8,57.43,57.58,58.02,57.92,57.79,57.22,56.65,56.24,56.76,56.1,56.77,57.04,56.85,57.56,56.43,57.96,54.25,56.73,56.76,55.23,56.24],"WMT":[111.74,112.76,114.53,119.7,117.73,119.14,131.18,133.89,122.99,127.95,123.8,126.52,119.02,122.89,125.79,126.77,127.5,129.92,131.6,130.43,131.45,120.27,115.75,118.88,121.04,117.18,115.69,111.84,113.9,114.24,109.47,111.2,111.85,115.27,103.7,103.09,107.14,107.15,106.73,107.98,104.26,111.35,118.81,119.89,123.51,125.52,128.09,127.95,133.16,126.76,124.17,121.78],"JEPQ":[59.34,58.09,59.16,58.92,59.22,59.43,58.05,57.51,58.15,58.04,56.85,56.56,55.76,54.13,55.59,57.62,58.66,58.99,58.86,59.61,59.77,60.21,61.15,58.9,59.86,61.34,59.42,59.39,60.51,58.51,57.96,58.25,59.74,60.53,59.84,60.15,59.87,59.78,60.24,61.24,61.04,61.09,58.81,58.43,57.58,54.34,56.19,50.84,53.93,53.73,52.86,55.09],"RKLB":[70.65,75.99,84.85,96.3,88.9,80.07,72.32,67.44,70.86,69.1,70.11,68.41,67.23,60.93,67.73,68.05,84.8,79.68,78.81,105.47,124.77,135.76,143.48,110.08,102.39,107.24,84.54,100.46,81.04,67.62,63.91,64.95,82.83,80.25,72.57,64.39,64.26,62.95,64.57,73.95,73.92,68.21,50.84,52.6,54.73,53.07,61.53,45.42,50.91,55.93,55.84,59.93],"SNDK":[31.26,34.41,47.18,51.7,59.23,72.03,74.74,78.32,81.25,79.42,65.92,82.7,88.71,76.98,87.7,106.47,115.12,123.74,148.38,195.29,175.95,184.84,211.87,194.92,247.51,273.09,261.34,218.13,239.49,169.35,179.57,151.85,151.53,205.14,199.51,185.62,217.5,204.17,223.98,222.23,215.0,197.73,162.41,154.75,143.86,104.38,110.63,79.24,85.04,102.46,85.59,92.32]}, QUO = {};
+const TH_WHY = {
+  GOLD: ["Physical gold", "ทองคำแท่ง 96.5% ที่ซื้อผ่าน YLG หน่วยเป็นบาททอง ตีราคาด้วยราคารับซื้อคืนของสมาคมค้าทองคำ ช่วยพยุงพอร์ตตอนหุ้นลง"],
+  VT: ["Vanguard Total", "กองทุนหุ้นทั้งโลกราว 10,000 บริษัท ใครเป็นผู้ชนะในอนาคตก็เข้ามาอยู่ในกองเอง"],
+  "BRK.B": ["Buffett's", "บริษัทของ Buffett มีทั้งประกัน รถไฟ ไฟฟ้า และหุ้นก้อนใหญ่ เงินสดเยอะ จึงนิ่งกว่าตลาด"],
+  NVDA: ["GPUs and", "ผู้ผลิตชิป GPU และซอฟต์แวร์ CUDA ที่ศูนย์ข้อมูล AI ทั่วโลกใช้"],
+  GOOGL: ["Search, You", "Search, YouTube, Android และ Google Cloud เงินจากโฆษณาหนุนการโตของ Cloud กับ AI"],
+  AMZN: ["Online retail", "ค้าปลีกออนไลน์ คลาวด์ AWS และโฆษณา โดยกำไรหลักมาจาก AWS"],
+  TSM: ["Makes the", "โรงงานผลิตชิปขั้นสูงสุดให้ Apple, Nvidia, AMD และอีกหลายบริษัท"],
+  PLTR: ["Data and AI", "ซอฟต์แวร์ข้อมูลและ AI ให้รัฐบาลกับองค์กร โตเร็วแต่ราคาแพงมาก"],
+  TSLA: ["EVs, energy", "รถไฟฟ้า แบตเตอรี่ และรถไร้คนขับ ราคาขึ้นกับความหวังมากกว่ากำไรวันนี้"],
+  LLY: ["Eli Lilly", "ยาเบาหวานและยาลดน้ำหนัก (Mounjaro, Zepbound) ที่ยังโตแรง"],
+  SCHD: ["Schwab US", "กองทุนหุ้นปันผลสหรัฐคุณภาพดี ช่วยถ่วงกับหุ้นเติบโต"],
+  JEPI: ["S&P 500 income", "กองทุนรายได้จากหุ้น S&P 500 เหวี่ยงน้อยกว่าตลาด จ่ายเงินทุกเดือน"],
+  WMT: ["World's largest", "ค้าปลีกใหญ่ที่สุดในโลก โตช้าแต่สม่ำเสมอ คนยังซื้อของแม้เศรษฐกิจแย่"],
+  JEPQ: ["CASH COW", "ตัวทำเงินสดของพอร์ต จ่ายทุกเดือนจากหุ้น Nasdaq-100 บวกค่าขายออปชัน แลกกับการขึ้นได้จำกัดตอนตลาดวิ่งแรง"],
+  "BKK:PTT": ["PTT: Thailand", "กลุ่มพลังงานแห่งชาติ (ก๊าซ โรงกลั่น ปิโตรเคมี) ปันผลสูง กำไรขึ้นลงตามรอบราคาพลังงาน"],
+  RKLB: ["Rocket Lab", "ยิงดาวเทียมขนาดเล็ก สร้างยานอวกาศ และกำลังพัฒนาจรวด Neutron ยังไม่มีกำไร"],
+  SNDK: ["Sandisk", "หน่วยความจำ NAND กำไรขึ้นลงตามราคาหน่วยความจำ ต้องเช็กรอบเสมอ"]
+};
+const whyOf = h => { const t = TH_WHY[h.ticker]; return t && (!h.why || h.why.startsWith(t[0])) ? t[1] : h.why; };
+const sgn = (v, d = 1) => (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(d) + "%";
+const px = h => h.price == null ? "–" : h.ticker === "GOLD" && QUO.THB ? (Math.round(h.price * QUO.THB / 50) * 50).toLocaleString("en-US") + " บาท" : "$" + h.price.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const cst = h => !h.cost ? "–" : HIDE ? MASK : h.ticker === "GOLD" && QUO.THB ? Math.round(h.cost * QUO.THB).toLocaleString("en-US") + " บาท" : "$" + h.cost.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const chgOf = h => QUO[h.ticker] ?? QUO[h.ticker.replace("BKK:", "") + "-TH"] ?? (h.ticker === "GOLD" ? QUO["XAU="] : undefined);
+function spark(h, W = 240, H = 52) {
+  const a = HIST[h.ticker]; if (!a || a.length < 8) return "";
+  const lo = Math.min(...a), hi = Math.max(...a), X = i => 2 + (W - 8) * i / (a.length - 1), Y = v => 5 + (H - 10) * (1 - (v - lo) / (hi - lo || 1)), r = (a[a.length - 1] / a[0] - 1) * 100, k = h.ticker === "GOLD" ? null : h.cost, c = k && k > lo && k < hi ? Y(k) : null, pos = Math.round((a[a.length - 1] - lo) / (hi - lo || 1) * 100);
+  return `<figure class="sp"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="ราคา 1 ปี ${sgn(r)}">${c ? `<line x1="0" x2="${W}" y1="${f1(c)}" y2="${f1(c)}" class="ck"/>` : ""}<path d="${a.map((v, i) => (i ? "L" : "M") + f1(X(i)) + " " + f1(Y(v))).join("")}"/></svg><figcaption><span>${h.ticker === "GOLD" ? "ทองโลก " : ""}1 ปี <b class="${r >= 0 ? "up" : "down"}">${sgn(r)}</b></span><span>อยู่ที่ ${pos}% ของช่วงต่ำถึงสูง</span>${c ? `<span class="ckl">เส้นประ = ทุนของคุณ</span>` : ""}</figcaption></figure>`;
+}
+/* แผนที่เงิน: พื้นที่ = จำนวนเงิน สี = กำไรหรือขาดทุน */
+function treemap(d) {
+  const el = $("tm"); if (!el) return; const cash = Math.max(0, d.cash), it = d.holdings.filter(h => h.value > 0).map(h => ({ t: h.ticker.replace("BKK:", ""), k: h.ticker, v: h.value, g: h.gain, w: h.weight })); if (cash) it.push({ t: "เงินสด", v: cash, g: null, w: cash / d.total }); it.sort((a, b) => b.v - a.v);
+  const W = el.clientWidth || 340, H = W < 480 ? 340 : 380, S = W * H / it.reduce((a, x) => a + x.v, 0); let x = 0, y = 0, w = W, h = H, q = it.map(o => ({ o, a: o.v * S })), out = [];
+  while (q.length) { const s = Math.min(w, h); let row = [q[0]], best = 1e9; const worst = r => { const t = r.reduce((a, c) => a + c.a, 0), l = t / s; return Math.max(...r.map(c => Math.max(l / (c.a / l), c.a / l / l))); }; best = worst(row); let i = 1; while (i < q.length) { const n = worst([...row, q[i]]); if (n > best) break; row.push(q[i]); best = n; i++; } q = q.slice(row.length); const t = row.reduce((a, c) => a + c.a, 0), l = t / s; let p = 0; row.forEach(c => { const z = c.a / l; out.push(w >= h ? [c.o, x, y + p, l, z] : [c.o, x + p, y, z, l]); p += z; }); if (w >= h) { x += l; w -= l; } else { y += l; h -= l; } }
+  el.style.height = H + "px";
+  el.innerHTML = out.map(([o, a, b, c, e]) => { const g = o.g == null ? 0 : Math.max(-1, Math.min(1, o.g / .4)), big = c > 74 && e > 58, mid = c > 44 && e > 30, col = o.g == null ? "var(--card2)" : `color-mix(in srgb,${g < 0 ? "var(--dn)" : "var(--up)"} ${Math.round(12 + Math.abs(g) * 38)}%,var(--card))`; return `<button type="button" ${o.k ? `data-c="card-${esc(o.k)}"` : "disabled"} style="left:${f1(a)}px;top:${f1(b)}px;width:${f1(c - 2)}px;height:${f1(e - 2)}px;background:${col}!important" title="${esc(o.t)} ${(o.w * 100).toFixed(1)}%${o.g == null ? "" : " กำไร/ขาดทุน " + sgn(o.g * 100)}">${mid ? `<b>${esc(o.t)}</b>` : ""}${big ? `<span>${(o.w * 100).toFixed(1)}%</span>${o.g == null ? "" : `<em>${sgn(o.g * 100)}</em>`}` : ""}</button>`; }).join("");
+  const win = it.filter(o => o.g > 0), lose = it.filter(o => o.g < 0), top3 = it.filter(o => o.k).slice(0, 3);
+  $("tmc").textContent = `3 ตัวแรก (${top3.map(o => o.t).join(", ")}) รวม ${Math.round(top3.reduce((a, o) => a + o.w, 0) * 100)}% ของพอร์ต กำไร ${win.length} ตัว ขาดทุน ${lose.length} ตัว`;
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-c]"); if (!b) return; const c = document.getElementById(b.dataset.c); if (c) { c.scrollIntoView({ behavior: "smooth", block: "center" }); c.classList.remove("flash"); void c.offsetWidth; c.classList.add("flash"); } });
+function readFeed(R) {
+  const n = {}, q = {}; R.forEach(r => { if (r[0] === "H" && r[1] && r[2]) { const a = String(r[2]).split("|").map(Number); if (a.length > 8 && a.every(v => v > 0)) n[r[1]] = a; } });
+  R.filter(r => r[0] === "Q").forEach(r => String(r[2] || "").replace(/^[\s\S]*?"?FormattedQuote"?:\[/, "").split(/\},\s*\{/).forEach(b => { const m = b.replace(/"?ExtendedMktQuote"?:\{[^{}]*\}/, ""), g = k => (m.match(new RegExp("(?:^|[,{])\\s*\"?" + k + '"?:"([^"]*)"')) || [])[1], s = g("symbol"); if (!s) return; const c = g("change_pct") || ""; q[s] = /UNCH/.test(c) ? 0 : num(c); if (s === "THB=") q.THB = num(g("last")) || q.THB; }));
+  if (Object.keys(n).length) HIST = n; if (Object.keys(q).length > 5) QUO = q; return Object.keys(n).length > 5 && Object.keys(q).length > 5;
+}
+async function loadDetail() {
+  const u = CONFIG.sheetCsvUrl.replace("gid=3001", "gid=3030"); if (u === CONFIG.sheetCsvUrl) return;
+  for (let i = 0; i < 8; i++) { try { const t = await (await fetch(u + "&t=" + Date.now(), { cache: "no-store" })).text(); const R = parseCSV(t); if (R.length > 200 && readFeed(R)) { store.set("nitisu-detail", { h: HIST, q: QUO }); if (WD) render(WD, WFROM); return; } } catch (e) { } await sleep(1200 + i * 700); }
+}
+const OPENC = new Set(); document.addEventListener("toggle", e => { const t = e.target; if (t.classList && t.classList.contains("cd")) t.open ? OPENC.add(t.dataset.t) : OPENC.delete(t.dataset.t); }, true);
+document.addEventListener("click", e => { const b = e.target.closest("[data-c],[data-go]"); if (!b) return; const c = document.getElementById(b.dataset.c || b.dataset.go), d = c && c.querySelector("details"); if (d) d.open = true; }, true);
 function render(d, from) {
   WD = d; WFROM = from;
   const hs = d.holdings.slice().sort((a, b) => a.n - b.n);
@@ -1220,14 +1288,15 @@ function render(d, from) {
       <em class="${Math.abs(gap) < .03 ? "up" : "down"}">${(l.actual * 100).toFixed(1)}% (${gap >= 0 ? "+" : "−"}${Math.abs(gap * 100).toFixed(1)})</em></div>`;
   }).join("");
 
+  treemap(d);
   $("cards").innerHTML = hs.map(h => {
     const a = actionInfo(h.action), z = CONFIG.zones[h.n] || { name: h.layer };
     const m = Math.max(h.target, h.weight, .01) * 1.25;
-    return `<div class="pc" id="card-${esc(h.ticker)}"><div class="h"><h3>${esc(h.ticker)}</h3>${a ? `<span class="badge" style="--bc:${a.c}">${a.t} ${h.delta ? (h.delta > 0 ? "+" : "−") + usd(Math.abs(h.delta)) : ""}</span>` : `<span class="badge" style="--bc:#7a8a76">ปล่อยให้โต</span>`}</div>
+    return `<div class="pc" id="card-${esc(h.ticker)}"><div class="h"><h3>${esc(h.ticker.replace("BKK:", ""))}</h3>${a ? `<span class="badge" style="--bc:${a.c}">${a.t} ${h.delta ? (h.delta > 0 ? "+" : "−") + usd(Math.abs(h.delta)) : ""}</span>` : `<span class="badge" style="--bc:#7a8a76">ปล่อยให้โต</span>`}</div>
       <div class="n"><span>${esc(z.name)}</span><span>มูลค่า <b>${usd(h.value)}</b></span>${h.gain !== null ? `<span class="${h.gain >= 0 ? "up" : "down"}">${h.gain >= 0 ? "+" : "−"}${Math.abs(h.gain * 100).toFixed(1)}%</span>` : ""}</div>
       <div class="w" title="สัดส่วนจริงเทียบเป้า"><i style="width:${h.weight / m * 100}%"></i><u style="left:${h.target / m * 100}%"></u></div>
       <div class="n"><span>จริง ${(h.weight * 100).toFixed(1)}%</span><span>เป้า ${(h.target * 100).toFixed(1)}%</span></div>
-      <p>${esc(h.why)}</p><a class="cfl" href="https://tansuniti98-hue.github.io/nitisu-garden/cafe.html#${encodeURIComponent(h.ticker)}">อ่านข่าวที่สภากาแฟ</a></div>`;
+      <details class="cd" data-t="${esc(h.ticker)}"${innerWidth > 640 || OPENC.has(h.ticker) ? " open" : ""}><summary>ราคา ทุน และเหตุผลที่ถือ</summary>${spark(h)}<div class="fa"><div>ราคา<b>${px(h)}</b></div><div>ทุนเฉลี่ย<b>${cst(h)}</b></div><div>กำไร<b class="${h.gain >= 0 ? "up" : "down"}">${h.gain !== null && h.cost ? signUsd((h.price - h.cost) * h.shares) : "–"}</b></div><div>รอบล่าสุด<b>${chgOf(h) == null ? "–" : sgn(chgOf(h), 2)}</b></div><div>${h.ticker === "GOLD" ? "บาททอง" : "จำนวนหุ้น"}<b>${HIDE ? MASK : h.shares ? h.shares.toLocaleString("en-US", { maximumFractionDigits: 3 }) : "–"}</b></div><div>ปันผลต่อปี<b>${h.inc > 0 ? usd(h.inc) : "–"}</b></div></div><p>${esc(whyOf(h))}</p>${h.ticker === "GOLD" && !h.shares ? `<p class="gnote">กรอกน้ำหนักทองกับต้นทุนในชีต Settings ช่อง B28 และ B29 แล้วต้นนี้จะโตขึ้นเอง</p>` : ""}<a class="cfl" href="https://tansuniti98-hue.github.io/nitisu-garden/cafe.html#${encodeURIComponent(h.ticker)}">อ่านข่าวที่สภากาแฟ</a></details></div>`;
   }).join("");
 }
 
@@ -1318,12 +1387,13 @@ function tipWealth(el) {
   const a = actionInfo(h.action), z = CONFIG.zones[h.n] || { name: h.layer }, m = Math.max(h.target, h.weight, .01) * 1.25;
   return `<h4>${esc(h.ticker)}</h4><div class="tz">${esc(z.name)}</div>
     <div class="tr"><span>มูลค่า</span><b>${usd(h.value)}</b></div>
+    <div class="tr"><span>ราคา${h.ticker === "GOLD" ? "ต่อบาททอง" : ""}</span><b>${px(h)}${chgOf(h) == null ? "" : ` <span class="${chgOf(h) >= 0 ? "up" : "down"}">${sgn(chgOf(h), 2)}</span>`}</b></div>${h.cost ? `<div class="tr"><span>ทุนเฉลี่ย</span><b>${cst(h)}</b></div>` : ""}
     ${h.gain !== null ? `<div class="tr"><span>กำไร/ขาดทุน</span><b class="${h.gain >= 0 ? "up" : "down"}">${h.gain >= 0 ? "+" : "−"}${Math.abs(h.gain * 100).toFixed(1)}%</b></div>` : ""}
     ${h.inc > 0 ? `<div class="tr"><span>ปันผล / เดือน</span><b>${usd2(h.inc / 12)}</b></div>` : ""}
     <div class="tr"><span>สัดส่วน จริง / เป้า</span><b>${(h.weight * 100).toFixed(1)}% / ${(h.target * 100).toFixed(1)}%</b></div>
     <div class="w"><i style="width:${h.weight / m * 100}%"></i><u style="left:${h.target / m * 100}%"></u></div>
     <div class="tr"><span>ตอน rebalance</span><b>${a ? a.t + (h.delta ? " " + (h.delta > 0 ? "+" : "−") + usd(Math.abs(h.delta)) : "") : "ปล่อยให้โต"}</b></div>
-    ${h.why ? `<p>${esc(h.why.length > 140 ? h.why.slice(0, 140) + "…" : h.why)}</p>` : ""}<button type="button" data-go="card-${esc(h.ticker)}">ดูการ์ดเต็ม</button><a class="cfl" href="https://tansuniti98-hue.github.io/nitisu-garden/cafe.html#${encodeURIComponent(h.ticker)}">อ่านข่าวที่สภากาแฟ</a>`;
+    ${spark(h, 280, 46)}<p>${esc(whyOf(h))}</p><button type="button" data-go="card-${esc(h.ticker)}">ดูการ์ดเต็ม</button><a class="cfl" href="https://tansuniti98-hue.github.io/nitisu-garden/cafe.html#${encodeURIComponent(h.ticker)}">อ่านข่าวที่สภากาแฟ</a>`;
 }
 function tipCareer(el) {
   const k = el.dataset.k;
@@ -1392,9 +1462,10 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 function show(rows, from) { try { render(parse(rows), from); return true; } catch (e) { return false; } }
 function cshow(rows, from) { try { CTASKS = parseCareer(rows); cfrom = from; renderCareer(); return true; } catch (e) { return false; } }
 const FEEDS = [
-  { key: "nitisu-wealth", url: CONFIG.sheetCsvUrl, apply: show, el: "src", snap: SNAPSHOT, snapLabel: "ข้อมูลสำรองในไฟล์ (21 ธ.ค. 2026)" },
+  { key: "nitisu-wealth", url: CONFIG.sheetCsvUrl, apply: show, el: "src", snap: SNAPSHOT, snapLabel: "ข้อมูลสำรองในไฟล์ (25 ธ.ค. 2026)" },
   { key: "nitisu-career", url: CONFIG.career.sheetCsvUrl, apply: cshow, el: "csrc", snap: CAREER_SNAPSHOT, snapLabel: "ข้อมูลสำรองในไฟล์ (19 ธ.ค. 2026)" }
 ];
+{ const c = store.get("nitisu-detail"); if (c && c.h && c.q) { HIST = c.h; QUO = c.q; } }
 FEEDS.forEach(f => {
   f.t = 0; f.last = ""; f.mcp = false;
   const c = store.get(f.key);
@@ -1421,7 +1492,7 @@ async function pull(f) {
   if (!f.t && !f.mcp) $(f.el).textContent = f.base + " · โหลดข้อมูลสดไม่สำเร็จ จะลองใหม่ทุก 5 นาที";
 }
 const refreshAll = () => FEEDS.forEach(pull);
-refreshAll();
+refreshAll(); loadDetail(); setInterval(() => { if (!document.hidden) loadDetail(); }, 20 * 60 * 1000);
 setInterval(() => { if (!document.hidden) refreshAll(); }, 5 * 60 * 1000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden && FEEDS.some(f => Date.now() - f.t > 60 * 1000)) refreshAll(); });
 
