@@ -5,9 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ห้องเรียนของ Nitisu · หลักสูตร Data/BI สายลงทุน</title>
 <meta name="claude:search" content="Self-study tutor site for a 28-lesson course toward a Data/BI analyst role: Excel, Power BI, DAX, SQL, Power Automate, AI, finance metrics, Python and CV. Each lesson has explanations, music analogies, worked examples, common mistakes, quizzes with reveal answers and a saved checklist. Cozy garden style with a lesson sidebar, progress tracking and diagrams. Like an online course syllabus or e-learning notebook.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="data/icon-192.png">
+<link rel="apple-touch-icon" href="data/icon-180.png">
+<meta name="theme-color" content="#16322b">
+<link href="data/plex.css" rel="stylesheet">
 <script>
 /* ช่วงของวันตามนาฬิกาเครื่อง: เช้า 05:30 · กลางวัน 10:00 · เย็น 16:30 · กลางคืน 18:45 */
 let SKY="night",SKYLIGHT=false;
@@ -373,7 +375,7 @@ input,textarea,select{font:400 var(--t2) var(--f-text)}
 .ob.r{border-color:var(--good)!important;background:color-mix(in srgb,var(--good) 12%,transparent)!important}.ob.r i{border:0;background:var(--good);clip-path:polygon(14% 52%,0 66%,38% 100%,100% 24%,86% 10%,38% 70%);border-radius:0}.ob.w{border-color:var(--bad)!important;background:color-mix(in srgb,var(--bad) 10%,transparent)!important}.ob.w i{border:0;background:var(--bad);border-radius:0;clip-path:polygon(16% 0,50% 34%,84% 0,100% 16%,66% 50%,100% 84%,84% 100%,50% 66%,16% 100%,0 84%,34% 50%,0 16%)}
 .fb:not(:empty){margin-top:16px;padding:14px 16px;border-radius:12px;background:color-mix(in srgb,var(--bad) 9%,transparent)}.fb.ok:not(:empty){background:color-mix(in srgb,var(--good) 11%,transparent)}.fb p{margin:0}.fb b{color:var(--bad);margin-right:4px}.fb.ok b{color:var(--good)}.fb .mut{margin-top:4px}
 .tx{background:none!important;border:0!important;padding:0!important;min-height:44px!important;color:var(--gold)!important;font:500 var(--t2)/1.5 var(--f-text)!important;text-decoration:underline;text-underline-offset:4px;cursor:pointer;display:inline-flex;align-items:center;text-align:left}.askbox .mut .tx{min-height:32px!important;margin-left:6px}
-.num{display:flex;gap:10px}.num input,#syncOut{flex:1;min-width:0;max-width:260px;min-height:48px;border-radius:12px;border:1px solid var(--line2);background:var(--card);color:var(--ink);padding:0 16px;font:500 var(--t3) var(--f-text)}#syncOut{display:block;max-width:none;width:100%;margin-top:10px;font-size:var(--t1)}#syncOut[hidden]{display:none}
+.num{display:flex;gap:10px}.num input{flex:1;min-width:0;max-width:260px;min-height:48px;border-radius:12px;border:1px solid var(--line2);background:var(--card);color:var(--ink);padding:0 16px;font:500 var(--t3) var(--f-text)}button.btn-main:hover:not(:disabled){background:var(--ink)!important;border-color:var(--ink)!important;opacity:.9}.bk3{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:10px}#lkForm input{max-width:none;font-size:var(--t2)}.qrc{width:min(260px,100%);margin:16px 0 10px;background:#fff;border-radius:12px;padding:6px}.qrc svg{display:block;width:100%;height:auto}#qr[hidden]{display:none}
 .pt0{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;margin-top:22px;padding:14px 16px;border:1px solid var(--line2);border-radius:12px;text-decoration:none;color:var(--ink)}.pt0 b{font-weight:600}.pt0 span{color:var(--gold);text-decoration:underline;text-underline-offset:4px}
 .cta2{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;margin:20px 0 18px}.now .cta2 .btn-main{margin:0}.now .goal{margin:0 0 12px;color:var(--muted)}.goal b{color:var(--ink);font-weight:600}
 .wk2{margin:0 0 26px}.wk2 h2{font:600 var(--t3)/1.5 var(--f-display)!important;margin:0 0 4px}.wk2 a{display:flex;justify-content:space-between;gap:14px;align-items:center;min-height:48px;padding:8px 0;border-bottom:1px solid var(--line2);text-decoration:none;color:var(--ink);line-height:1.5}.wk2 a:hover{color:var(--gold)}.wk2 small{color:var(--muted);font-size:var(--t1);flex:none}
@@ -1440,9 +1442,10 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 /* ---------- เก็บความคืบหน้า (ในเบราว์เซอร์นี้) ---------- */
+let ONSAVE=null;
 const store={get(k,d){try{const v=localStorage.getItem("nitisu-learn-"+k);return v?JSON.parse(v):d}catch(e){return d}},
- set(k,v){try{localStorage.setItem("nitisu-learn-"+k,JSON.stringify(v))}catch(e){}}};
-let DONE=store.get("done",{}), CHECKS=store.get("checks",{}), SHEET={}, SHEET_AT=null;
+ set(k,v){const p=ONSAVE&&store.get(k,k==="last"?"":{});try{localStorage.setItem("nitisu-learn-"+k,JSON.stringify(v))}catch(e){}ONSAVE&&ONSAVE(k,p,v)}};
+let DONE=store.get("done",{}), CHECKS=store.get("checks",{}), SHEET=store.get("sheet",{}), SHEET_AT=null;
 const isDone=id=>!!DONE[id]||!!byId[id]?.done||SHEET[id]?.status==="เสร็จแล้ว";
 const checkPct=id=>{const l=byId[id],c=CHECKS[id]||{};const n=l.checklist.length;return n?Object.values(c).filter(Boolean).length/n:0};
 const stateOf=id=>isDone(id)?"done":(checkPct(id)>0||SHEET[id]?.status==="กำลังเรียน"?"doing":"todo");
@@ -1730,9 +1733,9 @@ function renderHome(){
  ${[1,2,3,4].map(p=>{const ls=ORDER.filter(l=>l.part===p),d=ls.filter(l=>isDone(l.id)).length;return `<details class="pt"${p===next.part?" open":""}><summary><b>${PARTS[p].name}</b><small>${d}/${ls.length} บท</small></summary>${ls.map(l=>{const st=stateOf(l.id);return `<a href="#${l.id}"${l===next?' class="on"':""}><span class="dot ${st}">${st==="done"?"✓":""}</span><span>${esc(l.title)}</span><small>${l.hours} ชม.</small></a>`}).join("")}</details>`}).join("")}
  <details class="pt alt"><summary><b>ไฟล์สำหรับทำตาม</b><small>โหลดไฟล์แรกไฟล์เดียวก็พอ</small></summary><div class="in">${dataHTML()}</div></details>
  ${main?`<details class="pt alt" id="cert"${location.hash==="#certs"?" open":""}><summary><b>เรื่องสอบ Cert</b><small>ไม่บังคับ</small></summary><div class="in"><p><b>${esc(main.name)}</b></p><p>${esc(main.why)}</p><p>${esc(main.how)}</p><p>${main.links.map(([a,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(a)}</a>`).join(" · ")}</p></div></details>`:""}
- <details class="pt alt"><summary><b>เรียนต่อบนอีกเครื่อง</b><small>มือถือ / คอม</small></summary><div class="in"><p>ความคืบหน้าเก็บอยู่ในเครื่องนี้เท่านั้น กดคัดลอกลิงก์แล้วเปิดในอีกเครื่อง ระบบจะรวมความคืบหน้าของสองเครื่องให้</p><button type="button" class="btn-main" id="syncBtn">คัดลอกลิงก์</button><input id="syncOut" readonly hidden aria-label="ลิงก์ความคืบหน้า"></div></details>
+ ${syncPanel()}
  <p class="fine" id="srcLine">${srcText()}</p>`;document.title="ห้องเรียนของ Nitisu";
- $("#syncBtn").onclick=async()=>{const u=await syncLink(),o=$("#syncOut");o.value=u;try{await navigator.clipboard.writeText(u);toast("คัดลอกแล้ว ส่งไปเปิดในอีกเครื่องได้เลย")}catch(e){o.hidden=false;o.select()}}}
+ wireSync()}
 
 const TAG={cert:["Cert","#d9b26a"],free:["ฟรี","#93a98a"],course:["คอร์ส","#8fa9b8"],doc:["คู่มือ","#a99bc0"]};
 function linksHTML(id){const ls=(typeof LINKS!=="undefined"&&LINKS[id])||[];if(!ls.length)return "";
@@ -1842,20 +1845,74 @@ function wireSQL(root){root.querySelectorAll(".sqx").forEach(d=>{const k=d.datas
   catch(e){out.innerHTML=`<p class="sqlerr">${esc(e.message)}</p>${/ไม่ได้|fetch|wasm/i.test(e.message)?`<p class="mut">ช่องตรวจ SQL ใช้ได้บนหน้าเว็บหลัก: <a href="https://tansuniti98-hue.github.io/nitisu-garden/learn.html${location.hash}">เปิดห้องเรียน</a></p>`:""}`}ck.disabled=false;ck.textContent="ตรวจ"};
  ck.onclick=run;ta.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key==="Enter"){e.preventDefault();run()}e.stopPropagation()})})}
 
-/* ย้ายความคืบหน้าไปอีกเครื่อง: ทุกอย่างอยู่ในลิงก์ ไม่ผ่านเซิร์ฟเวอร์ */
+/* ===== ความคืบหน้าเดียวกันทุกเครื่อง: เก็บในเครื่องก่อนเสมอ แล้วรวมกับที่เก็บกลางใน Google Sheet =====
+   รายการเดียวกันแก้จากสองเครื่อง ใช้อันที่แก้ทีหลัง (MT จำเวลาที่แก้) */
 const b64=u=>{let s="";u.forEach(x=>s+=String.fromCharCode(x));return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")},unb=s=>Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0));
 const pipe=async(u,S)=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(S)).arrayBuffer());
-async function syncLink(){const c={};for(const k in CARD){const x=CARD[k];c[k]=[x.b,Math.round(x.d/6e4),x.n,x.w,Math.round(x.t/6e4),x.ok]}
- const u=new TextEncoder().encode(JSON.stringify({d:DONE,h:CHECKS,s:STEP,q:c,l:LOG,k:KNOW,n:SEEN,x:SQLOK,a:store.get("last","")}));let t;try{t="z"+b64(await pipe(u,new CompressionStream("deflate-raw")))}catch(e){t="j"+b64(u)}
- return (/github\.io$/.test(location.hostname)?location.origin+location.pathname:"https://tansuniti98-hue.github.io/nitisu-garden/learn.html")+"#sync="+t}
-async function syncIn(t){const u=unb(t.slice(1)),o=JSON.parse(new TextDecoder().decode(t[0]==="z"?await pipe(u,new DecompressionStream("deflate-raw")):u)),N=x=>Number.isFinite(x),E=x=>Object.entries(x&&typeof x==="object"?x:{}),ints=a=>Array.isArray(a)?a.filter(x=>Number.isInteger(x)&&x>=0&&x<40):[];
- E(o.d).forEach(([k,v])=>{if(byId[k]&&v)DONE[k]=true});E(o.h).forEach(([k,v])=>{if(byId[k])E(v).forEach(([i,b])=>{if(b&&N(+i))(CHECKS[k]=CHECKS[k]||{})[i]=true})});
- E(o.s).forEach(([k,v])=>{if(byId[k]&&Number.isInteger(v))STEP[k]=Math.max(STEP[k]||0,v)});
- E(o.q).forEach(([k,v])=>{if(qof(k)&&Array.isArray(v)&&v.length===6&&v.every(N)&&v[0]>=0&&v[0]<IV.length){const t=v[4]*6e4;if(!CARD[k]||t>CARD[k].t)CARD[k]={b:v[0],d:v[1]*6e4,n:v[2],w:v[3],t,ok:v[5]?1:0}}});
- E(o.l).forEach(([k,v])=>{if(/^\d{4}-\d\d-\d\d$/.test(k)&&v){const a=LOG[k]||{s:0,q:0,c:0};LOG[k]={s:Math.max(a.s,+v.s||0),q:Math.max(a.q,+v.q||0),c:Math.max(a.c,+v.c||0)}}});
- [[o.k,KNOW],[o.n,SEEN]].forEach(([a,b])=>E(a).forEach(([k,v])=>{if(byId[k])b[k]=[...new Set([...(b[k]||[]),...ints(v)])]}));E(o.x).forEach(([k])=>{const [l,i]=k.split(".");if(SQLQ[l]?.[i])SQLOK[k]=1});
- if(byId[o.a])store.set("last",o.a);
- [["done",DONE],["checks",CHECKS],["step",STEP],["card",CARD],["log",LOG],["know",KNOW],["seen",SEEN],["sqlok",SQLOK]].forEach(([k,v])=>store.set(k,v))}
+const PUBLIC="https://tansuniti98-hue.github.io/nitisu-garden/learn.html",SITE_URL=/github\.io$/.test(location.hostname)?location.origin+location.pathname:PUBLIC;
+let MT=store.get("mt",{}),CONN=store.get("conn",null),MERGING=false,DIRTY=store.get("dirty",0),REV=store.get("rev",-1),SYNC_AT=store.get("syncAt",0),SY={busy:false,again:false,err:"",timer:0,retry:0};
+const nowS=()=>Math.floor(Date.now()/1000);
+const MK={done:"d",checks:"h",step:"s",know:"k",last:"a"},TRACK=new Set([...Object.keys(MK),"card","log","seen","sqlok"]);
+ONSAVE=(k,p,v)=>{if(MERGING||!TRACK.has(k))return;const m=MK[k];
+ if(k==="last"){if(p!==v)MT.a=nowS()}
+ else if(k==="checks"){for(const l of new Set([...Object.keys(p||{}),...Object.keys(v)]))for(const i of new Set([...Object.keys(p?.[l]||{}),...Object.keys(v[l]||{})]))if(p?.[l]?.[i]!==v[l]?.[i])MT[`h:${l}.${i}`]=nowS()}
+ else if(m)for(const x of new Set([...Object.keys(p||{}),...Object.keys(v)]))if(JSON.stringify(p?.[x])!==JSON.stringify(v[x]))MT[m+":"+x]=nowS();
+ store.set("mt",MT);DIRTY=(DIRTY||0)+1;store.set("dirty",DIRTY);syncSoon(4000)};
+const canon=x=>Array.isArray(x)?"["+x.map(canon).join()+"]":x&&typeof x==="object"?"{"+Object.keys(x).sort().map(k=>JSON.stringify(k)+":"+canon(x[k])).join()+"}":JSON.stringify(x);
+function stateObj(){const c={},n={};for(const k in CARD){const x=CARD[k];c[k]=[x.b,Math.round(x.d/6e4),x.n,x.w,Math.round(x.t/6e4),x.ok?1:0]}for(const k in SEEN)n[k]=[...SEEN[k]].sort((a,b)=>a-b);
+ return{v:2,d:DONE,h:CHECKS,s:STEP,q:c,l:LOG,k:KNOW,n,x:SQLOK,a:store.get("last",""),m:MT}}
+async function pack(raw){const u=new TextEncoder().encode(JSON.stringify(stateObj()));if(!raw)try{return"z"+b64(await pipe(u,new CompressionStream("deflate-raw")))}catch(e){}return"j"+b64(u)}
+const unpack=async t=>{const u=unb(t.slice(1));return JSON.parse(new TextDecoder().decode(t[0]==="z"?await pipe(u,new DecompressionStream("deflate-raw")):u))};
+/* รวมข้อมูลจากอีกเครื่อง รับเฉพาะค่าที่รู้จัก คืน [เครื่องนี้เปลี่ยน, ต้องส่งกลับ] */
+function mergeState(o){if(!o||typeof o!=="object")throw Error("bad");
+ const N=x=>typeof x==="number"&&isFinite(x),O=x=>x&&typeof x==="object"&&!Array.isArray(x)?x:{},E=x=>Object.entries(O(x)),ints=a=>Array.isArray(a)?a.filter(x=>Number.isInteger(x)&&x>=0&&x<40):[],before=canon(stateObj()),lim=nowS()+600,
+  rm=Object.fromEntries(E(o.m).filter(([k,v])=>N(v)&&v>0&&/^(a|[dhsk]:[\w.-]{3,16})$/.test(k)).map(([k,v])=>[k,Math.min(v,lim)]));
+ const lww=(p,loc,rem,ok,tie)=>{const ks=new Set([...Object.keys(loc),...Object.keys(rem),...[...Object.keys(rm),...Object.keys(MT)].filter(k=>k.startsWith(p+":")).map(k=>k.slice(2))]);for(const k of ks){const r=rem[k],has=r!==undefined&&ok(k,r),tl=MT[p+":"+k]||0,tr=rm[p+":"+k]||0;
+   if(tr>tl){if(has)loc[k]=r;else if(r===undefined&&ok(k))delete loc[k];MT[p+":"+k]=tr}else if(tr===tl&&has)loc[k]=k in loc?tie(loc[k],r):r}};
+ const id=k=>!!byId[k],flat=h=>{const f={};E(h).forEach(([l,v])=>E(v).forEach(([i,b])=>f[l+"."+i]=b));return f};
+ lww("d",DONE,O(o.d),(k,v)=>id(k)&&(v===undefined||v===true),(a)=>a);
+ const ch=flat(CHECKS);lww("h",ch,flat(o.h),(k,v)=>id(k.split(".")[0])&&/^\d+$/.test(k.split(".")[1])&&(v===undefined||typeof v==="boolean"),(a,b)=>a||b);
+ for(const k in CHECKS)delete CHECKS[k];E(ch).forEach(([k,v])=>{const[l,i]=k.split(".");(CHECKS[l]=CHECKS[l]||{})[i]=v});
+ lww("s",STEP,O(o.s),(k,v)=>id(k)&&(v===undefined||Number.isInteger(v)&&v>=0&&v<40),(a,b)=>Math.max(a,b));
+ lww("k",KNOW,O(o.k),(k,v)=>id(k)&&(v===undefined||ints(v).length===v.length),(a,b)=>[...new Set([...a,...b])].sort((x,y)=>x-y));
+ E(o.q).forEach(([k,v])=>{if(qof(k)&&Array.isArray(v)&&v.length===6&&v.every(N)&&v[0]>=0&&v[0]<IV.length&&Number.isInteger(v[0])){const c=CARD[k],mt=c?Math.round(c.t/6e4):-1;if(v[4]>mt||v[4]===mt&&(v[2]>c.n||v[2]===c.n&&v.join()>[c.b,Math.round(c.d/6e4),c.n,c.w,mt,c.ok?1:0].join()))CARD[k]={b:v[0],d:v[1]*6e4,n:v[2],w:v[3],t:v[4]*6e4,ok:v[5]?1:0}}});
+ E(o.l).forEach(([k,v])=>{if(/^\d{4}-\d\d-\d\d$/.test(k)){const a=LOG[k]||{s:0,q:0,c:0},m=(x,y)=>Math.max(x||0,N(y)?y:0);LOG[k]={s:m(a.s,v?.s),q:m(a.q,v?.q),c:m(a.c,v?.c)}}});
+ E(o.n).forEach(([k,v])=>{if(id(k))SEEN[k]=[...new Set([...(SEEN[k]||[]),...ints(v)])]});E(o.x).forEach(([k])=>{const[l,i]=k.split(".");if(SQLQ[l]?.[i])SQLOK[k]=1});
+ MERGING=true;if(id(o.a)&&((rm.a||0)>(MT.a||0)||!store.get("last",""))){store.set("last",o.a);if(rm.a)MT.a=rm.a}
+ [["done",DONE],["checks",CHECKS],["step",STEP],["card",CARD],["log",LOG],["know",KNOW],["seen",SEEN],["sqlok",SQLOK],["mt",MT]].forEach(([k,v])=>store.set(k,v));MERGING=false;
+ const after=canon(stateObj());return[after!==before,after!==canon(o)]}
+/* คุยกับที่เก็บกลาง */
+const DEV=/iPhone/.test(navigator.userAgent)?"iPhone":/iPad/.test(navigator.userAgent)?"iPad":/Android/.test(navigator.userAgent)?"Android":/Mac/.test(navigator.userAgent)?"Mac":/Windows/.test(navigator.userAgent)?"Windows":"Other";
+async function call(b,opt){const r=await fetch(`https://script.google.com/macros/s/${CONN.i}/exec`,{method:"POST",body:JSON.stringify({k:CONN.k,dev:DEV,...b}),...opt}),j=await r.json();if(j.e)throw Error(j.e);if(!Number.isInteger(j.rev))throw Error("bad");return j}
+function syncSoon(ms){if(!CONN)return;clearTimeout(SY.timer);SY.timer=setTimeout(syncNow,ms)}
+async function syncNow(){if(!CONN)return;if(SY.busy){SY.again=true;return}if(navigator.onLine===false){SY.err="off";return syncUI()}
+ SY.busy=true;SY.err="";syncUI();let changed=false;try{let r=await call({op:"pull",rev:REV}),ok=false;for(let i=0;i<5&&!ok;i++){let push=DIRTY>0;if(!r.same){if(r.data){const[c,p]=mergeState(await unpack(r.data));changed=changed||c;push=p}else push=true}
+   if(!push){REV=r.rev;ok=true;break}const d=DIRTY,q=await call({op:"push",base:r.rev,data:await pack()});if(q.conflict){r=q;continue}REV=q.rev;if(DIRTY===d)DIRTY=0;else SY.again=true;ok=true}
+  if(!ok)throw Error("busy");if(!SY.again)DIRTY=0;store.set("dirty",DIRTY);store.set("rev",REV);SYNC_AT=Date.now();store.set("syncAt",SYNC_AT);SY.retry=0}
+ catch(e){SY.err=e.message==="key"?"key":navigator.onLine===false?"off":"fail";if(SY.err==="fail")syncSoon(Math.min(3e5,3e4*2**SY.retry++))}
+ SY.busy=false;if(changed)refreshView();syncUI();if(SY.again){SY.again=false;syncSoon(1500)}}
+/* ไม่ขัดจังหวะคนที่กำลังอ่านหรือทำข้อสอบ */
+function refreshView(){const y=scrollY;if(!CUR&&$(".now")&&location.hash!=="#review"){renderHome();scrollTo(0,y)}renderSide($("#q").value);topProg()}
+const hm=t=>new Date(t).toLocaleTimeString("th-TH",{hour:"2-digit",minute:"2-digit"}),syncText=()=>!CONN?"ยังไม่เชื่อม":SY.err==="key"?"รหัสถูกเปลี่ยน ต้องเชื่อมใหม่":SY.err==="off"||navigator.onLine===false?"ออฟไลน์ เก็บในเครื่องนี้แล้ว":SY.err?"ซิงก์ไม่สำเร็จ จะลองใหม่เอง":SY.busy&&!SYNC_AT?"กำลังซิงก์":SYNC_AT?`ซิงก์แล้ว ${dkey(SYNC_AT)===dkey()?hm(SYNC_AT):thD(SYNC_AT)}`:"กำลังซิงก์";
+function syncUI(){const e=$("#syncSt");if(e)e.textContent=syncText()}
+function connectWith(t){const m=String(t).trim().match(/(?:#link=|^)(AKfycb[\w-]{20,140})~([A-Za-z0-9]{40,80})$/);if(!m)return false;CONN={i:m[1],k:m[2]};REV=-1;DIRTY=1;SYNC_AT=0;store.set("conn",CONN);store.set("rev",REV);store.set("dirty",1);store.set("syncAt",0);navigator.storage?.persist?.().catch(()=>{});return true}
+const linkURL=()=>`${SITE_URL}#link=${CONN.i}~${CONN.k}`;
+const syncPanel=()=>`<details class="pt alt" id="syncBox"><summary><b>ทุกเครื่องและสำรองข้อมูล</b><small id="syncSt">${syncText()}</small></summary><div class="in">${CONN?`<p>เครื่องนี้ซิงก์อัตโนมัติ เรียนแบบออฟไลน์ได้ แล้วจะซิงก์ให้เมื่อมีเน็ต</p><button type="button" class="btn-main" id="qrBtn">เชื่อมเครื่องใหม่</button><div id="qr" hidden><div class="qrc"></div><p>เปิดกล้องของอีกเครื่องแล้วสแกน QR นี้ คือกุญแจของคุณ อย่าส่งให้คนอื่น</p><button type="button" class="tx" id="lkBtn">คัดลอกเป็นลิงก์แทน</button></div>`:`<p>ตอนนี้ความคืบหน้าอยู่ในเครื่องนี้เท่านั้น วางลิงก์เชื่อมเพื่อให้ตรงกันทุกเครื่อง</p><form class="num" id="lkForm"><input type="text" autocomplete="off" aria-label="ลิงก์เชื่อม" placeholder="วางลิงก์เชื่อม"><button type="submit" class="btn-main">เชื่อม</button></form>`}
+ <div class="bk3"><button type="button" class="tx" id="bkSave">บันทึกไฟล์สำรอง</button><button type="button" class="tx" id="bkLoad">กู้คืนจากไฟล์</button>${CONN?`<button type="button" class="tx" id="unBtn">เลิกเชื่อมเครื่องนี้</button>`:""}</div><input type="file" id="bkFile" accept=".json,application/json" hidden></div></details>`;
+function wireSync(){const on=(s,f)=>{const e=$(s);if(e)e.onclick=f};
+ on("#qrBtn",async()=>{const b=$("#qr");b.hidden=!b.hidden;if(b.hidden)return;try{if(!window.qrcode)await loadJS("data/qrcode.js");const q=qrcode(0,"M");q.addData(linkURL());q.make();b.firstChild.innerHTML=q.createSvgTag({cellSize:4,margin:12,scalable:true})}catch(e){b.firstChild.textContent="สร้าง QR ไม่ได้ ใช้ลิงก์แทน"}});
+ on("#lkBtn",async()=>{try{await navigator.clipboard.writeText(linkURL());toast("คัดลอกแล้ว เปิดลิงก์นี้ในอีกเครื่อง")}catch(e){toast("คัดลอกไม่ได้ ใช้ QR แทน")}});
+ $("#lkForm")?.addEventListener("submit",e=>{e.preventDefault();if(connectWith(e.target.querySelector("input").value)){renderHome();$("#syncBox").open=true;syncNow()}else toast("ลิงก์ไม่ครบ คัดลอกใหม่อีกครั้ง")});
+ on("#unBtn",e=>{const b=$("#unBtn");if(!b.dataset.s){b.dataset.s=1;b.textContent="กดอีกครั้งเพื่อเลิกเชื่อม";return}CONN=null;store.set("conn",null);clearTimeout(SY.timer);renderHome();toast("เลิกเชื่อมแล้ว ข้อมูลในเครื่องนี้ยังอยู่")});
+ on("#bkSave",()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({app:"nitisu-learn",at:new Date().toISOString(),data:stateObj()})],{type:"application/json"}));a.download=`nitisu-learn-${dkey()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3)});
+ on("#bkLoad",()=>$("#bkFile").click());
+ $("#bkFile")?.addEventListener("change",async e=>{try{const o=JSON.parse(await e.target.files[0].text());if(o.app!=="nitisu-learn")throw 0;mergeState(o.data);DIRTY++;store.set("dirty",DIRTY);renderHome();renderSide($("#q").value);topProg();syncSoon(300);toast("กู้คืนแล้ว")}catch(x){toast("ไฟล์นี้ไม่ใช่ไฟล์สำรองของห้องเรียน")}})}
+/* อีกแท็บในเครื่องเดียวกันแก้ข้อมูล */
+function reloadVars(){const L=(k,o)=>{const v=store.get(k,{});for(const x in o)delete o[x];Object.assign(o,v)};L("done",DONE);L("checks",CHECKS);L("step",STEP);L("card",CARD);L("log",LOG);L("know",KNOW);L("seen",SEEN);L("sqlok",SQLOK);L("mt",MT);CONN=store.get("conn",null);DIRTY=store.get("dirty",0);REV=store.get("rev",-1);SYNC_AT=store.get("syncAt",0)}
+addEventListener("storage",e=>{if(e.key?.startsWith("nitisu-learn-")){clearTimeout(reloadVars.t);reloadVars.t=setTimeout(()=>{reloadVars();refreshView();syncUI()},200)}});
+addEventListener("online",()=>{syncUI();syncSoon(500)});addEventListener("offline",syncUI);
+document.addEventListener("visibilitychange",async()=>{if(!CONN)return;if(document.hidden){if(DIRTY>0&&!SY.busy&&navigator.onLine!==false){clearTimeout(SY.timer);const d=DIRTY;try{const q=await call({op:"push",base:REV,data:await pack(1)},{keepalive:true});if(!q.conflict){REV=q.rev;store.set("rev",REV);if(DIRTY===d){DIRTY=0;store.set("dirty",0)}SYNC_AT=Date.now();store.set("syncAt",SYNC_AT)}}catch(e){}}}else if(DIRTY>0||Date.now()-SYNC_AT>3e4)syncSoon(300)});
+setInterval(()=>{if(CONN&&!document.hidden&&Date.now()-SYNC_AT>3e5)syncNow()},6e4);
 /* ---------- ตัวช่วย ---------- */
 function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),3200)}
 function topProg(){$("#topProg").style.width=(ORDER.filter(l=>isDone(l.id)).length/ORDER.length*100)+"%"}
@@ -1872,11 +1929,13 @@ function parseCSV(t){const rows=[];let r=[],v="",q=false;for(let i=0;i<t.length;
 async function loadSheet(){try{const res=await fetch(CSV_URL,{cache:"no-store"});if(!res.ok)throw 0;const t=await res.text();if(/^\s*</.test(t))throw 0;
  const rows=parseCSV(t),hd=rows[0]||[],iI=hd.indexOf("ID"),iS=hd.indexOf("สถานะ"),iD=hd.indexOf("กำหนดเสร็จ");
  rows.slice(1).forEach(r=>{if(byId[r[iI]])SHEET[r[iI]]={status:r[iS],due:r[iD]}});
- SHEET_AT=new Date().toLocaleTimeString("th-TH",{hour:"2-digit",minute:"2-digit"});route(true)}catch(e){const s=$("#srcLine");if(s)s.textContent="โหลดสถานะจากชีตไม่ได้ตอนนี้ ใช้ความคืบหน้าที่จำไว้ในเครื่องนี้"}}
+ SHEET_AT=new Date().toLocaleTimeString("th-TH",{hour:"2-digit",minute:"2-digit"});store.set("sheet",SHEET);route(true)}catch(e){const s=$("#srcLine");if(s)s.textContent="โหลดสถานะจากชีตไม่ได้ตอนนี้ ใช้ความคืบหน้าที่จำไว้ในเครื่องนี้"}}
 
 /* ---------- เส้นทาง ---------- */
 function route(keep){const raw=location.hash.slice(1);
- if(raw.startsWith("sync=")){const t=raw.slice(5);history.replaceState(null,"",location.pathname+location.search+"#home");syncIn(t).then(()=>{route();toast("รวมความคืบหน้าจากอีกเครื่องแล้ว")}).catch(()=>{route();toast("ลิงก์ไม่ครบ ลองคัดลอกใหม่อีกครั้ง")});return}
+ if(raw.startsWith("sync=")||raw.startsWith("link=")){history.replaceState(null,"",location.pathname+location.search+"#home");route();
+  if(raw.startsWith("link=")){if(connectWith(raw.slice(5))){toast("เชื่อมเครื่องนี้แล้ว กำลังซิงก์");refreshView();syncNow()}else toast("ลิงก์ไม่ครบ ลองใหม่อีกครั้ง")}
+  else unpack(raw.slice(5)).then(o=>{mergeState(o);DIRTY++;store.set("dirty",DIRTY);refreshView();syncSoon(300);toast("รวมความคืบหน้าจากอีกเครื่องแล้ว")}).catch(()=>toast("ลิงก์ไม่ครบ ลองคัดลอกใหม่อีกครั้ง"));return}
  const [id,st]=decodeURIComponent(raw).split("/"),l=byId[id];
  if(keep&&(l&&CUR===id&&$(".page")||id==="review"))return renderSide($("#q").value);
  CUR=l?id:"";document.body.classList.toggle("home",!l);
@@ -1891,7 +1950,7 @@ document.addEventListener("keydown",e=>{if(e.target.matches("input,textarea")||e
 $("#nitisuMini").innerHTML=nitisu(true);
 /* แถบข้างใช้ลิงก์ในหน้า (#s-…) โดยไม่เปลี่ยนบทเรียน */
 document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#s-"]');if(!a)return;e.preventDefault();document.querySelector(a.getAttribute("href"))?.scrollIntoView({behavior:"smooth"})});
-route();loadSheet();
+route();loadSheet();syncNow();
 </script>
-<script>setInterval(()=>{const p=skyNow();if(p!==SKY)setSky(p)},60000)</script></body>
+<script>setInterval(()=>{const p=skyNow();if(p!==SKY)setSky(p)},60000)</script><script>if("serviceWorker"in navigator&&/github\.io$|^localhost$/.test(location.hostname))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></body>
 </html>

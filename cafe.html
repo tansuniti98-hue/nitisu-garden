@@ -4,9 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>สภากาแฟ Nitisu</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="data/icon-192.png">
+<link rel="apple-touch-icon" href="data/icon-180.png">
+<meta name="theme-color" content="#16322b">
+<link href="data/plex.css" rel="stylesheet">
 <script>
 /* ช่วงของวันตามนาฬิกาเครื่อง: เช้า 05:30 · กลางวัน 10:00 · เย็น 16:30 · กลางคืน 18:45 */
 let SKY="night",SKYLIGHT=false;
@@ -302,5 +304,5 @@ pull();setInterval(()=>{if(!document.hidden)pull()},6e5);
  m.watchTool("Google Sheets","get_values",{spreadsheetId:SHEET,range:"cafe_feed!A1:L298"},got(1));m.watchTool("Google Sheets","get_values",{spreadsheetId:SHEET,range:"Portfolio!A1:P61"},got(0))}catch{}})();
 addEventListener("hashchange",jump);const sc=()=>document.body.classList.toggle("sc",scrollY>20);addEventListener("scroll",sc,{passive:true});sc();setInterval(()=>{const p=skyNow();if(p!==SKY)setSky(p)},6e4);
 </script>
-</body>
+<script>if("serviceWorker"in navigator&&/github\.io$|^localhost$/.test(location.hostname))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></body>
 </html>

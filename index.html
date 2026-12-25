@@ -5,9 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nitisu Garden</title>
 <meta name="claude:search" content="สวนความมั่งคั่งแบบแอนิเมชันน่ารัก หุ้นแต่ละตัวในพอร์ตเป็นต้นไม้ กองทอง รังผึ้ง หรือกระถางต้นกล้าที่โตตามมูลค่า มีเส้นประบอกขนาดเป้าหมาย และของสะสมที่ปลดล็อกเมื่อมูลค่าพอร์ตถึงหลักใหม่ มีแท็บสวนอาชีพที่แต่ละงานเป็นดอกไม้ในแปลง ตัวละครคนสวนชื่อ Nitisu และคำคมสร้างกำลังใจที่หมุนเปลี่ยน ดึงข้อมูลจาก Google Sheet ได้ทั้งเมื่อเปิดใน Claude และบนเว็บส่วนตัว คล้ายเกมปลูกผักหรือ portfolio tracker">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="data/icon-192.png">
+<link rel="apple-touch-icon" href="data/icon-180.png">
+<meta name="theme-color" content="#16322b">
+<link href="data/plex.css" rel="stylesheet">
 <script>
 /* ช่วงของวันตามนาฬิกาเครื่อง: เช้า 05:30 · กลางวัน 10:00 · เย็น 16:30 · กลางคืน 18:45 */
 let SKY="night",SKYLIGHT=false;
@@ -1610,5 +1612,5 @@ if (typeof CTASKS !== "undefined" && CTASKS) renderCareer();
 }
 </script>
 <script>addEventListener("load",()=>{const h=decodeURIComponent(location.hash.slice(1));if(!h.startsWith("card-"))return;setTimeout(()=>{const c=document.getElementById(h);if(c){c.scrollIntoView({block:"center"});c.classList.add("flash")}},900)})</script>
-</body>
+<script>if("serviceWorker"in navigator&&/github\.io$|^localhost$/.test(location.hostname))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></body>
 </html>
